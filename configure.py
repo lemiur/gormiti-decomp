@@ -1921,7 +1921,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/wii/src/fmod_codec_dsp.cpp"),
             Object(NonMatching, "libs/FMOD/wii/src/fmod_dsp_connection_wii.cpp"),
             Object(NonMatching, "libs/FMOD/wii/src/fmod_dsp_convert_wii.cpp"),
-            Object(NonMatching, "libs/FMOD/wii/src/fmod_os_misc.cpp"),
+            Object(Matching, "libs/FMOD/wii/src/fmod_os_misc.cpp"),
             Object(Matching, "libs/FMOD/wii/src/fmod_os_output.cpp"),
             Object(NonMatching, "libs/FMOD/wii/src/fmod_output_revolution.cpp"),
             Object(Matching, "libs/FMOD/wii/src/fmod_sample_revolution.cpp"),
