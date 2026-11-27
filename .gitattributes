@@ -11,3 +11,6 @@
 
 # decomp-toolkit writes files with LF
 config/**/*.txt  text eol=lf
+
+# POSIX shell script run by git as the pre-commit hook: LF in every checkout
+tools/hooks/pre-commit-c text eol=lf
