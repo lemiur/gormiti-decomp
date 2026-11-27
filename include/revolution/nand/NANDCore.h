@@ -10,9 +10,11 @@ extern "C" {
 
 /* Library-internal declarations owned by revolution/nand/NANDCore.c. */
 
+BOOL nandIsRelativePath(const char* path);
 BOOL nandIsPrivatePath(const char* path);
 BOOL nandIsUnderPrivatePath(const char* path);
 BOOL nandIsInitialized(void);
+void nandReportErrorCode(s32 err);
 s32 nandConvertErrorCode(s32 error);
 void nandGenerateAbsPath(char* absPath, const char* path);
 void nandRemoveTailToken(char* newpath, const char* oldpath);

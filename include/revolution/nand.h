@@ -154,13 +154,18 @@ s32 NANDPrivateGetTypeAsync(const char* path, u8* type, NANDCallback cb, NANDCom
 void NANDInitBanner(NANDBanner* bnr, u32 flag, const u16* title, const u16* comment);
 
 /* NANDCheck: answer bits 1 home blocks, 2 home inodes, 4 user blocks, 8 user inodes exceeded. */
+s32 NANDCheck(const u32 fsBlock, const u32 inode, u32* answer);
 s32 NANDCheckAsync(u32 fsBlock, u32 inode, u32* answer, NANDCallback cb, NANDCommandBlock* block);
-s32 NANDGetFreeSpace(u32* freeBlocks, u32* freeInodes);
+s32 NANDGetAvailableArea(u32* freeBlocks, u32* freeInodes);
 
-/* NANDLogging: result is TRUE when the whole log write completed. */
-typedef void (*NANDLoggingCallback)(BOOL result);
+/* NANDLogging: result is TRUE when the whole log write completed; errorCode is the error the message reports. */
+typedef void (*NANDLoggingCallback)(BOOL result, s32 errorCode);
 
-BOOL NANDLoggingAddMessageAsync(NANDLoggingCallback cb, const char* fmt, ...);
+BOOL NANDLoggingAddMessageAsync(NANDLoggingCallback cb, s32 errorCode, const char* fmt, ...);
+
+/* NANDErrorMessage */
+BOOL NANDSetAutoErrorMessaging(BOOL show);
+void __NANDPrintErrorMessage(s32 errorCode);
 
 #ifdef __cplusplus
 }
