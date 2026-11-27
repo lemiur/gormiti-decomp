@@ -2,7 +2,7 @@
 #ifndef _MSL_STDIO_H
 #define _MSL_STDIO_H
 
-/* MSL C standard I/O. Only the formatted-output functions are declared so far. */
+/* MSL C standard I/O. Only the formatted-output functions and sscanf are declared so far. */
 
 #include <stdarg.h>
 #include <stddef.h>
@@ -23,6 +23,7 @@ int vsprintf(char* buffer, const char* format, va_list arg);
 int vsnprintf(char* buffer, size_t n, const char* format, va_list arg);
 int sprintf(char* buffer, const char* format, ...);
 int snprintf(char* buffer, size_t n, const char* format, ...);
+int sscanf(const char* s, const char* format, ...);
 
 #ifdef __cplusplus
 }

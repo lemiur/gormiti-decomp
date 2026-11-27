@@ -10,6 +10,9 @@
 extern "C" {
 #endif
 
+double atan2(double y, double x);
+double cos(double x);
+double sin(double x);
 double sqrt(double x);
 double log(double x);
 double log10(double x);
@@ -18,6 +21,7 @@ double pow(double x, double y);
 double floor(double x);
 double ceil(double x);
 
+inline float cosf(float x) { return cos(x); }
 inline double fabs(double x) { return __fabs(x); }
 inline float fabsf(float x) { return fabs(x); }
 inline float powf(float x, float y) { return pow(x, y); }
