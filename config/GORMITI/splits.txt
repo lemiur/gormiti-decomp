@@ -5210,7 +5210,7 @@ libs/ZLib/src/trees.c:
 	.text       start:0x8038F0D4 end:0x8038F0D4
 
 libs/ZLib/src/zutil.c:
-	.text       start:0x8038F0D4 end:0x8038F110
+	.text       start:0x8038F0D4 end:0x8038F10C
 
 revolution/exi/EXIBios.c:
 	.text       start:0x8038F110 end:0x80390A10

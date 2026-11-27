@@ -41,3 +41,8 @@ add_relocations:
   - source: .text:0x8038CF10
     type: l
     target: zcalloc
+
+# zlib crc32 crc_table (CRC words, not pointers).
+block_relocations:
+  - source: .rodata:0x8050FB38
+    end: .rodata:0x80511B38
