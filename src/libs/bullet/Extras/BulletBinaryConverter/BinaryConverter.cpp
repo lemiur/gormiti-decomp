@@ -131,6 +131,63 @@ btBvhTriangleMeshShape* BulletBinaryConverter::readTriMesh()
 	return shape;
 }
 
+// 0x80452CEC
+btStridingMeshInterface* BulletBinaryConverter::readStridingMesh()
+{
+	btTriangleIndexVertexArray* meshInterface = new btTriangleIndexVertexArray();
+	int numSubParts = readInt();
+	for (int i = 0; i < numSubParts; i++)
+	{
+		btIndexedMesh part;
+
+		part.m_numVertices = readInt();
+		part.m_numTriangles = readInt();
+		part.m_indexType = (PHY_ScalarType)readInt();
+		part.m_vertexStride = readInt();
+		part.m_triangleIndexStride = readInt();
+
+		unsigned char* vertexBase = new unsigned char[part.m_numVertices * part.m_vertexStride];
+		part.m_vertexBase = vertexBase;
+		for (int i = 0; i < part.m_numVertices; i++)
+		{
+			float* p = (float*)vertexBase;
+			p[0] = readFloat();
+			p[1] = readFloat();
+			p[2] = readFloat();
+			vertexBase += part.m_vertexStride;
+		}
+
+		unsigned char* indexBase = new unsigned char[part.m_numTriangles * part.m_triangleIndexStride];
+		part.m_triangleIndexBase = indexBase;
+		if (part.m_indexType == PHY_SHORT)
+		{
+			for (int i = 0; i < part.m_numTriangles; i++)
+			{
+				unsigned short* index = (unsigned short*)indexBase;
+				index[0] = readShort();
+				index[1] = readShort();
+				index[2] = readShort();
+				indexBase += part.m_triangleIndexStride;
+			}
+		}
+		else
+		{
+			for (int i = 0; i < part.m_numTriangles; i++)
+			{
+				unsigned int* index = (unsigned int*)indexBase;
+				index[0] = readInt();
+				index[1] = readInt();
+				index[2] = readInt();
+				indexBase += part.m_triangleIndexStride;
+			}
+		}
+
+		meshInterface->addIndexedMesh(part, part.m_indexType);
+	}
+
+	return meshInterface;
+}
+
 // No copy in retail (inlined into its callers).
 float BulletBinaryConverter::readFloat()
 {
@@ -148,7 +205,7 @@ short BulletBinaryConverter::readShort()
 	short value = 0;
 	readBuff((char*)&value, sizeof(short));
 
-	value = (short)((value << 8) + ((value >> 8) & 255));
+	value = ((value & 255) << 8) + ((value >> 8) & 255);
 
 	return value;
 }
