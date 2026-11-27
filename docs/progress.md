@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 2798 / 24153 | 652604 / 5219548 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2799 / 24153 | 652688 / 5219548 |
+| **matched under the rules** (headline) | 2902 / 24153 | 678568 / 5219548 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2903 / 24153 | 678652 / 5219548 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 79 | 8432 |
-| linked from source in total (objdiff "complete") | 2878 | 661120 |
-| `Matching` units | 299 / 1232 | |
+| linked from source in total (objdiff "complete") | 2982 | 687084 |
+| `Matching` units | 312 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -1759,40 +1759,40 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/ax/AXVPB` | `AXSetVoiceRmtOn` | 0x803B2950 | 76 | parked, 100% |  |
 | `revolution/ax/AXVPB` | `AXGetMaxVoices` | 0x803B29A0 | 8 | parked, 100% |  |
 | `revolution/ax/AXProf` | `__AXGetCurrentProfile` | 0x803B29B0 | 64 | matched |  |
-| `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiInit` | 0x803B29F0 | 100 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiShutdown` | 0x803B2A60 | 36 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiCallback` | 0x803B2A90 | 4 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiDpl2` | `AXFXReverbHiInitDpl2` | 0x803B2AA0 | 164 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiDpl2` | `AXFXReverbHiShutdownDpl2` | 0x803B2B50 | 36 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiDpl2` | `AXFXReverbHiCallbackDpl2` | 0x803B2B80 | 4 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `AXFXReverbHiExpInit` | 0x803B2B90 | 412 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `AXFXReverbHiExpShutdown` | 0x803B2D30 | 84 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `AXFXReverbHiExpCallback` | 0x803B2D90 | 1316 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `__AllocDelayLine` | 0x803B32C0 | 372 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `__BzeroDelayLines` | 0x803B3440 | 292 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `__FreeDelayLine` | 0x803B3570 | 276 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExp` | `__InitParams` | 0x803B3690 | 804 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `AXFXReverbHiExpInitDpl2` | 0x803B39C0 | 448 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `AXFXReverbHiExpShutdownDpl2` | 0x803B3B80 | 84 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `AXFXReverbHiExpCallbackDpl2` | 0x803B3BE0 | 1460 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `__AllocDelayLine` | 0x803B41A0 | 372 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `__BzeroDelayLines` | 0x803B4320 | 292 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `__FreeDelayLine` | 0x803B4450 | 276 | parked, not written |  |
-| `revolution/axfx/AXFXReverbHiExpDpl2` | `__InitParams` | 0x803B4570 | 820 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStd` | `AXFXReverbStdInit` | 0x803B48B0 | 92 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStd` | `AXFXReverbStdShutdown` | 0x803B4910 | 36 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStd` | `AXFXReverbStdCallback` | 0x803B4940 | 4 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `AXFXReverbStdExpInit` | 0x803B4950 | 380 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `AXFXReverbStdExpShutdown` | 0x803B4AD0 | 84 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `AXFXReverbStdExpCallback` | 0x803B4B30 | 876 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `__AllocDelayLine` | 0x803B4EA0 | 324 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `__BzeroDelayLines` | 0x803B4FF0 | 256 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `__FreeDelayLine` | 0x803B50F0 | 240 | parked, not written |  |
-| `revolution/axfx/AXFXReverbStdExp` | `__InitParams` | 0x803B51E0 | 684 | parked, not written |  |
-| `revolution/axfx/AXFXHooks` | `__AXFXAllocFunction` | 0x803B5490 | 12 | parked, not written |  |
-| `revolution/axfx/AXFXHooks` | `__AXFXFreeFunction` | 0x803B54A0 | 12 | parked, not written |  |
-| `revolution/axfx/AXFXHooks` | `AXFXSetHooks` | 0x803B54B0 | 12 | parked, not written |  |
-| `revolution/axfx/AXFXHooks` | `AXFXGetHooks` | 0x803B54C0 | 20 | parked, not written |  |
+| `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiInit` | 0x803B29F0 | 100 | matched |  |
+| `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiShutdown` | 0x803B2A60 | 36 | matched |  |
+| `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiCallback` | 0x803B2A90 | 4 | matched |  |
+| `revolution/axfx/AXFXReverbHiDpl2` | `AXFXReverbHiInitDpl2` | 0x803B2AA0 | 164 | matched |  |
+| `revolution/axfx/AXFXReverbHiDpl2` | `AXFXReverbHiShutdownDpl2` | 0x803B2B50 | 36 | matched |  |
+| `revolution/axfx/AXFXReverbHiDpl2` | `AXFXReverbHiCallbackDpl2` | 0x803B2B80 | 4 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `AXFXReverbHiExpInit` | 0x803B2B90 | 412 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `AXFXReverbHiExpShutdown` | 0x803B2D30 | 84 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `AXFXReverbHiExpCallback` | 0x803B2D90 | 1316 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `__AllocDelayLine` | 0x803B32C0 | 372 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `__BzeroDelayLines` | 0x803B3440 | 292 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `__FreeDelayLine` | 0x803B3570 | 276 | matched |  |
+| `revolution/axfx/AXFXReverbHiExp` | `__InitParams` | 0x803B3690 | 804 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `AXFXReverbHiExpInitDpl2` | 0x803B39C0 | 448 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `AXFXReverbHiExpShutdownDpl2` | 0x803B3B80 | 84 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `AXFXReverbHiExpCallbackDpl2` | 0x803B3BE0 | 1460 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `__AllocDelayLine` | 0x803B41A0 | 372 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `__BzeroDelayLines` | 0x803B4320 | 292 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `__FreeDelayLine` | 0x803B4450 | 276 | matched |  |
+| `revolution/axfx/AXFXReverbHiExpDpl2` | `__InitParams` | 0x803B4570 | 820 | matched |  |
+| `revolution/axfx/AXFXReverbStd` | `AXFXReverbStdInit` | 0x803B48B0 | 92 | matched |  |
+| `revolution/axfx/AXFXReverbStd` | `AXFXReverbStdShutdown` | 0x803B4910 | 36 | matched |  |
+| `revolution/axfx/AXFXReverbStd` | `AXFXReverbStdCallback` | 0x803B4940 | 4 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `AXFXReverbStdExpInit` | 0x803B4950 | 380 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `AXFXReverbStdExpShutdown` | 0x803B4AD0 | 84 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `AXFXReverbStdExpCallback` | 0x803B4B30 | 876 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `__AllocDelayLine` | 0x803B4EA0 | 324 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `__BzeroDelayLines` | 0x803B4FF0 | 256 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `__FreeDelayLine` | 0x803B50F0 | 240 | matched |  |
+| `revolution/axfx/AXFXReverbStdExp` | `__InitParams` | 0x803B51E0 | 684 | matched |  |
+| `revolution/axfx/AXFXHooks` | `__AXFXAllocFunction` | 0x803B5490 | 12 | matched |  |
+| `revolution/axfx/AXFXHooks` | `__AXFXFreeFunction` | 0x803B54A0 | 12 | matched |  |
+| `revolution/axfx/AXFXHooks` | `AXFXSetHooks` | 0x803B54B0 | 12 | matched |  |
+| `revolution/axfx/AXFXHooks` | `AXFXGetHooks` | 0x803B54C0 | 20 | matched |  |
 | `revolution/dsp/dsp` | `DSPCheckMailToDSP` | 0x803B54E0 | 16 | matched |  |
 | `revolution/dsp/dsp` | `DSPCheckMailFromDSP` | 0x803B54F0 | 16 | matched |  |
 | `revolution/dsp/dsp` | `DSPReadMailFromDSP` | 0x803B5500 | 20 | matched |  |
@@ -2073,76 +2073,76 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/ipc/ipcProfile` | `IPCiProfReply` | 0x803C2270 | 16 | matched |  |
 | `revolution/ipc/ipcProfile` | `AddReqInfo` | 0x803C2280 | 288 | matched |  |
 | `revolution/ipc/ipcProfile` | `DelReqInfo` | 0x803C23A0 | 348 | matched |  |
-| `revolution/nand/nand` | `nandCreate` | 0x803C2500 | 320 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateCreate` | 0x803C2640 | 116 | parked, not written |  |
-| `revolution/nand/nand` | `NANDCreateAsync` | 0x803C26C0 | 120 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateCreateAsync` | 0x803C2740 | 120 | parked, not written |  |
-| `revolution/nand/nand` | `NANDDelete` | 0x803C27C0 | 176 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateDelete` | 0x803C2870 | 152 | parked, not written |  |
-| `revolution/nand/nand` | `NANDDeleteAsync` | 0x803C2910 | 216 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateDeleteAsync` | 0x803C29F0 | 192 | parked, not written |  |
-| `revolution/nand/nand` | `NANDRead` | 0x803C2AB0 | 104 | parked, not written |  |
-| `revolution/nand/nand` | `NANDReadAsync` | 0x803C2B20 | 120 | parked, not written |  |
-| `revolution/nand/nand` | `NANDWrite` | 0x803C2BA0 | 104 | parked, not written |  |
-| `revolution/nand/nand` | `NANDWriteAsync` | 0x803C2C10 | 120 | parked, not written |  |
-| `revolution/nand/nand` | `NANDSeekAsync` | 0x803C2C90 | 168 | parked, not written |  |
-| `revolution/nand/nand` | `nandCreateDir` | 0x803C2D40 | 324 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateCreateDirAsync` | 0x803C2E90 | 120 | parked, not written |  |
-| `revolution/nand/nand` | `nandComposePerm` | 0x803C2F10 | 84 | parked, not written |  |
-| `revolution/nand/nand` | `nandSplitPerm` | 0x803C2F70 | 140 | parked, not written |  |
-| `revolution/nand/nand` | `nandGetStatus` | 0x803C3000 | 340 | parked, not written |  |
-| `revolution/nand/nand` | `nandGetStatusCallback` | 0x803C3160 | 116 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateGetStatus` | 0x803C31E0 | 100 | parked, not written |  |
-| `revolution/nand/nand` | `NANDPrivateGetStatusAsync` | 0x803C3250 | 132 | parked, not written |  |
-| `revolution/nand/nand` | `nandCheckPathName` | 0x803C32E0 | 820 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandOpen` | 0x803C3620 | 272 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDOpen` | 0x803C3730 | 140 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDPrivateOpen` | 0x803C37C0 | 140 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDOpenAsync` | 0x803C3850 | 120 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDPrivateOpenAsync` | 0x803C38D0 | 120 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandOpenCallback` | 0x803C3950 | 120 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDClose` | 0x803C39D0 | 108 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDCloseAsync` | 0x803C3A40 | 136 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDSimpleSafeOpenAsync` | 0x803C3AD0 | 44 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandSafeOpenAsync` | 0x803C3B00 | 360 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandSafeOpenCallback` | 0x803C3C70 | 976 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandReadOpenCallback` | 0x803C4040 | 152 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDSimpleSafeCloseAsync` | 0x803C40E0 | 8 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandSafeCloseAsync` | 0x803C40F0 | 252 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandSafeCloseCallback` | 0x803C41F0 | 452 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandReadCloseCallback` | 0x803C43C0 | 92 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandCloseCallback` | 0x803C4420 | 92 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `NANDSimpleSafeCancelAsync` | 0x803C4480 | 132 | parked, not written |  |
-| `revolution/nand/NANDOpenClose` | `nandSimpleSafeCancelCallback` | 0x803C4510 | 656 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandRemoveTailToken` | 0x803C47A0 | 212 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGetHeadToken` | 0x803C4880 | 212 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGetRelativeName` | 0x803C4960 | 152 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandConvertPath` | 0x803C4A00 | 316 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandIsRelativePath` | 0x803C4B40 | 28 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandIsPrivatePath` | 0x803C4B60 | 52 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandIsUnderPrivatePath` | 0x803C4BA0 | 88 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandIsInitialized` | 0x803C4C00 | 20 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandLoggingCallback` | 0x803C4C20 | 28 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandConvertErrorCode` | 0x803C4C40 | 432 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGenerateAbsPath` | 0x803C4DF0 | 200 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGetParentDirectory` | 0x803C4EC0 | 164 | parked, not written |  |
-| `revolution/nand/NANDCore` | `NANDInit` | 0x803C4F70 | 308 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandOnShutdown` | 0x803C50B0 | 204 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandShutdownCallback` | 0x803C5180 | 12 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandCallback` | 0x803C5190 | 60 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGetType` | 0x803C51D0 | 724 | parked, not written |  |
-| `revolution/nand/NANDCore` | `NANDPrivateGetTypeAsync` | 0x803C54B0 | 72 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGetTypeCallback` | 0x803C5500 | 120 | parked, not written |  |
-| `revolution/nand/NANDCore` | `nandGetHomeDir` | 0x803C5580 | 12 | parked, not written |  |
-| `revolution/nand/NANDCore` | `NANDInitBanner` | 0x803C5590 | 220 | parked, not written |  |
-| `revolution/nand/NANDCheck` | `NANDCheckAsync` | 0x803C5670 | 172 | parked, not written |  |
-| `revolution/nand/NANDCheck` | `nandUserAreaCallback` | 0x803C5720 | 564 | parked, not written |  |
-| `revolution/nand/NANDLogging` | `reserveFileDescriptor` | 0x803C5960 | 84 | parked, not written |  |
-| `revolution/nand/NANDLogging` | `NANDLoggingAddMessageAsync` | 0x803C59C0 | 280 | parked, not written |  |
-| `revolution/nand/NANDLogging` | `asyncRoutine` | 0x803C5AE0 | 1220 | parked, not written |  |
-| `revolution/nand/NANDErrorMessage` | `__NANDShowErrorMessage` | 0x803C5FB0 | 632 | parked, not written |  |
-| `revolution/nand/NANDErrorMessage` | `NANDSetAutoErrorMessaging` | 0x803C6230 | 92 | parked, not written |  |
-| `revolution/nand/NANDErrorMessage` | `__NANDPrintErrorMessage` | 0x803C6290 | 24 | parked, not written |  |
+| `revolution/nand/nand` | `nandCreate` | 0x803C2500 | 320 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateCreate` | 0x803C2640 | 116 | matched |  |
+| `revolution/nand/nand` | `NANDCreateAsync` | 0x803C26C0 | 120 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateCreateAsync` | 0x803C2740 | 120 | matched |  |
+| `revolution/nand/nand` | `NANDDelete` | 0x803C27C0 | 176 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateDelete` | 0x803C2870 | 152 | matched |  |
+| `revolution/nand/nand` | `NANDDeleteAsync` | 0x803C2910 | 216 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateDeleteAsync` | 0x803C29F0 | 192 | matched |  |
+| `revolution/nand/nand` | `NANDRead` | 0x803C2AB0 | 104 | matched |  |
+| `revolution/nand/nand` | `NANDReadAsync` | 0x803C2B20 | 120 | matched |  |
+| `revolution/nand/nand` | `NANDWrite` | 0x803C2BA0 | 104 | matched |  |
+| `revolution/nand/nand` | `NANDWriteAsync` | 0x803C2C10 | 120 | matched |  |
+| `revolution/nand/nand` | `NANDSeekAsync` | 0x803C2C90 | 168 | matched |  |
+| `revolution/nand/nand` | `nandCreateDir` | 0x803C2D40 | 324 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateCreateDirAsync` | 0x803C2E90 | 120 | matched |  |
+| `revolution/nand/nand` | `nandComposePerm` | 0x803C2F10 | 84 | matched |  |
+| `revolution/nand/nand` | `nandSplitPerm` | 0x803C2F70 | 140 | matched |  |
+| `revolution/nand/nand` | `nandGetStatus` | 0x803C3000 | 340 | matched |  |
+| `revolution/nand/nand` | `nandGetStatusCallback` | 0x803C3160 | 116 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateGetStatus` | 0x803C31E0 | 100 | matched |  |
+| `revolution/nand/nand` | `NANDPrivateGetStatusAsync` | 0x803C3250 | 132 | matched |  |
+| `revolution/nand/nand` | `nandCheckPathName` | 0x803C32E0 | 820 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandOpen` | 0x803C3620 | 272 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDOpen` | 0x803C3730 | 140 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDPrivateOpen` | 0x803C37C0 | 140 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDOpenAsync` | 0x803C3850 | 120 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDPrivateOpenAsync` | 0x803C38D0 | 120 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandOpenCallback` | 0x803C3950 | 120 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDClose` | 0x803C39D0 | 108 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDCloseAsync` | 0x803C3A40 | 136 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDSimpleSafeOpenAsync` | 0x803C3AD0 | 44 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandSafeOpenAsync` | 0x803C3B00 | 360 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandSafeOpenCallback` | 0x803C3C70 | 976 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandReadOpenCallback` | 0x803C4040 | 152 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDSimpleSafeCloseAsync` | 0x803C40E0 | 8 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandSafeCloseAsync` | 0x803C40F0 | 252 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandSafeCloseCallback` | 0x803C41F0 | 452 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandReadCloseCallback` | 0x803C43C0 | 92 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandCloseCallback` | 0x803C4420 | 92 | matched |  |
+| `revolution/nand/NANDOpenClose` | `NANDSimpleSafeCancelAsync` | 0x803C4480 | 132 | matched |  |
+| `revolution/nand/NANDOpenClose` | `nandSimpleSafeCancelCallback` | 0x803C4510 | 656 | matched |  |
+| `revolution/nand/NANDCore` | `nandRemoveTailToken` | 0x803C47A0 | 212 | matched |  |
+| `revolution/nand/NANDCore` | `nandGetHeadToken` | 0x803C4880 | 212 | matched |  |
+| `revolution/nand/NANDCore` | `nandGetRelativeName` | 0x803C4960 | 152 | matched |  |
+| `revolution/nand/NANDCore` | `nandConvertPath` | 0x803C4A00 | 316 | matched |  |
+| `revolution/nand/NANDCore` | `nandIsRelativePath` | 0x803C4B40 | 28 | matched |  |
+| `revolution/nand/NANDCore` | `nandIsPrivatePath` | 0x803C4B60 | 52 | matched |  |
+| `revolution/nand/NANDCore` | `nandIsUnderPrivatePath` | 0x803C4BA0 | 88 | matched |  |
+| `revolution/nand/NANDCore` | `nandIsInitialized` | 0x803C4C00 | 20 | matched |  |
+| `revolution/nand/NANDCore` | `nandLoggingCallback` | 0x803C4C20 | 28 | matched |  |
+| `revolution/nand/NANDCore` | `nandConvertErrorCode` | 0x803C4C40 | 432 | matched |  |
+| `revolution/nand/NANDCore` | `nandGenerateAbsPath` | 0x803C4DF0 | 200 | matched |  |
+| `revolution/nand/NANDCore` | `nandGetParentDirectory` | 0x803C4EC0 | 164 | matched |  |
+| `revolution/nand/NANDCore` | `NANDInit` | 0x803C4F70 | 308 | matched |  |
+| `revolution/nand/NANDCore` | `nandOnShutdown` | 0x803C50B0 | 204 | matched |  |
+| `revolution/nand/NANDCore` | `nandShutdownCallback` | 0x803C5180 | 12 | matched |  |
+| `revolution/nand/NANDCore` | `nandCallback` | 0x803C5190 | 60 | matched |  |
+| `revolution/nand/NANDCore` | `nandGetType` | 0x803C51D0 | 724 | matched |  |
+| `revolution/nand/NANDCore` | `NANDPrivateGetTypeAsync` | 0x803C54B0 | 72 | matched |  |
+| `revolution/nand/NANDCore` | `nandGetTypeCallback` | 0x803C5500 | 120 | matched |  |
+| `revolution/nand/NANDCore` | `nandGetHomeDir` | 0x803C5580 | 12 | matched |  |
+| `revolution/nand/NANDCore` | `NANDInitBanner` | 0x803C5590 | 220 | matched |  |
+| `revolution/nand/NANDCheck` | `NANDCheckAsync` | 0x803C5670 | 172 | matched |  |
+| `revolution/nand/NANDCheck` | `nandUserAreaCallback` | 0x803C5720 | 564 | matched |  |
+| `revolution/nand/NANDLogging` | `reserveFileDescriptor` | 0x803C5960 | 84 | matched |  |
+| `revolution/nand/NANDLogging` | `NANDLoggingAddMessageAsync` | 0x803C59C0 | 280 | matched |  |
+| `revolution/nand/NANDLogging` | `asyncRoutine` | 0x803C5AE0 | 1220 | matched |  |
+| `revolution/nand/NANDErrorMessage` | `__NANDShowErrorMessage` | 0x803C5FB0 | 632 | matched |  |
+| `revolution/nand/NANDErrorMessage` | `NANDSetAutoErrorMessaging` | 0x803C6230 | 92 | matched |  |
+| `revolution/nand/NANDErrorMessage` | `__NANDPrintErrorMessage` | 0x803C6290 | 24 | matched |  |
 | `revolution/sc/scsystem` | `SCInit` | 0x803C62B0 | 160 | matched |  |
 | `revolution/sc/scsystem` | `SCCheckStatus` | 0x803C6350 | 284 | matched |  |
 | `revolution/sc/scsystem` | `SCReloadConfFileAsync` | 0x803C6470 | 276 | matched |  |
