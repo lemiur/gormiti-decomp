@@ -1987,7 +1987,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventsystemi.cpp"),
             Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_musicengine.cpp"),
-            Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_musicsystemi.cpp"),
+            Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_musicsystemi.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_segmentplayer.cpp"),
             Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_simplemempool.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_soundbank.cpp"),
