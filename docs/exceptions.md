@@ -330,6 +330,10 @@ None.
 
 ## Open items that do not block a match
 
+- **NAND compiler version (for the user's ruling):** the six nand objects are built with `mw_version="Wii/1.1"`
+  (PROVISIONAL, coordinator ruling: one compiler per prebuilt SDK library). Only `__NANDShowErrorMessage`
+  (`NANDErrorMessage`) discriminates: 8 differing rows under `Wii/1.0`, `1.0a`, `1.0RC1` and `0x4201_127`, exact under
+  `Wii/1.1`; the other five units match under every `Wii/` version. The NAND banner reads `0x4302_145`.
 - **GX, VI, DVD open items (lane 5, [free]/[checked]):** about 290 `__LINE__` line arguments in the GX/VI/DVD
   no-op register and assert macros (restore tp's literal lines); `LoadProjPS` is a provisional helper shape (ogws marks
   its inline a fake; tp copies in C, which does not give retail's bytes); the R25 `()` parameter lists in `dvd.c` (tp's

@@ -61,7 +61,7 @@ Base cflags (dtk-template / SHSM): `-nodefaults -proc gekko -align powerpc -enum
 
 | helper | libraries | compiler | cflags over base | evidence |
 |---|---|---|---|---|
-| `RVLSDKLib` | `ai arc ax axfx base dsp dvd esp euart exi fs gx ipc kpad mem mix mtx nand NdevExi2A os pad sc si sp tpl usb vi wenc wpad` | `Wii/1.0` | `-ipa file` | banners `0x4302_145`; SHSM's SDK profile (its per-object exceptions: EXIBios `-schedule off`, OSFatal/AXVPB/KPAD `-fp_contract off`, NdevExi2AD `GC/3.0a5 -O0`) |
+| `RVLSDKLib` | `ai arc ax axfx base dsp dvd esp euart exi fs gx ipc kpad mem mix mtx nand NdevExi2A os pad sc si sp tpl usb vi wenc wpad` | `Wii/1.0` (nand: `Wii/1.1`, PROVISIONAL) | `-ipa file` | banners `0x4302_145`; SHSM's SDK profile (its per-object exceptions: EXIBios `-schedule off`, OSFatal/AXVPB/KPAD/GX/AXFX Exp `-fp_contract off`, NdevExi2AD `GC/3.0a5 -O0`). nand: only `__NANDShowErrorMessage` (NANDErrorMessage) tells the versions apart (8 differing rows under `Wii/1.0`, `1.0a`, `1.0RC1`, `0x4201_127`; exact under `Wii/1.1`); the other five nand units match under every `Wii/` version, so the whole library takes `Wii/1.1` as one prebuilt-library build, pending a user ruling |
 | `HBMLib` | `homebuttonLib` | `Wii/1.0` | `-ipa file -fp_contract off -sdata 0 -sdata2 0 -RTTI on` | banner `0x4302_145` (SHSM: `0x4201_142`, `Wii/1.0a`); flags from SHSM |
 | `BTELib` | `bte` | `GC/3.0a5` | `-ipa file -fp_contract off` | Confirmed: stack `GC/3.0a5`, ten glue units (gki_buffer, gki_time, gki_ppc, hcisu_h2, uusb_ppc, bte_hcisu, bte_init, bte_logmsg, bte_main, btu_task1) `Wii/1.0` per object, as in SHSM; all 731 functions match with SHSM's source unchanged (the Dec 2009 BTE has the same function list and sizes as SHSM's) |
 | `RuntimeLib` | `Runtime.PPCEABI.H` | `Wii/1.0` | `-use_lmw_stmw on -str reuse,pool,readonly -gccinc -common off -func_align 4` | SHSM |
@@ -153,7 +153,7 @@ in 24,232 functions.
 | `TRK_Hollywood_Revolution` | 20796 | 26 | 0 | TRKLib | `Wii/1.0` |
 | `RPCollis` | 19260 | 5 | 5 | RenderWareLib | `Wii/1.0` |
 | `vi` | 18976 | 3 | 0 | RVLSDKLib | `Wii/1.0` |
-| `nand` | 15744 | 6 | 0 | RVLSDKLib | `Wii/1.0` |
+| `nand` | 15744 | 6 | 0 | RVLSDKLib | `Wii/1.1` (PROVISIONAL) |
 | `ax` | 14964 | 10 | 0 | RVLSDKLib | `Wii/1.0` |
 | `libBulletBinConverter` | 14820 | 1 | 1 | MiddlewareLib | `Wii/1.0` |
 | `mix` | 14428 | 2 | 0 | RVLSDKLib | `Wii/1.0` |
