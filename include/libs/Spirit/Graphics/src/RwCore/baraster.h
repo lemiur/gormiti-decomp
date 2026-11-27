@@ -6,6 +6,7 @@
 
 #include <libs/Spirit/Graphics/rwtypes.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/batkreg.h>
+#include <libs/Spirit/Graphics/src/RwCore/plcore/batypes.h>
 
 #ifdef __cplusplus
 extern "C" {
