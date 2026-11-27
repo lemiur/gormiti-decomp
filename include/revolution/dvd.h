@@ -4,6 +4,23 @@
 #define REVOLUTION_DVD_H
 
 #include <revolution/types.h>
+
+/*
+ * The disc ID, ahead of os.h: os/OS.h's OSBootInfo holds one by value and includes this header, so a unit
+ * that includes dvd.h before os.h (FMOD's file layer) reaches OSBootInfo before the rest of this file.
+ */
+typedef struct DVDDiskID {
+    char gameName[4];
+    char company[2];
+    u8 diskNumber;
+    u8 gameVersion;
+    u8 streaming;
+    u8 streamingBufSize;
+    u8 padding[14]; // pad: SDK DVDDiskID.padding
+    u32 rvlMagic;
+    u32 dvdMagic;
+} DVDDiskID;
+
 #include <revolution/os.h>
 #include <revolution/os/OSAlarm.h>
 #include <revolution/esp.h>
@@ -76,18 +93,6 @@ extern "C" {
 #define DVD_COMMAND_UNK_16 16
 
 #define DVD_RESETCOVER_TIMELAG_TICKS2  OSMillisecondsToTicks(100)
-
-typedef struct DVDDiskID {
-    char gameName[4];
-    char company[2];
-    u8 diskNumber;
-    u8 gameVersion;
-    u8 streaming;
-    u8 streamingBufSize;
-    u8 padding[14]; // pad: SDK DVDDiskID.padding
-    u32 rvlMagic;
-    u32 dvdMagic;
-} DVDDiskID;
 
 typedef struct DVDCommandBlock DVDCommandBlock;
 typedef void (*DVDCBCallback)(s32 result, DVDCommandBlock* block);
