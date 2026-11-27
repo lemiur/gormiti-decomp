@@ -32,3 +32,11 @@ entries (same keys: the two tools share the compile and listing cache). The shar
 ## D-match-asm-1. Assembly source units are left out
 - Behaviour: a unit whose source is `src/<unit>.s` (`shsm_unit_is_asm`) is left out of the units the tool selects by status, library or change; named directly it fails with `unit <name> is an assembly source unit (...): assembled by binutils as, not compiled` (lib `D-shsm_units-1`).
 - Reason: the user's ruling of 2026-11-14 allows `.s` source units (assembled by configure's binutils `as` rule); MWCC never compiles such a unit, so there is nothing to compile and compare.
+
+## D-match-binding-1. Symbol binding is compared
+- Behaviour: a function whose instructions and relocation targets match but whose symbol binding differs from retail's (the compiled object's ELF `STB_LOCAL`/`STB_GLOBAL`/`STB_WEAK`, against the `.fn name, <bind>` of the unit's split asm listing) has status `BINDING`, not `EXACT`; the record carries `"binding": "source global, target weak"` (also set on a `DIFF` whose binding differs), the function line ends with `(source global, target weak)`, the summary counts `N binding`, the unit is not matched and the exit status is 1.
+- Reason: an inline virtual that retail has weak, defined out of line in source, compiled byte-exact and was reported `EXACT`, and the gate's link then failed with a multiply-defined vtable; a lost `static` (or a stray one) changes the link the same way.
+
+## D-match-reloc-1. Relocation targets decide exactness on their own
+- Behaviour: a function whose normalised rows all match (no edit, no positional difference, no branch mismatch) but which has a relocation target mismatch or an undecided (`unresolved`) target has status `RELOC`, not `DIFF` (a mismatch) or `EXACT` (an undecided target, which the Python counted exact); the record carries `"reloc": "source <compiled symbol>[+off], target <retail symbol>[+off][; N more]"`, the function line ends with that text in parentheses, the summary counts `N reloc`, the unit is not matched and the exit status is 1. `--diff` prints codecmp's reason under an undecided row (`unresolved: ...`).
+- Reason: ordered relocation targets are part of an exact match (AGENTS.md); a call to a symbol the game does not have was reported `EXACT` with one unresolved target.

@@ -43,11 +43,19 @@ AvpStr match_function_line(AvpArena *a, const AvpJson *rec) {
     } else {
         detail = avp_pyfmt(a, "%d rows %d tgt", avp_json_get_i64(rec, "rows", 0), avp_json_get_i64(rec, "targets", 0));
     }
+    /* a relocation target or binding difference (RELOC, BINDING, or a DIFF whose binding differs too) is named
+     * after the function */
+    AvpStr reloc = avp_json_get_str(rec, "reloc", AVP_S(""));
+    AvpStr binding = avp_json_get_str(rec, "binding", AVP_S(""));
+    if (status_is(rec, MATCH_BINDING)) detail = AVP_S("byte-exact");
+    if (status_is(rec, MATCH_RELOC)) detail = AVP_S("rows match");
     AvpStr pct = (status_is(rec, MATCH_EXACT) || status_is(rec, MATCH_EXTRA)) ? AVP_S("") : match_pct(a, rec);
     AvpStr shown = pending ? AVP_S("") : detail;
     AvpStr name = avp_json_get_str(rec, "name", AVP_S(""));
     AvpStr line = avp_pyfmt(a, "%-13S %8S %-17S %#7x  %S", &status, &pct, &shown, avp_json_get_i64(rec, "size", 0), &name);
     if (pending) line = avp_pyfmt(a, "%S  (%S)", &line, &detail);
+    if (reloc.n) line = avp_pyfmt(a, "%S  (%S)", &line, &reloc);
+    if (binding.n) line = avp_pyfmt(a, "%S  (%S)", &line, &binding);
     return line;
 }
 
@@ -59,8 +67,9 @@ AvpStr match_summary_line(AvpArena *a, const AvpJson *result) {
     MatchSummary s = match_summarise(result);
     AvpStrVec parts = {0};
     avp_vec_push(&parts, avp_pyfmt(a, "%S: %d/%d exact", &unit, s.exact, s.total));
-    static const int order[] = {MATCH_S_DIFF, MATCH_S_MISSING, MATCH_S_PENDING, MATCH_S_EXTRA};
-    static const char *const lower[] = {"exact", "diff", "missing", "extra", "match-pending"};
+    static const int order[] = {MATCH_S_DIFF,    MATCH_S_RELOC,   MATCH_S_BINDING,
+                                MATCH_S_MISSING, MATCH_S_PENDING, MATCH_S_EXTRA};
+    static const char *const lower[] = {"exact", "diff", "missing", "extra", "match-pending", "binding", "reloc"};
     AvpStrVec extra = {0};
     for (size_t i = 0; i < AVP_ARRAY_LEN(order); i++)
         if (s.counts[order[i]]) avp_vec_push(&extra, avp_pyfmt(a, "%d %s", s.counts[order[i]], lower[order[i]]));
@@ -169,6 +178,12 @@ AvpStrVec match_diff_lines(AvpArena *a, const CcCompareResult *cres, const AvpJs
                 if (cres->target_mismatches->v[k].i == p->retail->index) t = &cres->target_mismatches->v[k];
             AvpStr d = (t && t->detail.n) ? t->detail : (p->detail.p && p->detail.n) ? p->detail : AVP_S("differs");
             avp_vec_push(&body, avp_pyfmt(a, "      target: %S", &d));
+        } else if (p->target && p->retail) {
+            /* an undecided target (RELOC): codecmp's reason */
+            const CcTargetDiff *t = NULL;
+            for (size_t k = 0; cres->unresolved && k < cres->unresolved->n; k++)
+                if (cres->unresolved->v[k].i == p->retail->index) t = &cres->unresolved->v[k];
+            if (t && t->detail.n) avp_vec_push(&body, avp_pyfmt(a, "      unresolved: %S", &t->detail));
         }
     }
     avp_imap_free(by_value);

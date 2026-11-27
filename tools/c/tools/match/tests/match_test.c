@@ -132,6 +132,112 @@ AVP_TEST(changes) {
     CHECK_EQ_U64(match_changes(a, old, now, true, &ch), 3);
 }
 
+/* A function byte-exact in source but bound differently from retail (an inline virtual that retail has weak,
+ * defined out of line and so global in the object) is BINDING, not EXACT, and the unit is not matched. */
+AVP_TEST(binding) {
+    AvpArena *a = avp_arena();
+    AvpMap *retail = cc_parse_listing(a,
+                                      AVP_S(".fn isStream__Q24FMOD6SoundIFv, weak\n"
+                                            "/* 80123450 0011F450  38 60 00 00 */\tli r3, 0x0\n"
+                                            ".endfn isStream__Q24FMOD6SoundIFv\n"
+                                            ".fn \"__sinit_\\x_cpp\", local\n"
+                                            ".endfn \"__sinit_\\x_cpp\"\n"
+                                            ".fn g, global\n"
+                                            ".endfn g\n"),
+                                      NULL);
+    const CcFn *rw = avp_map_get(retail, AVP_S("isStream__Q24FMOD6SoundIFv"))->p;
+    CHECK_STR(rw->bind, "weak");
+    CHECK_STR(((const CcFn *)avp_map_get(retail, AVP_S("__sinit_\\x_cpp"))->p)->bind, "local");
+    CHECK_STR(((const CcFn *)avp_map_get(retail, AVP_S("g"))->p)->bind, "global");
+
+    /* the compiled side: the ELF symbol's binding wins over the listing's */
+    CcSym syms[2] = {{0}, {.name = AVP_S("isStream__Q24FMOD6SoundIFv"), .bind = 1, .type = CC_STT_FUNC, .shndx = 1}};
+    CcElf elf = {.symbols = syms, .nsymbols = 2, .functions = avp_map_new()};
+    avp_map_put(elf.functions, syms[1].name, NULL)->i = 1;
+    CcFn cfn = {.name = syms[1].name, .elf = &elf, .bind = AVP_S("weak")};
+    CHECK_STR(match_compiled_binding(&cfn), "global");
+    syms[1].bind = 2;
+    CHECK_STR(match_compiled_binding(&cfn), "weak");
+    syms[1].bind = 0;
+    CHECK_STR(match_compiled_binding(&cfn), "local");
+    CcFn listed = {.name = AVP_S("other"), .elf = &elf, .bind = AVP_S("global")};
+    CHECK_STR(match_compiled_binding(&listed), "global"); /* no ELF symbol: the listing's */
+    CHECK(!match_compiled_binding(NULL).n);
+
+    CHECK_CZ(match_binding_detail(a, AVP_S("global"), rw->bind), "source global, target weak");
+    CHECK_CZ(match_binding_detail(a, AVP_S("global"), AVP_S("local")), "source global, target local");
+    CHECK(!match_binding_detail(a, AVP_S("weak"), rw->bind));
+    CHECK(!match_binding_detail(a, AVP_S(""), rw->bind));
+    CHECK(!match_binding_detail(a, AVP_S("global"), AVP_S("")));
+
+    double p100 = 100.0;
+    AvpJson *b = rec("isStream__Q24FMOD6SoundIFv", MATCH_BINDING, 0, 0, &p100, 8);
+    avp_json_set(a, b, AVP_S("binding"), avp_json_strz(a, "source global, target weak"));
+    CHECK_STR(match_function_line(a, b),
+              "BINDING        100.00% byte-exact            0x8  isStream__Q24FMOD6SoundIFv  (source global, target weak)");
+    AvpJson *res = avp_json_obj(a), *recs = avp_json_arr(a);
+    avp_json_arr_push(a, recs, rec("a", "EXACT", 0, 0, &p100, 4));
+    avp_json_arr_push(a, recs, b);
+    avp_json_set(a, res, AVP_S("unit"), avp_json_strz(a, "main/x"));
+    avp_json_set(a, res, AVP_S("ok"), avp_json_bool(true));
+    avp_json_set(a, res, AVP_S("functions"), recs);
+    MatchSummary s = match_summarise(res);
+    CHECK(!s.matched && s.exact == 1 && s.total == 2 && s.counts[MATCH_S_BINDING] == 1);
+    CHECK(match_exit_code(&res, 1) == SHSM_EXIT_FINDING);
+    CHECK(avp_str_contains(match_summary_line(a, res), AVP_S("main/x: 1/2 exact (1 binding) worst isStream")));
+}
+
+/* Every row matches but a call names a symbol the game does not have (WorldSectorDeinstanceAll for retail's
+ * _rpWorldSectorDeinstanceAll): RELOC, naming both, and not matched. */
+AVP_TEST(reloc) {
+    AvpArena *a = avp_arena();
+    CcRow rrows[2] = {{.text = AVP_S("bl _rpWorldSectorDeinstanceAll"), .has_ref = true,
+                       .ref = {.name = AVP_S("_rpWorldSectorDeinstanceAll"), .kind = AVP_S("rel24")}},
+                      {.text = AVP_S("lwz r3, lbl_80401230@sda21(r13)"), .has_ref = true,
+                       .ref = {.name = AVP_S("lbl_80401230"), .off = 8, .kind = AVP_S("sda21")}}};
+    CcSym syms[3] = {{0},
+                     {.name = AVP_S("WorldSectorDeinstanceAll"), .bind = 1, .type = 0, .shndx = 0},
+                     {.name = AVP_S(".sbss"), .type = CC_STT_SECTION, .shndx = 2}};
+    CcSection secs[3] = {{0}, {.name = AVP_S(".text")}, {.name = AVP_S(".sbss")}};
+    CcElf elf = {.sections = secs, .nsections = 3, .symbols = syms, .nsymbols = 3, .functions = avp_map_new()};
+    CcReloc rel[2] = {{.offset = 0, .type = CC_R_REL24, .sym = 1}, {.offset = 4, .type = CC_R_EMB_SDA21, .sym = 2, .addend = 4}};
+    CcRow crows[2] = {{.text = AVP_S("bl WorldSectorDeinstanceAll"), .reloc = &rel[0]},
+                      {.text = AVP_S("lwz r3, ...(r13)"), .reloc = &rel[1]}};
+    CcFn rfn = {.name = AVP_S("f"), .rows = rrows, .nrows = 2}, cfn = {.name = AVP_S("f"), .rows = crows, .nrows = 2, .elf = &elf};
+    CcTargetDiff tds[2] = {{.i = 0, .j = 0, .kind = "target"}, {.i = 1, .j = 1, .kind = "unresolved"}};
+    CcTdList tl = {tds, 1}, ul = {tds + 1, 1}, none = {NULL, 0};
+    CcCompareResult c = {.retail_fn = &rfn, .compiled_fn = &cfn, .target_mismatches = &tl, .unresolved = &none};
+    CHECK_CZ(match_reloc_detail(a, &c), "source WorldSectorDeinstanceAll, target _rpWorldSectorDeinstanceAll");
+    c.unresolved = &ul;
+    CHECK_CZ(match_reloc_detail(a, &c), "source WorldSectorDeinstanceAll, target _rpWorldSectorDeinstanceAll; 1 more");
+    c.target_mismatches = &none; /* an undecided target alone is not exact either */
+    CHECK_CZ(match_reloc_detail(a, &c), "source .sbss+0x4, target lbl_80401230+0x8");
+    c.unresolved = &none;
+    CHECK(!match_reloc_detail(a, &c)); /* every target resolved: EXACT */
+    c.target_mismatches = &tl;
+    c.edit = 1; /* a row differs: DIFF */
+    CHECK(!match_reloc_detail(a, &c));
+    c.edit = 0;
+    tds[0].kind = "branch"; /* control flow: DIFF */
+    CHECK(!match_reloc_detail(a, &c));
+
+    double p100 = 100.0;
+    AvpJson *r = rec("f", MATCH_RELOC, 0, 1, &p100, 8);
+    avp_json_set(a, r, AVP_S("reloc"), avp_json_strz(a, "source WorldSectorDeinstanceAll, target _rpWorldSectorDeinstanceAll"));
+    AvpStr want = avp_pyfmt(a, "%-13s %8s %-17s %7s  %s", "RELOC", "100.00%", "rows match", "0x8",
+                            "f  (source WorldSectorDeinstanceAll, target _rpWorldSectorDeinstanceAll)");
+    CHECK_STR(match_function_line(a, r), want.p);
+    AvpJson *res = avp_json_obj(a), *recs = avp_json_arr(a);
+    avp_json_arr_push(a, recs, r);
+    avp_json_set(a, res, AVP_S("unit"), avp_json_strz(a, "main/x"));
+    avp_json_set(a, res, AVP_S("ok"), avp_json_bool(true));
+    avp_json_set(a, res, AVP_S("functions"), recs);
+    MatchSummary s = match_summarise(res);
+    CHECK(!s.matched && s.exact == 0 && s.counts[MATCH_S_RELOC] == 1);
+    CHECK(match_exit_code(&res, 1) == SHSM_EXIT_FINDING);
+    CHECK(avp_str_contains(match_summary_line(a, res), AVP_S("main/x: 0/1 exact (1 reloc) worst f")));
+}
+
 AVP_TEST(stale_asm_line) {
     AvpArena *a = avp_arena();
     char *dir = avp_mkdtemp(a, "matchstale", "", NULL);

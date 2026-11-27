@@ -447,6 +447,8 @@ static int run_multi(AvpArena *a, const AvpArgs *args, const ShsmRepo *r, const 
                 avp_vec_push(&flags, avp_pyfmt(a, "layout %S", &ls));
             }
             if (s.counts[MATCH_S_PENDING]) avp_vec_push(&flags, avp_pyfmt(a, "%d pending", s.counts[MATCH_S_PENDING]));
+            if (s.counts[MATCH_S_RELOC]) avp_vec_push(&flags, avp_pyfmt(a, "%d reloc", s.counts[MATCH_S_RELOC]));
+            if (s.counts[MATCH_S_BINDING]) avp_vec_push(&flags, avp_pyfmt(a, "%d binding", s.counts[MATCH_S_BINDING]));
             AvpStr fl = AVP_S("");
             if (flags.n) {
                 AvpStr j = avp_str_join(a, AVP_S(", "), flags.v, flags.n);

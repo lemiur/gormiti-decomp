@@ -40,6 +40,7 @@ typedef struct CcFn {
     bool has_shndx;
     u32 shndx;        /* the function symbol's section (compiled side, when the ELF has the function) */
     i64 start, end;   /* start: the symbol value, else the first row's address; end: last row + 4 */
+    AvpStr bind;      /* the listing's `.fn name, <bind>` word ("global", "local", "weak"); empty when absent */
 } CcFn;
 
 /* parse_row(addr, text): a row from an instruction's text (has_word false, reloc NULL). */

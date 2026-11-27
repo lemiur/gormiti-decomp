@@ -241,8 +241,13 @@ static void analyse_body(AvpArena *a, const ShsmRepo *r, const ShsmUnit *u, cons
         AvpVal *pv = pcts ? avp_map_get(pcts, *cname) : NULL;
         pct = pv ? pv->f : row_percent(cres);
         pct = avp_py_round(pct, 4);
-        avp_json_arr_push(a, recs, record(a, *cname, cres->exact ? MATCH_EXACT : MATCH_DIFF, &rname, cres, size, true,
-                                          rs[i].fn->start, &pct, psrc));
+        const char *bdet = match_binding_detail(a, match_compiled_binding(cres->compiled_fn), rs[i].fn->bind);
+        const char *rdet = match_reloc_detail(a, cres);
+        const char *status = rdet ? MATCH_RELOC : !cres->exact ? MATCH_DIFF : bdet ? MATCH_BINDING : MATCH_EXACT;
+        AvpJson *rec = record(a, *cname, status, &rname, cres, size, true, rs[i].fn->start, &pct, psrc);
+        if (rdet) avp_json_set(a, rec, AVP_S("reloc"), avp_json_strz(a, rdet));
+        if (bdet) avp_json_set(a, rec, AVP_S("binding"), avp_json_strz(a, bdet));
+        avp_json_arr_push(a, recs, rec);
     }
     it.pos = 0;
     while (avp_map_next(compiled, &it)) {
@@ -360,10 +365,73 @@ AvpJson *match_analyse_unit(AvpArena *a, const ShsmRepo *r, const char *unit, co
     return result;
 }
 
+/* ---- symbol binding ---------------------------------------------------------------------------------------------- */
+
+AvpStr match_compiled_binding(const CcFn *cfn) {
+    if (!cfn) return (AvpStr){0};
+    const CcSym *sym = cfn->elf ? cc_elf_function(cfn->elf, cfn->name) : NULL;
+    if (sym) {
+        switch (sym->bind) { /* STB_LOCAL, STB_GLOBAL, STB_WEAK */
+        case 0: return AVP_S("local");
+        case 1: return AVP_S("global");
+        case 2: return AVP_S("weak");
+        default: return (AvpStr){0};
+        }
+    }
+    return cfn->bind;
+}
+
+const char *match_binding_detail(AvpArena *a, AvpStr source, AvpStr target) {
+    if (!source.n || !target.n || avp_str_eq(source, target)) return NULL;
+    return avp_sprintf(a, "source %.*s, target %.*s", AVP_SF(source), AVP_SF(target));
+}
+
+/* ---- relocation targets ------------------------------------------------------------------------------------------ */
+
+/* "name", "name+0x4" or "name-0x4" */
+static AvpStr with_off(AvpArena *a, AvpStr name, i64 off) {
+    if (!off) return name;
+    return avp_pyfmt(a, "%S%s0x%x", &name, off < 0 ? "-" : "+", off < 0 ? -off : off);
+}
+
+/* The compiled operand of row j: the relocation's symbol (a section symbol by its section's name), else the text. */
+static AvpStr compiled_operand(AvpArena *a, const CcFn *cfn, size_t j) {
+    const CcRow *row = cfn && j < cfn->nrows ? &cfn->rows[j] : NULL;
+    if (!row) return AVP_S("?");
+    if (row->reloc && cfn->elf && row->reloc->sym < cfn->elf->nsymbols) {
+        const CcSym *sym = &cfn->elf->symbols[row->reloc->sym];
+        AvpStr name = sym->type == CC_STT_SECTION || !sym->name.n ? cc_elf_section_name(cfn->elf, sym->shndx) : sym->name;
+        return with_off(a, name, row->reloc->addend);
+    }
+    return row->text;
+}
+
+static AvpStr retail_operand(AvpArena *a, const CcFn *rfn, size_t i) {
+    const CcRow *row = rfn && i < rfn->nrows ? &rfn->rows[i] : NULL;
+    if (!row) return AVP_S("?");
+    return row->has_ref ? with_off(a, row->ref.name, row->ref.off) : row->text;
+}
+
+const char *match_reloc_detail(AvpArena *a, const CcCompareResult *c) {
+    if (!c || c->edit || c->npositional) return NULL; /* a row differs: DIFF */
+    size_t nt = c->target_mismatches ? c->target_mismatches->n : 0, nu = c->unresolved ? c->unresolved->n : 0;
+    for (size_t k = 0; k < nt; k++)
+        if (strcmp(c->target_mismatches->v[k].kind, "branch") == 0) return NULL; /* control flow: DIFF */
+    if (!nt && !nu) return NULL;
+    /* the first offending row in retail order, mismatches before undecided targets at the same row */
+    const CcTargetDiff *first = nt ? &c->target_mismatches->v[0] : &c->unresolved->v[0];
+    if (nt && nu && c->unresolved->v[0].i < first->i) first = &c->unresolved->v[0];
+    AvpStr src = compiled_operand(a, c->compiled_fn, first->j), tgt = retail_operand(a, c->retail_fn, first->i);
+    AvpStr d = avp_pyfmt(a, "source %S, target %S", &src, &tgt);
+    if (nt + nu > 1) d = avp_pyfmt(a, "%S; %d more", &d, (i64)(nt + nu - 1));
+    return d.p;
+}
+
 /* ---- summaries ------------------------------------------------------------------------------------------------- */
 
 int match_status_index(AvpStr s) {
-    static const char *const names[] = {MATCH_EXACT, MATCH_DIFF, MATCH_MISSING, MATCH_EXTRA, MATCH_PENDING};
+    static const char *const names[] = {MATCH_EXACT, MATCH_DIFF, MATCH_MISSING, MATCH_EXTRA, MATCH_PENDING,
+                                        MATCH_BINDING, MATCH_RELOC};
     for (int i = 0; i < MATCH_S_COUNT; i++)
         if (avp_str_eqz(s, names[i])) return i;
     return -1;

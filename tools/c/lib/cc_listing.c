@@ -387,8 +387,17 @@ void cc_fn_norms(const CcFn *fn, AvpStr *out) {
     for (size_t i = 0; i < fn->nrows; i++) out[i] = fn->rows[i].norm;
 }
 
-/* _FN.match(line): ^\.fn\s+("[^"]+"|[^\s,]+)\s*, -> the raw group */
-static bool match_fn(AvpStr line, AvpStr *g) {
+/* The binding word after the comma of a `.fn name, <bind>` line (k: the comma), empty when there is none. */
+static AvpStr fn_bind(AvpStr line, size_t k) {
+    size_t p = k + 1;
+    while (p < line.n && cc_is_space((u8)line.p[p])) p++;
+    size_t e = p;
+    while (e < line.n && !cc_is_space((u8)line.p[e]) && line.p[e] != ',') e++;
+    return avp_strn(line.p + p, e - p);
+}
+
+/* _FN.match(line): ^\.fn\s+("[^"]+"|[^\s,]+)\s*, -> the raw group; *bind the binding word after the comma */
+static bool match_fn(AvpStr line, AvpStr *g, AvpStr *bind) {
     if (line.n < 4 || memcmp(line.p, ".fn", 3) != 0 || !cc_is_space((u8)line.p[3])) return false;
     size_t p = 3;
     while (p < line.n && cc_is_space((u8)line.p[p])) p++;
@@ -406,6 +415,7 @@ static bool match_fn(AvpStr line, AvpStr *g) {
         while (k < line.n && cc_is_space((u8)line.p[k])) k++;
         if (k < line.n && line.p[k] == ',') {
             *g = avp_strn(line.p + p, e - p);
+            *bind = fn_bind(line, k);
             return true;
         }
     }
@@ -451,14 +461,15 @@ AvpMap *cc_parse_listing(AvpArena *a, AvpStr text, const CcElf *elf) {
     AvpMap *fns = avp_map_new();
     AvpStrVec lines = avp_str_splitlines(text, false);
     bool in_fn = false;
-    AvpStr cur = {0};
+    AvpStr cur = {0}, bind = {0};
     RowVec rows = {0};
     for (size_t li = 0; li < lines.n; li++) {
         AvpStr line = lines.v[li];
         if (!in_fn) {
-            AvpStr g;
-            if (match_fn(line, &g)) {
+            AvpStr g, b;
+            if (match_fn(line, &g, &b)) {
                 cur = unquote(a, g);
+                bind = mk(a, b.p, b.n);
                 in_fn = true;
                 rows.n = 0;
             }
@@ -479,7 +490,9 @@ AvpMap *cc_parse_listing(AvpArena *a, AvpStr text, const CcElf *elf) {
                     for (size_t k = 0; k < rows.n; k++) arr[k].reloc = cc_elf_reloc_at(elf, shndx, arr[k].addr);
                 }
             }
-            avp_map_put(fns, cur, NULL)->p = cc_fn_new(a, cur, arr, rows.n, elf, has_shndx, shndx, has_start, start);
+            CcFn *fn = cc_fn_new(a, cur, arr, rows.n, elf, has_shndx, shndx, has_start, start);
+            fn->bind = bind;
+            avp_map_put(fns, cur, NULL)->p = fn;
             in_fn = false;
             continue;
         }

@@ -21,6 +21,8 @@
 #define MATCH_MISSING "MISSING"
 #define MATCH_EXTRA "EXTRA"
 #define MATCH_PENDING "MATCH-PENDING"
+#define MATCH_BINDING "BINDING" /* byte-exact, but the symbol's binding (local/global/weak) differs from retail's */
+#define MATCH_RELOC "RELOC"     /* every row matches, but a relocation's target symbol is not retail's */
 #define MATCH_CACHE_VERSION "match-v1"
 #define MATCH_ERROR_LINES 12
 #define MATCH_STATE_INPUTS_VERSION 1
@@ -98,7 +100,27 @@ typedef struct {
 /* analyse_unit: the result dict; *cmp (may be NULL) receives {compiled name: CcCompareResult*}. */
 AvpJson *match_analyse_unit(AvpArena *a, const ShsmRepo *r, const char *unit, const MatchAnalyseOpts *o, AvpMap **cmp);
 
-enum { MATCH_S_EXACT, MATCH_S_DIFF, MATCH_S_MISSING, MATCH_S_EXTRA, MATCH_S_PENDING, MATCH_S_COUNT };
+/* ---- symbol binding ---------------------------------------------------------------------------------------------- */
+/* compiled_binding(cfn): "local", "global" or "weak" from the compiled object's ELF symbol of the function, else the
+ * listing's `.fn` binding (empty when neither is known). */
+AvpStr match_compiled_binding(const CcFn *cfn);
+/* binding_detail(source, target): "source global, target weak" when the two bindings differ, NULL when they agree
+ * or either is unknown (empty). A byte-exact function with a detail is BINDING, not EXACT: the link would differ
+ * (an out-of-line definition of a weak inline is a multiply-defined symbol; a lost static is a name clash). */
+const char *match_binding_detail(AvpArena *a, AvpStr source, AvpStr target);
+
+/* ---- relocation targets ------------------------------------------------------------------------------------------ */
+/* reloc_detail(c): for a function whose normalised rows all match (no edit, no positional difference, no branch
+ * mismatch) but whose relocation targets do not all resolve to retail's (a target mismatch, or a target codecmp
+ * could not decide), "source <compiled symbol>[+off], target <retail symbol>[+off]" for the first such row, with
+ * "; N more" when there are others; NULL otherwise. Such a function is RELOC, not EXACT or DIFF: it calls or names
+ * the wrong thing (a name the game does not have, another function, another global). */
+const char *match_reloc_detail(AvpArena *a, const CcCompareResult *c);
+
+enum {
+    MATCH_S_EXACT, MATCH_S_DIFF, MATCH_S_MISSING, MATCH_S_EXTRA, MATCH_S_PENDING, MATCH_S_BINDING, MATCH_S_RELOC,
+    MATCH_S_COUNT
+};
 int match_status_index(AvpStr status); /* -1 for an unknown status */
 typedef struct {
     i64 counts[MATCH_S_COUNT];
