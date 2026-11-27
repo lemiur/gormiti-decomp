@@ -344,7 +344,7 @@ public:
     Stream();
 
     // Overrides of SoundI (vtable __vt__Q24FMOD6Stream).
-    virtual bool        isStream();
+    virtual bool        isStream() { return true; } // inline: weak, emitted with the vtable (fmod_sound_stream)
     virtual FMOD_RESULT setLoopCount( int loopcount );
 
     FMOD_RESULT fill( unsigned int offset, unsigned int length, unsigned int *read_out,
