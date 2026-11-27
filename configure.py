@@ -1277,7 +1277,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/bamesh.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/bameshop.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/basector.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/basector.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baworld.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baworobj.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/climaxcommon.c"),
