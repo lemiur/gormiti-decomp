@@ -1499,7 +1499,7 @@ config.libs = [
     RVLSDKLib(
         "os",
         [
-            Object(NonMatching, "revolution/os/OS.c"),
+            Object(Matching, "revolution/os/OS.c"),
             Object(Matching, "revolution/os/OSAlarm.c"),
             Object(Matching, "revolution/os/OSAlloc.c"),
             Object(Matching, "revolution/os/OSArena.c"),
@@ -1520,19 +1520,19 @@ config.libs = [
             Object(Matching, "revolution/os/OSRtc.c"),
             Object(Matching, "revolution/os/OSSemaphore.c"),
             Object(Matching, "revolution/os/OSSync.c"),
-            Object(NonMatching, "revolution/os/OSThread.c"),
+            Object(Matching, "revolution/os/OSThread.c"),
             Object(Matching, "revolution/os/OSTime.c"),
             Object(Matching, "revolution/os/OSUtf.c"),
             Object(Matching, "revolution/os/OSIpc.c"),
             Object(Matching, "revolution/os/OSStateTM.c"),
-            Object(NonMatching, "revolution/os/__start.c"),
+            Object(Matching, "revolution/os/__start.c"),
             Object(NonMatching, "revolution/os/OSPlayRecord.c"),
             Object(NonMatching, "revolution/os/OSStateFlags.c"),
             # OSNet.c: -inline noauto is the only setting found that matches it; a lever while it is the only evidence
             # (SHSM ruling of 2026-11-16), so the unit stays NonMatching.
             Object(NonMatching, "revolution/os/OSNet.c", extra_cflags=["-inline noauto"]),
             Object(Matching, "revolution/os/OSNandbootInfo.c"),
-            Object(NonMatching, "revolution/os/OSPlayTime.c"),
+            Object(Matching, "revolution/os/OSPlayTime.c"),
             Object(Matching, "revolution/os/OSCrc.c"),
             Object(Matching, "revolution/os/OSLaunch.c"),
             Object(Matching, "revolution/os/__ppc_eabi_init.c"),
@@ -1588,16 +1588,16 @@ config.libs = [
     RVLSDKLib(
         "ax",
         [
-            Object(NonMatching, "revolution/ax/AX.c"),
-            Object(NonMatching, "revolution/ax/AXAlloc.c"),
-            Object(NonMatching, "revolution/ax/AXAux.c"),
-            Object(NonMatching, "revolution/ax/AXCL.c"),
-            Object(NonMatching, "revolution/ax/AXOut.c"),
-            Object(NonMatching, "revolution/ax/AXSPB.c"),
-            Object(NonMatching, "revolution/ax/AXVPB.c"),
-            Object(NonMatching, "revolution/ax/AXComp.c"),
-            Object(NonMatching, "revolution/ax/DSPCode.c"),
-            Object(NonMatching, "revolution/ax/AXProf.c"),
+            Object(Matching, "revolution/ax/AX.c"),
+            Object(Matching, "revolution/ax/AXAlloc.c"),
+            Object(Matching, "revolution/ax/AXAux.c"),
+            Object(Matching, "revolution/ax/AXCL.c"),
+            Object(Matching, "revolution/ax/AXOut.c"),
+            Object(Matching, "revolution/ax/AXSPB.c"),
+            Object(NonMatching, "revolution/ax/AXVPB.c", extra_cflags=["-fp_contract off"]),
+            Object(Matching, "revolution/ax/AXComp.c"),
+            Object(Matching, "revolution/ax/DSPCode.c"),
+            Object(Matching, "revolution/ax/AXProf.c"),
         ],
     ),
     RVLSDKLib(
@@ -1642,10 +1642,10 @@ config.libs = [
     RVLSDKLib(
         "mem",
         [
-            Object(NonMatching, "revolution/mem/mem_heapCommon.c"),
-            Object(NonMatching, "revolution/mem/mem_expHeap.c"),
-            Object(NonMatching, "revolution/mem/mem_allocator.c"),
-            Object(NonMatching, "revolution/mem/mem_list.c"),
+            Object(Matching, "revolution/mem/mem_heapCommon.c"),
+            Object(Matching, "revolution/mem/mem_expHeap.c"),
+            Object(Matching, "revolution/mem/mem_allocator.c"),
+            Object(Matching, "revolution/mem/mem_list.c"),
         ],
     ),
     RVLSDKLib(
@@ -1657,16 +1657,16 @@ config.libs = [
     RVLSDKLib(
         "fs",
         [
-            Object(NonMatching, "revolution/fs/fs.c"),
+            Object(Matching, "revolution/fs/fs.c"),
         ],
     ),
     RVLSDKLib(
         "ipc",
         [
-            Object(NonMatching, "revolution/ipc/ipcMain.c"),
-            Object(NonMatching, "revolution/ipc/ipcclt.c"),
-            Object(NonMatching, "revolution/ipc/memory.c"),
-            Object(NonMatching, "revolution/ipc/ipcProfile.c"),
+            Object(Matching, "revolution/ipc/ipcMain.c"),
+            Object(Matching, "revolution/ipc/ipcclt.c"),
+            Object(Matching, "revolution/ipc/memory.c"),
+            Object(Matching, "revolution/ipc/ipcProfile.c"),
         ],
     ),
     RVLSDKLib(
@@ -1683,9 +1683,9 @@ config.libs = [
     RVLSDKLib(
         "sc",
         [
-            Object(NonMatching, "revolution/sc/scsystem.c"),
+            Object(Matching, "revolution/sc/scsystem.c"),
             Object(NonMatching, "revolution/sc/scapi.c"),
-            Object(NonMatching, "revolution/sc/scapi_prdinfo.c"),
+            Object(Matching, "revolution/sc/scapi_prdinfo.c"),
         ],
     ),
     RVLSDKLib(

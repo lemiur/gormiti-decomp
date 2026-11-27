@@ -40,9 +40,9 @@ MetroTRK's `__exception.s`). Listed apart and left out of both counts and totals
 | `revolution/os/OSInterrupt` | `OSDisableInterrupts`, `OSEnableInterrupts`, `OSRestoreInterrupts`, `ExternalInterruptHandler` (4 functions, 156 bytes) | `mfmsr`/`mtmsr` on MSR[EE], which C cannot express; `OSDisableInterrupts` also carries the `entry __RAS_OSDisableInterrupts_begin`/`_end` labels that `OSLoadContext` compares SRR0 against. `ExternalInterruptHandler` is a first-level exception stub like `DecrementerExceptionHandler` (stores r0-r2, `stmw r6` and GQR1-GQR7, tail-branches to `__OSDispatchInterrupt`). `asm` functions with `nofralloc` in the RVL SDK `OSInterrupt.c`. |
 | `revolution/os/OSMemory` | `ConfigMEM1_24MB`, `ConfigMEM2_52MB`, `ConfigMEM2_56MB`, `ConfigMEM2_64MB`, `ConfigMEM2_112MB`, `ConfigMEM2_128MB`, `RealMode` (7 functions, 1124 bytes) | IBAT/DBAT writes (`mtspr` to the BAT SPRs, `isync`) run in real mode and left through `mtsrr0`/`mtsrr1`/`rfi`; `RealMode` enters real mode through `rfi`. `asm` functions with `nofralloc` in the RVL SDK `OSMemory.c`. |
 | `revolution/os/OSSync` | `SystemCallVector` (32 bytes) | exception-vector body that `__OSInitSystemCall` copies to 0x0C00 from between its `entry __OSSystemCallVectorStart`/`End` labels: HID0[ABE] toggle, `isync`/`sync`, `rfi`; an `asm` function with `nofralloc` in the RVL SDK `OSSync.c`. |
-| `revolution/os/OS` (unit parked) | `__OSFPRInit`, `__OSDBIntegrator`, `__OSDBJump`, `OSExceptionVector`, `OSDefaultExceptionHandler` (5 functions, 580 bytes) | the GQR-clearing asm block of __OSPSInit is inline asm in C (listed helper when the unit links).  `mtmsr`/`mfspr HID2` and the FPR and paired-single clears, the debugger integrator and jump stubs, the first-level exception vector and default handler that run with no C frame; `asm` functions in the public RVL SDK `OS.c` (source marker at each). |
+| `revolution/os/OS` | `__OSFPRInit`, `__OSDBIntegrator`, `__OSDBJump`, `OSExceptionVector`, `OSDefaultExceptionHandler`, `__OSPSInit` (6 functions, 664 bytes) | `mtmsr`/`mfspr HID2` and the FPR and paired-single clears, the debugger integrator and jump stubs, the first-level exception vector and default handler that run with no C frame; `asm` functions in the public RVL SDK `OS.c` (source marker at each). `__OSPSInit` is C with an `asm` block (`li r3, 0` and the eight `mtspr GQRn`, zeldaret/tp `OS.c`'s text): the `li` puts it outside the special-purpose-register ruling, so it is listed here, not counted (PROVISIONAL, for review). |
 | `revolution/os/OSExec` (unit parked) | `Run` (60 bytes) | `ICFlashInvalidate`, `sync`/`isync`, then `mtctr`/`bctr` to the entry point; an `asm` function in the public RVL SDK `OSExec.c`. |
-| `revolution/os/__start` (unit parked) | `__start`, `__init_registers`, `__my_flush_cache` (3 functions, 572 bytes, in .init) | the entry point runs before there is a stack or small-data registers: `__init_registers` clears the GPRs and loads r1/r2/r13 from `_stack_addr`, `_SDA2_BASE_`, `_SDA_BASE_`; `__start` builds the first frame by hand and keeps argc/argv in r14/r15 (xbret/xenoblade's and zeldaret/tp's `asm` text, with this SDK's call order). `__my_flush_cache` (no public reference; rebuilt from the bytes) is a `nofralloc` leaf: a `dcbf` loop over `ctr` and an HID0[ICFI] pulse through `mfspr`/`mtspr`. |
+| `revolution/os/__start` | `__start`, `__init_registers`, `__my_flush_cache` (3 functions, 572 bytes, in .init) | the entry point runs before there is a stack or small-data registers: `__init_registers` clears the GPRs and loads r1/r2/r13 from `_stack_addr`, `_SDA2_BASE_`, `_SDA_BASE_`; `__start` builds the first frame by hand and keeps argc/argv in r14/r15 (xbret/xenoblade's and zeldaret/tp's `asm` text, with this SDK's call order). `__my_flush_cache` (no public reference; rebuilt from the bytes) is a `nofralloc` leaf: a `dcbf` loop over `ctr` and an HID0[ICFI] pulse through `mfspr`/`mtspr`. |
 
 ### Header-level asm inlines (ORIGINAL-ASM)
 
@@ -80,6 +80,7 @@ open, and their callers are not R18 findings.
 | `__SITransfer` | `SIComCSR` bitfield union written field by field | authentic SDK register form; the reserved fields carry `// pad:` notes. |
 | `SITransfer`, `AlarmHandler` | tp's text; `chan = alarm - Alarm` | authentic. |
 | `make_crc_table` | R17 | zlib 1.2.3 `crc32.c`: `static volatile int first` is upstream's guard against concurrent table builds, in the `DYNAMIC_CRC_TABLE` branch this build does not compile (the function is not in the binary; `crc_table` comes from `crc32.h`); evidence note at the declaration. As SHSM ruled for the same text. |
+| `IPCReadReg`, `IPCWriteReg` | R17 | `__IPCRegs` is a hardware register block (`vu32`); evidence note at the declaration in `ipc/ipcMain.h`. As SHSM ruled. |
 | `__OSStopAudioSystem`, `__OSUnhandledException` | R17 | `__DSPRegs`, `__DIRegs` and `__ACRRegs` are hardware register blocks (`vu16`/`vu32`); evidence notes at the declarations in `revolution/hardware.h`. As SHSM ruled. |
 | `OSWaitSemaphore` (OSSemaphore) | R17 | `OSSemaphore.count` is `volatile s32`, the declaration of the OpenRVL header in doldecomp/brawl (`include/OpenRVL/include/revolution/OS/OSSemaphore.h`); retail reloads the count after the wait loop. As SHSM ruled (sdk-walls2). |
 | `__OSCurrHeap`, `__OSLastInterruptTime`, `__OSLastInterrupt`, `__OSLastInterruptSrr0`, `RunQueueBits`, `Prepared`, `DVDLowIntType` (OSAlloc, OSInterrupt, OSThread, OSExec) | R17 | file-scope `volatile` objects written from interrupt or callback context (AGENTS.md `volatile` ruling (a)); each declaration carries its `// volatile:` evidence. |
@@ -113,15 +114,17 @@ open, and their callers are not R18 findings.
   `while (length--)` loop. The parameter types come from the mangled owner of the function-local table
   (`@LOCAL@OSCalcCRC32__FPCvUl@crc32_table`); the dead-stripped `OSCalcCRC16` and its table are not written (no
   reference text, no surviving data).
-- **Parked units and why.** `OS` (`OSInit`), `OSThread` (`__OSThreadInit`) and `__start` (`__init_registers`): code
-  byte-identical, but retail's split asm has bare immediates where the source relocates against the linker symbols
-  `_db_stack_addr` and `_stack_addr` (dtk knows no symbol at 0x80771078/0x8076F078), and in `OSInit` dtk labelled
-  the shared 0x80000000 high half and 0x80004000 as `gTRKInterruptVectorTable`; objdiff counts these rows, so the
-  units stay `NonMatching` until the split is fixed. `OSExec`: code exact, but retail `.data` holds the strings of
+- **Split corrections for the linked os units.** `OS` (`OSInit`), `OSThread` (`__OSThreadInit`) and `__start`
+  (`__init_registers`) relocate against the linker-generated `_db_stack_addr` and `_stack_addr` (0x80771078 and
+  0x8076F078 in the Final map's "Linker generated symbols", past the last section, so dtk's analysis left bare
+  immediates): `config.yml` `add_relocations` names them at each site (and at MetroTRK's two `InitMetroTRK` loads),
+  and `block_relocations` drops the `gTRKInterruptVectorTable` pair dtk read into `OSInit`'s shared 0x8000 high half
+  and literal 0x80004000 (tp's and ogws's `arenaLo = (void*)0x80004000`). `OSPlayTime`'s `.bss` split ends at
+  0x806E0610, its only object `__OSExpireAlarm`; the 0x30 after it is dvd.o's alignment (SHSM's split does the same).
+- **Parked units and why.** `OSExec`: code exact, but retail `.data` holds the strings of
   nine dead-stripped functions (`__OSLaunchDisk`, `OSLaunchDiskl`, `ExecCommon`/`OSExecl`, `__OSLaunchPartition`
   and others; the map lists them `UNUSED`), for which no reference has text, and the live `"2004/02/01"` sits after
-  them. `OSPlayTime`: code and data exact; `splits.txt` ends its `.bss` at 0x806E0640, 0x30 past its only object
-  (the gap is dvd.o's alignment), so the unit cannot link from source until that split ends at 0x806E0610.
+  them.
 
 ## EXIBios `-schedule off` (ruling)
 
@@ -193,6 +196,64 @@ a paragraph says otherwise.
   retail` function of these units, including `GXGetGPStatus`, `GXGetFifoBase`, `GXInitXfRasMetric`,
   `GXReadXfRasMetric`, `VIGetScanMode`, `VISetGamma` and `DVDCheckDiskAsync`, which SHSM's link kept and this one
   dropped.
+
+## AX, MEM, IPC, SC and FS rulings (lane 5)
+
+Ports of SHSM's `revolution/ax` (10 units), `revolution/mem` (4), `revolution/ipc` (4), `revolution/sc` (3) and
+`revolution/fs` (1), rebuilt against this game's Dec 2009 bytes (banners `AX 15:55:44`, `SC 15:59:09`, build
+`0x4302_145`). SHSM's rulings for these units carry over unless a paragraph says otherwise.
+
+- **`-fp_contract off` on AXVPB (accepted, SHSM ruling).** `AXGetLpfCoefs` (`rf31 * rf31 - 1.0f`) has no `fmsubs` in
+  retail; ogws and tp build the RVL SDK with `-fp_contract off`. Per object, as for OSFatal and KPAD. No other AX, MEM,
+  IPC, SC or FS unit has a per-object flag.
+- **`#pragma dont_inline on`/`reset` around `__AXDepopFadeMain` and `__AXDepopFadeRmt` (accepted, PROVISIONAL, SHSM
+  ruling).** Retail calls the two fades out of line, 20 times from `__AXPrintStudio`; with the SDK's `-inline auto` all
+  20 calls inline. A build decision about the inline set, not code (ogws uses `DECOMP_DONT_INLINE` on the same two
+  functions); scoped to exactly the functions retail keeps out of line.
+- **`AXSetVoiceAdpcm`'s ten hand-unrolled word copies, `AXGetLpfCoefs`'s `(f32)cos(...)` (pass the reader test, SHSM
+  ruling).** ogws writes the sibling `AXSetVoiceAddr` the same way; the structure assignment scores 71.9% here and
+  `cosf` reorders the `.sdata2` constants. Comments at the code.
+- **DSPCode's microcode bytes (accepted; data, not code).** `axDspSlave` is the DSP slave program image copied to the
+  DSP and never executed by the PowerPC: a byte array (R24 generated material), not an assembly body, so R18 does not
+  apply. The bytes are byte-identical to this game's image (compared against `GormitiFinal.elf`), as are
+  `__AXCompressorDefaultTable` (AXComp) and the three vectors.
+- **Bare pointer tests in AXOut and AXAux (SHSM ruling).** `if (__AXUserFrameCallback)`, `if (current)` and AXAux's
+  `!= 0` callback tests differ from ogws's `!= NULL`, which changes the bytes; kept for the bytes, commented.
+- **`ISFS_FREE` (reader test passed, SHSM ruling).** Every fs.c exit path tests `blCtxt != 0` and then frees through a
+  macro that tests again; retail performs both tests. tp open-codes the nested pair with the note that the original had
+  a macro that already did the NULL check.
+- **This SDK drop is the later one (zeldaret/tp `SDK_AUG2010` text).** `ipcclt` keeps 48 queued responses
+  (`RESPONSE_REQ_BUF_LEN` 0x30, `__responses` is 0xD0 bytes) and 0x40 request buffers (`IPC_BUF_CNT`), where SHSM's
+  Feb 2009 build has 16 and 0x20; `IPCCltReInit`, the relaunch bookkeeping of `IOS_IoctlvReboot` and `__timeout_alarm`
+  are tp's `SDK_AUG2010` text. `ipcProfile` is tp's `SDK_AUG2010` request table (96 requests, a copy of every queued
+  request, start times and the paths of open handles): `IPCiProfQueueReq` and `IPCiProfReply` now call the separate
+  `AddReqInfo`/`DelReqInfo`. `DelReqInfo` compares `req->handle` with the saved `cmd`, tp's text, kept for the bytes.
+  `scsystem` has the 38th item id `SC_ITEM_ID_MOTION_PLUS_MOVIE` (`"MPLS.MOVIE"`) before `IPL.TID`, as tp. SHSM's
+  `ParseConfBuf` ruling (`2 * (SC_ITEM_ID_MAX_PLUS1 - 1)`, an off-by-one kept and commented) does not apply: retail
+  here is `2 * SC_ITEM_ID_MAX_PLUS1`, tp's text.
+- **Reconstructed from the bytes (no reference text).** `AXInitSpecifyMem` and `__AXVPBInitSpecifyMem` (AX.c, AXVPB.c:
+  the same init chain as `AXInit` over a caller-supplied, 32-byte aligned voice buffer;
+  at 0x803AEFA0 and 0x803B1ED0), `AXSetCompressor` and `AXGetMasterVolume` (AXCL, one-word accessors named after
+  `AXSetMasterVolume`), `MEMGetTotalFreeSizeForExpHeap` and `MEMGetAllocatableSizeForExpHeapEx` (the second is in
+  ogws; the first is not in any reference), `SCGetSimpleAddressRegionIdHi` (`SCSimpleAddress` and the checks on its id
+  are invented from the asm; PROVISIONAL). `ISFS_CreateDir` and `SCGetEuRgb60Mode`/`SCGetProgressiveMode` are tp's
+  text; `SCGetBtCmpDevInfoArray`/`SCSetBtCmpDevInfoArray` take this link's map names (SHSM named them
+  `...CmpDeviceInfoArray`, unverified there) and `__AXCompressorDefaultTable` is the map's name for SHSM's
+  `__AXCompressorTable` table (the `.sbss` pointer now carries the name `__AXCompressorTable`).
+- **No retail copy (dead-stripped, or inlined into callers), kept from the reference (marked `// no copy in retail`, not counted).** MEM:
+  `MEMiFinalizeHeap`, `MEMRemoveListObject`, `MEMDestroyExpHeap`. AX: `AXInitEx` (inlined into `AXInit`),
+  `__AXInitVoiceStacks`, `__AXPopFreeStack`, `__AXPopCallbackStack`, `__AXPushStackHead`,
+  `__AXPopStackFromBottom`, `AXSetVoicePriority`, `AXGetAuxBCallback`, `AXGetAuxCCallback`, `AXRmtGetSamplesLeft`,
+  `__AXDumpVPB`. FS: `ISFS_Rename`, `ISFS_GetUsage`.
+- **Invented names (R7), SHSM's record:** `__AXAllocQuit`, `__AXAuxQuit`, `__AXClQuit`, `__AXOutQuit`, `__AXVPBQuit`,
+  `__AXSPBQuit` (no reference has an `AXQuit` chain; `AXQuit`'s call order mirrors the init functions) and
+  `AXPROFILE.unk_0x34`. `ISFS_GetUsageAsync` is absent from tp (named after the `ISFS_xxxAsync` pairs; the map has the
+  name), as are the `ES_IOCTL_*` constants. `SC_PRODUCT_INFO_ADDR`/`_SIZE` (scsystem) are invented. The names
+  `__AXCompressorReleaseFrames` and `__AXCompressorTable` (`.sbss`) are the map's.
+- **Open, parked (not counted):** `__AXVPBInitSpecifyMem` (99.41%: the voice-block pointer is computed in r0 where
+  retail reuses r3; control flow and every instruction otherwise match, so `AXVPB` stays `NonMatching`) and
+  `SCGetSimpleAddressRegionIdHi` (99.58%: `id` and `enabled` take swapped callee-saved registers, r29 and r30; `scapi`
+  stays `NonMatching`). `levers.exe` found nothing for either.
 
 ## Permuter uses
 
