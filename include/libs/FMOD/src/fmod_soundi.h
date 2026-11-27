@@ -91,7 +91,7 @@ public:
     static FMOD_RESULT validate( Sound *sound, SoundI **soundi );
 
     // The 49 slots of the vtable, in retail order.
-    virtual bool        isStream();     // false unless the sound is a stream
+    virtual bool        isStream() { return false; } // false unless the sound is a stream (inline: weak)
     virtual FMOD_RESULT setPosition( unsigned int position );
     virtual FMOD_RESULT getPosition( unsigned int *position );
     virtual FMOD_RESULT release( bool freethis );

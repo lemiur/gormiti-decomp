@@ -132,17 +132,6 @@ FMOD_RESULT ChannelEmulated::stop() {
 
 /*
 ====================
-SoundI::isStream
-
-Out-of-line copy of the base answer: a sound is not a stream.
-====================
-*/
-bool SoundI::isStream() {
-    return false;
-} // 0x80456728
-
-/*
-====================
 ChannelEmulated::close
 
 Releases the DSP head.
