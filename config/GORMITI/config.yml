@@ -41,8 +41,65 @@ add_relocations:
   - source: .text:0x8038D220
     type: l
     target: "@LOCAL@fixedtables__Fe@lenfix"
+  # Linker-generated stack symbols. The ldscript defines them past the last section (the Final
+  # link map's "Linker generated symbols": _stack_end 0x8075F078 = end of .sbss2, _stack_addr
+  # 0x8076F078, _db_stack_addr 0x80771078), so dtk's analysis, which only pairs targets inside
+  # a section, leaves bare immediates. A target name that symbols.txt does not define becomes an
+  # undefined reference in the split object, resolved by the link like the compiled source's.
+  # OSInit: the arena above the debugger stack, OSRoundUp32B(_db_stack_addr).
+  - source: .text:0x80392CE8
+    type: ha
+    target: _db_stack_addr
+  - source: .text:0x80392CF0
+    type: l
+    target: _db_stack_addr
+  # OSInit: the two OSRoundUp32B(_stack_addr) arena starts (lis 0x8077 / subi 0xF88).
+  - source: .text:0x80392E50
+    type: ha
+    target: _stack_addr
+  - source: .text:0x80392E54
+    type: l
+    target: _stack_addr
+  - source: .text:0x80392ED8
+    type: ha
+    target: _stack_addr
+  - source: .text:0x80392EDC
+    type: l
+    target: _stack_addr
+  # __OSThreadInit: the default thread's stackBase = _stack_addr.
+  - source: .text:0x8039C02C
+    type: ha
+    target: _stack_addr
+  - source: .text:0x8039C034
+    type: l
+    target: _stack_addr
+  # __init_registers: r1 = _stack_addr (lis / ori).
+  - source: .init:0x800062A4
+    type: hi
+    target: _stack_addr
+  - source: .init:0x800062A8
+    type: l
+    target: _stack_addr
+  # MetroTRK InitMetroTRK, InitMetroTRK_BBA: r1 = _db_stack_addr (lis / ori).
+  - source: .text:0x802B19E0
+    type: hi
+    target: _db_stack_addr
+  - source: .text:0x802B19E4
+    type: l
+    target: _db_stack_addr
+  - source: .text:0x802B1A74
+    type: hi
+    target: _db_stack_addr
+  - source: .text:0x802B1A78
+    type: l
+    target: _db_stack_addr
 
 block_relocations:
+  # OSInit: lis r4, 0x8000 is the shared high half of OSPhysicalToCached(0x310C) and of the
+  # literal arena start 0x80004000 (addi r3, r4, 0x4000); dtk reads the pair as a pointer to
+  # gTRKInterruptVectorTable (.init:0x80004000).
+  - source: .text:0x80392DFC
+  - source: .text:0x80392E64
   # zlib crc32 crc_table (CRC words, not pointers).
   - source: .rodata:0x8050FB38
     end: .rodata:0x80511B38
