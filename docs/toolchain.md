@@ -89,7 +89,10 @@ compiles to the size the map gives its `UNUSED` entry, `crc32_combine` (0x3D4) o
 
 RenderWare (first linked unit, `libs/Spirit/Graphics/tool/dict/rtdict.c`, ported from SHSM): all 7 functions match
 under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` gives the same 7/7 under `Wii/1.0a`,
-`Wii/1.1` and `Wii/1.3`, so the unit does not tell the versions apart and `Wii/1.0` stays.
+`Wii/1.1` and `Wii/1.3`, so the unit does not tell the versions apart and `Wii/1.0` stays. The 18 units ported
+from SHSM's directly portable list (core, plugins and toolkits) match under the same profile unchanged, with one
+per-object flag carried over from SHSM: `basync.c` takes `-inline noauto` (under the library's `-inline auto` the
+compiler inlines the hierarchy walkers into each other; the target inlines no call). PROVISIONAL, as in SHSM.
 
 FMOD (13 units ported from SHSM, all `Matching`: `fmod_plugin`, `fmod_listener`, `fmod_stringw`, `fmod_soundgroupi`,
 `fmod_file_user`, `fmod_time`, `fmod_eventuserproperty`, `fmod_sample_revolution`, `fmod_channelpool`, `fmod_string`,

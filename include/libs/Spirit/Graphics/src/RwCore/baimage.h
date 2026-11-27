@@ -45,8 +45,8 @@ typedef RwImage* (*RwImageCallBackRead)(const RwChar* imageName);
 typedef RwImage* (*RwImageCallBackWrite)(RwImage* image, const RwChar* imageName);
 
 struct RwModuleInfo;
-extern RwPluginRegistry lbl_8044A7A8;
-extern struct RwModuleInfo lbl_8052B178;
+extern RwPluginRegistry imageTKList;
+extern struct RwModuleInfo imageModule;
 
 /* Defined in baimage.c. */
 void* _rwImageOpen(void* instance, RwInt32 offset, RwInt32 size);
@@ -58,7 +58,7 @@ RwImage* RwImageFreePixels(RwImage* image);
 RwImage* RwImageMakeMask(RwImage* image);
 RwImage* RwImageApplyMask(RwImage* image, const RwImage* mask);
 const RwChar* RwImageSetPath(const RwChar* path);
-RwChar* fn_80295B94(const RwChar* filename, RwInt32 extraBytes,
+RwChar* ImagePathForAllFullNames(const RwChar* filename, RwInt32 extraBytes,
                     RwChar* (*callBack)(const RwChar*, void*), void* data);
 RwChar* ImageAttempRead(const RwChar* pathname, void* data);
 RwImage* RwImageRead(const RwChar* imageName);
@@ -69,16 +69,16 @@ RwBool RwImageRegisterImageFormat(const RwChar* extension,
                                    RwImageCallBackWrite imageWrite);
 RwImage* RwImageReadMaskedImage(const RwChar* imageName, const RwChar* maskname);
 RwRGBA* RwRGBASetFromPixel(RwRGBA* rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
-RwBool fn_802966AC(RwImage* ipDestin, const RwImage* ipSource);
+RwBool ImageConvertDepth(RwImage* ipDestin, const RwImage* ipSource);
 RwImage* RwImageCopy(RwImage* destImage, const RwImage* sourceImage);
 RwImage* RwImageGammaCorrect(RwImage* image);
 RwBool RwImageSetGamma(RwReal gammaValue);
 
 /*
- * A path test (drive letter or leading backslash) called by the image path search. Its unit is
- * unidentified (it starts the unit after rwstring.c, SHSM docs/exceptions.md), so it has no owner header yet.
+ * A path test (drive letter or leading backslash) called by the image path search: the OS
+ * interface's _rwpathisabsolute (src/os/wii/osintf.c; its header osintf.h is not ported yet).
  */
-RwBool fn_802A75A0(const RwChar* path);
+RwBool _rwpathisabsolute(const RwChar* path);
 
 #ifdef __cplusplus
 }
