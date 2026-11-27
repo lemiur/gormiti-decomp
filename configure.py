@@ -1394,7 +1394,7 @@ config.libs = [
     RenderWareLib(
         "RtSkinSplit",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/tool/sknsplit/rtskinsp.c"),
+            Object(Matching, "libs/Spirit/Graphics/tool/sknsplit/rtskinsp.c"),
             Object(NonMatching, "libs/Spirit/Graphics/tool/sknsplit/skinsplit.c"),
         ],
     ),
