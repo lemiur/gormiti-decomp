@@ -1216,7 +1216,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/matfx/multiTex.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/multiTexEffect.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcn.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/gcn/nbtGen.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/rpmatfx.c"),
