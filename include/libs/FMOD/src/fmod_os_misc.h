@@ -40,13 +40,11 @@ FMOD_RESULT FMOD_OS_CriticalSection_Free(FMOD_OS_CRITICALSECTION *crit, bool mem
 FMOD_RESULT FMOD_OS_CriticalSection_Enter( FMOD_OS_CRITICALSECTION *crit );                    // enters a critical section
 FMOD_RESULT FMOD_OS_CriticalSection_Leave( FMOD_OS_CRITICALSECTION *crit );                    // leaves a critical section
 
-// The operating system layer's heap (fmod_os_misc.cpp); the default allocation callbacks of a MemPool call them.
-void *FMOD_OS_Memory_Alloc( int size );
-void *FMOD_OS_Memory_Realloc( void *ptr, int size );
-void  FMOD_OS_Memory_Free( void *ptr );
+namespace FMOD {
 
 // Scope guard over a critical section: leaves it on destruction if it was entered through this
-// object. Layout and class name: Gormiti DWARF (sizeof 0x8); the members are inline in retail.
+// object. Layout and class name: Gormiti DWARF (sizeof 0x8), namespace: the link map
+// (__dt__Q24FMOD20LocalCriticalSectionFv); the members are inline in retail.
 class LocalCriticalSection {
 public:
     FMOD_OS_CRITICALSECTION *mCrit;     // 0x00
@@ -74,6 +72,8 @@ public:
         mEntered = false;
     }
 };
+
+} // namespace FMOD
 
 FMOD_RESULT FMOD_OS_Thread_GetCurrentID( unsigned int *id );                                   // the calling thread's id
 FMOD_RESULT FMOD_OS_Thread_Create( const char *name, unsigned int (*func)( void * ), void *param,

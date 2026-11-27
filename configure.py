@@ -1928,7 +1928,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_codec.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_codecpool.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_connectioni.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_dsp_connectionpool.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_dsp_connectionpool.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_convert.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_filter.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler.cpp"),
