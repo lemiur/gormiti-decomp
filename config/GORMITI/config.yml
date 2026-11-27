@@ -105,3 +105,6 @@ block_relocations:
     end: .rodata:0x80511B38
   # vi3in1 gammaSet+0x170 (halfwords 0x8000, 0xA000 of the gamma table), not a pointer.
   - source: .data:0x805A4760
+  # WPADEncrypt tb+0x698 (0x806E70C4, a word of the encryption table), not a pointer into AXAux's
+  # __AXBufferAuxB; the reference blocks the link once AXAux is compiled from source.
+  - source: .data:0x805929D0
