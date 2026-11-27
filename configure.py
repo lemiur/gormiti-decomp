@@ -1186,7 +1186,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/dmorph/dmphanim.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphgeom.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphintp.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/rpdmorph.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/dmorph/rpdmorph.c"),
         ],
     ),
     RenderWareLib(
