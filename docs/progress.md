@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 21 / 24232 | 14724 / 5227980 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 21 / 24232 | 14724 / 5227980 |
+| **matched under the rules** (headline) | 752 / 24232 | 200516 / 5227980 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 752 / 24232 | 200516 / 5227980 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 0 | 0 |
-| linked from source in total (objdiff "complete") | 21 | 14724 |
-| `Matching` units | 7 / 1232 | |
+| linked from source in total (objdiff "complete") | 752 | 200516 |
+| `Matching` units | 75 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -2209,737 +2209,737 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/arc/arc` | `ARCOpenDir` | 0x803C9650 | 124 | parked, not written |  |
 | `revolution/arc/arc` | `ARCReadDir` | 0x803C96D0 | 188 | parked, not written |  |
 | `revolution/arc/arc` | `ARCCloseDir` | 0x803C9790 | 8 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `gki_init_free_queue` | 0x803C97A0 | 544 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `gki_buffer_init` | 0x803C99C0 | 684 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_init_q` | 0x803C9C70 | 20 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_getbuf` | 0x803C9C90 | 416 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_getpoolbuf` | 0x803C9E30 | 232 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_freebuf` | 0x803C9F20 | 368 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_get_buf_size` | 0x803CA090 | 68 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_send_msg` | 0x803CA0E0 | 444 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_read_mbox` | 0x803CA2A0 | 176 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_enqueue` | 0x803CA350 | 316 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_enqueue_head` | 0x803CA490 | 320 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_dequeue` | 0x803CA5D0 | 160 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_remove_from_queue` | 0x803CA670 | 196 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_getfirst` | 0x803CA740 | 8 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_getnext` | 0x803CA750 | 28 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_queue_is_empty` | 0x803CA770 | 16 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_create_pool` | 0x803CA780 | 840 | parked, not written |  |
-| `revolution/bte/gki_buffer` | `GKI_delete_pool` | 0x803CAAD0 | 360 | parked, not written |  |
-| `revolution/bte/gki_time` | `gki_timers_init` | 0x803CAC40 | 188 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_get_tick_count` | 0x803CAD00 | 20 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_start_timer` | 0x803CAD20 | 332 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_stop_timer` | 0x803CAE70 | 132 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_init_timer_list` | 0x803CAF00 | 20 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_update_timer_list` | 0x803CAF20 | 144 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_add_to_timer_list` | 0x803CAFB0 | 236 | parked, not written |  |
-| `revolution/bte/gki_time` | `GKI_remove_from_timer_list` | 0x803CB0A0 | 292 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_init` | 0x803CB1D0 | 144 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_shutdown` | 0x803CB260 | 168 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_run` | 0x803CB310 | 4 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_sched_lock` | 0x803CB320 | 4 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_sched_unlock` | 0x803CB330 | 4 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_delay` | 0x803CB340 | 4 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_send_event` | 0x803CB350 | 164 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_get_taskid` | 0x803CB400 | 8 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_enable` | 0x803CB410 | 36 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_disable` | 0x803CB440 | 68 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_exception` | 0x803CB490 | 4 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_os_malloc` | 0x803CB4A0 | 44 | parked, not written |  |
-| `revolution/bte/gki_ppc` | `GKI_os_free` | 0x803CB4D0 | 4 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_usb_cback` | 0x803CB4E0 | 20 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_receive_msg` | 0x803CB500 | 920 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_send_msg_now` | 0x803CB8A0 | 428 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_init` | 0x803CBA50 | 44 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_open` | 0x803CBA80 | 104 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_close` | 0x803CBAF0 | 52 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_send` | 0x803CBB30 | 48 | parked, not written |  |
-| `revolution/bte/hcisu_h2` | `hcisu_h2_handle_event` | 0x803CBB60 | 60 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `uusb_CloseDeviceCB` | 0x803CBBA0 | 148 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `uusb_ReadIntrDataCB` | 0x803CBC40 | 424 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `uusb_ReadBulkDataCB` | 0x803CBDF0 | 412 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `uusb_WriteCtrlDataCB` | 0x803CBF90 | 236 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `uusb_WriteBulkDataCB` | 0x803CC080 | 224 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `UUSB_Register` | 0x803CC160 | 520 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `UUSB_Open` | 0x803CC370 | 396 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `UUSB_Read` | 0x803CC500 | 8 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `UUSB_Write` | 0x803CC510 | 524 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `UUSB_Close` | 0x803CC720 | 172 | parked, not written |  |
-| `revolution/bte/uusb_ppc` | `UUSB_Unregister` | 0x803CC7D0 | 68 | parked, not written |  |
-| `revolution/bte/bte_hcisu` | `bte_hcisu_send` | 0x803CC820 | 32 | parked, not written |  |
-| `revolution/bte/bte_hcisu` | `bte_hcisu_task` | 0x803CC840 | 100 | parked, not written |  |
-| `revolution/bte/bte_hcisu` | `bte_hcisu_close` | 0x803CC8B0 | 36 | parked, not written |  |
-| `revolution/bte/bte_hcisu` | `bta_ci_hci_msg_handler` | 0x803CC8E0 | 16 | parked, not written |  |
-| `revolution/bte/bte_init` | `BTE_InitStack` | 0x803CC8F0 | 44 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg` | 0x803CC920 | 180 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_0` | 0x803CC9E0 | 24 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_1` | 0x803CCA00 | 24 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_2` | 0x803CCA20 | 24 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_3` | 0x803CCA40 | 24 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_4` | 0x803CCA60 | 24 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_5` | 0x803CCA80 | 24 | parked, not written |  |
-| `revolution/bte/bte_logmsg` | `LogMsg_6` | 0x803CCAA0 | 24 | parked, not written |  |
-| `revolution/bte/bte_main` | `BTUInterruptHandler` | 0x803CCAC0 | 24 | parked, not written |  |
-| `revolution/bte/bte_main` | `BTA_Init` | 0x803CCAE0 | 220 | parked, not written |  |
-| `revolution/bte/bte_main` | `BTA_CleanUp` | 0x803CCBC0 | 52 | parked, not written |  |
-| `revolution/bte/bte_main` | `bta_usb_close_evt` | 0x803CCC00 | 48 | parked, not written |  |
-| `revolution/bte/btu_task1` | `btu_task_init` | 0x803CCC30 | 64 | parked, not written |  |
-| `revolution/bte/btu_task1` | `btu_task_msg_handler` | 0x803CCC70 | 892 | parked, not written |  |
-| `revolution/bte/btu_task1` | `btu_start_timer` | 0x803CCFF0 | 112 | parked, not written |  |
-| `revolution/bte/btu_task1` | `btu_stop_timer` | 0x803CD060 | 20 | parked, not written |  |
-| `revolution/bte/bd` | `bdcpy` | 0x803CD074 | 52 | parked, not written |  |
-| `revolution/bte/bd` | `bdcmp` | 0x803CD0A8 | 160 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_rm_register` | 0x803CD148 | 16 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_compress_register` | 0x803CD158 | 16 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_pm_register` | 0x803CD168 | 16 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_conn_open` | 0x803CD178 | 196 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_conn_close` | 0x803CD23C | 196 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_sco_close` | 0x803CD300 | 52 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_idle` | 0x803CD334 | 52 | parked, not written |  |
-| `revolution/bte/bta_sys_conn` | `bta_sys_busy` | 0x803CD368 | 52 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_init` | 0x803CD39C | 100 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_event` | 0x803CD400 | 236 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_timer_update` | 0x803CD4EC | 32 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_register` | 0x803CD50C | 20 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_sendmsg` | 0x803CD520 | 28 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_start_timer` | 0x803CD53C | 32 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_stop_timer` | 0x803CD55C | 20 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_disable` | 0x803CD570 | 104 | parked, not written |  |
-| `revolution/bte/bta_sys_main` | `bta_sys_set_trace_level` | 0x803CD5D8 | 8 | parked, not written |  |
-| `revolution/bte/ptim` | `ptim_init` | 0x803CD5E0 | 76 | parked, not written |  |
-| `revolution/bte/ptim` | `ptim_timer_update` | 0x803CD62C | 180 | parked, not written |  |
-| `revolution/bte/ptim` | `ptim_start_timer` | 0x803CD6E0 | 160 | parked, not written |  |
-| `revolution/bte/ptim` | `ptim_stop_timer` | 0x803CD780 | 64 | parked, not written |  |
-| `revolution/bte/utl` | `utl_freebuf` | 0x803CD7C0 | 68 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_enable` | 0x803CD804 | 272 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_disable` | 0x803CD914 | 176 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_disable_timer_cback` | 0x803CD9C4 | 188 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_set_dev_name` | 0x803CDA80 | 8 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_set_visibility` | 0x803CDA88 | 72 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_bond` | 0x803CDAD0 | 112 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_pin_reply` | 0x803CDB40 | 156 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_auth_reply` | 0x803CDBDC | 212 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_start` | 0x803CDCB0 | 96 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel` | 0x803CDD10 | 132 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_discover` | 0x803CDD94 | 276 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_inq_cmpl` | 0x803CDEA8 | 548 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_rmt_name` | 0x803CE0CC | 364 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_disc_rmt_name` | 0x803CE238 | 100 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_sdp_result` | 0x803CE29C | 616 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_cmpl` | 0x803CE504 | 24 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_disc_result` | 0x803CE51C | 80 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_result` | 0x803CE56C | 136 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_timer_cback` | 0x803CE5F4 | 76 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_free_sdp_db` | 0x803CE640 | 68 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_queue_search` | 0x803CE684 | 72 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_queue_disc` | 0x803CE6CC | 72 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_clear_queue` | 0x803CE714 | 68 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel_cmpl` | 0x803CE758 | 68 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel_transac_cmpl` | 0x803CE79C | 92 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel_notify` | 0x803CE7F8 | 24 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_find_services` | 0x803CE810 | 416 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_discover_next_device` | 0x803CE9B0 | 224 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_sdp_callback` | 0x803CEA90 | 72 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_inq_results_cb` | 0x803CEAD8 | 144 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_inq_cmpl_cb` | 0x803CEB68 | 76 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_service_search_remname_cback` | 0x803CEBB4 | 64 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_remname_cback` | 0x803CEBF4 | 140 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_disc_remname_cback` | 0x803CEC80 | 136 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_cancel_rmt_name` | 0x803CED08 | 4 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_authorize_cback` | 0x803CED0C | 200 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_pinname_cback` | 0x803CEDD4 | 192 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_pin_cback` | 0x803CEE94 | 304 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_link_key_request_cback` | 0x803CEFC4 | 8 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_new_link_key_cback` | 0x803CEFCC | 156 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_authentication_complete_cback` | 0x803CF068 | 132 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_local_addr_cback` | 0x803CF0EC | 40 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_signal_strength` | 0x803CF114 | 60 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_signal_strength_timer_cback` | 0x803CF150 | 244 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_acl_change_cback` | 0x803CF244 | 112 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_acl_change` | 0x803CF2B4 | 640 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_disable_conn_down_timer_cback` | 0x803CF534 | 28 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_rssi_cback` | 0x803CF550 | 108 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_link_quality_cback` | 0x803CF5BC | 108 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_l2cap_server_compress_cback` | 0x803CF628 | 228 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_compress_cback` | 0x803CF70C | 568 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_rm_cback` | 0x803CF944 | 264 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_keep_acl` | 0x803CFA4C | 132 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_immediate_disable` | 0x803CFAD0 | 28 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_reset_complete` | 0x803CFAEC | 4 | parked, not written |  |
-| `revolution/bte/bta_dm_act` | `bta_dm_send_hci_reset` | 0x803CFAF0 | 80 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_EnableBluetooth` | 0x803CFB40 | 136 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DisableBluetooth` | 0x803CFBC8 | 56 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmIsDeviceUp` | 0x803CFC00 | 56 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmSetDeviceName` | 0x803CFC38 | 100 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmSetVisibility` | 0x803CFC9C | 88 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmSearch` | 0x803CFCF4 | 132 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmSearchCancel` | 0x803CFD78 | 56 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmPinReply` | 0x803CFDB0 | 140 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmAddDevice` | 0x803CFE3C | 240 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmRemoveDevice` | 0x803CFF2C | 72 | parked, not written |  |
-| `revolution/bte/bta_dm_api` | `BTA_DmSendHciReset` | 0x803CFF74 | 56 | parked, not written |  |
-| `revolution/bte/bta_dm_main` | `bta_dm_sm_execute` | 0x803CFFAC | 152 | parked, not written |  |
-| `revolution/bte/bta_dm_main` | `bta_dm_search_sm_execute` | 0x803D0044 | 200 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_init_pm` | 0x803D010C | 104 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_disable_pm` | 0x803D0174 | 24 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_pm_cback` | 0x803D018C | 896 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_pm_set_mode` | 0x803D050C | 896 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_pm_btm_cback` | 0x803D088C | 120 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_pm_timer_cback` | 0x803D0904 | 248 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_pm_btm_status` | 0x803D09FC | 288 | parked, not written |  |
-| `revolution/bte/bta_dm_pm` | `bta_dm_pm_timer` | 0x803D0B1C | 12 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_api_enable` | 0x803D0B28 | 372 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_api_disable` | 0x803D0C9C | 260 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_disc_cmpl` | 0x803D0DA0 | 164 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_sdp_cback` | 0x803D0E44 | 308 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_start_sdp` | 0x803D0F78 | 404 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_sdp_cmpl` | 0x803D110C | 360 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_api_disc_act` | 0x803D1274 | 104 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_open_cmpl_act` | 0x803D12DC | 296 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_open_act` | 0x803D1404 | 184 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_data_act` | 0x803D14BC | 88 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_handsk_act` | 0x803D1514 | 616 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_ctrl_dat_act` | 0x803D177C | 504 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_close_act` | 0x803D1974 | 512 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_get_dscp_act` | 0x803D1B74 | 28 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_maint_dev_act` | 0x803D1B90 | 356 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_get_acl_q_info` | 0x803D1CF4 | 284 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_write_dev_act` | 0x803D1E10 | 456 | parked, not written |  |
-| `revolution/bte/bta_hh_act` | `bta_hh_cback` | 0x803D1FD8 | 664 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhEnable` | 0x803D2270 | 136 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhDisable` | 0x803D22F8 | 56 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhClose` | 0x803D2330 | 100 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhOpen` | 0x803D2394 | 180 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhSendData` | 0x803D2448 | 144 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhAddDev` | 0x803D24D8 | 168 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhRemoveDev` | 0x803D2580 | 108 | parked, not written |  |
-| `revolution/bte/bta_hh_api` | `BTA_HhGetAclQueueInfo` | 0x803D25EC | 84 | parked, not written |  |
-| `revolution/bte/bta_hh_main` | `bta_hh_sm_execute` | 0x803D2640 | 852 | parked, not written |  |
-| `revolution/bte/bta_hh_main` | `bta_hh_hdl_event` | 0x803D2994 | 332 | parked, not written |  |
-| `revolution/bte/bta_hh_main` | `bta_hh_evt_code` | 0x803D2AE0 | 180 | parked, not written |  |
-| `revolution/bte/bta_hh_utils` | `bta_hh_find_cb` | 0x803D2B94 | 316 | parked, not written |  |
-| `revolution/bte/bta_hh_utils` | `bta_hh_clean_up_kdev` | 0x803D2CD0 | 128 | parked, not written |  |
-| `revolution/bte/bta_hh_utils` | `bta_hh_add_device_to_list` | 0x803D2D50 | 188 | parked, not written |  |
-| `revolution/bte/bta_hh_utils` | `bta_hh_tod_spt` | 0x803D2E0C | 84 | parked, not written |  |
-| `revolution/bte/bta_hh_utils` | `bta_hh_trace_dev_db` | 0x803D2E60 | 224 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_init` | 0x803D2F40 | 28 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_handle_to_acl_index` | 0x803D2F5C | 132 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_created` | 0x803D2FE0 | 788 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_removed` | 0x803D32F4 | 196 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_device_down` | 0x803D33B8 | 100 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_SwitchRole` | 0x803D341C | 540 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_encrypt_change` | 0x803D3638 | 368 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_SetLinkPolicy` | 0x803D37A8 | 496 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_SetDefaultLinkPolicy` | 0x803D3998 | 16 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_read_link_policy_complete` | 0x803D39A8 | 260 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_read_remote_version_complete` | 0x803D3AAC | 140 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_read_remote_features_complete` | 0x803D3B38 | 556 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_SetDefaultLinkSuperTout` | 0x803D3D64 | 16 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_IsAclConnectionUp` | 0x803D3D74 | 216 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_GetNumAclLinks` | 0x803D3E4C | 92 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_get_acl_disc_reason_code` | 0x803D3EA8 | 16 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_GetHCIConnHandle` | 0x803D3EB8 | 156 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_process_clk_off_comp_evt` | 0x803D3F54 | 156 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_role_changed` | 0x803D3FF0 | 500 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_acl_timeout` | 0x803D41E4 | 92 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_get_max_packet_size` | 0x803D4240 | 416 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_AclRegisterForChanges` | 0x803D43E0 | 68 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_qos_setup_complete` | 0x803D4424 | 216 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_ReadRSSI` | 0x803D44FC | 316 | parked, not written |  |
-| `revolution/bte/btm_acl` | `BTM_ReadLinkQuality` | 0x803D4638 | 316 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_read_rssi_complete` | 0x803D4774 | 284 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_read_link_quality_complete` | 0x803D4890 | 280 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_remove_acl` | 0x803D49A8 | 188 | parked, not written |  |
-| `revolution/bte/btm_acl` | `btm_chg_all_acl_pkt_types` | 0x803D4A64 | 544 | parked, not written |  |
-| `revolution/bte/btm_dev` | `BTM_SecAddDevice` | 0x803D4C84 | 392 | parked, not written |  |
-| `revolution/bte/btm_dev` | `BTM_SecDeleteDevice` | 0x803D4E0C | 172 | parked, not written |  |
-| `revolution/bte/btm_dev` | `BTM_SecReadDevName` | 0x803D4EB8 | 160 | parked, not written |  |
-| `revolution/bte/btm_dev` | `btm_sec_alloc_dev` | 0x803D4F58 | 288 | parked, not written |  |
-| `revolution/bte/btm_dev` | `btm_find_dev_by_handle` | 0x803D5078 | 184 | parked, not written |  |
-| `revolution/bte/btm_dev` | `btm_find_dev` | 0x803D5130 | 136 | parked, not written |  |
-| `revolution/bte/btm_dev` | `btm_find_oldest_dev` | 0x803D51B8 | 408 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_dev_init` | 0x803D5350 | 160 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_db_reset` | 0x803D53F0 | 176 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_DeviceReset` | 0x803D54A0 | 156 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_SendHciReset` | 0x803D553C | 168 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_IsDeviceUp` | 0x803D55E4 | 28 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_SetAfhChannels` | 0x803D5600 | 240 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_dev_timeout` | 0x803D56F0 | 664 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_reset_complete` | 0x803D5988 | 452 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_read_hci_buf_size_complete` | 0x803D5B4C | 200 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_read_local_version_complete` | 0x803D5C14 | 188 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_read_local_features_complete` | 0x803D5CD0 | 1276 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_SetLocalDeviceName` | 0x803D61CC | 184 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_read_local_name_complete` | 0x803D6284 | 140 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_ReadLocalDeviceAddr` | 0x803D6310 | 64 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_read_local_addr_complete` | 0x803D6350 | 72 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_ReadLocalVersion` | 0x803D6398 | 76 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_SetDeviceClass` | 0x803D63E4 | 128 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_ReadDeviceClass` | 0x803D6464 | 16 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_ReadLocalFeatures` | 0x803D6474 | 16 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_RegisterForDeviceStatusNotif` | 0x803D6484 | 24 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_VendorSpecificCommand` | 0x803D649C | 252 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_vsc_complete` | 0x803D6598 | 108 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_RegisterForVSEvents` | 0x803D6604 | 56 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_vendor_specific_evt` | 0x803D663C | 152 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_WritePageTimeout` | 0x803D66D4 | 160 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_ReadStoredLinkKey` | 0x803D6774 | 216 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_WriteStoredLinkKey` | 0x803D684C | 208 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `BTM_DeleteStoredLinkKey` | 0x803D691C | 208 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_read_stored_link_key_complete` | 0x803D69EC | 124 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_write_stored_link_key_complete` | 0x803D6A68 | 92 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_delete_stored_link_key_complete` | 0x803D6AC4 | 104 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_return_link_keys_evt` | 0x803D6B2C | 396 | parked, not written |  |
-| `revolution/bte/btm_devctl` | `btm_report_device_status` | 0x803D6CB8 | 32 | parked, not written |  |
-| `revolution/bte/btm_discovery` | `btm_discovery_db_init` | 0x803D6CD8 | 120 | parked, not written |  |
-| `revolution/bte/btm_discovery` | `btm_discovery_db_reset` | 0x803D6D50 | 184 | parked, not written |  |
-| `revolution/bte/btm_discovery` | `btm_discovery_timeout` | 0x803D6E08 | 4 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_SetDiscoverability` | 0x803D6E0C | 644 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_SetInquiryScanType` | 0x803D7090 | 176 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_SetPageScanType` | 0x803D7140 | 176 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_SetInquiryMode` | 0x803D71F0 | 152 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_SetConnectability` | 0x803D7288 | 392 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_IsInquiryActive` | 0x803D7410 | 16 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_CancelInquiry` | 0x803D7420 | 264 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_StartInquiry` | 0x803D7528 | 436 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_ReadRemoteDeviceName` | 0x803D76DC | 232 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_CancelRemoteDeviceName` | 0x803D77C4 | 120 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_InqDbRead` | 0x803D783C | 192 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_InqDbFirst` | 0x803D78FC | 184 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_InqDbNext` | 0x803D79B4 | 316 | parked, not written |  |
-| `revolution/bte/btm_inq` | `BTM_ClearInqDb` | 0x803D7AF0 | 208 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_inq_db_reset` | 0x803D7BC0 | 408 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_inq_db_init` | 0x803D7D58 | 4 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_inq_find_bdaddr` | 0x803D7D5C | 220 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_inq_db_new` | 0x803D7E38 | 260 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_set_inq_event_filter` | 0x803D7F3C | 228 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_event_filter_complete` | 0x803D8020 | 544 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_process_inq_results` | 0x803D8240 | 632 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_process_inq_complete` | 0x803D84B8 | 260 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_initiate_rem_name` | 0x803D85BC | 336 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_process_remote_name` | 0x803D870C | 344 | parked, not written |  |
-| `revolution/bte/btm_inq` | `btm_inq_rmt_name_failed` | 0x803D8864 | 64 | parked, not written |  |
-| `revolution/bte/btm_main` | `btm_init` | 0x803D88A4 | 92 | parked, not written |  |
-| `revolution/bte/btm_pm` | `BTM_PmRegister` | 0x803D8900 | 188 | parked, not written |  |
-| `revolution/bte/btm_pm` | `BTM_SetPowerMode` | 0x803D89BC | 464 | parked, not written |  |
-| `revolution/bte/btm_pm` | `BTM_ReadPowerMode` | 0x803D8B8C | 184 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_reset` | 0x803D8C44 | 120 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_sm_alloc` | 0x803D8CBC | 80 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_compare_modes` | 0x803D8D0C | 540 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_get_set_mode` | 0x803D8F28 | 352 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_snd_md_req` | 0x803D9088 | 564 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_proc_cmd_status` | 0x803D92BC | 176 | parked, not written |  |
-| `revolution/bte/btm_pm` | `btm_pm_proc_mode_change` | 0x803D936C | 552 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_sco_init` | 0x803D9594 | 68 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_esco_conn_rsp` | 0x803D95D8 | 476 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_sco_chk_pend_unpark` | 0x803D97B4 | 396 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_sco_conn_req` | 0x803D9940 | 480 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_sco_connected` | 0x803D9B20 | 416 | parked, not written |  |
-| `revolution/bte/btm_sco` | `BTM_RemoveSco` | 0x803D9CC0 | 184 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_remove_sco_links` | 0x803D9D78 | 132 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_sco_removed` | 0x803D9DFC | 276 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_sco_acl_removed` | 0x803D9F10 | 180 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_route_sco_data` | 0x803D9FC4 | 4 | parked, not written |  |
-| `revolution/bte/btm_sco` | `BTM_ChangeEScoLinkParms` | 0x803D9FC8 | 424 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_esco_proc_conn_chg` | 0x803DA170 | 260 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_is_sco_active` | 0x803DA274 | 112 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_num_sco_links_active` | 0x803DA2E4 | 96 | parked, not written |  |
-| `revolution/bte/btm_sco` | `btm_is_sco_active_by_bdaddr` | 0x803DA344 | 136 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_SecRegister` | 0x803DA3CC | 120 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_SecAddRmtNameNotifyCallback` | 0x803DA444 | 80 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_SecDeleteRmtNameNotifyCallback` | 0x803DA494 | 84 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_SetPinType` | 0x803DA4E8 | 176 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_SetSecurityLevel` | 0x803DA598 | 552 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_PINCodeReply` | 0x803DA7C0 | 196 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_DeviceAuthorized` | 0x803DA884 | 476 | parked, not written |  |
-| `revolution/bte/btm_sec` | `BTM_SecBond` | 0x803DAA60 | 972 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_l2cap_access_req` | 0x803DAE2C | 1124 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_mx_access_request` | 0x803DB290 | 668 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_conn_req` | 0x803DB52C | 300 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_init` | 0x803DB658 | 28 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_dev_reset` | 0x803DB674 | 64 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_abort_access_req` | 0x803DB6B4 | 180 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_rmt_name_request_complete` | 0x803DB768 | 744 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_auth_complete` | 0x803DBA50 | 836 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_mkey_comp_event` | 0x803DBD94 | 252 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_encrypt_change` | 0x803DBE90 | 316 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_is_bonding` | 0x803DBFCC | 64 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_connected` | 0x803DC00C | 1152 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_disconnect` | 0x803DC48C | 188 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_disconnected` | 0x803DC548 | 316 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_link_key_notification` | 0x803DC684 | 428 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_link_key_request` | 0x803DC830 | 304 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_pin_code_request_timeout` | 0x803DC960 | 116 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_pin_code_request` | 0x803DC9D4 | 860 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_update_clock_offset` | 0x803DCD30 | 80 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_execute_procedure` | 0x803DCD80 | 992 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_start_authorization` | 0x803DD160 | 284 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_sec_collision_timeout` | 0x803DD27C | 224 | parked, not written |  |
-| `revolution/bte/btm_sec` | `btm_read_trusted_mask` | 0x803DD35C | 52 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_process_event` | 0x803DD390 | 1464 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_send_cmd` | 0x803DD948 | 396 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_connection_comp_evt` | 0x803DDAD4 | 220 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_connection_request_evt` | 0x803DDBB0 | 140 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_qos_setup_comp_evt` | 0x803DDC3C | 256 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_esco_connection_comp_evt` | 0x803DDD3C | 224 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_hdl_command_complete` | 0x803DDE1C | 344 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_command_complete_evt` | 0x803DDF74 | 280 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_hdl_command_status` | 0x803DE08C | 512 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_command_status_evt` | 0x803DE28C | 296 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_cmd_timeout` | 0x803DE3B4 | 344 | parked, not written |  |
-| `revolution/bte/btu_hcif` | `btu_hcif_link_key_notification_evt` | 0x803DE50C | 224 | parked, not written |  |
-| `revolution/bte/btu_init` | `btu_init_core` | 0x803DE5EC | 44 | parked, not written |  |
-| `revolution/bte/btu_init` | `BTE_Init` | 0x803DE618 | 76 | parked, not written |  |
-| `revolution/bte/wbt_ext` | `WBT_ExtCreateRecord` | 0x803DE664 | 224 | parked, not written |  |
-| `revolution/bte/gap_api` | `GAP_Init` | 0x803DE744 | 96 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_conn_init` | 0x803DE7A4 | 112 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_connect_ind` | 0x803DE814 | 396 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_connect_cfm` | 0x803DE9A0 | 476 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_config_ind` | 0x803DEB7C | 316 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_config_cfm` | 0x803DECB8 | 492 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_disconnect_ind` | 0x803DEEA4 | 504 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_data_ind` | 0x803DF09C | 272 | parked, not written |  |
-| `revolution/bte/gap_conn` | `gap_congestion_ind` | 0x803DF1AC | 308 | parked, not written |  |
-| `revolution/bte/gap_utils` | `btm_cback` | 0x803DF2E0 | 472 | parked, not written |  |
-| `revolution/bte/gap_utils` | `gap_btm_cback0` | 0x803DF4B8 | 12 | parked, not written |  |
-| `revolution/bte/gap_utils` | `gap_btm_cback1` | 0x803DF4C4 | 12 | parked, not written |  |
-| `revolution/bte/gap_utils` | `gap_find_addr_name_cb` | 0x803DF4D0 | 536 | parked, not written |  |
-| `revolution/bte/gap_utils` | `gap_find_addr_inq_cb` | 0x803DF6E8 | 436 | parked, not written |  |
-| `revolution/bte/gap_utils` | `gap_convert_btm_status` | 0x803DF89C | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_inquiry` | 0x803DF8FC | 168 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_inq_cancel` | 0x803DF9A4 | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_per_inq_mode` | 0x803DFA04 | 192 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_create_conn` | 0x803DFAC4 | 224 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_disconnect` | 0x803DFBA4 | 136 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_add_SCO_conn` | 0x803DFC2C | 140 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_accept_conn` | 0x803DFCB8 | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_reject_conn` | 0x803DFD18 | 92 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_link_key_req_reply` | 0x803DFD74 | 416 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_link_key_neg_reply` | 0x803DFF14 | 160 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_pin_code_req_reply` | 0x803DFFB4 | 484 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_pin_code_neg_reply` | 0x803E0198 | 160 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_change_conn_type` | 0x803E0238 | 144 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_auth_request` | 0x803E02C8 | 124 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_set_conn_encrypt` | 0x803E0344 | 140 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_name_req` | 0x803E03D0 | 216 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_name_req_cancel` | 0x803E04A8 | 160 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_features_req` | 0x803E0548 | 124 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_ver_req` | 0x803E05C4 | 124 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_rmt_clk_offset` | 0x803E0640 | 124 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_setup_esco_conn` | 0x803E06BC | 252 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_accept_esco_conn` | 0x803E07B8 | 232 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_reject_esco_conn` | 0x803E08A0 | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_hold_mode` | 0x803E0900 | 180 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_sniff_mode` | 0x803E09B4 | 204 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_exit_sniff_mode` | 0x803E0A80 | 132 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_park_mode` | 0x803E0B04 | 180 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_exit_park_mode` | 0x803E0BB8 | 132 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_switch_role` | 0x803E0C3C | 176 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_policy_set` | 0x803E0CEC | 148 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_reset` | 0x803E0D80 | 92 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_set_event_filter` | 0x803E0DDC | 444 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_pin_type` | 0x803E0F98 | 116 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_stored_key` | 0x803E100C | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_stored_key` | 0x803E106C | 448 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_delete_stored_key` | 0x803E122C | 176 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_change_name` | 0x803E12DC | 320 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_page_tout` | 0x803E141C | 56 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_scan_enable` | 0x803E1454 | 48 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_pagescan_cfg` | 0x803E1484 | 68 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_inqscan_cfg` | 0x803E14C8 | 68 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_auth_enable` | 0x803E150C | 116 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_encr_mode` | 0x803E1580 | 116 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_dev_class` | 0x803E15F4 | 68 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_auto_flush_tout` | 0x803E1638 | 68 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_set_host_buf_size` | 0x803E167C | 188 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_link_super_tout` | 0x803E1738 | 148 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_cur_iac_lap` | 0x803E17CC | 112 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_local_ver` | 0x803E183C | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_local_features` | 0x803E189C | 92 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_buffer_size` | 0x803E18F8 | 40 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_bd_addr` | 0x803E1920 | 96 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_get_link_quality` | 0x803E1980 | 124 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_read_rssi` | 0x803E19FC | 120 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_set_afh_channels` | 0x803E1A74 | 1056 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_inqscan_type` | 0x803E1E94 | 48 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_inquiry_mode` | 0x803E1EC4 | 48 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_write_pagescan_type` | 0x803E1EF4 | 48 | parked, not written |  |
-| `revolution/bte/hcicmds` | `btsnd_hcic_vendor_spec_cmd` | 0x803E1F24 | 244 | parked, not written |  |
-| `revolution/bte/hidd_api` | `HID_DevInit` | 0x803E2018 | 104 | parked, not written |  |
-| `revolution/bte/hidd_conn` | `hidd_conn_initiate` | 0x803E2080 | 192 | parked, not written |  |
-| `revolution/bte/hidd_mgmt` | `hidd_proc_repage_timeout` | 0x803E2140 | 200 | parked, not written |  |
-| `revolution/bte/hidd_pm` | `hidd_pm_set_now` | 0x803E2208 | 472 | parked, not written |  |
-| `revolution/bte/hidd_pm` | `hidd_pm_proc_mode_change` | 0x803E23E0 | 344 | parked, not written |  |
-| `revolution/bte/hidd_pm` | `hidd_pm_inact_timeout` | 0x803E2538 | 76 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostGetSDPRecord` | 0x803E2584 | 200 | parked, not written |  |
-| `revolution/bte/hidh_api` | `hidh_search_callback` | 0x803E264C | 1104 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostInit` | 0x803E2A9C | 68 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostRegister` | 0x803E2AE0 | 124 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostDeregister` | 0x803E2B5C | 228 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostAddDev` | 0x803E2C40 | 400 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostRemoveDev` | 0x803E2DD0 | 200 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostOpenDev` | 0x803E2E98 | 100 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostWriteDev` | 0x803E2EFC | 320 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostCloseDev` | 0x803E303C | 160 | parked, not written |  |
-| `revolution/bte/hidh_api` | `HID_HostSetSecurityLevel` | 0x803E30DC | 552 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_conn_reg` | 0x803E3304 | 344 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_conn_disconnect` | 0x803E345C | 164 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_sec_check_complete_term` | 0x803E3500 | 304 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_connect_ind` | 0x803E3630 | 600 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_proc_repage_timeout` | 0x803E3888 | 332 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_sec_check_complete_orig` | 0x803E39D4 | 532 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_connect_cfm` | 0x803E3BE8 | 840 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_config_ind` | 0x803E3F30 | 680 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_config_cfm` | 0x803E41D8 | 780 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_disconnect_ind` | 0x803E44E4 | 708 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_disconnect_cfm` | 0x803E47A8 | 584 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_cong_ind` | 0x803E49F0 | 504 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_l2cif_data_ind` | 0x803E4BE8 | 920 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_conn_snd_data` | 0x803E4F80 | 668 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_conn_initiate` | 0x803E521C | 252 | parked, not written |  |
-| `revolution/bte/hidh_conn` | `hidh_conn_dereg` | 0x803E5318 | 44 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_Register` | 0x803E5344 | 412 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_Deregister` | 0x803E54E0 | 144 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_ConnectReq` | 0x803E5570 | 564 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_ConnectRsp` | 0x803E57A4 | 400 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_ConfigReq` | 0x803E5934 | 184 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_ConfigRsp` | 0x803E59EC | 208 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_DisconnectReq` | 0x803E5ABC | 164 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_DisconnectRsp` | 0x803E5B60 | 164 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_DataWrite` | 0x803E5C04 | 292 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_SetIdleTimeout` | 0x803E5D28 | 200 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_SetIdleTimeoutByBdAddr` | 0x803E5DF0 | 256 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_SetTraceLevel` | 0x803E5EF0 | 28 | parked, not written |  |
-| `revolution/bte/l2c_api` | `L2CA_RegisterCompression` | 0x803E5F0C | 4 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_execute` | 0x803E5F10 | 76 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_closed` | 0x803E5F5C | 660 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_orig_w4_sec_comp` | 0x803E61F0 | 368 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_term_w4_sec_comp` | 0x803E6360 | 360 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2cap_connect_rsp` | 0x803E64C8 | 580 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2ca_connect_rsp` | 0x803E670C | 472 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_config` | 0x803E68E4 | 968 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_open` | 0x803E6CAC | 604 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2cap_disconnect_rsp` | 0x803E6F08 | 484 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2ca_disconnect_rsp` | 0x803E70EC | 348 | parked, not written |  |
-| `revolution/bte/l2c_csm` | `forward_peer_data` | 0x803E7248 | 420 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_hci_conn_req` | 0x803E73EC | 340 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_hci_conn_comp` | 0x803E7540 | 568 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_sec_comp` | 0x803E7778 | 180 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_hci_disc_comp` | 0x803E782C | 188 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_hci_qos_violation` | 0x803E78E8 | 112 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_timeout` | 0x803E7958 | 372 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_send_to_lower` | 0x803E7ACC | 264 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_check_send_pkts` | 0x803E7BD4 | 716 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_adjust_allocation` | 0x803E7EA0 | 408 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_process_num_completed_pkts` | 0x803E8038 | 228 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_processs_num_bufs` | 0x803E811C | 20 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2cap_link_chk_pkt_start` | 0x803E8130 | 464 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2cap_link_chk_pkt_end` | 0x803E8300 | 108 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_role_changed` | 0x803E836C | 128 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_role_change_failed` | 0x803E83EC | 108 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_link_segments_xmitted` | 0x803E8458 | 220 | parked, not written |  |
-| `revolution/bte/l2c_link` | `l2c_pin_code_request` | 0x803E8534 | 68 | parked, not written |  |
-| `revolution/bte/l2c_main` | `l2c_init` | 0x803E8578 | 276 | parked, not written |  |
-| `revolution/bte/l2c_main` | `l2c_rcv_acl_data` | 0x803E868C | 816 | parked, not written |  |
-| `revolution/bte/l2c_main` | `process_l2cap_cmd` | 0x803E89BC | 2672 | parked, not written |  |
-| `revolution/bte/l2c_main` | `l2c_process_timeout` | 0x803E942C | 80 | parked, not written |  |
-| `revolution/bte/l2c_main` | `l2c_process_held_packets` | 0x803E947C | 300 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_allocate_lcb` | 0x803E95A8 | 212 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_release_lcb` | 0x803E967C | 256 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_find_lcb_by_bd_addr` | 0x803E977C | 136 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_find_lcb_by_handle` | 0x803E9804 | 144 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_get_conn_role` | 0x803E9894 | 16 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_build_header` | 0x803E98A4 | 196 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_cmd_reject` | 0x803E9968 | 252 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_connect_req` | 0x803E9A64 | 196 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_connect_rsp` | 0x803E9B28 | 216 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_reject_connection` | 0x803E9C00 | 192 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_config_req` | 0x803E9CC0 | 760 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_config_rsp` | 0x803E9FB8 | 760 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_config_rej` | 0x803EA2B0 | 436 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_disc_req` | 0x803EA464 | 212 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_disc_rsp` | 0x803EA538 | 192 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_echo_req` | 0x803EA5F8 | 368 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_echo_rsp` | 0x803EA768 | 412 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_send_peer_info_rsp` | 0x803EA904 | 164 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_allocate_ccb` | 0x803EA9A8 | 268 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_release_ccb` | 0x803EAAB4 | 420 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_find_ccb_by_cid` | 0x803EAC58 | 92 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_allocate_rcb` | 0x803EACB4 | 76 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_release_rcb` | 0x803EAD00 | 16 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_find_rcb_by_psm` | 0x803EAD10 | 184 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_process_peer_cfg_req` | 0x803EADC8 | 328 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_process_peer_cfg_rsp` | 0x803EAF10 | 64 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_process_our_cfg_req` | 0x803EAF50 | 272 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_process_our_cfg_rsp` | 0x803EB060 | 64 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_device_reset` | 0x803EB0A0 | 108 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_create_conn` | 0x803EB10C | 280 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_create_conn_after_switch` | 0x803EB224 | 208 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_find_lcb_by_state` | 0x803EB2F4 | 144 | parked, not written |  |
-| `revolution/bte/l2c_utils` | `l2cu_lcb_disconnecting` | 0x803EB384 | 232 | parked, not written |  |
-| `revolution/bte/port_api` | `RFCOMM_Init` | 0x803EB46C | 80 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_StartCnf` | 0x803EB4BC | 352 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_StartInd` | 0x803EB61C | 156 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_ParNegInd` | 0x803EB6B8 | 432 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_ParNegCnf` | 0x803EB868 | 260 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_DlcEstablishInd` | 0x803EB96C | 320 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_DlcEstablishCnf` | 0x803EBAAC | 324 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_PortNegInd` | 0x803EBBF0 | 336 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_PortNegCnf` | 0x803EBD40 | 280 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_ControlInd` | 0x803EBE58 | 376 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_ControlCnf` | 0x803EBFD0 | 196 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_LineStatusInd` | 0x803EC094 | 200 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_DlcReleaseInd` | 0x803EC15C | 104 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_CloseInd` | 0x803EC1C4 | 160 | parked, not written |  |
-| `revolution/bte/port_rfc` | `Port_TimeOutCloseMux` | 0x803EC264 | 152 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_DataInd` | 0x803EC2FC | 512 | parked, not written |  |
-| `revolution/bte/port_rfc` | `PORT_FlowInd` | 0x803EC4FC | 304 | parked, not written |  |
-| `revolution/bte/port_rfc` | `port_rfc_send_tx_data` | 0x803EC62C | 248 | parked, not written |  |
-| `revolution/bte/port_rfc` | `port_rfc_closed` | 0x803EC724 | 404 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_select_mtu` | 0x803EC8B8 | 380 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_release_port` | 0x803ECA34 | 220 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_find_mcb_dlci_port` | 0x803ECB10 | 84 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_find_dlci_port` | 0x803ECB64 | 136 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_flow_control_user` | 0x803ECBEC | 112 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_get_signal_changes` | 0x803ECC5C | 104 | parked, not written |  |
-| `revolution/bte/port_utils` | `port_flow_control_peer` | 0x803ECCC4 | 460 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `rfcomm_l2cap_if_init` | 0x803ECE90 | 124 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConnectInd` | 0x803ECF0C | 140 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConnectCnf` | 0x803ECF98 | 260 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConfigInd` | 0x803ED09C | 264 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConfigCnf` | 0x803ED1A4 | 264 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_QoSViolationInd` | 0x803ED2AC | 4 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_DisconnectInd` | 0x803ED2B0 | 292 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_BufDataInd` | 0x803ED3D4 | 672 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `RFCOMM_CongestionStatusInd` | 0x803ED674 | 308 | parked, not written |  |
-| `revolution/bte/rfc_l2cap_if` | `rfc_save_lcid_mcb` | 0x803ED7A8 | 28 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_execute` | 0x803ED7C4 | 68 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_idle` | 0x803ED808 | 532 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_wait_conn_cnf` | 0x803EDA1C | 444 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_configure` | 0x803EDBD8 | 296 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_sabme_wait_ua` | 0x803EDD00 | 372 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_wait_sabme` | 0x803EDE74 | 288 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_connected` | 0x803EDF94 | 280 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_disc_wait_ua` | 0x803EE0AC | 376 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_conf_cnf` | 0x803EE224 | 244 | parked, not written |  |
-| `revolution/bte/rfc_mx_fsm` | `rfc_mx_conf_ind` | 0x803EE318 | 240 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_execute` | 0x803EE408 | 144 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_state_closed` | 0x803EE498 | 372 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_sabme_wait_ua` | 0x803EE60C | 412 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_term_wait_sec_check` | 0x803EE7A8 | 444 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_orig_wait_sec_check` | 0x803EE964 | 336 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_opened` | 0x803EEAB4 | 492 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_disc_wait_ua` | 0x803EECA0 | 284 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_pn` | 0x803EEDBC | 232 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_rpn` | 0x803EEEA4 | 780 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_msc` | 0x803EF1B0 | 364 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_rls` | 0x803EF31C | 140 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_nsc` | 0x803EF3A8 | 4 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_test_rsp` | 0x803EF3AC | 8 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_fcon` | 0x803EF3B4 | 100 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_fcoff` | 0x803EF418 | 100 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_process_l2cap_congestion` | 0x803EF47C | 136 | parked, not written |  |
-| `revolution/bte/rfc_port_fsm` | `rfc_set_port_state` | 0x803EF504 | 164 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_StartRsp` | 0x803EF5A8 | 44 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_DlcEstablishReq` | 0x803EF5D4 | 104 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_DlcEstablishRsp` | 0x803EF63C | 112 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_ParNegReq` | 0x803EF6AC | 224 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_ParNegRsp` | 0x803EF78C | 40 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_PortNegReq` | 0x803EF7B4 | 188 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_PortNegRsp` | 0x803EF870 | 32 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_ControlReq` | 0x803EF890 | 164 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_FlowReq` | 0x803EF934 | 164 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_LineStatusReq` | 0x803EF9D8 | 152 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_DlcReleaseReq` | 0x803EFA70 | 44 | parked, not written |  |
-| `revolution/bte/rfc_port_if` | `RFCOMM_DataReq` | 0x803EFA9C | 56 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_sabme` | 0x803EFAD4 | 176 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_ua` | 0x803EFB84 | 176 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_dm` | 0x803EFC34 | 196 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_disc` | 0x803EFCF8 | 176 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_buf_uih` | 0x803EFDA8 | 408 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_pn` | 0x803EFF40 | 232 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_fcon` | 0x803F0028 | 132 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_fcoff` | 0x803F00AC | 132 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_msc` | 0x803F0130 | 288 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_rls` | 0x803F0250 | 176 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_rpn` | 0x803F0300 | 284 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_test` | 0x803F041C | 168 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_send_credit` | 0x803F04C4 | 192 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_parse_data` | 0x803F0584 | 1396 | parked, not written |  |
-| `revolution/bte/rfc_ts_frames` | `rfc_process_mx_message` | 0x803F0AF8 | 1572 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_calc_fcs` | 0x803F111C | 56 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_check_fcs` | 0x803F1154 | 76 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_alloc_multiplexer_channel` | 0x803F11A0 | 344 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_release_multiplexer_channel` | 0x803F12F8 | 136 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_timer_start` | 0x803F1380 | 116 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_timer_stop` | 0x803F13F4 | 88 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_port_timer_start` | 0x803F144C | 128 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_port_timer_stop` | 0x803F14CC | 88 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_check_mcb_active` | 0x803F1524 | 196 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfcomm_process_timeout` | 0x803F15E8 | 60 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_sec_check_complete` | 0x803F1624 | 84 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_port_closed` | 0x803F1678 | 344 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_inc_credit` | 0x803F17D0 | 140 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_dec_credit` | 0x803F185C | 60 | parked, not written |  |
-| `revolution/bte/rfc_utils` | `rfc_check_send_cmd` | 0x803F1898 | 100 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_InitDiscoveryDb` | 0x803F18FC | 888 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_ServiceSearchRequest` | 0x803F1C74 | 92 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_ServiceSearchAttributeRequest` | 0x803F1CD0 | 100 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_FindAttributeInRec` | 0x803F1D34 | 40 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_FindServiceInDb` | 0x803F1D5C | 204 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_FindServiceUUIDInDb` | 0x803F1E28 | 264 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_SetLocalDiRecord` | 0x803F1F30 | 864 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_GetLocalDiRecord` | 0x803F2290 | 1200 | parked, not written |  |
-| `revolution/bte/sdp_api` | `SDP_SetTraceLevel` | 0x803F2740 | 36 | parked, not written |  |
-| `revolution/bte/sdp_db` | `sdp_db_service_search` | 0x803F2764 | 316 | parked, not written |  |
-| `revolution/bte/sdp_db` | `find_uuid_in_seq` | 0x803F28A0 | 216 | parked, not written |  |
-| `revolution/bte/sdp_db` | `sdp_db_find_record` | 0x803F2978 | 92 | parked, not written |  |
-| `revolution/bte/sdp_db` | `sdp_db_find_attr_in_rec` | 0x803F29D4 | 64 | parked, not written |  |
-| `revolution/bte/sdp_db` | `SDP_CreateRecord` | 0x803F2A14 | 224 | parked, not written |  |
-| `revolution/bte/sdp_db` | `SDP_DeleteRecord` | 0x803F2AF4 | 276 | parked, not written |  |
-| `revolution/bte/sdp_db` | `SDP_AddAttribute` | 0x803F2C08 | 920 | parked, not written |  |
-| `revolution/bte/sdp_db` | `SDP_AddUuidSequence` | 0x803F2FA0 | 216 | parked, not written |  |
-| `revolution/bte/sdp_db` | `SDP_AddServiceClassIdList` | 0x803F3078 | 380 | parked, not written |  |
-| `revolution/bte/sdp_db` | `SDP_DeleteAttribute` | 0x803F31F4 | 572 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `sdpu_build_uuid_seq` | 0x803F3430 | 236 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `sdp_snd_service_search_req` | 0x803F351C | 304 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `sdp_disc_connected` | 0x803F364C | 52 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `sdp_disc_server_rsp` | 0x803F3680 | 320 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `process_service_search_rsp` | 0x803F37C0 | 328 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `process_service_attr_rsp` | 0x803F3908 | 680 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `process_service_search_attr_rsp` | 0x803F3BB0 | 724 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `save_attr_seq` | 0x803F3E84 | 492 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `add_record` | 0x803F4070 | 160 | parked, not written |  |
-| `revolution/bte/sdp_discovery` | `add_attr` | 0x803F4110 | 1432 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_init` | 0x803F46A8 | 416 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_connect_ind` | 0x803F4848 | 196 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_connect_cfm` | 0x803F490C | 400 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_config_ind` | 0x803F4A9C | 316 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_config_cfm` | 0x803F4BD8 | 380 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_disconnect_ind` | 0x803F4D54 | 248 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_data_ind` | 0x803F4E4C | 212 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_conn_originate` | 0x803F4F20 | 276 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_disconnect` | 0x803F5034 | 156 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_disconnect_cfm` | 0x803F50D0 | 188 | parked, not written |  |
-| `revolution/bte/sdp_main` | `sdp_conn_timeout` | 0x803F518C | 136 | parked, not written |  |
-| `revolution/bte/sdp_server` | `sdp_server_handle_client_req` | 0x803F5214 | 340 | parked, not written |  |
-| `revolution/bte/sdp_server` | `process_service_search` | 0x803F5368 | 1040 | parked, not written |  |
-| `revolution/bte/sdp_server` | `process_service_attr_req` | 0x803F5778 | 912 | parked, not written |  |
-| `revolution/bte/sdp_server` | `process_service_search_attr_req` | 0x803F5B08 | 1052 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_find_ccb_by_cid` | 0x803F5F24 | 144 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_allocate_ccb` | 0x803F5FB4 | 116 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_release_ccb` | 0x803F6028 | 56 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_build_attrib_seq` | 0x803F6060 | 464 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_build_attrib_entry` | 0x803F6230 | 340 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_build_n_send_error` | 0x803F6384 | 316 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_extract_uid_seq` | 0x803F64C0 | 848 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_extract_attr_seq` | 0x803F6810 | 592 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_get_len_from_type` | 0x803F6A60 | 208 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_is_base_uuid` | 0x803F6B30 | 224 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_compare_uuid_arrays` | 0x803F6C10 | 628 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_compare_uuid_with_attr` | 0x803F6E84 | 144 | parked, not written |  |
-| `revolution/bte/sdp_utils` | `sdpu_sort_attr_list` | 0x803F6F14 | 80 | parked, not written |  |
+| `revolution/bte/gki_buffer` | `gki_init_free_queue` | 0x803C97A0 | 544 | matched |  |
+| `revolution/bte/gki_buffer` | `gki_buffer_init` | 0x803C99C0 | 684 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_init_q` | 0x803C9C70 | 20 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_getbuf` | 0x803C9C90 | 416 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_getpoolbuf` | 0x803C9E30 | 232 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_freebuf` | 0x803C9F20 | 368 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_get_buf_size` | 0x803CA090 | 68 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_send_msg` | 0x803CA0E0 | 444 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_read_mbox` | 0x803CA2A0 | 176 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_enqueue` | 0x803CA350 | 316 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_enqueue_head` | 0x803CA490 | 320 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_dequeue` | 0x803CA5D0 | 160 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_remove_from_queue` | 0x803CA670 | 196 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_getfirst` | 0x803CA740 | 8 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_getnext` | 0x803CA750 | 28 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_queue_is_empty` | 0x803CA770 | 16 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_create_pool` | 0x803CA780 | 840 | matched |  |
+| `revolution/bte/gki_buffer` | `GKI_delete_pool` | 0x803CAAD0 | 360 | matched |  |
+| `revolution/bte/gki_time` | `gki_timers_init` | 0x803CAC40 | 188 | matched |  |
+| `revolution/bte/gki_time` | `GKI_get_tick_count` | 0x803CAD00 | 20 | matched |  |
+| `revolution/bte/gki_time` | `GKI_start_timer` | 0x803CAD20 | 332 | matched |  |
+| `revolution/bte/gki_time` | `GKI_stop_timer` | 0x803CAE70 | 132 | matched |  |
+| `revolution/bte/gki_time` | `GKI_init_timer_list` | 0x803CAF00 | 20 | matched |  |
+| `revolution/bte/gki_time` | `GKI_update_timer_list` | 0x803CAF20 | 144 | matched |  |
+| `revolution/bte/gki_time` | `GKI_add_to_timer_list` | 0x803CAFB0 | 236 | matched |  |
+| `revolution/bte/gki_time` | `GKI_remove_from_timer_list` | 0x803CB0A0 | 292 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_init` | 0x803CB1D0 | 144 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_shutdown` | 0x803CB260 | 168 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_run` | 0x803CB310 | 4 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_sched_lock` | 0x803CB320 | 4 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_sched_unlock` | 0x803CB330 | 4 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_delay` | 0x803CB340 | 4 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_send_event` | 0x803CB350 | 164 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_get_taskid` | 0x803CB400 | 8 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_enable` | 0x803CB410 | 36 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_disable` | 0x803CB440 | 68 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_exception` | 0x803CB490 | 4 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_os_malloc` | 0x803CB4A0 | 44 | matched |  |
+| `revolution/bte/gki_ppc` | `GKI_os_free` | 0x803CB4D0 | 4 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_usb_cback` | 0x803CB4E0 | 20 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_receive_msg` | 0x803CB500 | 920 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_send_msg_now` | 0x803CB8A0 | 428 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_init` | 0x803CBA50 | 44 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_open` | 0x803CBA80 | 104 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_close` | 0x803CBAF0 | 52 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_send` | 0x803CBB30 | 48 | matched |  |
+| `revolution/bte/hcisu_h2` | `hcisu_h2_handle_event` | 0x803CBB60 | 60 | matched |  |
+| `revolution/bte/uusb_ppc` | `uusb_CloseDeviceCB` | 0x803CBBA0 | 148 | matched |  |
+| `revolution/bte/uusb_ppc` | `uusb_ReadIntrDataCB` | 0x803CBC40 | 424 | matched |  |
+| `revolution/bte/uusb_ppc` | `uusb_ReadBulkDataCB` | 0x803CBDF0 | 412 | matched |  |
+| `revolution/bte/uusb_ppc` | `uusb_WriteCtrlDataCB` | 0x803CBF90 | 236 | matched |  |
+| `revolution/bte/uusb_ppc` | `uusb_WriteBulkDataCB` | 0x803CC080 | 224 | matched |  |
+| `revolution/bte/uusb_ppc` | `UUSB_Register` | 0x803CC160 | 520 | matched |  |
+| `revolution/bte/uusb_ppc` | `UUSB_Open` | 0x803CC370 | 396 | matched |  |
+| `revolution/bte/uusb_ppc` | `UUSB_Read` | 0x803CC500 | 8 | matched |  |
+| `revolution/bte/uusb_ppc` | `UUSB_Write` | 0x803CC510 | 524 | matched |  |
+| `revolution/bte/uusb_ppc` | `UUSB_Close` | 0x803CC720 | 172 | matched |  |
+| `revolution/bte/uusb_ppc` | `UUSB_Unregister` | 0x803CC7D0 | 68 | matched |  |
+| `revolution/bte/bte_hcisu` | `bte_hcisu_send` | 0x803CC820 | 32 | matched |  |
+| `revolution/bte/bte_hcisu` | `bte_hcisu_task` | 0x803CC840 | 100 | matched |  |
+| `revolution/bte/bte_hcisu` | `bte_hcisu_close` | 0x803CC8B0 | 36 | matched |  |
+| `revolution/bte/bte_hcisu` | `bta_ci_hci_msg_handler` | 0x803CC8E0 | 16 | matched |  |
+| `revolution/bte/bte_init` | `BTE_InitStack` | 0x803CC8F0 | 44 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg` | 0x803CC920 | 180 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_0` | 0x803CC9E0 | 24 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_1` | 0x803CCA00 | 24 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_2` | 0x803CCA20 | 24 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_3` | 0x803CCA40 | 24 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_4` | 0x803CCA60 | 24 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_5` | 0x803CCA80 | 24 | matched |  |
+| `revolution/bte/bte_logmsg` | `LogMsg_6` | 0x803CCAA0 | 24 | matched |  |
+| `revolution/bte/bte_main` | `BTUInterruptHandler` | 0x803CCAC0 | 24 | matched |  |
+| `revolution/bte/bte_main` | `BTA_Init` | 0x803CCAE0 | 220 | matched |  |
+| `revolution/bte/bte_main` | `BTA_CleanUp` | 0x803CCBC0 | 52 | matched |  |
+| `revolution/bte/bte_main` | `bta_usb_close_evt` | 0x803CCC00 | 48 | matched |  |
+| `revolution/bte/btu_task1` | `btu_task_init` | 0x803CCC30 | 64 | matched |  |
+| `revolution/bte/btu_task1` | `btu_task_msg_handler` | 0x803CCC70 | 892 | matched |  |
+| `revolution/bte/btu_task1` | `btu_start_timer` | 0x803CCFF0 | 112 | matched |  |
+| `revolution/bte/btu_task1` | `btu_stop_timer` | 0x803CD060 | 20 | matched |  |
+| `revolution/bte/bd` | `bdcpy` | 0x803CD074 | 52 | matched |  |
+| `revolution/bte/bd` | `bdcmp` | 0x803CD0A8 | 160 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_rm_register` | 0x803CD148 | 16 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_compress_register` | 0x803CD158 | 16 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_pm_register` | 0x803CD168 | 16 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_conn_open` | 0x803CD178 | 196 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_conn_close` | 0x803CD23C | 196 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_sco_close` | 0x803CD300 | 52 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_idle` | 0x803CD334 | 52 | matched |  |
+| `revolution/bte/bta_sys_conn` | `bta_sys_busy` | 0x803CD368 | 52 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_init` | 0x803CD39C | 100 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_event` | 0x803CD400 | 236 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_timer_update` | 0x803CD4EC | 32 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_register` | 0x803CD50C | 20 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_sendmsg` | 0x803CD520 | 28 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_start_timer` | 0x803CD53C | 32 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_stop_timer` | 0x803CD55C | 20 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_disable` | 0x803CD570 | 104 | matched |  |
+| `revolution/bte/bta_sys_main` | `bta_sys_set_trace_level` | 0x803CD5D8 | 8 | matched |  |
+| `revolution/bte/ptim` | `ptim_init` | 0x803CD5E0 | 76 | matched |  |
+| `revolution/bte/ptim` | `ptim_timer_update` | 0x803CD62C | 180 | matched |  |
+| `revolution/bte/ptim` | `ptim_start_timer` | 0x803CD6E0 | 160 | matched |  |
+| `revolution/bte/ptim` | `ptim_stop_timer` | 0x803CD780 | 64 | matched |  |
+| `revolution/bte/utl` | `utl_freebuf` | 0x803CD7C0 | 68 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_enable` | 0x803CD804 | 272 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_disable` | 0x803CD914 | 176 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_disable_timer_cback` | 0x803CD9C4 | 188 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_set_dev_name` | 0x803CDA80 | 8 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_set_visibility` | 0x803CDA88 | 72 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_bond` | 0x803CDAD0 | 112 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_pin_reply` | 0x803CDB40 | 156 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_auth_reply` | 0x803CDBDC | 212 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_start` | 0x803CDCB0 | 96 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel` | 0x803CDD10 | 132 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_discover` | 0x803CDD94 | 276 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_inq_cmpl` | 0x803CDEA8 | 548 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_rmt_name` | 0x803CE0CC | 364 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_disc_rmt_name` | 0x803CE238 | 100 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_sdp_result` | 0x803CE29C | 616 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_cmpl` | 0x803CE504 | 24 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_disc_result` | 0x803CE51C | 80 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_result` | 0x803CE56C | 136 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_timer_cback` | 0x803CE5F4 | 76 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_free_sdp_db` | 0x803CE640 | 68 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_queue_search` | 0x803CE684 | 72 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_queue_disc` | 0x803CE6CC | 72 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_clear_queue` | 0x803CE714 | 68 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel_cmpl` | 0x803CE758 | 68 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel_transac_cmpl` | 0x803CE79C | 92 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_search_cancel_notify` | 0x803CE7F8 | 24 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_find_services` | 0x803CE810 | 416 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_discover_next_device` | 0x803CE9B0 | 224 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_sdp_callback` | 0x803CEA90 | 72 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_inq_results_cb` | 0x803CEAD8 | 144 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_inq_cmpl_cb` | 0x803CEB68 | 76 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_service_search_remname_cback` | 0x803CEBB4 | 64 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_remname_cback` | 0x803CEBF4 | 140 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_disc_remname_cback` | 0x803CEC80 | 136 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_cancel_rmt_name` | 0x803CED08 | 4 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_authorize_cback` | 0x803CED0C | 200 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_pinname_cback` | 0x803CEDD4 | 192 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_pin_cback` | 0x803CEE94 | 304 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_link_key_request_cback` | 0x803CEFC4 | 8 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_new_link_key_cback` | 0x803CEFCC | 156 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_authentication_complete_cback` | 0x803CF068 | 132 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_local_addr_cback` | 0x803CF0EC | 40 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_signal_strength` | 0x803CF114 | 60 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_signal_strength_timer_cback` | 0x803CF150 | 244 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_acl_change_cback` | 0x803CF244 | 112 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_acl_change` | 0x803CF2B4 | 640 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_disable_conn_down_timer_cback` | 0x803CF534 | 28 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_rssi_cback` | 0x803CF550 | 108 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_link_quality_cback` | 0x803CF5BC | 108 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_l2cap_server_compress_cback` | 0x803CF628 | 228 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_compress_cback` | 0x803CF70C | 568 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_rm_cback` | 0x803CF944 | 264 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_keep_acl` | 0x803CFA4C | 132 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_immediate_disable` | 0x803CFAD0 | 28 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_reset_complete` | 0x803CFAEC | 4 | matched |  |
+| `revolution/bte/bta_dm_act` | `bta_dm_send_hci_reset` | 0x803CFAF0 | 80 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_EnableBluetooth` | 0x803CFB40 | 136 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DisableBluetooth` | 0x803CFBC8 | 56 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmIsDeviceUp` | 0x803CFC00 | 56 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmSetDeviceName` | 0x803CFC38 | 100 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmSetVisibility` | 0x803CFC9C | 88 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmSearch` | 0x803CFCF4 | 132 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmSearchCancel` | 0x803CFD78 | 56 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmPinReply` | 0x803CFDB0 | 140 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmAddDevice` | 0x803CFE3C | 240 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmRemoveDevice` | 0x803CFF2C | 72 | matched |  |
+| `revolution/bte/bta_dm_api` | `BTA_DmSendHciReset` | 0x803CFF74 | 56 | matched |  |
+| `revolution/bte/bta_dm_main` | `bta_dm_sm_execute` | 0x803CFFAC | 152 | matched |  |
+| `revolution/bte/bta_dm_main` | `bta_dm_search_sm_execute` | 0x803D0044 | 200 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_init_pm` | 0x803D010C | 104 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_disable_pm` | 0x803D0174 | 24 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_pm_cback` | 0x803D018C | 896 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_pm_set_mode` | 0x803D050C | 896 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_pm_btm_cback` | 0x803D088C | 120 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_pm_timer_cback` | 0x803D0904 | 248 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_pm_btm_status` | 0x803D09FC | 288 | matched |  |
+| `revolution/bte/bta_dm_pm` | `bta_dm_pm_timer` | 0x803D0B1C | 12 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_api_enable` | 0x803D0B28 | 372 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_api_disable` | 0x803D0C9C | 260 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_disc_cmpl` | 0x803D0DA0 | 164 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_sdp_cback` | 0x803D0E44 | 308 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_start_sdp` | 0x803D0F78 | 404 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_sdp_cmpl` | 0x803D110C | 360 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_api_disc_act` | 0x803D1274 | 104 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_open_cmpl_act` | 0x803D12DC | 296 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_open_act` | 0x803D1404 | 184 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_data_act` | 0x803D14BC | 88 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_handsk_act` | 0x803D1514 | 616 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_ctrl_dat_act` | 0x803D177C | 504 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_close_act` | 0x803D1974 | 512 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_get_dscp_act` | 0x803D1B74 | 28 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_maint_dev_act` | 0x803D1B90 | 356 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_get_acl_q_info` | 0x803D1CF4 | 284 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_write_dev_act` | 0x803D1E10 | 456 | matched |  |
+| `revolution/bte/bta_hh_act` | `bta_hh_cback` | 0x803D1FD8 | 664 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhEnable` | 0x803D2270 | 136 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhDisable` | 0x803D22F8 | 56 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhClose` | 0x803D2330 | 100 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhOpen` | 0x803D2394 | 180 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhSendData` | 0x803D2448 | 144 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhAddDev` | 0x803D24D8 | 168 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhRemoveDev` | 0x803D2580 | 108 | matched |  |
+| `revolution/bte/bta_hh_api` | `BTA_HhGetAclQueueInfo` | 0x803D25EC | 84 | matched |  |
+| `revolution/bte/bta_hh_main` | `bta_hh_sm_execute` | 0x803D2640 | 852 | matched |  |
+| `revolution/bte/bta_hh_main` | `bta_hh_hdl_event` | 0x803D2994 | 332 | matched |  |
+| `revolution/bte/bta_hh_main` | `bta_hh_evt_code` | 0x803D2AE0 | 180 | matched |  |
+| `revolution/bte/bta_hh_utils` | `bta_hh_find_cb` | 0x803D2B94 | 316 | matched |  |
+| `revolution/bte/bta_hh_utils` | `bta_hh_clean_up_kdev` | 0x803D2CD0 | 128 | matched |  |
+| `revolution/bte/bta_hh_utils` | `bta_hh_add_device_to_list` | 0x803D2D50 | 188 | matched |  |
+| `revolution/bte/bta_hh_utils` | `bta_hh_tod_spt` | 0x803D2E0C | 84 | matched |  |
+| `revolution/bte/bta_hh_utils` | `bta_hh_trace_dev_db` | 0x803D2E60 | 224 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_init` | 0x803D2F40 | 28 | matched |  |
+| `revolution/bte/btm_acl` | `btm_handle_to_acl_index` | 0x803D2F5C | 132 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_created` | 0x803D2FE0 | 788 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_removed` | 0x803D32F4 | 196 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_device_down` | 0x803D33B8 | 100 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_SwitchRole` | 0x803D341C | 540 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_encrypt_change` | 0x803D3638 | 368 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_SetLinkPolicy` | 0x803D37A8 | 496 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_SetDefaultLinkPolicy` | 0x803D3998 | 16 | matched |  |
+| `revolution/bte/btm_acl` | `btm_read_link_policy_complete` | 0x803D39A8 | 260 | matched |  |
+| `revolution/bte/btm_acl` | `btm_read_remote_version_complete` | 0x803D3AAC | 140 | matched |  |
+| `revolution/bte/btm_acl` | `btm_read_remote_features_complete` | 0x803D3B38 | 556 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_SetDefaultLinkSuperTout` | 0x803D3D64 | 16 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_IsAclConnectionUp` | 0x803D3D74 | 216 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_GetNumAclLinks` | 0x803D3E4C | 92 | matched |  |
+| `revolution/bte/btm_acl` | `btm_get_acl_disc_reason_code` | 0x803D3EA8 | 16 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_GetHCIConnHandle` | 0x803D3EB8 | 156 | matched |  |
+| `revolution/bte/btm_acl` | `btm_process_clk_off_comp_evt` | 0x803D3F54 | 156 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_role_changed` | 0x803D3FF0 | 500 | matched |  |
+| `revolution/bte/btm_acl` | `btm_acl_timeout` | 0x803D41E4 | 92 | matched |  |
+| `revolution/bte/btm_acl` | `btm_get_max_packet_size` | 0x803D4240 | 416 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_AclRegisterForChanges` | 0x803D43E0 | 68 | matched |  |
+| `revolution/bte/btm_acl` | `btm_qos_setup_complete` | 0x803D4424 | 216 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_ReadRSSI` | 0x803D44FC | 316 | matched |  |
+| `revolution/bte/btm_acl` | `BTM_ReadLinkQuality` | 0x803D4638 | 316 | matched |  |
+| `revolution/bte/btm_acl` | `btm_read_rssi_complete` | 0x803D4774 | 284 | matched |  |
+| `revolution/bte/btm_acl` | `btm_read_link_quality_complete` | 0x803D4890 | 280 | matched |  |
+| `revolution/bte/btm_acl` | `btm_remove_acl` | 0x803D49A8 | 188 | matched |  |
+| `revolution/bte/btm_acl` | `btm_chg_all_acl_pkt_types` | 0x803D4A64 | 544 | matched |  |
+| `revolution/bte/btm_dev` | `BTM_SecAddDevice` | 0x803D4C84 | 392 | matched |  |
+| `revolution/bte/btm_dev` | `BTM_SecDeleteDevice` | 0x803D4E0C | 172 | matched |  |
+| `revolution/bte/btm_dev` | `BTM_SecReadDevName` | 0x803D4EB8 | 160 | matched |  |
+| `revolution/bte/btm_dev` | `btm_sec_alloc_dev` | 0x803D4F58 | 288 | matched |  |
+| `revolution/bte/btm_dev` | `btm_find_dev_by_handle` | 0x803D5078 | 184 | matched |  |
+| `revolution/bte/btm_dev` | `btm_find_dev` | 0x803D5130 | 136 | matched |  |
+| `revolution/bte/btm_dev` | `btm_find_oldest_dev` | 0x803D51B8 | 408 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_dev_init` | 0x803D5350 | 160 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_db_reset` | 0x803D53F0 | 176 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_DeviceReset` | 0x803D54A0 | 156 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_SendHciReset` | 0x803D553C | 168 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_IsDeviceUp` | 0x803D55E4 | 28 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_SetAfhChannels` | 0x803D5600 | 240 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_dev_timeout` | 0x803D56F0 | 664 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_reset_complete` | 0x803D5988 | 452 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_read_hci_buf_size_complete` | 0x803D5B4C | 200 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_read_local_version_complete` | 0x803D5C14 | 188 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_read_local_features_complete` | 0x803D5CD0 | 1276 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_SetLocalDeviceName` | 0x803D61CC | 184 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_read_local_name_complete` | 0x803D6284 | 140 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_ReadLocalDeviceAddr` | 0x803D6310 | 64 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_read_local_addr_complete` | 0x803D6350 | 72 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_ReadLocalVersion` | 0x803D6398 | 76 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_SetDeviceClass` | 0x803D63E4 | 128 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_ReadDeviceClass` | 0x803D6464 | 16 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_ReadLocalFeatures` | 0x803D6474 | 16 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_RegisterForDeviceStatusNotif` | 0x803D6484 | 24 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_VendorSpecificCommand` | 0x803D649C | 252 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_vsc_complete` | 0x803D6598 | 108 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_RegisterForVSEvents` | 0x803D6604 | 56 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_vendor_specific_evt` | 0x803D663C | 152 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_WritePageTimeout` | 0x803D66D4 | 160 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_ReadStoredLinkKey` | 0x803D6774 | 216 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_WriteStoredLinkKey` | 0x803D684C | 208 | matched |  |
+| `revolution/bte/btm_devctl` | `BTM_DeleteStoredLinkKey` | 0x803D691C | 208 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_read_stored_link_key_complete` | 0x803D69EC | 124 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_write_stored_link_key_complete` | 0x803D6A68 | 92 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_delete_stored_link_key_complete` | 0x803D6AC4 | 104 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_return_link_keys_evt` | 0x803D6B2C | 396 | matched |  |
+| `revolution/bte/btm_devctl` | `btm_report_device_status` | 0x803D6CB8 | 32 | matched |  |
+| `revolution/bte/btm_discovery` | `btm_discovery_db_init` | 0x803D6CD8 | 120 | matched |  |
+| `revolution/bte/btm_discovery` | `btm_discovery_db_reset` | 0x803D6D50 | 184 | matched |  |
+| `revolution/bte/btm_discovery` | `btm_discovery_timeout` | 0x803D6E08 | 4 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_SetDiscoverability` | 0x803D6E0C | 644 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_SetInquiryScanType` | 0x803D7090 | 176 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_SetPageScanType` | 0x803D7140 | 176 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_SetInquiryMode` | 0x803D71F0 | 152 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_SetConnectability` | 0x803D7288 | 392 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_IsInquiryActive` | 0x803D7410 | 16 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_CancelInquiry` | 0x803D7420 | 264 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_StartInquiry` | 0x803D7528 | 436 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_ReadRemoteDeviceName` | 0x803D76DC | 232 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_CancelRemoteDeviceName` | 0x803D77C4 | 120 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_InqDbRead` | 0x803D783C | 192 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_InqDbFirst` | 0x803D78FC | 184 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_InqDbNext` | 0x803D79B4 | 316 | matched |  |
+| `revolution/bte/btm_inq` | `BTM_ClearInqDb` | 0x803D7AF0 | 208 | matched |  |
+| `revolution/bte/btm_inq` | `btm_inq_db_reset` | 0x803D7BC0 | 408 | matched |  |
+| `revolution/bte/btm_inq` | `btm_inq_db_init` | 0x803D7D58 | 4 | matched |  |
+| `revolution/bte/btm_inq` | `btm_inq_find_bdaddr` | 0x803D7D5C | 220 | matched |  |
+| `revolution/bte/btm_inq` | `btm_inq_db_new` | 0x803D7E38 | 260 | matched |  |
+| `revolution/bte/btm_inq` | `btm_set_inq_event_filter` | 0x803D7F3C | 228 | matched |  |
+| `revolution/bte/btm_inq` | `btm_event_filter_complete` | 0x803D8020 | 544 | matched |  |
+| `revolution/bte/btm_inq` | `btm_process_inq_results` | 0x803D8240 | 632 | matched |  |
+| `revolution/bte/btm_inq` | `btm_process_inq_complete` | 0x803D84B8 | 260 | matched |  |
+| `revolution/bte/btm_inq` | `btm_initiate_rem_name` | 0x803D85BC | 336 | matched |  |
+| `revolution/bte/btm_inq` | `btm_process_remote_name` | 0x803D870C | 344 | matched |  |
+| `revolution/bte/btm_inq` | `btm_inq_rmt_name_failed` | 0x803D8864 | 64 | matched |  |
+| `revolution/bte/btm_main` | `btm_init` | 0x803D88A4 | 92 | matched |  |
+| `revolution/bte/btm_pm` | `BTM_PmRegister` | 0x803D8900 | 188 | matched |  |
+| `revolution/bte/btm_pm` | `BTM_SetPowerMode` | 0x803D89BC | 464 | matched |  |
+| `revolution/bte/btm_pm` | `BTM_ReadPowerMode` | 0x803D8B8C | 184 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_reset` | 0x803D8C44 | 120 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_sm_alloc` | 0x803D8CBC | 80 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_compare_modes` | 0x803D8D0C | 540 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_get_set_mode` | 0x803D8F28 | 352 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_snd_md_req` | 0x803D9088 | 564 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_proc_cmd_status` | 0x803D92BC | 176 | matched |  |
+| `revolution/bte/btm_pm` | `btm_pm_proc_mode_change` | 0x803D936C | 552 | matched |  |
+| `revolution/bte/btm_sco` | `btm_sco_init` | 0x803D9594 | 68 | matched |  |
+| `revolution/bte/btm_sco` | `btm_esco_conn_rsp` | 0x803D95D8 | 476 | matched |  |
+| `revolution/bte/btm_sco` | `btm_sco_chk_pend_unpark` | 0x803D97B4 | 396 | matched |  |
+| `revolution/bte/btm_sco` | `btm_sco_conn_req` | 0x803D9940 | 480 | matched |  |
+| `revolution/bte/btm_sco` | `btm_sco_connected` | 0x803D9B20 | 416 | matched |  |
+| `revolution/bte/btm_sco` | `BTM_RemoveSco` | 0x803D9CC0 | 184 | matched |  |
+| `revolution/bte/btm_sco` | `btm_remove_sco_links` | 0x803D9D78 | 132 | matched |  |
+| `revolution/bte/btm_sco` | `btm_sco_removed` | 0x803D9DFC | 276 | matched |  |
+| `revolution/bte/btm_sco` | `btm_sco_acl_removed` | 0x803D9F10 | 180 | matched |  |
+| `revolution/bte/btm_sco` | `btm_route_sco_data` | 0x803D9FC4 | 4 | matched |  |
+| `revolution/bte/btm_sco` | `BTM_ChangeEScoLinkParms` | 0x803D9FC8 | 424 | matched |  |
+| `revolution/bte/btm_sco` | `btm_esco_proc_conn_chg` | 0x803DA170 | 260 | matched |  |
+| `revolution/bte/btm_sco` | `btm_is_sco_active` | 0x803DA274 | 112 | matched |  |
+| `revolution/bte/btm_sco` | `btm_num_sco_links_active` | 0x803DA2E4 | 96 | matched |  |
+| `revolution/bte/btm_sco` | `btm_is_sco_active_by_bdaddr` | 0x803DA344 | 136 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_SecRegister` | 0x803DA3CC | 120 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_SecAddRmtNameNotifyCallback` | 0x803DA444 | 80 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_SecDeleteRmtNameNotifyCallback` | 0x803DA494 | 84 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_SetPinType` | 0x803DA4E8 | 176 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_SetSecurityLevel` | 0x803DA598 | 552 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_PINCodeReply` | 0x803DA7C0 | 196 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_DeviceAuthorized` | 0x803DA884 | 476 | matched |  |
+| `revolution/bte/btm_sec` | `BTM_SecBond` | 0x803DAA60 | 972 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_l2cap_access_req` | 0x803DAE2C | 1124 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_mx_access_request` | 0x803DB290 | 668 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_conn_req` | 0x803DB52C | 300 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_init` | 0x803DB658 | 28 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_dev_reset` | 0x803DB674 | 64 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_abort_access_req` | 0x803DB6B4 | 180 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_rmt_name_request_complete` | 0x803DB768 | 744 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_auth_complete` | 0x803DBA50 | 836 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_mkey_comp_event` | 0x803DBD94 | 252 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_encrypt_change` | 0x803DBE90 | 316 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_is_bonding` | 0x803DBFCC | 64 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_connected` | 0x803DC00C | 1152 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_disconnect` | 0x803DC48C | 188 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_disconnected` | 0x803DC548 | 316 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_link_key_notification` | 0x803DC684 | 428 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_link_key_request` | 0x803DC830 | 304 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_pin_code_request_timeout` | 0x803DC960 | 116 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_pin_code_request` | 0x803DC9D4 | 860 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_update_clock_offset` | 0x803DCD30 | 80 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_execute_procedure` | 0x803DCD80 | 992 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_start_authorization` | 0x803DD160 | 284 | matched |  |
+| `revolution/bte/btm_sec` | `btm_sec_collision_timeout` | 0x803DD27C | 224 | matched |  |
+| `revolution/bte/btm_sec` | `btm_read_trusted_mask` | 0x803DD35C | 52 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_process_event` | 0x803DD390 | 1464 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_send_cmd` | 0x803DD948 | 396 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_connection_comp_evt` | 0x803DDAD4 | 220 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_connection_request_evt` | 0x803DDBB0 | 140 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_qos_setup_comp_evt` | 0x803DDC3C | 256 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_esco_connection_comp_evt` | 0x803DDD3C | 224 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_hdl_command_complete` | 0x803DDE1C | 344 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_command_complete_evt` | 0x803DDF74 | 280 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_hdl_command_status` | 0x803DE08C | 512 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_command_status_evt` | 0x803DE28C | 296 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_cmd_timeout` | 0x803DE3B4 | 344 | matched |  |
+| `revolution/bte/btu_hcif` | `btu_hcif_link_key_notification_evt` | 0x803DE50C | 224 | matched |  |
+| `revolution/bte/btu_init` | `btu_init_core` | 0x803DE5EC | 44 | matched |  |
+| `revolution/bte/btu_init` | `BTE_Init` | 0x803DE618 | 76 | matched |  |
+| `revolution/bte/wbt_ext` | `WBT_ExtCreateRecord` | 0x803DE664 | 224 | matched |  |
+| `revolution/bte/gap_api` | `GAP_Init` | 0x803DE744 | 96 | matched |  |
+| `revolution/bte/gap_conn` | `gap_conn_init` | 0x803DE7A4 | 112 | matched |  |
+| `revolution/bte/gap_conn` | `gap_connect_ind` | 0x803DE814 | 396 | matched |  |
+| `revolution/bte/gap_conn` | `gap_connect_cfm` | 0x803DE9A0 | 476 | matched |  |
+| `revolution/bte/gap_conn` | `gap_config_ind` | 0x803DEB7C | 316 | matched |  |
+| `revolution/bte/gap_conn` | `gap_config_cfm` | 0x803DECB8 | 492 | matched |  |
+| `revolution/bte/gap_conn` | `gap_disconnect_ind` | 0x803DEEA4 | 504 | matched |  |
+| `revolution/bte/gap_conn` | `gap_data_ind` | 0x803DF09C | 272 | matched |  |
+| `revolution/bte/gap_conn` | `gap_congestion_ind` | 0x803DF1AC | 308 | matched |  |
+| `revolution/bte/gap_utils` | `btm_cback` | 0x803DF2E0 | 472 | matched |  |
+| `revolution/bte/gap_utils` | `gap_btm_cback0` | 0x803DF4B8 | 12 | matched |  |
+| `revolution/bte/gap_utils` | `gap_btm_cback1` | 0x803DF4C4 | 12 | matched |  |
+| `revolution/bte/gap_utils` | `gap_find_addr_name_cb` | 0x803DF4D0 | 536 | matched |  |
+| `revolution/bte/gap_utils` | `gap_find_addr_inq_cb` | 0x803DF6E8 | 436 | matched |  |
+| `revolution/bte/gap_utils` | `gap_convert_btm_status` | 0x803DF89C | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_inquiry` | 0x803DF8FC | 168 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_inq_cancel` | 0x803DF9A4 | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_per_inq_mode` | 0x803DFA04 | 192 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_create_conn` | 0x803DFAC4 | 224 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_disconnect` | 0x803DFBA4 | 136 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_add_SCO_conn` | 0x803DFC2C | 140 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_accept_conn` | 0x803DFCB8 | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_reject_conn` | 0x803DFD18 | 92 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_link_key_req_reply` | 0x803DFD74 | 416 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_link_key_neg_reply` | 0x803DFF14 | 160 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_pin_code_req_reply` | 0x803DFFB4 | 484 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_pin_code_neg_reply` | 0x803E0198 | 160 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_change_conn_type` | 0x803E0238 | 144 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_auth_request` | 0x803E02C8 | 124 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_set_conn_encrypt` | 0x803E0344 | 140 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_name_req` | 0x803E03D0 | 216 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_name_req_cancel` | 0x803E04A8 | 160 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_features_req` | 0x803E0548 | 124 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_rmt_ver_req` | 0x803E05C4 | 124 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_rmt_clk_offset` | 0x803E0640 | 124 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_setup_esco_conn` | 0x803E06BC | 252 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_accept_esco_conn` | 0x803E07B8 | 232 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_reject_esco_conn` | 0x803E08A0 | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_hold_mode` | 0x803E0900 | 180 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_sniff_mode` | 0x803E09B4 | 204 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_exit_sniff_mode` | 0x803E0A80 | 132 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_park_mode` | 0x803E0B04 | 180 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_exit_park_mode` | 0x803E0BB8 | 132 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_switch_role` | 0x803E0C3C | 176 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_policy_set` | 0x803E0CEC | 148 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_reset` | 0x803E0D80 | 92 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_set_event_filter` | 0x803E0DDC | 444 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_pin_type` | 0x803E0F98 | 116 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_stored_key` | 0x803E100C | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_stored_key` | 0x803E106C | 448 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_delete_stored_key` | 0x803E122C | 176 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_change_name` | 0x803E12DC | 320 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_page_tout` | 0x803E141C | 56 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_scan_enable` | 0x803E1454 | 48 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_pagescan_cfg` | 0x803E1484 | 68 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_inqscan_cfg` | 0x803E14C8 | 68 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_auth_enable` | 0x803E150C | 116 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_encr_mode` | 0x803E1580 | 116 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_dev_class` | 0x803E15F4 | 68 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_auto_flush_tout` | 0x803E1638 | 68 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_set_host_buf_size` | 0x803E167C | 188 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_link_super_tout` | 0x803E1738 | 148 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_cur_iac_lap` | 0x803E17CC | 112 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_local_ver` | 0x803E183C | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_local_features` | 0x803E189C | 92 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_buffer_size` | 0x803E18F8 | 40 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_bd_addr` | 0x803E1920 | 96 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_get_link_quality` | 0x803E1980 | 124 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_read_rssi` | 0x803E19FC | 120 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_set_afh_channels` | 0x803E1A74 | 1056 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_inqscan_type` | 0x803E1E94 | 48 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_inquiry_mode` | 0x803E1EC4 | 48 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_write_pagescan_type` | 0x803E1EF4 | 48 | matched |  |
+| `revolution/bte/hcicmds` | `btsnd_hcic_vendor_spec_cmd` | 0x803E1F24 | 244 | matched |  |
+| `revolution/bte/hidd_api` | `HID_DevInit` | 0x803E2018 | 104 | matched |  |
+| `revolution/bte/hidd_conn` | `hidd_conn_initiate` | 0x803E2080 | 192 | matched |  |
+| `revolution/bte/hidd_mgmt` | `hidd_proc_repage_timeout` | 0x803E2140 | 200 | matched |  |
+| `revolution/bte/hidd_pm` | `hidd_pm_set_now` | 0x803E2208 | 472 | matched |  |
+| `revolution/bte/hidd_pm` | `hidd_pm_proc_mode_change` | 0x803E23E0 | 344 | matched |  |
+| `revolution/bte/hidd_pm` | `hidd_pm_inact_timeout` | 0x803E2538 | 76 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostGetSDPRecord` | 0x803E2584 | 200 | matched |  |
+| `revolution/bte/hidh_api` | `hidh_search_callback` | 0x803E264C | 1104 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostInit` | 0x803E2A9C | 68 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostRegister` | 0x803E2AE0 | 124 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostDeregister` | 0x803E2B5C | 228 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostAddDev` | 0x803E2C40 | 400 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostRemoveDev` | 0x803E2DD0 | 200 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostOpenDev` | 0x803E2E98 | 100 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostWriteDev` | 0x803E2EFC | 320 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostCloseDev` | 0x803E303C | 160 | matched |  |
+| `revolution/bte/hidh_api` | `HID_HostSetSecurityLevel` | 0x803E30DC | 552 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_conn_reg` | 0x803E3304 | 344 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_conn_disconnect` | 0x803E345C | 164 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_sec_check_complete_term` | 0x803E3500 | 304 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_connect_ind` | 0x803E3630 | 600 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_proc_repage_timeout` | 0x803E3888 | 332 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_sec_check_complete_orig` | 0x803E39D4 | 532 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_connect_cfm` | 0x803E3BE8 | 840 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_config_ind` | 0x803E3F30 | 680 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_config_cfm` | 0x803E41D8 | 780 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_disconnect_ind` | 0x803E44E4 | 708 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_disconnect_cfm` | 0x803E47A8 | 584 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_cong_ind` | 0x803E49F0 | 504 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_l2cif_data_ind` | 0x803E4BE8 | 920 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_conn_snd_data` | 0x803E4F80 | 668 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_conn_initiate` | 0x803E521C | 252 | matched |  |
+| `revolution/bte/hidh_conn` | `hidh_conn_dereg` | 0x803E5318 | 44 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_Register` | 0x803E5344 | 412 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_Deregister` | 0x803E54E0 | 144 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_ConnectReq` | 0x803E5570 | 564 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_ConnectRsp` | 0x803E57A4 | 400 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_ConfigReq` | 0x803E5934 | 184 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_ConfigRsp` | 0x803E59EC | 208 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_DisconnectReq` | 0x803E5ABC | 164 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_DisconnectRsp` | 0x803E5B60 | 164 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_DataWrite` | 0x803E5C04 | 292 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_SetIdleTimeout` | 0x803E5D28 | 200 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_SetIdleTimeoutByBdAddr` | 0x803E5DF0 | 256 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_SetTraceLevel` | 0x803E5EF0 | 28 | matched |  |
+| `revolution/bte/l2c_api` | `L2CA_RegisterCompression` | 0x803E5F0C | 4 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_execute` | 0x803E5F10 | 76 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_closed` | 0x803E5F5C | 660 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_orig_w4_sec_comp` | 0x803E61F0 | 368 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_term_w4_sec_comp` | 0x803E6360 | 360 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2cap_connect_rsp` | 0x803E64C8 | 580 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2ca_connect_rsp` | 0x803E670C | 472 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_config` | 0x803E68E4 | 968 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_open` | 0x803E6CAC | 604 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2cap_disconnect_rsp` | 0x803E6F08 | 484 | matched |  |
+| `revolution/bte/l2c_csm` | `l2c_csm_w4_l2ca_disconnect_rsp` | 0x803E70EC | 348 | matched |  |
+| `revolution/bte/l2c_csm` | `forward_peer_data` | 0x803E7248 | 420 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_hci_conn_req` | 0x803E73EC | 340 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_hci_conn_comp` | 0x803E7540 | 568 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_sec_comp` | 0x803E7778 | 180 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_hci_disc_comp` | 0x803E782C | 188 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_hci_qos_violation` | 0x803E78E8 | 112 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_timeout` | 0x803E7958 | 372 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_send_to_lower` | 0x803E7ACC | 264 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_check_send_pkts` | 0x803E7BD4 | 716 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_adjust_allocation` | 0x803E7EA0 | 408 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_process_num_completed_pkts` | 0x803E8038 | 228 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_processs_num_bufs` | 0x803E811C | 20 | matched |  |
+| `revolution/bte/l2c_link` | `l2cap_link_chk_pkt_start` | 0x803E8130 | 464 | matched |  |
+| `revolution/bte/l2c_link` | `l2cap_link_chk_pkt_end` | 0x803E8300 | 108 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_role_changed` | 0x803E836C | 128 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_role_change_failed` | 0x803E83EC | 108 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_link_segments_xmitted` | 0x803E8458 | 220 | matched |  |
+| `revolution/bte/l2c_link` | `l2c_pin_code_request` | 0x803E8534 | 68 | matched |  |
+| `revolution/bte/l2c_main` | `l2c_init` | 0x803E8578 | 276 | matched |  |
+| `revolution/bte/l2c_main` | `l2c_rcv_acl_data` | 0x803E868C | 816 | matched |  |
+| `revolution/bte/l2c_main` | `process_l2cap_cmd` | 0x803E89BC | 2672 | matched |  |
+| `revolution/bte/l2c_main` | `l2c_process_timeout` | 0x803E942C | 80 | matched |  |
+| `revolution/bte/l2c_main` | `l2c_process_held_packets` | 0x803E947C | 300 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_allocate_lcb` | 0x803E95A8 | 212 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_release_lcb` | 0x803E967C | 256 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_find_lcb_by_bd_addr` | 0x803E977C | 136 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_find_lcb_by_handle` | 0x803E9804 | 144 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_get_conn_role` | 0x803E9894 | 16 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_build_header` | 0x803E98A4 | 196 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_cmd_reject` | 0x803E9968 | 252 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_connect_req` | 0x803E9A64 | 196 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_connect_rsp` | 0x803E9B28 | 216 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_reject_connection` | 0x803E9C00 | 192 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_config_req` | 0x803E9CC0 | 760 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_config_rsp` | 0x803E9FB8 | 760 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_config_rej` | 0x803EA2B0 | 436 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_disc_req` | 0x803EA464 | 212 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_disc_rsp` | 0x803EA538 | 192 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_echo_req` | 0x803EA5F8 | 368 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_echo_rsp` | 0x803EA768 | 412 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_send_peer_info_rsp` | 0x803EA904 | 164 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_allocate_ccb` | 0x803EA9A8 | 268 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_release_ccb` | 0x803EAAB4 | 420 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_find_ccb_by_cid` | 0x803EAC58 | 92 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_allocate_rcb` | 0x803EACB4 | 76 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_release_rcb` | 0x803EAD00 | 16 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_find_rcb_by_psm` | 0x803EAD10 | 184 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_process_peer_cfg_req` | 0x803EADC8 | 328 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_process_peer_cfg_rsp` | 0x803EAF10 | 64 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_process_our_cfg_req` | 0x803EAF50 | 272 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_process_our_cfg_rsp` | 0x803EB060 | 64 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_device_reset` | 0x803EB0A0 | 108 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_create_conn` | 0x803EB10C | 280 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_create_conn_after_switch` | 0x803EB224 | 208 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_find_lcb_by_state` | 0x803EB2F4 | 144 | matched |  |
+| `revolution/bte/l2c_utils` | `l2cu_lcb_disconnecting` | 0x803EB384 | 232 | matched |  |
+| `revolution/bte/port_api` | `RFCOMM_Init` | 0x803EB46C | 80 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_StartCnf` | 0x803EB4BC | 352 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_StartInd` | 0x803EB61C | 156 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_ParNegInd` | 0x803EB6B8 | 432 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_ParNegCnf` | 0x803EB868 | 260 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_DlcEstablishInd` | 0x803EB96C | 320 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_DlcEstablishCnf` | 0x803EBAAC | 324 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_PortNegInd` | 0x803EBBF0 | 336 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_PortNegCnf` | 0x803EBD40 | 280 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_ControlInd` | 0x803EBE58 | 376 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_ControlCnf` | 0x803EBFD0 | 196 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_LineStatusInd` | 0x803EC094 | 200 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_DlcReleaseInd` | 0x803EC15C | 104 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_CloseInd` | 0x803EC1C4 | 160 | matched |  |
+| `revolution/bte/port_rfc` | `Port_TimeOutCloseMux` | 0x803EC264 | 152 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_DataInd` | 0x803EC2FC | 512 | matched |  |
+| `revolution/bte/port_rfc` | `PORT_FlowInd` | 0x803EC4FC | 304 | matched |  |
+| `revolution/bte/port_rfc` | `port_rfc_send_tx_data` | 0x803EC62C | 248 | matched |  |
+| `revolution/bte/port_rfc` | `port_rfc_closed` | 0x803EC724 | 404 | matched |  |
+| `revolution/bte/port_utils` | `port_select_mtu` | 0x803EC8B8 | 380 | matched |  |
+| `revolution/bte/port_utils` | `port_release_port` | 0x803ECA34 | 220 | matched |  |
+| `revolution/bte/port_utils` | `port_find_mcb_dlci_port` | 0x803ECB10 | 84 | matched |  |
+| `revolution/bte/port_utils` | `port_find_dlci_port` | 0x803ECB64 | 136 | matched |  |
+| `revolution/bte/port_utils` | `port_flow_control_user` | 0x803ECBEC | 112 | matched |  |
+| `revolution/bte/port_utils` | `port_get_signal_changes` | 0x803ECC5C | 104 | matched |  |
+| `revolution/bte/port_utils` | `port_flow_control_peer` | 0x803ECCC4 | 460 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `rfcomm_l2cap_if_init` | 0x803ECE90 | 124 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConnectInd` | 0x803ECF0C | 140 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConnectCnf` | 0x803ECF98 | 260 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConfigInd` | 0x803ED09C | 264 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_ConfigCnf` | 0x803ED1A4 | 264 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_QoSViolationInd` | 0x803ED2AC | 4 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_DisconnectInd` | 0x803ED2B0 | 292 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_BufDataInd` | 0x803ED3D4 | 672 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `RFCOMM_CongestionStatusInd` | 0x803ED674 | 308 | matched |  |
+| `revolution/bte/rfc_l2cap_if` | `rfc_save_lcid_mcb` | 0x803ED7A8 | 28 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_execute` | 0x803ED7C4 | 68 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_idle` | 0x803ED808 | 532 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_wait_conn_cnf` | 0x803EDA1C | 444 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_configure` | 0x803EDBD8 | 296 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_sabme_wait_ua` | 0x803EDD00 | 372 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_wait_sabme` | 0x803EDE74 | 288 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_connected` | 0x803EDF94 | 280 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_sm_state_disc_wait_ua` | 0x803EE0AC | 376 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_conf_cnf` | 0x803EE224 | 244 | matched |  |
+| `revolution/bte/rfc_mx_fsm` | `rfc_mx_conf_ind` | 0x803EE318 | 240 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_execute` | 0x803EE408 | 144 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_state_closed` | 0x803EE498 | 372 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_sabme_wait_ua` | 0x803EE60C | 412 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_term_wait_sec_check` | 0x803EE7A8 | 444 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_orig_wait_sec_check` | 0x803EE964 | 336 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_opened` | 0x803EEAB4 | 492 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_port_sm_disc_wait_ua` | 0x803EECA0 | 284 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_pn` | 0x803EEDBC | 232 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_rpn` | 0x803EEEA4 | 780 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_msc` | 0x803EF1B0 | 364 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_rls` | 0x803EF31C | 140 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_nsc` | 0x803EF3A8 | 4 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_test_rsp` | 0x803EF3AC | 8 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_fcon` | 0x803EF3B4 | 100 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_fcoff` | 0x803EF418 | 100 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_process_l2cap_congestion` | 0x803EF47C | 136 | matched |  |
+| `revolution/bte/rfc_port_fsm` | `rfc_set_port_state` | 0x803EF504 | 164 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_StartRsp` | 0x803EF5A8 | 44 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_DlcEstablishReq` | 0x803EF5D4 | 104 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_DlcEstablishRsp` | 0x803EF63C | 112 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_ParNegReq` | 0x803EF6AC | 224 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_ParNegRsp` | 0x803EF78C | 40 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_PortNegReq` | 0x803EF7B4 | 188 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_PortNegRsp` | 0x803EF870 | 32 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_ControlReq` | 0x803EF890 | 164 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_FlowReq` | 0x803EF934 | 164 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_LineStatusReq` | 0x803EF9D8 | 152 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_DlcReleaseReq` | 0x803EFA70 | 44 | matched |  |
+| `revolution/bte/rfc_port_if` | `RFCOMM_DataReq` | 0x803EFA9C | 56 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_sabme` | 0x803EFAD4 | 176 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_ua` | 0x803EFB84 | 176 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_dm` | 0x803EFC34 | 196 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_disc` | 0x803EFCF8 | 176 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_buf_uih` | 0x803EFDA8 | 408 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_pn` | 0x803EFF40 | 232 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_fcon` | 0x803F0028 | 132 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_fcoff` | 0x803F00AC | 132 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_msc` | 0x803F0130 | 288 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_rls` | 0x803F0250 | 176 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_rpn` | 0x803F0300 | 284 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_test` | 0x803F041C | 168 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_send_credit` | 0x803F04C4 | 192 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_parse_data` | 0x803F0584 | 1396 | matched |  |
+| `revolution/bte/rfc_ts_frames` | `rfc_process_mx_message` | 0x803F0AF8 | 1572 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_calc_fcs` | 0x803F111C | 56 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_check_fcs` | 0x803F1154 | 76 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_alloc_multiplexer_channel` | 0x803F11A0 | 344 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_release_multiplexer_channel` | 0x803F12F8 | 136 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_timer_start` | 0x803F1380 | 116 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_timer_stop` | 0x803F13F4 | 88 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_port_timer_start` | 0x803F144C | 128 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_port_timer_stop` | 0x803F14CC | 88 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_check_mcb_active` | 0x803F1524 | 196 | matched |  |
+| `revolution/bte/rfc_utils` | `rfcomm_process_timeout` | 0x803F15E8 | 60 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_sec_check_complete` | 0x803F1624 | 84 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_port_closed` | 0x803F1678 | 344 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_inc_credit` | 0x803F17D0 | 140 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_dec_credit` | 0x803F185C | 60 | matched |  |
+| `revolution/bte/rfc_utils` | `rfc_check_send_cmd` | 0x803F1898 | 100 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_InitDiscoveryDb` | 0x803F18FC | 888 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_ServiceSearchRequest` | 0x803F1C74 | 92 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_ServiceSearchAttributeRequest` | 0x803F1CD0 | 100 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_FindAttributeInRec` | 0x803F1D34 | 40 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_FindServiceInDb` | 0x803F1D5C | 204 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_FindServiceUUIDInDb` | 0x803F1E28 | 264 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_SetLocalDiRecord` | 0x803F1F30 | 864 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_GetLocalDiRecord` | 0x803F2290 | 1200 | matched |  |
+| `revolution/bte/sdp_api` | `SDP_SetTraceLevel` | 0x803F2740 | 36 | matched |  |
+| `revolution/bte/sdp_db` | `sdp_db_service_search` | 0x803F2764 | 316 | matched |  |
+| `revolution/bte/sdp_db` | `find_uuid_in_seq` | 0x803F28A0 | 216 | matched |  |
+| `revolution/bte/sdp_db` | `sdp_db_find_record` | 0x803F2978 | 92 | matched |  |
+| `revolution/bte/sdp_db` | `sdp_db_find_attr_in_rec` | 0x803F29D4 | 64 | matched |  |
+| `revolution/bte/sdp_db` | `SDP_CreateRecord` | 0x803F2A14 | 224 | matched |  |
+| `revolution/bte/sdp_db` | `SDP_DeleteRecord` | 0x803F2AF4 | 276 | matched |  |
+| `revolution/bte/sdp_db` | `SDP_AddAttribute` | 0x803F2C08 | 920 | matched |  |
+| `revolution/bte/sdp_db` | `SDP_AddUuidSequence` | 0x803F2FA0 | 216 | matched |  |
+| `revolution/bte/sdp_db` | `SDP_AddServiceClassIdList` | 0x803F3078 | 380 | matched |  |
+| `revolution/bte/sdp_db` | `SDP_DeleteAttribute` | 0x803F31F4 | 572 | matched |  |
+| `revolution/bte/sdp_discovery` | `sdpu_build_uuid_seq` | 0x803F3430 | 236 | matched |  |
+| `revolution/bte/sdp_discovery` | `sdp_snd_service_search_req` | 0x803F351C | 304 | matched |  |
+| `revolution/bte/sdp_discovery` | `sdp_disc_connected` | 0x803F364C | 52 | matched |  |
+| `revolution/bte/sdp_discovery` | `sdp_disc_server_rsp` | 0x803F3680 | 320 | matched |  |
+| `revolution/bte/sdp_discovery` | `process_service_search_rsp` | 0x803F37C0 | 328 | matched |  |
+| `revolution/bte/sdp_discovery` | `process_service_attr_rsp` | 0x803F3908 | 680 | matched |  |
+| `revolution/bte/sdp_discovery` | `process_service_search_attr_rsp` | 0x803F3BB0 | 724 | matched |  |
+| `revolution/bte/sdp_discovery` | `save_attr_seq` | 0x803F3E84 | 492 | matched |  |
+| `revolution/bte/sdp_discovery` | `add_record` | 0x803F4070 | 160 | matched |  |
+| `revolution/bte/sdp_discovery` | `add_attr` | 0x803F4110 | 1432 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_init` | 0x803F46A8 | 416 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_connect_ind` | 0x803F4848 | 196 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_connect_cfm` | 0x803F490C | 400 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_config_ind` | 0x803F4A9C | 316 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_config_cfm` | 0x803F4BD8 | 380 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_disconnect_ind` | 0x803F4D54 | 248 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_data_ind` | 0x803F4E4C | 212 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_conn_originate` | 0x803F4F20 | 276 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_disconnect` | 0x803F5034 | 156 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_disconnect_cfm` | 0x803F50D0 | 188 | matched |  |
+| `revolution/bte/sdp_main` | `sdp_conn_timeout` | 0x803F518C | 136 | matched |  |
+| `revolution/bte/sdp_server` | `sdp_server_handle_client_req` | 0x803F5214 | 340 | matched |  |
+| `revolution/bte/sdp_server` | `process_service_search` | 0x803F5368 | 1040 | matched |  |
+| `revolution/bte/sdp_server` | `process_service_attr_req` | 0x803F5778 | 912 | matched |  |
+| `revolution/bte/sdp_server` | `process_service_search_attr_req` | 0x803F5B08 | 1052 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_find_ccb_by_cid` | 0x803F5F24 | 144 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_allocate_ccb` | 0x803F5FB4 | 116 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_release_ccb` | 0x803F6028 | 56 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_build_attrib_seq` | 0x803F6060 | 464 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_build_attrib_entry` | 0x803F6230 | 340 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_build_n_send_error` | 0x803F6384 | 316 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_extract_uid_seq` | 0x803F64C0 | 848 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_extract_attr_seq` | 0x803F6810 | 592 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_get_len_from_type` | 0x803F6A60 | 208 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_is_base_uuid` | 0x803F6B30 | 224 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_compare_uuid_arrays` | 0x803F6C10 | 628 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_compare_uuid_with_attr` | 0x803F6E84 | 144 | matched |  |
+| `revolution/bte/sdp_utils` | `sdpu_sort_attr_list` | 0x803F6F14 | 80 | matched |  |
 | `revolution/tpl/TPL` | `TPLBind` | 0x803F6F70 | 280 | parked, not written |  |
 | `revolution/tpl/TPL` | `TPLGet` | 0x803F7090 | 32 | parked, not written |  |
 | `revolution/kpad/KPAD` | `KPADSetPosParam` | 0x803F70B0 | 28 | parked, not written |  |
