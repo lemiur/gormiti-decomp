@@ -56,6 +56,7 @@ public:
     FMOD_RESULT F_API getDefaults( float *frequency, float *volume, float *pan, int *priority );
     FMOD_RESULT F_API setSubSound( int index, Sound *subsound );
     FMOD_RESULT F_API getSubSound( int index, Sound **subsound );
+    FMOD_RESULT F_API getName( char *name, int namelen );
     FMOD_RESULT F_API getLength( unsigned int *length, FMOD_TIMEUNIT lengthtype );
     FMOD_RESULT F_API getFormat( FMOD_SOUND_TYPE *type, FMOD_SOUND_FORMAT *format, int *channels, int *bits );
     FMOD_RESULT F_API getNumSubSounds( int *numsubsounds );
@@ -69,6 +70,8 @@ public:
     FMOD_RESULT F_API setLoopCount( int loopcount );
     FMOD_RESULT F_API getMusicNumChannels( int *numchannels );
     FMOD_RESULT F_API setMusicChannelVolume( int channel, float volume );
+    FMOD_RESULT F_API setUserData( void *userdata );
+    FMOD_RESULT F_API getUserData( void **userdata );
     FMOD_RESULT F_API getMemoryInfo( unsigned int memorybits, unsigned int event_memorybits, unsigned int *memoryused,
                                      unsigned int *memoryused_array );
 };
