@@ -1954,7 +1954,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_memory.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_string.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_stringw.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_thread.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_thread.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_time.cpp"),
             Object(Matching, "libs/FMOD/lib/dlmalloc/dlmalloc.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_channel.cpp"),
