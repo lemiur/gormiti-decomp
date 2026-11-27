@@ -83,7 +83,7 @@ static void __OSPlayTimeRebootCallback(OSAlarm* alarm, OSContext* context) {
     }
 
     OSResumeThread(thread);
-}
+} // inlined (no copy in retail)
 
 /*
  * __OSPlayTimeFadeLastAIDCallback
@@ -279,7 +279,7 @@ static s32 __OSPlayTimeGetConsumption(ESTicketView* tk, ESLpEntry* lpEntry, u32*
 
 out:
     return rv;
-}
+} // inlined (no copy in retail)
 
 /*
  * __OSGetPlayTime
@@ -369,7 +369,7 @@ s32 __OSGetPlayTimeCurrent(__OSPlayTimeType* type, u32* playTime) {
 
 out:
     return rv;
-}
+} // inlined (no copy in retail)
 
 /*
  * __OSInitPlayTime

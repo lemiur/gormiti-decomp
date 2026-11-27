@@ -150,12 +150,12 @@ static void DisableWriteGatherPipe(void) {
     hid2 = PPCMfhid2();
     hid2 &= ~0x40000000;
     PPCMthid2(hid2);
-}
+} // inlined (no copy in retail)
 
 /* Revision of the Hollywood chip, read from low memory. */
 static u32 __OSGetHollywoodRev(void) {
     return *(u32*)OSPhysicalToCached(0x3138);
-}
+} // inlined (no copy in retail)
 
 /*
  * __OSGetIOSRev
@@ -301,7 +301,7 @@ static void MemClear(void* base, u32 size) {
 
     DCZeroRange(base, size);
     DCFlushRange(lastBase, 0x40000);
-}
+} // inlined (no copy in retail)
 
 /*
  * ClearArena
@@ -415,7 +415,7 @@ static void CheckTargets(void) {
     default:
         break;
     }
-}
+} // inlined (no copy in retail)
 
 /*
  * CheckFirmare
@@ -442,7 +442,7 @@ static void CheckFirmare(void) {
 #line 1243
         OSPanic(__FILE__, __LINE__, "Failed to run app");
     }
-}
+} // inlined (no copy in retail)
 
 /*
  * ReportOSInfo

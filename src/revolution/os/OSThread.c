@@ -127,7 +127,7 @@ OSSwitchThreadCallback OSSetSwitchThreadCallback(OSSwitchThreadCallback callback
     SwitchThreadCallback = callback ? callback : DefaultSwitchThreadCallback;
     OSRestoreInterrupts(enabled);
     return prev == DefaultSwitchThreadCallback ? NULL : prev;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSSetCurrentThread
@@ -137,7 +137,7 @@ OSSwitchThreadCallback OSSetSwitchThreadCallback(OSSwitchThreadCallback callback
 static void OSSetCurrentThread(OSThread* thread) {
     SwitchThreadCallback(__OSCurrentThread, thread);
     __OSCurrentThread = thread;
-}
+} // inlined (no copy in retail)
 
 /*
  * __OSThreadInit
@@ -205,7 +205,7 @@ static void __OSSwitchThread(OSThread* nextThread) {
     OSSetCurrentThread(nextThread);
     OSSetCurrentContext(&nextThread->context);
     OSLoadContext(&nextThread->context);
-}
+} // inlined (no copy in retail)
 
 /*
  * OSIsThreadSuspended
@@ -214,7 +214,7 @@ static void __OSSwitchThread(OSThread* nextThread) {
  */
 BOOL OSIsThreadSuspended(OSThread* thread) {
     return thread->suspend > 0 ? TRUE : FALSE;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSIsThreadTerminated
@@ -223,7 +223,7 @@ BOOL OSIsThreadSuspended(OSThread* thread) {
  */
 BOOL OSIsThreadTerminated(OSThread* thread) {
     return (thread->state == OS_THREAD_STATE_MORIBUND || thread->state == 0) ? TRUE : FALSE;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * __OSIsThreadActive
@@ -243,7 +243,7 @@ static BOOL __OSIsThreadActive(OSThread* thread) {
         }
     }
     return FALSE;
-}
+} // inlined (no copy in retail)
 
 /*
  * OSDisableScheduler
@@ -289,7 +289,7 @@ static void SetRun(OSThread* thread) {
     AddTail(thread->queue, thread, link);
     RunQueueBits |= 1u << (OS_PRIORITY_MAX - thread->priority);
     RunQueueHint = TRUE;
-}
+} // inlined (no copy in retail)
 
 /*
  * UnsetRun
@@ -380,7 +380,7 @@ static void UpdatePriority(OSThread* thread) {
         }
         thread = SetEffectivePriority(thread, priority);
     } while (thread);
-}
+} // inlined (no copy in retail)
 
 /*
  * __OSPromoteThread
@@ -678,7 +678,7 @@ void OSDetachThread(OSThread* thread) {
     }
     OSWakeupThread(&thread->queueJoin);
     OSRestoreInterrupts(enabled);
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSResumeThread
@@ -820,7 +820,7 @@ BOOL OSSetThreadPriority(OSThread* thread, OSPriority priority) {
 
     OSRestoreInterrupts(enabled);
     return TRUE;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSGetThreadPriority
@@ -829,7 +829,7 @@ BOOL OSSetThreadPriority(OSThread* thread, OSPriority priority) {
  */
 OSPriority OSGetThreadPriority(OSThread* thread) {
     return thread->base;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSSetIdleFunction
@@ -849,7 +849,7 @@ OSThread* OSSetIdleFunction(OSIdleFunction idleFunction, void* param, void* stac
         OSCancelThread(&IdleThread);
     }
     return NULL;
-}
+} // 0x8039D380
 
 /*
  * OSGetIdleFunction
@@ -861,7 +861,7 @@ OSThread* OSGetIdleFunction(void) {
         return &IdleThread;
     }
     return NULL;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * CheckThreadQueue
@@ -902,7 +902,7 @@ static BOOL IsMember(OSThreadQueue* queue, OSThread* thread) {
         }
     }
     return FALSE;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSCheckActiveThreads
@@ -995,7 +995,7 @@ void OSClearStack(u8 val) {
     for (p = __OSCurrentThread->stackEnd + 1; p < (u32*)sp; ++p) {
         *p = pattern;
     }
-}
+} // inlined (no copy in retail)
 
 /*
  * OSSetThreadSpecific
@@ -1009,7 +1009,7 @@ void OSSetThreadSpecific(s32 index, void* ptr) {
     if (thread && 0 <= index && index < OS_THREAD_SPECIFIC_MAX) {
         thread->specific[index] = ptr;
     }
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * OSGetThreadSpecific
@@ -1024,7 +1024,7 @@ void* OSGetThreadSpecific(s32 index) {
         return thread->specific[index];
     }
     return NULL;
-}
+} // no copy in retail (dead-stripped)
 
 /*
  * SleepAlarmHandler
