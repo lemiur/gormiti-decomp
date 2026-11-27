@@ -419,12 +419,26 @@ def MiddlewareLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     }
 
 
-# zlib (libs/ZLib): SHSM's zlib 1.2.3 profile, the game's flags plus its include path.
+# zlib (libs/ZLib): the game's flags without its trailing -O3, i.e. the base -O4,p (level 4, speed,
+# peephole, schedule) with -func_align 4: the -O3 of cflags_game costs inflate_fast 255 rows, inflate
+# 137 and inflate_table 1 (a re-extended index, a value reloaded instead of kept, a hoisted constant).
+# -str noreuse keeps inflate's duplicated messages as separate copies, as retail does.
+cflags_zlib = [
+    *cflags_base,
+    "-func_align 4",
+    "-fp_contract off",
+    "-use_lmw_stmw on",
+    "-str noreuse",
+    "-ipa file",
+    "-i include/libs/ZLib/include",
+]
+
+
 def ZlibLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
         "mw_version": "Wii/1.0",
-        "cflags": [*cflags_game, "-i include/libs/ZLib/include"],
+        "cflags": cflags_zlib,
         "progress_category": "middleware",
         "objects": objects,
     }

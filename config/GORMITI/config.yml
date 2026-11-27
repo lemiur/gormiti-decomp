@@ -41,6 +41,14 @@ add_relocations:
   - source: .text:0x8038CF10
     type: l
     target: zcalloc
+# zlib inflate: fixedtables() (inlined) addresses lenfix through a spilled high half
+# (lis r0 / stw / lwz / addi), which dtk's analysis does not pair.
+  - source: .text:0x8038D1E8
+    type: ha
+    target: "@LOCAL@fixedtables__Fe@lenfix"
+  - source: .text:0x8038D220
+    type: l
+    target: "@LOCAL@fixedtables__Fe@lenfix"
 
 # zlib crc32 crc_table (CRC words, not pointers).
 block_relocations:

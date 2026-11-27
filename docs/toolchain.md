@@ -70,15 +70,19 @@ Base cflags (dtk-template / SHSM): `-nodefaults -proc gekko -align powerpc -enum
 | `GameLib` | plain objects (`game/`, `libs/FBXml`) | `Wii/1.0` | `-func_align 4 -fp_contract off -use_lmw_stmw on -str noreuse -O3 -ipa file` (`cflags_game`) | SHSM's Climax profile |
 | `RenderWareLib` | `RwCore RPworld RPCollis RPCrowd RPId Rp* Rt* rtanim rtdict` | `Wii/1.0` | `cflags_game` | SHSM |
 | `FMODLib` | `fmodex`, `fmod_event` | `Wii/1.0` | `cflags_game -i include/fmod` | SHSM rules its own FMOD `Wii/1.0a` (4.2), but records that `MusicSettings::MusicSettings` hoists its loop-invariant copy under `Wii/1.0` and later, "reproducing Gormiti's copy". Gormiti's FMOD is therefore taken as a 4.3 build; to confirm per unit. |
-| `ZlibLib` | `Zlib` | `Wii/1.0` | `cflags_game -i include/libs/ZLib/include` | checked, see below |
+| `ZlibLib` | `Zlib` | `Wii/1.0` | `cflags_zlib`: `cflags_game` without its trailing `-O3` (so the base `-O4,p` holds: level 4, speed, peephole, schedule), `-i include/libs/ZLib/include` | ruled by the inflate side, see below |
 | `MiddlewareLib` | `libbulletcollision libbulletdynamics libbulletmath libBulletBinConverter YanAI libMobiclip` | `Wii/1.0` | `cflags_game` | none: a guess. Mobiclip is a prebuilt vendor library (banner `0x4302_145`) |
 
-Quick check (zlib; the sources were not kept). SHSM's six matched zlib 1.2.3 inflate-side sources, compiled
-unchanged with `ZlibLib` (`Wii/1.0`, `cflags_game -i include/zlib`, SHSM's MSL headers) against Gormiti's
-`libs/ZLib/src/*`: `adler32` 1/1, `crc32` 3/3 and `zutil` 2/2 functions match (100%); `inflate` 5/6 (fuzzy 98.5%),
-`inftrees` fuzzy 99.9%, `inffast` fuzzy 89.0%. The Climax-built libraries take SHSM's game profile under `Wii/1.0`;
-the inflate-side residue is a different zlib revision or a flag, to be found when the unit is ported. No flag
-sweep has been run.
+zlib (`libs/ZLib`, all six live units matched). The source is upstream zlib 1.2.3, unchanged (SHSM's port): the
+version string `"1.2.3"` (`.sdata`), `inflate_copyright`'s map size (0x2F), the map's `UNUSED` members and their
+sizes, and the Final line tables (inflate at line 554, inflate_table at 32, as upstream) all agree. Only the
+optimisation level differs from SHSM: under `cflags_game` (`-O3` last) `adler32`, `crc32`, `zutil` and five of
+`inflate`'s six functions already match, but `inflate_fast` differs in 255 rows, `inflate` in 137 and
+`inflate_table` in 1; `-opt level=4` (the base `-O4,p` without the game's `-O3`) makes all three exact and leaves the
+others exact. `-O4` written last is not the same: it also sets `func_align 16`. No compiler version changes the
+result (`Wii/1.0` through `Wii/1.7` agree; `Wii/1.0a`, `1.0RC1` and `0x4201_127` are worse). The headers sit at
+the DWARF's `libs/ZLib/include/`; the MSL `string.h`, `stdlib.h`, `stddef.h`, `errno.h` and `limits.h` come from
+`include/` (`crc32.c` needs `limits.h` for its four-table BYFOUR path).
 
 RenderWare (first linked unit, `libs/Spirit/Graphics/tool/dict/rtdict.c`, ported from SHSM): all 7 functions match
 under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` gives the same 7/7 under `Wii/1.0a`,
