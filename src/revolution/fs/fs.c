@@ -125,7 +125,7 @@ out:
  * caller callback, then frees the request context.
  */
 // 0x803BEDB0
-IOSError _isfsFuncCb(IOSError ret, void* ctxt) {
+static IOSError _isfsFuncCb(IOSError ret, void* ctxt) {
     ISFSError rc = 0;
     __isfsCtxt* _ctxt = (__isfsCtxt*)ctxt;
     rc = ret;

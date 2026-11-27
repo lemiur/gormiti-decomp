@@ -14,7 +14,7 @@ u32 __OSFpscrEnableBits = FPSCR_ENABLE;
  * OSReport
  */
 // 0x80395570
-void OSReport(const char* msg, ...) {
+__declspec(weak) void OSReport(const char* msg, ...) {
     va_list marker;
 
     va_start(marker, msg);
@@ -29,7 +29,7 @@ void OSReport(const char* msg, ...) {
  * halts.
  */
 // 0x803955F0
-void OSPanic(const char* file, int line, const char* msg, ...) {
+__declspec(weak) void OSPanic(const char* file, int line, const char* msg, ...) {
     va_list marker;
     u32 i;
     u32* p;

@@ -93,7 +93,7 @@ static void __OSPlayTimeRebootCallback(OSAlarm* alarm, OSContext* context) {
  * with a decaying volume, so the sound fades out rather than cutting off.
  */
 // 0x8039FC30
-void __OSPlayTimeFadeLastAIDCallback(void) {
+static void __OSPlayTimeFadeLastAIDCallback(void) {
     if (__OSExpireAIFade->gameAIDCallback) {
         __OSExpireAIFade->gameAIDCallback();
     }

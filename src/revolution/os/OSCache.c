@@ -370,7 +370,7 @@ static void L2Init(void) {
  * halts on any other machine check.
  */
 // 0x80394A60
-static void DMAErrorHandler(OSError error, OSContext* context, ...) {
+void DMAErrorHandler(OSError error, OSContext* context, ...) {
     u32 hid2;
 
     hid2 = PPCMfhid2();

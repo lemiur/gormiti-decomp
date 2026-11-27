@@ -31,7 +31,7 @@ static void __GXFifoReadDisable(void);
 static void __GXFifoLink(u8 en);
 static void __GXWriteFifoIntEnable(u8 hiWatermarkEn, u8 loWatermarkEn);
 static void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr);
-GXBool CPGPLinkCheck(void);
+static GXBool CPGPLinkCheck(void);
 
 /*
  * GXOverflowHandler
@@ -195,7 +195,7 @@ void GXInitFifoLimits(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {
  * checks that they do not partially overlap.
  */
 // 0x803B73F0
-GXBool CPGPLinkCheck(void) {
+static GXBool CPGPLinkCheck(void) {
     u32 check = 0;
     s32 range1, range2, overlap;
 

@@ -162,7 +162,7 @@ static void __ipcSendRequest(void) {
  * buffers IOS wrote, then runs the caller's callback or wakes the sleeping thread.
  */
 // 0x803C0280
-void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
+static void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     IOSResourceRequest* req;
     IOSRpcRequest* rep;
@@ -274,7 +274,7 @@ static void IpcAckHandler(__OSInterrupt interrupt, OSContext* context) {
  * pending, acknowledge interrupt enabled).
  */
 // 0x803C04E0
-void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
+static void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
     if ((IPCReadReg(IPC_REG_CTRL) & (IPC_REPLY_INT_ENABLE | IPC_X1)) == (IPC_REPLY_INT_ENABLE | IPC_X1)) {
         IpcReplyHandler(interrupt, context);
     }

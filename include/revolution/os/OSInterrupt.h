@@ -4,6 +4,7 @@
 
 #include <revolution/types.h>
 #include <revolution/os/OSContext.h>
+#include <revolution/os/OSException.h>
 #include <revolution/os/OSTime.h>
 
 #ifdef __cplusplus
@@ -107,6 +108,7 @@ BOOL OSRestoreInterrupts(BOOL level);
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 __OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt);
 void __OSInterruptInit(void);
+void __OSDispatchInterrupt(__OSException exception, OSContext* context);
 OSInterruptMask __OSMaskInterrupts(OSInterruptMask mask);
 OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask mask);
 

@@ -3,6 +3,7 @@
 #define REVOLUTION_OS_OSCACHE_H
 
 #include <revolution/types.h>
+#include <revolution/os/OSError.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -26,6 +27,7 @@ void LCQueueWait(u32 len);
 void L2Enable(void);
 void L2Disable(void);
 void L2GlobalInvalidate(void);
+void DMAErrorHandler(OSError error, OSContext* context, ...);
 
 #ifdef __cplusplus
 }

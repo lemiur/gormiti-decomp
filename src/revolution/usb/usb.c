@@ -88,7 +88,7 @@ void _usb_disable_log(void)
  * Prints a trace line when tracing is on.
  */
 // 0x80503F00
-void USB_LOG(const char* str, ...)
+static void USB_LOG(const char* str, ...)
 {
     va_list vlist;
 
@@ -106,7 +106,7 @@ void USB_LOG(const char* str, ...)
  * Prints an error line when error output is on.
  */
 // 0x80503FB0
-void USB_ERR(const char* str, ...)
+static void USB_ERR(const char* str, ...)
 {
     va_list vlist;
 

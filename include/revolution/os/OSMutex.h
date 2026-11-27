@@ -21,6 +21,7 @@ void OSLockMutex(OSMutex* mutex);
 void OSUnlockMutex(OSMutex* mutex);
 void __OSUnlockAllMutex(OSThread* thread);
 BOOL __OSCheckDeadLock(OSThread* thread);
+BOOL __OSCheckMutex(OSMutex* mutex);
 BOOL __OSCheckMutexes(OSThread* thread);
 
 #ifdef __cplusplus

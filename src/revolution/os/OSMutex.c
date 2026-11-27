@@ -154,7 +154,7 @@ void __OSUnlockAllMutex(OSThread* thread) {
  * and priority order of the waiters, and the lock count.
  */
 // 0x8039A7C0
-static BOOL __OSCheckMutex(OSMutex* mutex) {
+BOOL __OSCheckMutex(OSMutex* mutex) {
     OSThread* thread;
     OSThreadQueue* queue;
     OSPriority priority;

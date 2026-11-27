@@ -380,7 +380,7 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
  * the highest-priority unmasked source and resumes the interrupted context.
  */
 // 0x80399890
-static void __OSDispatchInterrupt(__OSException exception, OSContext* context) {
+void __OSDispatchInterrupt(__OSException exception, OSContext* context) {
     u32 intsr;
     u32 intmr;
     u32 reg;

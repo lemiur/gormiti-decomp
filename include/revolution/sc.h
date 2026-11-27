@@ -104,11 +104,9 @@ typedef enum {
 } SCSensorBarPosition;
 
 typedef void (*SCFlushCallback)(u32 result);
-typedef void (*SCReloadConfFileCallback)(s32 result);
 
 void SCInit(void);
 u32 SCCheckStatus(void);
-s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callback);
 void SCFlushAsync(SCFlushCallback callback);
 
 /* Item access (scsystem.c). */

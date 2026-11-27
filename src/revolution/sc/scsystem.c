@@ -9,7 +9,6 @@
 #include <revolution/nand.h>
 #include <revolution/os.h>
 #include <revolution/sc.h>
-#include <revolution/sc/scsystem.h>
 #include <string.h>
 
 const char* __SCVersion = "<< RVL_SDK - SC \trelease build: Dec 11 2009 15:59:09 (0x4302_145) >>";
@@ -17,6 +16,8 @@ const char* __SCVersion = "<< RVL_SDK - SC \trelease build: Dec 11 2009 15:59:09
 /* Low-memory buffer that receives the product info text (setting.txt); its last byte is kept zero (names invented). */
 #define SC_PRODUCT_INFO_ADDR 0x3800
 #define SC_PRODUCT_INFO_SIZE 0x100
+
+typedef void (*SCReloadConfFileCallback)(s32 result);
 
 typedef struct NameAndID {
     char* name;
@@ -118,6 +119,7 @@ static BOOL UnpackItem(const u8* bufp, SCItem* itemp);
 static void MyNandCallback(s32 result, NANDCommandBlock* block);
 static void FinishFromFlush(void);
 static void ErrorFromFlush(void);
+static s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callback);
 
 static BOOL __SCIsDirty(void);
 static void __SCSetDirtyFlag(void);
@@ -215,7 +217,7 @@ u32 SCCheckStatus(void) {
  * the low-memory buffer at 0x3800.
  */
 // 0x803C6470
-s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callback) {
+static s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callback) {
     u32 i;
 
     if (bufSize < __SCGetConfBufSize()) {
@@ -609,7 +611,7 @@ static BOOL FindItemByID(SCItemID id, SCItem* itemp) {
  * the runtime reference table, and gives the space back to the free pool.
  */
 // 0x803C6CF0
-void DeleteItemByID(SCItemID id) {
+static void DeleteItemByID(SCItemID id) {
     u8* conf = __SCGetConfBuf();
     u32 targetRef, initialTopOfFreeSpace, moveSize, shrinkSize, i;
     u16 *refp, *itemOfsTop, *itemOfsTargetp, *itemOfsEndp, *itemOfsp;
@@ -664,7 +666,7 @@ void DeleteItemByID(SCItemID id) {
  * byte, the name, the length prefix for arrays and the data. Returns FALSE when it does not fit.
  */
 // 0x803C6E90
-BOOL CreateItemByID(SCItemID id, SCType type, const u8* data, u32 size) {
+static BOOL CreateItemByID(SCItemID id, SCType type, const u8* data, u32 size) {
     u8* conf = __SCGetConfBuf();
     u8* p;
     u32 nameLen;

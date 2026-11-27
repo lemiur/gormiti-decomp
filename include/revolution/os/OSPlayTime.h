@@ -28,7 +28,6 @@ extern OSPlayTimeCallbackFunc __OSExpireCallback;
 extern BOOL __OSExpireSetExpiredFlag;
 
 BOOL OSPlayTimeIsLimited(void);
-void __OSPlayTimeFadeLastAIDCallback(void);
 BOOL __OSWriteExpiredFlag(void);
 BOOL __OSWriteExpiredFlagIfSet(void);
 s32 __OSGetPlayTime(ESTicketView* ticket, __OSPlayTimeType* type, u32* playTime);
