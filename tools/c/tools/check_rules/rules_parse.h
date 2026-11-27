@@ -74,6 +74,7 @@ typedef struct {
     i32 line;
     AvpStr name; /* the enclosing function, or "" */
     AvpStr kind; /* "function", "block" or "token:<word>" */
+    bool spr_only; /* a "block" whose every instruction is mfspr or mtspr */
 } RlAsmSite;
 
 typedef struct {

@@ -228,6 +228,31 @@ AVP_TEST(asm_helpers_r18) {
     CHECK(r18(r, "violation", "H", "function 'H' is written in assembly") == 1);
 }
 
+/* Ruling of 2026-11-16: an asm block in a C function is excused only when it holds nothing but mfspr/mtspr and the
+ * function carries an ASM-HELPER marker; ORIGINAL-ASM (listing or marker) does not excuse such a block. */
+AVP_TEST(asm_block_in_c_function_r18) {
+    const char *mixed = "/* f */\nvoid f(void) {\n    g();\n    asm {\n        li r3, 0\n        mtspr GQR0, r3\n    }\n}\n";
+    Run r = check_allow("src/u.c", mixed, NULL, NULL, "");
+    CHECK(r18(r, "violation", "f", "inline assembly in 'f'") == 1);
+    r = check_allow("src/u.c", "// ASM-HELPER: GQR0, retail\n/* f */\nvoid f(void) {\n    g();\n    asm {\n        li r3, 0\n"
+                               "        mtspr GQR0, r3\n    }\n}\n", NULL, NULL, "");
+    CHECK(r18(r, "violation", "f", NULL) == 1);
+    r = check_allow("src/u.c", "// ORIGINAL-ASM: retail\n/* f */\nvoid f(void) {\n    g();\n    asm {\n        li r3, 0\n"
+                               "        mtspr GQR0, r3\n    }\n}\n", NULL, NULL, "");
+    CHECK(r18(r, "violation", "f", NULL) == 1);
+    r = check_allow("src/u.c", mixed, NULL, NULL, "## ORIGINAL-ASM\n| unit | functions | evidence |\n|---|---|---|\n"
+                                                   "| `u` | `f` | x |\n");
+    CHECK(r18(r, "violation", "f", NULL) == 1);
+    /* only mfspr/mtspr, with the marker: excused */
+    const char *spr = "/* f */\nvoid f(void) {\n    g();\n    asm {\n        mtspr GQR0, r3\n        mfspr r4, GQR1\n    }\n}\n";
+    r = check_allow("src/u.c", spr, NULL, NULL, "");
+    CHECK(r18(r, "violation", "f", NULL) == 1); /* no marker */
+    r = check_allow("src/u.c", "// ASM-HELPER: GQR0, GQR1, retail\n/* f */\nvoid f(void) {\n    g();\n    asm {\n"
+                               "        mtspr GQR0, r3\n        mfspr r4, GQR1\n    }\n}\n", NULL, NULL, "");
+    CHECK(r18(r, "allowed", "f", NULL) == 1);
+    CHECK(r18(r, "violation", NULL, NULL) == 0);
+}
+
 AVP_TEST(casts_r19_r26) {
     Run r = check("src/t.c", "/* f */\nvoid f(void *p, int n) {\n    g((u8 *)(u32 *)p, (int)n);\n"
                              "    h(((S *)p)->x);\n}\n");

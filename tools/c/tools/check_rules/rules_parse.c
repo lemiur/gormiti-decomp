@@ -900,6 +900,22 @@ static void add_site(RlParsed *P, i32 line, AvpStr name, AvpStr kind) {
     s->line = line;
     s->name = name;
     s->kind = kind;
+    s->spr_only = false;
+}
+
+/* True when every instruction of the brace block T[lo..hi) is mfspr or mtspr (one instruction per line; the
+ * mnemonic is the first token of its line). */
+static bool block_is_spr_only(const RlTok *T, size_t lo, size_t hi) {
+    static const char *const SPR_WORDS[] = {"mfspr", "mtspr", NULL};
+    bool any = false;
+    i32 last_line = -1;
+    for (size_t k = lo; k < hi; k++) {
+        if (T[k].line == last_line) continue;
+        last_line = T[k].line;
+        if (T[k].k != RL_ID || !rl_tin(&T[k], SPR_WORDS)) return false;
+        any = true;
+    }
+    return any;
 }
 
 static void add_mask(RlParsed *P, i64 lo, i64 hi) {
@@ -942,6 +958,7 @@ static void find_asm_sites(RlParsed *P, const RlParseOut *probe, const RlTok *T,
                 for (size_t q = 0; q < probe->funcs.n; q++) is_body |= probe->funcs.v[q].body == (i32)j;
                 if (is_body) continue; /* the body of an asm function, already recorded */
                 add_site(P, t->line, enc ? enc->name : avp_str(""), avp_str("block"));
+                P->asm_sites.v[P->asm_sites.n - 1].spr_only = block_is_spr_only(T, j + 1, (size_t)match[j]);
                 add_mask(P, (i64)j + 1, match[j]);
             }
         } else if (t->k == RL_ID && rl_tin(t, EMIT_WORDS)) {

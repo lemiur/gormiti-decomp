@@ -202,6 +202,29 @@ static i64 sole_caller(const RlParsed *P, i64 h) {
     return calls == 1 ? caller : -1;
 }
 
+/* Whether the function funcs[h] is called anywhere in this file (a helper) or not (a function of its own). */
+static bool called_in_file(const RlParsed *P, i64 h) {
+    AvpStr nm = short_name(P->p.funcs.v[h].name);
+    for (size_t fi = 0; fi < P->p.funcs.n; fi++) {
+        const RlFunc *f = &P->p.funcs.v[fi];
+        if ((i64)fi == h) continue;
+        for (i64 k = f->body + 1; k < f->body_end; k++)
+            if (P->toks.v[k].k == RL_ID && avp_str_eq(P->toks.v[k].t, nm) && TEQ(&P->toks.v[k + 1], "(")) return true;
+    }
+    return false;
+}
+
+static bool marker_above_re(const RlParsed *P, i32 base, const char *pattern) {
+    const ShsmRe *marker = shsm_re(pattern, 0);
+    for (i32 ln = base - 6 > 1 ? base - 6 : 1; ln <= base; ln++) {
+        size_t nc;
+        const i32 *ix = rl_comments_on(P, ln, &nc);
+        for (size_t q = 0; q < nc; q++)
+            if (shsm_re_search(marker, P->comments.v[ix[q]].text, 0, AVP_END, NULL)) return true;
+    }
+    return false;
+}
+
 static bool marker_above(const RlParsed *P, i32 base) {
     const ShsmRe *marker = shsm_re("\\b(?:ORIGINAL-ASM|ASM-HELPER)\\b", 0);
     for (i32 ln = base - 6 > 1 ? base - 6 : 1; ln <= base; ln++) {
@@ -267,7 +290,17 @@ void rl_check_asm(RlChecker *ck, RlParsed *P) {
         i64 fi = rl_add(ck, P, line, "R18", "match", msg, owner.n ? owner : (AvpStr){0});
         AvpStr okey = caller >= 0 ? rl_fmt(a, "%.*s\x01%.*s", AVP_SF(unit), AVP_SF(short_name(owner))) : key;
         AvpStr allowed = {0};
-        if (avp_set_has(ck->cfg.original_asm, key) || avp_set_has(ck->cfg.original_asm, okey)) {
+        /* An `asm { }` block in a C function of its own (not a helper called from elsewhere): ORIGINAL-ASM is for
+         * functions that were assembly. Only a block of nothing but mfspr/mtspr, in a function carrying an
+         * ASM-HELPER marker (ruling of 2026-11-16), is excused. */
+        bool plain_block = !P->is_header && avp_str_eqz(site->kind, "block") && fname.n && fx >= 0 && caller < 0 &&
+                           !called_in_file(P, fx);
+        if (plain_block) {
+            if (avp_set_has(ck->cfg.asm_helpers, key))
+                allowed = rl_fmt(a, "listed inline-asm helper in %.*s", AVP_SF(src));
+            else if (site->spr_only && marker_above_re(P, P->p.funcs.v[fx].line, "\\bASM-HELPER\\b"))
+                allowed = AVP_S("ASM-HELPER marker: special-purpose register moves only");
+        } else if (avp_set_has(ck->cfg.original_asm, key) || avp_set_has(ck->cfg.original_asm, okey)) {
             allowed = rl_fmt(a, "ORIGINAL-ASM listed in %.*s", AVP_SF(src));
         } else if (avp_set_has(ck->cfg.asm_helpers, key) || avp_set_has(ck->cfg.asm_helpers, okey)) {
             allowed = rl_fmt(a, "listed inline-asm helper in %.*s", AVP_SF(src));
