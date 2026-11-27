@@ -5,7 +5,6 @@
 #define TRK_DOLPHIN_TRK_H
 
 #include <revolution/types.h>
-#include "TRK/dserror.h"
 
 #ifdef __cplusplus
 extern "C" {
