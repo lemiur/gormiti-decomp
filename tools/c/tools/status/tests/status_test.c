@@ -433,8 +433,14 @@ AVP_TEST(real_original_asm_agrees_with_ledger) {
     CHECK_EQ_I64(total->asm_b, h->asm_[1]);
     AvpStrVec t = status_fmt_table(a, &rows, total);
     CHECK(avp_str_contains(t.v[0], AVP_S(" asm ")));
-    status_library_table(a, w, "renderware", false, &rows, &total);
-    CHECK(total->asm_n >= 1); /* skinmatrixblend.s */
+    /* the per-library rows add up to the total, whichever libraries hold ORIGINAL-ASM */
+    i64 sum_n = 0, sum_b = 0;
+    for (size_t i = 0; i < rows.n; i++) {
+        sum_n += rows.v[i]->asm_n;
+        sum_b += rows.v[i]->asm_b;
+    }
+    CHECK_EQ_I64(sum_n, total->asm_n);
+    CHECK_EQ_I64(sum_b, total->asm_b);
     CHECK(avp_str_contains(avp_json_dumps(a, status_row_json(a, total), NULL), AVP_S("\"original_asm\"")));
 }
 
