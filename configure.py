@@ -1609,9 +1609,9 @@ config.libs = [
     RVLSDKLib(
         "dsp",
         [
-            Object(NonMatching, "revolution/dsp/dsp.c"),
-            Object(NonMatching, "revolution/dsp/dsp_debug.c"),
-            Object(NonMatching, "revolution/dsp/dsp_task.c"),
+            Object(Matching, "revolution/dsp/dsp.c"),
+            Object(Matching, "revolution/dsp/dsp_debug.c"),
+            Object(Matching, "revolution/dsp/dsp_task.c"),
         ],
     ),
     RVLSDKLib(
