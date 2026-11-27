@@ -13,6 +13,10 @@ extern "C" {
 
 #define EOF (-1)
 
+#define SEEK_SET 0
+#define SEEK_CUR 1
+#define SEEK_END 2
+
 int printf(const char* format, ...);
 int vprintf(const char* format, va_list arg);
 int vsprintf(char* buffer, const char* format, va_list arg);
