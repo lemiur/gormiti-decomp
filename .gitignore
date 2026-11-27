@@ -1,0 +1,50 @@
+# IDE folders
+.idea/
+.vs/
+
+# Caches
+__pycache__
+.mypy_cache
+.cache/
+
+# Original game files (keep only the inventory and placeholders)
+orig/*
+!orig/INVENTORY.md
+!orig/GORMITI/
+orig/GORMITI/*
+!orig/GORMITI/.gitkeep
+*.dol
+*.rel
+*.elf
+*.o
+*.map
+*.MAP
+
+# Disc images and archives
+/*.rvz
+/*.iso
+/*.wbfs
+/*.7z
+/*.zip
+
+# Toolchain (proprietary compilers, downloaded binaries, third-party sources)
+tools/compilers/
+tools/bin/
+tools/src/
+
+# Build files
+build/
+.ninja_*
+build.ninja
+
+# decompctx output
+ctx.*
+*.ctx
+
+# Generated configs
+objdiff.json
+compile_commands.json
+
+# Miscellaneous
+*.exe
+*.dll

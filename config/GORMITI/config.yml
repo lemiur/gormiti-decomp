@@ -1,0 +1,33 @@
+# Gormiti: The Lords of Nature! (Wii, USA, Climax 2010) - GORMITI (placeholder ID: the
+# disc's game ID is unknown; no disc image exists, see orig/INVENTORY.md).
+# See config.example.yml for documentation of every key.
+#
+# Target: dtk elf2dol of the Final ELF (orig/GORMITI/GormitiFinal.elf,
+# sha1 6939edf741353b8d09ea29ca29c03192c2c90f39). The DOL is derived; regenerate it with
+#   tools/bin/dtk.exe elf2dol orig/GORMITI/GormitiFinal.elf orig/GORMITI/sys/main.dol
+object_base: orig/GORMITI
+object: sys/main.dol
+hash: 1ee4a081a067879913c917b865980a2500067eb8
+# Generated from the Final link map and the Final ELF's symbol table and DWARF
+# (docs/setup.md). Real names, sizes, scopes and translation units.
+symbols: config/GORMITI/symbols.txt
+splits: config/GORMITI/splits.txt
+
+# .comment section version for split objects (linker/compiler family).
+# Wii compilers (CW 4.x) use 14/15. Provisional; only affects matched objects.
+mw_comment_version: 14
+
+# Symbols and units come from the link map: no analysis may invent new ones.
+symbols_known: true
+detect_objects: false
+detect_strings: false
+write_asm: true
+fill_gaps: true
+export_all: true
+
+# Linker-table entries that nothing references by name; without these the
+# linker strips them from the split objects.
+force_active:
+  - __init_cpp_exceptions_reference
+  - __destroy_global_chain_reference
+  - __fini_cpp_exceptions_reference
