@@ -9,6 +9,7 @@
 #include <libs/FMOD/src/fmod.h>
 #include <libs/FMOD/src/fmod_codec.h>
 #include <libs/FMOD/src/fmod_dspi.h>
+#include <libs/FMOD/src/fmod_file.h>
 #include <libs/FMOD/src/fmod_linkedlist.h>
 #include <string.h>
 
@@ -91,15 +92,37 @@ public:
     FMOD_RESULT metaData( FMOD_TAGTYPE type, const char *name, void *data, unsigned int datalen,
                           FMOD_TAGDATATYPE datatype, bool unique );
 
-    // The callbacks a codec's state gets when its description does not supply them (fmod_pluginfactory.cpp).
+    // The callbacks a codec's state gets when its description does not supply them. Inline (weak in the
+    // target), emitted by fmod_pluginfactory.cpp, which takes their addresses.
     static FMOD_RESULT F_CALLBACK defaultFileRead( void *handle, void *buffer, unsigned int sizebytes,
-                                                   unsigned int *bytesread, void *userdata );
-    static FMOD_RESULT F_CALLBACK defaultFileSeek( void *handle, unsigned int pos, void *userdata );
+                                                   unsigned int *bytesread, void *userdata ) {
+        return static_cast<File *>( handle )->read( buffer, 1, sizebytes, bytesread );
+    }
+    static FMOD_RESULT F_CALLBACK defaultFileSeek( void *handle, unsigned int pos, void *userdata ) {
+        return static_cast<File *>( handle )->seek( pos, 0 );
+    }
     static FMOD_RESULT F_CALLBACK defaultMetaData( FMOD_CODEC_STATE *codec_state, FMOD_TAGTYPE tagtype, char *name,
                                                    void *data, unsigned int datalen, FMOD_TAGDATATYPE datatype,
-                                                   int unique );
+                                                   int unique ) {
+        return static_cast<Codec *>( codec_state )->metaData( tagtype, name, data, datalen, datatype, unique == 1 ? true : false );
+    }
+
+    // Copies the format of one subsound out of the state's array.
     static FMOD_RESULT F_CALLBACK defaultGetWaveFormat( FMOD_CODEC_STATE *codec_state, int index,
-                                                        FMOD_CODEC_WAVEFORMAT *waveformat );
+                                                        FMOD_CODEC_WAVEFORMAT *waveformat ) {
+        if ( !codec_state->waveformat ) {
+            return FMOD_ERR_INTERNAL;
+        }
+
+        if ( index < 0 || ( codec_state->numsubsounds == 0 && index > 0 ) ||
+             ( codec_state->numsubsounds > 0 && index >= codec_state->numsubsounds ) ) {
+            return FMOD_ERR_INVALID_PARAM;
+        }
+
+        memcpy( waveformat, &codec_state->waveformat[index], sizeof( FMOD_CODEC_WAVEFORMAT ) );
+
+        return FMOD_OK;
+    }
 };
 
 } // namespace FMOD

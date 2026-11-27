@@ -57,11 +57,13 @@ struct FMOD_DSP_STATE {
     unsigned short  speakermask;
 };
 
+typedef FMOD_RESULT (F_CALLBACK *FMOD_DSP_CREATECALLBACK)( FMOD_DSP_STATE *dsp_state );
+
 typedef struct FMOD_DSP_DESCRIPTION {
     char                     name[32];
     unsigned int             version;
     int                      channels;
-    void                    *create;
+    FMOD_DSP_CREATECALLBACK  create;
     void                    *release;
     void                    *reset;
     FMOD_RESULT            (*read)( FMOD_DSP_STATE *dsp_state, float *inbuffer, float *outbuffer,

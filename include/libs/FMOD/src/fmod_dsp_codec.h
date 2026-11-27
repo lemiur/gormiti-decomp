@@ -8,6 +8,7 @@
 
 #include <libs/FMOD/src/fmod.h>
 #include <libs/FMOD/src/fmod_codec.h>
+#include <libs/FMOD/src/fmod_codec_raw.h>
 #include <libs/FMOD/src/fmod_codeci.h>
 #include <libs/FMOD/src/fmod_dsp_resampler.h>
 #include <libs/FMOD/src/fmod_file_memory.h>
@@ -33,13 +34,16 @@ public:
     virtual FMOD_RESULT release( bool freethis );
 };
 
-class DSPCodecPool {
+/*
+ * FMOD::DSPCodecRaw: a DSPCodec that carries its own raw PCM codec (PluginFactory::createDSP builds it
+ * for FMOD_DSP_CATEGORY_DSPCODECRAW). No DWARF type: the layout is from createDSP's constructor
+ * (the codec at 0x48A8) and the weak vtable __vt__Q24FMOD11DSPCodecRaw, which repeats DSPCodec's slots.
+ * Member names invented; what fills the 0x4410 bytes before the codec is unconfirmed.
+ */
+class DSPCodecRaw : public DSPCodec {
 public:
-    SystemI       *mSystem;                            // 0x00
-    int            mNumDSPCodecs;                      // 0x04
-    DSPCodec     **mPool;                              // 0x08
-    bool           mAllocated[256];                    // 0x0C
-    unsigned char *mReadBuffer;                        // 0x10C
+    unsigned char mBufferMemory[0x4410];               // 0x498, unconfirmed contents
+    CodecRaw      mCodecMemory;                        // 0x48A8
 };
 
 } // namespace FMOD

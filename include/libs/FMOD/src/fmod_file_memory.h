@@ -12,10 +12,18 @@
 // Virtuals: retail vtable __vt__Q24FMOD10MemoryFile + Gormiti link map
 namespace FMOD {
 
+// File::mDeviceType of a memory file (name invented; the value is what DSPCodec's inline construction of
+// its MemoryFile stores, PluginFactory::createDSP).
+#define FILE_DEVICETYPE_MEMORY 1
+
 class MemoryFile : public File {
 public:
     unsigned int mPosition;                         // 0x194
     void *mMem;                                     // 0x198
+
+    MemoryFile() {
+        mDeviceType = FILE_DEVICETYPE_MEMORY;
+    }
 
     virtual FMOD_RESULT reallyOpen( const char *name_or_data, unsigned int *filesize ); // slot 0x10, override
     virtual FMOD_RESULT reallyClose();              // slot 0x14, override

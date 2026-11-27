@@ -29,11 +29,16 @@ public:
 
     FMOD_RESULT release();
     FMOD_RESULT setSystem( SystemI *system );
+    FMOD_RESULT getSystem( SystemI **system );      // no copy in retail (dead-stripped)
     FMOD_RESULT setPluginPath( const char *path );
     FMOD_RESULT unloadPlugin( unsigned int handle );
 
     FMOD_RESULT registerCodec( FMOD_CODEC_DESCRIPTION_EX *description, unsigned int *handle, unsigned int priority );
+    FMOD_RESULT registerCodec( FMOD_CODEC_DESCRIPTION *description, unsigned int *handle, unsigned int priority ); // no copy in retail (dead-stripped)
+    FMOD_RESULT registerDSP( FMOD_DSP_DESCRIPTION_EX *description, unsigned int *handle );         // no copy in retail (dead-stripped)
+    FMOD_RESULT registerDSP( FMOD_DSP_DESCRIPTION *description, unsigned int *handle );            // no copy in retail (dead-stripped)
     FMOD_RESULT registerOutput( FMOD_OUTPUT_DESCRIPTION_EX *description, unsigned int *handle );
+    FMOD_RESULT registerOutput( FMOD_OUTPUT_DESCRIPTION *description, unsigned int *handle );      // no copy in retail (dead-stripped)
 
     FMOD_RESULT getNumCodecs( int *numcodecs );
     // The DSP units of the factory, by index and by handle (fmod_reverbi.cpp finds its reverb unit this way).
