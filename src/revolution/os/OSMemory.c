@@ -34,33 +34,37 @@
  *
  * Returns the size of the MEM2 fitted to the console.
  */
+// 0x80399DC0
 u32 OSGetPhysicalMem2Size(void) {
     return *(u32*)OSPhysicalToCached(OS_PHYSICAL_MEM2_SIZE_ADDR);
-} // 0x80399DC0
+}
 
 /*
  * OSGetConsoleSimulatedMem1Size
  *
  * Returns the MEM1 size the console simulates.
  */
+// 0x80399DD0
 u32 OSGetConsoleSimulatedMem1Size(void) {
     return *(u32*)OSPhysicalToCached(OS_SIMULATED_MEM1_SIZE_ADDR);
-} // 0x80399DD0
+}
 
 /*
  * OSGetConsoleSimulatedMem2Size
  *
  * Returns the MEM2 size the console simulates.
  */
+// 0x80399DE0
 u32 OSGetConsoleSimulatedMem2Size(void) {
     return *(u32*)OSPhysicalToCached(OS_SIMULATED_MEM2_SIZE_ADDR);
-} // 0x80399DE0
+}
 
 /*
  * OnShutdown
  *
  * On the final shutdown pass, disables the protected-region interrupts.
  */
+// 0x80399DF0
 static BOOL OnShutdown(BOOL final, u32 event) {
     if (final) {
         __MEMRegs[MEM_MARR_CONTROL] = 0xFF;
@@ -68,7 +72,7 @@ static BOOL OnShutdown(BOOL final, u32 event) {
                            OS_INTERRUPTMASK_MEM_3);
     }
     return TRUE;
-} // 0x80399DF0
+}
 
 static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
 
@@ -78,6 +82,7 @@ static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
  * Reports a protected-region access to the OS_ERROR_PROTECTION handler,
  * with the cause and the faulting address.
  */
+// 0x80399E30
 static void MEMIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
     u32 cause;
     u32 addr;
@@ -92,7 +97,7 @@ static void MEMIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
     }
 
     __OSUnhandledException(OS_ERROR_PROTECTION, context, cause, addr);
-} // 0x80399E30
+}
 
 /*
  * ConfigMEM1_24MB
@@ -102,6 +107,7 @@ static void MEMIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
  * Runs in real mode, entered through RealMode.
  */
 // ORIGINAL-ASM: BAT writes and rfi in real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x80399E80
 static asm void ConfigMEM1_24MB(void) {
     nofralloc
     li r7, 0x0
@@ -136,7 +142,7 @@ static asm void ConfigMEM1_24MB(void) {
     mflr r3
     mtsrr0 r3
     rfi
-} // 0x80399E80
+}
 
 
 /*
@@ -146,6 +152,7 @@ static asm void ConfigMEM1_24MB(void) {
  * Runs in real mode, entered through RealMode.
  */
 // ORIGINAL-ASM: BAT writes and rfi in real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x80399F00
 static asm void ConfigMEM2_52MB(void) {
     nofralloc
     li r7, 0x0
@@ -201,7 +208,7 @@ static asm void ConfigMEM2_52MB(void) {
     mflr r3
     mtsrr0 r3
     rfi
-} // 0x80399F00
+}
 
 /*
  * ConfigMEM2_56MB
@@ -210,6 +217,7 @@ static asm void ConfigMEM2_52MB(void) {
  * Runs in real mode, entered through RealMode.
  */
 // ORIGINAL-ASM: BAT writes and rfi in real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x80399FE0
 static asm void ConfigMEM2_56MB(void) {
     nofralloc
     li r7, 0x0
@@ -265,7 +273,7 @@ static asm void ConfigMEM2_56MB(void) {
     mflr r3
     mtsrr0 r3
     rfi
-} // 0x80399FE0
+}
 
 /*
  * ConfigMEM2_64MB
@@ -274,6 +282,7 @@ static asm void ConfigMEM2_56MB(void) {
  * Runs in real mode, entered through RealMode.
  */
 // ORIGINAL-ASM: BAT writes and rfi in real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x8039A0C0
 static asm void ConfigMEM2_64MB(void) {
     nofralloc
     li r7, 0x0
@@ -318,7 +327,7 @@ static asm void ConfigMEM2_64MB(void) {
     mflr r3
     mtsrr0 r3
     rfi
-} // 0x8039A0C0
+}
 
 /*
  * ConfigMEM2_112MB
@@ -327,6 +336,7 @@ static asm void ConfigMEM2_64MB(void) {
  * Runs in real mode, entered through RealMode.
  */
 // ORIGINAL-ASM: BAT writes and rfi in real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x8039A170
 static asm void ConfigMEM2_112MB(void) {
     nofralloc
     li r7, 0x0
@@ -382,7 +392,7 @@ static asm void ConfigMEM2_112MB(void) {
     mflr r3
     mtsrr0 r3
     rfi
-} // 0x8039A170
+}
 
 /*
  * ConfigMEM2_128MB
@@ -391,6 +401,7 @@ static asm void ConfigMEM2_112MB(void) {
  * Runs in real mode, entered through RealMode.
  */
 // ORIGINAL-ASM: BAT writes and rfi in real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x8039A250
 static asm void ConfigMEM2_128MB(void) {
     nofralloc
     li r7, 0x0
@@ -435,7 +446,7 @@ static asm void ConfigMEM2_128MB(void) {
     mflr r3
     mtsrr0 r3
     rfi
-} // 0x8039A250
+}
 
 /*
  * RealMode
@@ -444,6 +455,7 @@ static asm void ConfigMEM2_128MB(void) {
  * caller of RealMode with translation back on.
  */
 // ORIGINAL-ASM: rfi into real mode; an asm function in the public RVL SDK OSMemory.c
+// 0x8039A300
 static asm void RealMode(register u32 config) {
     nofralloc
     clrlwi config, config, 2
@@ -452,7 +464,7 @@ static asm void RealMode(register u32 config) {
     rlwinm config, config, 0, 28, 25
     mtsrr1 config
     rfi
-} // 0x8039A300
+}
 
 /*
  * BATConfig
@@ -460,6 +472,7 @@ static asm void RealMode(register u32 config) {
  * Shrinks MEM1 to 24 MB when the console simulates that, and maps MEM2 to
  * the size the application may use.
  */
+// 0x8039A320
 static void BATConfig(u32 magic) {
     u32 mem1;
     u32 mem2;
@@ -495,7 +508,7 @@ static void BATConfig(u32 magic) {
 
     while (magic != BAT_CONFIG_MAGIC) {
     }
-} // 0x8039A320
+}
 
 /*
  * __OSRestoreCodeExecOnMEM1
@@ -505,11 +518,12 @@ static void BATConfig(u32 magic) {
  *
  * Name: Gormiti link map (os.a OSMemory.o).
  */
+// 0x8039A440
 void __OSRestoreCodeExecOnMEM1(u32 magic) {
     RealMode((u32)ConfigMEM1_24MB);
     while (magic != BAT_CONFIG_MAGIC) {
     }
-} // 0x8039A440
+}
 
 /*
  * __OSInitMemoryProtection
@@ -518,6 +532,7 @@ void __OSRestoreCodeExecOnMEM1(u32 magic) {
  * their handler and the shutdown hook, configures the BATs and unmasks the
  * address error interrupt.
  */
+// 0x8039A490
 void __OSInitMemoryProtection(void) {
     static BOOL initialized = FALSE;
     BOOL enabled;
@@ -543,4 +558,4 @@ void __OSInitMemoryProtection(void) {
         initialized = TRUE;
         OSRestoreInterrupts(enabled);
     }
-} // 0x8039A490
+}

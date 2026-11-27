@@ -9,6 +9,7 @@
  * Returns the CRC-32 (IEEE 802.3, reflected polynomial 0xEDB88320) of the length bytes at data, computed a
  * nibble at a time from a 16-entry table, low nibble first.
  */
+// 0x803A03F0
 u32 OSCalcCRC32(const void* data, u32 length) {
     static const u32 crc32_table[16] = {
         0x00000000, 0x1DB71064, 0x3B6E20C8, 0x26D930AC, 0x76DC4190, 0x6B6B51F4, 0x4DB26158, 0x5005713C,
@@ -29,4 +30,4 @@ u32 OSCalcCRC32(const void* data, u32 length) {
     }
 
     return ~crc;
-} // 0x803A03F0
+}

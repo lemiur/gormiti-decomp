@@ -23,6 +23,7 @@ static s32 __esFd = -1;
  *
  * Opens /dev/es on first use.
  */
+// 0x803C87A0
 s32 ESP_InitLib(void) {
     s32 ret = 0;
 
@@ -35,13 +36,14 @@ s32 ESP_InitLib(void) {
     }
 
     return ret;
-} // 0x803C87A0
+}
 
 /*
  * ESP_CloseLib
  *
  * Closes /dev/es and forgets the descriptor.
  */
+// 0x803C8800
 s32 ESP_CloseLib(void) {
     s32 ret = 0;
 
@@ -53,13 +55,14 @@ s32 ESP_CloseLib(void) {
     }
 
     return ret;
-} // 0x803C8800
+}
 
 /*
  * ESP_LaunchTitle
  *
  * Reboots into a title; the ticket view must be 32-byte aligned.
  */
+// 0x803C8850
 s32 ESP_LaunchTitle(ESTitleId titleID, ESTicketView* pTicketView) {
     s32 ret = 0;
     u8 buf[256] ATTRIBUTE_ALIGN(32);
@@ -88,13 +91,14 @@ s32 ESP_LaunchTitle(ESTitleId titleID, ESTicketView* pTicketView) {
 
 out:
     return ret;
-} // 0x803C8850
+}
 
 /*
  * ESP_GetTicketViews
  *
  * Counts (list == NULL) or fetches the ticket views of a title.
  */
+// 0x803C88F0
 s32 ESP_GetTicketViews(ESTitleId titleId, ESTicketView* ticketViewList, u32* ticketViewCnt) {
     s32 rv = 0;
     u8 __esBuf[256] ATTRIBUTE_ALIGN(32);
@@ -141,13 +145,14 @@ s32 ESP_GetTicketViews(ESTitleId titleId, ESTicketView* ticketViewList, u32* tic
 
 out:
     return rv;
-} // 0x803C88F0
+}
 
 /*
  * ESP_DiGetTicketView
  *
  * Builds a ticket view from a disc ticket (NULL ticket: the current one).
  */
+// 0x803C8A10
 s32 ESP_DiGetTicketView(const void* ticket, ESTicketView* ticketView) {
     s32 rv = 0;
     u8 __esBuf[256] ATTRIBUTE_ALIGN(32);
@@ -177,13 +182,14 @@ s32 ESP_DiGetTicketView(const void* ticket, ESTicketView* ticketView) {
 
 out:
     return rv;
-} // 0x803C8A10
+}
 
 /*
  * ESP_DiGetTmd
  *
  * Gets the size (tmd == NULL) or the contents of the disc title metadata.
  */
+// 0x803C8AC0
 s32 ESP_DiGetTmd(ESTitleMeta* tmd, u32* tmdSize) {
     s32 rv = 0;
     u8 __esBuf[256] ATTRIBUTE_ALIGN(32);
@@ -224,13 +230,14 @@ s32 ESP_DiGetTmd(ESTitleMeta* tmd, u32* tmdSize) {
 
 out:
     return rv;
-} // 0x803C8AC0
+}
 
 /*
  * ESP_GetDataDir
  *
  * Gets the NAND data directory of a title.
  */
+// 0x803C8BB0
 s32 ESP_GetDataDir(ESTitleId titleId, char* dataDir) {
     s32 rv = 0;
     u8 __esBuf[256] ATTRIBUTE_ALIGN(32);
@@ -256,13 +263,14 @@ s32 ESP_GetDataDir(ESTitleId titleId, char* dataDir) {
 
 out:
     return rv;
-} // 0x803C8BB0
+}
 
 /*
  * ESP_GetTitleId
  *
  * Gets the ID of the running title.
  */
+// 0x803C8C50
 s32 ESP_GetTitleId(ESTitleId* titleId) {
     s32 rv = 0;
     u8 __esBuf[256] ATTRIBUTE_ALIGN(32);
@@ -284,13 +292,14 @@ s32 ESP_GetTitleId(ESTitleId* titleId) {
 
 out:
     return rv;
-} // 0x803C8C50
+}
 
 /*
  * ESP_GetConsumption
  *
  * Gets the limited-play consumption entries of a ticket.
  */
+// 0x803C8CF0
 s32 ESP_GetConsumption(ESTicketId ticketId, ESLpEntry* entries, u32* nEntries) {
     s32 rv = 0;
     u8 __esBuf[256] ATTRIBUTE_ALIGN(32);
@@ -327,4 +336,4 @@ s32 ESP_GetConsumption(ESTicketId ticketId, ESLpEntry* entries, u32* nEntries) {
     *nEntries = *p2;
 out:
     return rv;
-} // 0x803C8CF0
+}

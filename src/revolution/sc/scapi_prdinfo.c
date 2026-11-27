@@ -46,6 +46,7 @@ static SCProductGameRegionAndString ProductGameRegionAndStringTbl[] = {
 };
 
 /* Looks keyword up in the scrambled product-info block the boot code leaves at physical 0x3800. */
+// 0x803C8240
 BOOL __SCF1(const char* keyword, char* buf, u32 bufSize) {
     BOOL result = FALSE;
     u8* p = (u8*)OSPhysicalToCached(0x3800);
@@ -102,13 +103,14 @@ BOOL __SCF1(const char* keyword, char* buf, u32 bufSize) {
     }
 
     return FALSE;
-} // 0x803C8240
+}
 
 /*
  * SCGetProductArea
  *
  * Looks up the AREA value of the product info in the area table; -1 when it is missing or unknown.
  */
+// 0x803C83B0
 s8 SCGetProductArea(void) {
     char buf[4];
     SCProductAreaAndString* p = ProductAreaAndStringTbl;
@@ -124,13 +126,14 @@ s8 SCGetProductArea(void) {
     }
 
     return -1;
-} // 0x803C83B0
+}
 
 /*
  * SCGetProductGameRegion
  *
  * Looks up the GAME value of the product info in the game-region table; -1 when it is missing or unknown.
  */
+// 0x803C8440
 s8 SCGetProductGameRegion(void) {
     char buf[3];
     SCProductGameRegionAndString* p = ProductGameRegionAndStringTbl;
@@ -146,4 +149,4 @@ s8 SCGetProductGameRegion(void) {
     }
 
     return -1;
-} // 0x803C8440
+}

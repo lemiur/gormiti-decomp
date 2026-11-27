@@ -233,6 +233,7 @@ static BOOL IsSjisTrailByte(u8 c) {
  * Maps a character code to its glyph index in the font sheets for the given
  * encoding; 0 for a code the font does not hold.
  */
+// 0x80398030
 static int GetFontCode(u16 encode, u16 code) {
     if (encode == OS_FONT_ENCODE_SJIS) {
         if (0x20 <= code && code <= 0xDF) {
@@ -275,7 +276,7 @@ static int GetFontCode(u16 encode, u16 code) {
     }
 
     return 0;
-} // 0x80398030
+}
 
 /*
  * Decode
@@ -285,6 +286,7 @@ static int GetFontCode(u16 encode, u16 code) {
  * followed by 32-bit flag words: a set flag bit copies one raw byte, a clear
  * one copies a run from earlier output as described by the link table.
  */
+// 0x80398170
 static void Decode(u8* s, u8* d) {
     int i;
     int j;
@@ -343,7 +345,7 @@ static void Decode(u8* s, u8* d) {
         code <<= 1;
         flag--;
     } while (q < outSize);
-} // 0x80398170
+}
 
 /* Size of the decoded font in a ROM image, or 0 if the image lacks the "Yay" signature. */
 static u32 GetFontSize(u8* buf) {
@@ -383,6 +385,7 @@ u16 OSGetFontEncode(void) {
  *
  * Selects the font encoding and returns the previous one.
  */
+// 0x80398370
 u16 OSSetFontEncode(u16 encode) {
     u16 prev;
 
@@ -395,7 +398,7 @@ u16 OSSetFontEncode(u16 encode) {
     }
 
     return prev;
-} // 0x80398370
+}
 
 /* Reads length bytes of the console ROM at offset, in pieces of at most OS_FONT_ROM_CHUNK bytes. */
 static void ReadROM(void* buf, int length, int offset) {
@@ -420,6 +423,7 @@ static void ReadROM(void* buf, int length, int offset) {
  * returns its size (0 if the ROM holds no font). In the Shift-JIS font it
  * then patches the glyph of code 0x54 ('T') with the four rows of imageT.
  */
+// 0x803983F0
 static u32 ReadFont(void* img, u16 encode, void* fontData) {
     u32 size;
 
@@ -471,7 +475,7 @@ static u32 ReadFont(void* img, u16 encode, void* fontData) {
     }
 
     return size;
-} // 0x803983F0
+}
 
 /*
  * OSLoadFont
@@ -479,6 +483,7 @@ static u32 ReadFont(void* img, u16 encode, void* fontData) {
  * Loads the ROM font(s) for the current encoding into fontData, using tmp as
  * scratch space for the compressed image. Returns the size of the loaded data.
  */
+// 0x80398700
 u32 OSLoadFont(OSFontHeader* fontData, void* tmp) {
     u16 encode;
     u32 size;
@@ -510,9 +515,10 @@ u32 OSLoadFont(OSFontHeader* fontData, void* tmp) {
     }
 
     return size;
-} // 0x80398700
+}
 
 /* Reads one character from string for the single-byte/Shift-JIS encodings; returns the position after it. */
+// 0x80398820
 static char* ParseStringS(u16 encode, const char* string, OSFontHeader** pfont, int* pfontCode) {
     OSFontHeader* font;
     u16 code = 0;
@@ -543,9 +549,10 @@ static char* ParseStringS(u16 encode, const char* string, OSFontHeader** pfont, 
     *pfontCode = GetFontCode(encode, code);
 
     return (char*)string;
-} // 0x80398820
+}
 
 /* As ParseStringS, and also reads UTF-8, UTF-16 and UTF-32 text, picking the font that holds each character. */
+// 0x80398920
 static char* ParseStringW(u16 encode, const char* string, OSFontHeader** pfont, int* pfontCode) {
     OSFontHeader* font;
     u16 code = 0;
@@ -603,7 +610,7 @@ static char* ParseStringW(u16 encode, const char* string, OSFontHeader** pfont, 
     *pfontCode = GetFontCode(encode, code);
 
     return (char*)string;
-} // 0x80398920
+}
 
 /*
  * OSGetFontTexel
@@ -612,6 +619,7 @@ static char* ParseStringW(u16 encode, const char* string, OSFontHeader** pfont, 
  * image at texel offset pos of a row group stride tiles wide. Stores the
  * glyph's advance in width and returns the position after the character.
  */
+// 0x80398AE0
 char* OSGetFontTexel(const char* string, void* image, s32 pos, s32 stride, s32* width) {
     u16 encode;
     OSFontHeader* font;
@@ -668,7 +676,7 @@ char* OSGetFontTexel(const char* string, void* image, s32 pos, s32 stride, s32* 
     }
 
     return (char*)string;
-} // 0x80398AE0
+}
 
 /* Expands the 2-bit font sheet src into the texture format of the font, in dst. */
 static void ExpandFontSheet(OSFontHeader* font, u8* src, u8* dst) {

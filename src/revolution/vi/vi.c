@@ -242,6 +242,7 @@ static void GetCurrentDisplayPosition(u32* hct, u32* vct);
  * Shutdown function (priority 127): on the first call of a reset it forces RGB mode and flushes, then reports
  * ready once a retrace has passed; for the final power-off events it restores gamma 1.0.
  */
+// 0x803A9850
 static BOOL OnShutdown(BOOL final, u32 event) {
     BOOL retval;
     static BOOL first = TRUE;
@@ -279,7 +280,7 @@ static BOOL OnShutdown(BOOL final, u32 event) {
     }
 
     return retval;
-} // 0x803A9850
+}
 
 /*
  * cntlzd
@@ -331,6 +332,7 @@ static int VISetRegs(void) {
  * Retrace interrupt handler: position interrupts call the position callback; a retrace applies a pending
  * VIFlush, tracks DTV/TV format changes, runs the pre/post callbacks and the dimming/DVD-stop idle counters.
  */
+// 0x803A99F0
 static void __VIRetraceHandler(__OSInterrupt unused, OSContext* context) {
     OSContext exceptionContext;
     u16 reg;
@@ -597,13 +599,14 @@ static void __VIRetraceHandler(__OSInterrupt unused, OSContext* context) {
     if ((NEW_TIME_TO_DIMMING > _gIdleCount_dimming) && (__VIDimmingState == FALSE)) {
         THD_TIME_TO_DIMMING = NEW_TIME_TO_DIMMING;
     }
-} // 0x803A99F0
+}
 
 /*
  * VISetPreRetraceCallback
  *
  * Sets the callback run at the start of each retrace; returns the previous one.
  */
+// 0x803AA200
 VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback cb) {
     BOOL enabled;
     VIRetraceCallback oldcb;
@@ -613,13 +616,14 @@ VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback cb) {
     PreCB = cb;
     OSRestoreInterrupts(enabled);
     return oldcb;
-} // 0x803AA200
+}
 
 /*
  * VISetPostRetraceCallback
  *
  * Sets the callback run at the end of each retrace; returns the previous one.
  */
+// 0x803AA250
 VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback cb) {
     BOOL enabled;
     VIRetraceCallback oldcb;
@@ -629,7 +633,7 @@ VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback cb) {
     PostCB = cb;
     OSRestoreInterrupts(enabled);
     return oldcb;
-} // 0x803AA250
+}
 
 #pragma dont_inline on
 /*
@@ -637,6 +641,7 @@ VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback cb) {
  *
  * Timing table row for a TV mode code (the extra modes use the row set by __VISetExtraTiming).
  */
+// 0x803AA2A0
 static timing_s* getTiming(VITVMode mode) {
     switch (mode) {
     case VI_TVMODE_NTSC_INT:        return &timing[0];
@@ -663,7 +668,7 @@ static timing_s* getTiming(VITVMode mode) {
     default:
         return NULL;
     }
-} // 0x803AA2A0
+}
 #pragma dont_inline reset
 
 /*
@@ -671,6 +676,7 @@ static timing_s* getTiming(VITVMode mode) {
  *
  * Programs the VI registers for the boot TV mode and starts the output.
  */
+// 0x803AA3C0
 void __VIInit(VITVMode mode) {
     timing_s* tm;
     u32 nonInter;
@@ -735,7 +741,7 @@ void __VIInit(VITVMode mode) {
 
     __VIRegs[1] = (tvForReg << 8) | 5;
     __VIRegs[54] = 1;
-} // 0x803AA3C0
+}
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -780,6 +786,7 @@ static void ImportAdjustingValues(void) {
  * Initialises the video interface: filter taps, the retrace interrupt, the shutdown function and the
  * screen-saver (dimming) and DVD-stop timers.
  */
+// 0x803AA5C0
 void VIInit(void) {
     u16 dspCfg;
     u32 value;
@@ -894,13 +901,14 @@ void VIInit(void) {
 
     VIEnableDVDStopMotor(FALSE);
     __VISetRevolutionModeSimple();
-} // 0x803AA5C0
+}
 
 /*
  * VIWaitForRetrace
  *
  * Blocks the calling thread until the next retrace.
  */
+// 0x803AAB10
 void VIWaitForRetrace(void) {
     BOOL enabled;
     u32 count;
@@ -911,7 +919,7 @@ void VIWaitForRetrace(void) {
         OSSleepThread(&retraceQueue);
     } while (count == retraceCount);
     OSRestoreInterrupts(enabled);
-} // 0x803AAB10
+}
 
 /*
  * setInterruptRegs
@@ -1023,6 +1031,7 @@ static void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, VIXF
  * Programs the field buffer base registers (left and, for 3D, right eye); addresses above 16MB are
  * stored shifted right by 5.
  */
+// 0x803AAB70
 static void setFbbRegs(VIDisplayState* HorVer, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb) {
     u32 shifted;
 
@@ -1063,13 +1072,14 @@ static void setFbbRegs(VIDisplayState* HorVer, u32* tfbb, u32* bfbb, u32* rtfbb,
         regs[20] = *rbfbb >> 16;
         MARK_CHANGED(20);
     }
-} // 0x803AAB70
+}
 
 /*
  * setHorizontalRegs
  *
  * Programs the horizontal timing and blanking registers for the display origin and width.
  */
+// 0x803AAE20
 static void setHorizontalRegs(timing_s* tm, u16 dispPosX, u16 dispSizeX) {
     u32 hbe;
     u32 hbs;
@@ -1096,13 +1106,14 @@ static void setHorizontalRegs(timing_s* tm, u16 dispPosX, u16 dispSizeX) {
     MARK_CHANGED(5);
     regs[4] = hbeHi | (hbs * 2);
     MARK_CHANGED(4);
-} // 0x803AAE20
+}
 
 /*
  * setVerticalRegs
  *
  * Programs the vertical timing registers; black output sets zero active lines.
  */
+// 0x803AAF00
 static void setVerticalRegs(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black) {
     u16 actualPrbOdd;
     u16 actualPrbEven;
@@ -1152,7 +1163,7 @@ static void setVerticalRegs(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 pr
     MARK_CHANGED(9);
     regs[8] = (u16)(u32)actualPsbEven;
     MARK_CHANGED(8);
-} // 0x803AAF00
+}
 
 /*
  * PrintDebugPalCaution
@@ -1179,6 +1190,7 @@ static void PrintDebugPalCaution(void) {
  *
  * Configures the video interface for a render mode (TV format, scan mode, picture geometry).
  */
+// 0x803AB0A0
 void VIConfigure(const GXRenderModeObj* rm) {
     timing_s* tm;
     u32 regDspCfg;
@@ -1278,13 +1290,14 @@ void VIConfigure(const GXRenderModeObj* rm) {
     }
     setVerticalRegs(HorVer.AdjustedDispPosY, HorVer.AdjustedDispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
     OSRestoreInterrupts(enabled);
-} // 0x803AB0A0
+}
 
 /*
  * VIConfigurePan
  *
  * Sets the visible window of the frame buffer.
  */
+// 0x803AB770
 void VIConfigurePan(u16 xOrg, u16 yOrg, u16 width, u16 height) {
     BOOL enabled;
     timing_s* tm;
@@ -1307,13 +1320,14 @@ void VIConfigurePan(u16 xOrg, u16 yOrg, u16 width, u16 height) {
     }
     setVerticalRegs(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
     OSRestoreInterrupts(enabled);
-} // 0x803AB770
+}
 
 /*
  * VIFlush
  *
  * Commits the pending register changes; they take effect at the next retrace.
  */
+// 0x803ABAD0
 void VIFlush(void) {
     BOOL enabled;
     s32 regIndex;
@@ -1333,13 +1347,14 @@ void VIFlush(void) {
     flushFlag3in1 = 1;
     NextBufAddr = HorVer.bufAddr;
     OSRestoreInterrupts(enabled);
-} // 0x803ABAD0
+}
 
 /*
  * VISetNextFrameBuffer
  *
  * Sets the frame buffer shown from the next flush.
  */
+// 0x803ABBF0
 void VISetNextFrameBuffer(void* fb) {
     BOOL enabled;
 
@@ -1348,13 +1363,14 @@ void VISetNextFrameBuffer(void* fb) {
     FBSet = 1;
     setFbbRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
     OSRestoreInterrupts(enabled);
-} // 0x803ABBF0
+}
 
 /*
  * VISetBlack
  *
  * Blanks or restores the video output.
  */
+// 0x803ABC60
 void VISetBlack(BOOL black) {
     BOOL enabled;
     timing_s* tm;
@@ -1364,16 +1380,17 @@ void VISetBlack(BOOL black) {
     tm = HorVer.timing;
     setVerticalRegs(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
     OSRestoreInterrupts(enabled);
-} // 0x803ABC60
+}
 
 /*
  * VIGetRetraceCount
  *
  * Number of retraces since VIInit.
  */
+// 0x803ABCE0
 u32 VIGetRetraceCount(void) {
     return retraceCount;
-} // 0x803ABCE0
+}
 
 /*
  * GetCurrentDisplayPosition
@@ -1420,6 +1437,7 @@ static u32 getCurrentFieldEvenOdd(void) {
  *
  * Parity of the field that will be shown next.
  */
+// 0x803ABCF0
 u32 VIGetNextField(void) {
     s32 nextField;
     BOOL enabled;
@@ -1428,13 +1446,14 @@ u32 VIGetNextField(void) {
     nextField = getCurrentFieldEvenOdd() ^ 1;
     OSRestoreInterrupts(enabled);
     return nextField ^ (HorVer.AdjustedDispPosY & 1);
-} // 0x803ABCF0
+}
 
 /*
  * VIGetCurrentLine
  *
  * Scan line the beam is on within the current field.
  */
+// 0x803ABD90
 u32 VIGetCurrentLine(void) {
     u32 halfLine;
     timing_s* tm;
@@ -1448,7 +1467,7 @@ u32 VIGetCurrentLine(void) {
         halfLine -= tm->nhlines;
     }
     return halfLine >> 1U;
-} // 0x803ABD90
+}
 
 /*
  * VIGetTvFormat
@@ -1456,6 +1475,7 @@ u32 VIGetCurrentLine(void) {
  * TV format of the current video mode (NTSC, PAL, MPAL or EURGB60); the debug and extra modes report NTSC or PAL.
  * The debug build asserts on an unknown mode; the release build leaves the result unset.
  */
+// 0x803ABE20
 u32 VIGetTvFormat(void) {
     u32 format;
     BOOL enabled;
@@ -1482,7 +1502,7 @@ u32 VIGetTvFormat(void) {
 
     OSRestoreInterrupts(enabled);
     return format;
-} // 0x803ABE20
+}
 
 /*
  * VIGetScanMode
@@ -1510,6 +1530,7 @@ u32 VIGetScanMode(void) {
  *
  * Whether a component (DTV) cable is attached.
  */
+// 0x803ABE80
 u32 VIGetDTVStatus(void) {
     u32 dtvStatus;
     BOOL enabled = OSDisableInterrupts();
@@ -1517,13 +1538,14 @@ u32 VIGetDTVStatus(void) {
     dtvStatus = __VIRegs[55] & 3;
     OSRestoreInterrupts(enabled);
     return dtvStatus & 1;
-} // 0x803ABE80
+}
 
 /*
  * __VIDisplayPositionToXY
  *
  * Converts a beam position to picture coordinates (y is -1 outside the active area).
  */
+// 0x803ABEC0
 void __VIDisplayPositionToXY(u32 hct, u32 vct, s16* x, s16* y) {
     u32 halfLine = ((vct - 1) << 1) + ((hct - 1) / CurrTiming->hlw);
 
@@ -1582,7 +1604,7 @@ void __VIDisplayPositionToXY(u32 hct, u32 vct, s16* x, s16* y) {
     }
 
     *x = (s16)(hct - 1);
-} // 0x803ABEC0
+}
 
 /*
  * __VIGetCurrentPosition
@@ -1622,6 +1644,7 @@ BOOL VIEnableDimming(BOOL enable) {
  * Selects the idle time before dimming and recomputes the frame count for the current TV format; returns the
  * previous choice. Name invented.
  */
+// 0x803AC100
 VITimeToDIM VISetTimeToDimming(VITimeToDIM time) {
     VITimeToDIM old = g_current_time_to_dim;
 
@@ -1655,16 +1678,17 @@ VITimeToDIM VISetTimeToDimming(VITimeToDIM time) {
         break;
     }
     return old;
-} // 0x803AC100
+}
 
 /*
  * VIResetDimmingCount
  *
  * Restarts the idle count on behalf of the controllers (device 0).
  */
+// 0x803AC200
 BOOL VIResetDimmingCount(void) {
     return __VIResetDev0Idle();
-} // 0x803AC200
+}
 
 /*
  * VIResetRFIdle
@@ -1701,10 +1725,11 @@ BOOL __VIResetSIIdle(void) {
  *
  * Restarts the idle count on behalf of the RF device.
  */
+// 0x803AC220
 BOOL __VIResetRFIdle(void) {
     __VIDimmingFlag_RF_IDLE = 0;
     return TRUE;
-} // 0x803AC220
+}
 
 /*
  * __VIResetDev0Idle

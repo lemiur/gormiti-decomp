@@ -29,6 +29,7 @@ static u32 CheckSum(OSNandbootInfo* info) {
  * Makes sure /shared2/sys/NANDBOOTINFO exists with read/write permission for
  * everyone, recreating it if it has other permissions. Returns TRUE on success.
  */
+// 0x8039FA00
 BOOL __OSCreateNandbootInfo(void) {
     NANDStatus status;
     s32 result;
@@ -51,7 +52,7 @@ BOOL __OSCreateNandbootInfo(void) {
     }
 
     return TRUE;
-} // 0x8039FA00
+}
 
 /*
  * __OSWriteNandbootInfo
@@ -59,6 +60,7 @@ BOOL __OSCreateNandbootInfo(void) {
  * Fills in the checksum of info and writes it to /shared2/sys/NANDBOOTINFO.
  * info must be 32-byte aligned. Returns TRUE on success.
  */
+// 0x8039FAB0
 BOOL __OSWriteNandbootInfo(OSNandbootInfo* info) {
     NANDFileInfo fileInfo;
     s32 result;
@@ -82,4 +84,4 @@ BOOL __OSWriteNandbootInfo(OSNandbootInfo* info) {
     }
 
     return TRUE;
-} // 0x8039FAB0
+}

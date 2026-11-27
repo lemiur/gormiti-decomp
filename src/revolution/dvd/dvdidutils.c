@@ -13,6 +13,7 @@
  * Compares two disk IDs field by field. An empty game name, or a disk or version number of 0xFF, is a wildcard that
  * matches anything; the company code must be present in both.
  */
+// 0x803A6CB0
 int DVDCompareDiskID(const DVDDiskID* id1, const DVDDiskID* id2) {
     if (id1->gameName[0] != 0 && id2->gameName[0] != 0 && strncmp(id1->gameName, id2->gameName, 4) != 0) {
         return 0;
@@ -31,7 +32,7 @@ int DVDCompareDiskID(const DVDDiskID* id1, const DVDDiskID* id2) {
     }
 
     return 1;
-} // 0x803A6CB0
+}
 
 /*
  * DVDGenerateDiskID

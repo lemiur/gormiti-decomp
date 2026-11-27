@@ -13,6 +13,7 @@ static u8 Initialized;
  *
  * Takes the IPC buffer bounds from OS on first use.
  */
+// 0x803C0160
 void IPCInit(void) {
     if (!Initialized) {
         IPCBufferHi = __OSGetIPCBufferHi();
@@ -21,13 +22,14 @@ void IPCInit(void) {
         IPCCurrentBufferLo = IPCBufferLo;
         Initialized = TRUE;
     }
-} // 0x803C0160
+}
 
 /*
  * IPCReInit
  *
  * Unconditionally resets the IPC buffer to its full OS bounds.
  */
+// 0x803C01B0
 void IPCReInit(void) {
     Initialized = FALSE;
     IPCBufferHi = __OSGetIPCBufferHi();
@@ -35,24 +37,29 @@ void IPCReInit(void) {
     IPCCurrentBufferHi = IPCBufferHi;
     IPCCurrentBufferLo = IPCBufferLo;
     Initialized = TRUE;
-} // 0x803C01B0
+}
 
+// 0x803C0200
 u32 IPCReadReg(u32 regIdx) {
     return __IPCRegs[regIdx];
-} // 0x803C0200
+}
 
+// 0x803C0210
 void IPCWriteReg(u32 regIdx, u32 data) {
     __IPCRegs[regIdx] = data;
-} // 0x803C0210
+}
 
+// 0x803C0220
 void* IPCGetBufferHi(void) {
     return IPCCurrentBufferHi;
-} // 0x803C0220
+}
 
+// 0x803C0230
 void* IPCGetBufferLo(void) {
     return IPCCurrentBufferLo;
-} // 0x803C0230
+}
 
+// 0x803C0240
 void IPCSetBufferLo(void* newLo) {
     IPCCurrentBufferLo = newLo;
-} // 0x803C0240
+}

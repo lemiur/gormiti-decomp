@@ -36,6 +36,7 @@
  * Decodes one UTF-8 sequence from utf8 into *utf32. Returns the position after
  * the sequence, or NULL if it is malformed, overlong or a surrogate.
  */
+// 0x8039E180
 char* OSUTF8to32(const char* utf8, u32* utf32) {
     u32 u = 0;
     u8 c;
@@ -93,7 +94,7 @@ char* OSUTF8to32(const char* utf8, u32* utf32) {
 
     *utf32 = u;
     return (char*)utf8;
-} // 0x8039E180
+}
 
 /*
  * OSUTF16to32
@@ -101,6 +102,7 @@ char* OSUTF8to32(const char* utf8, u32* utf32) {
  * Decodes one UTF-16 code point (a surrogate pair counts as one) from utf16
  * into *utf32. Returns the position after it, or NULL if it is malformed.
  */
+// 0x8039E2A0
 u16* OSUTF16to32(const u16* utf16, u32* utf32) {
     u16 w1;
     u16 w2;
@@ -128,7 +130,7 @@ u16* OSUTF16to32(const u16* utf16, u32* utf32) {
 
     *utf32 = u;
     return (u16*)utf16;
-} // 0x8039E2A0
+}
 
 /* UTF-32 values of the Windows-1252 bytes 0x80-0x9F; 0 where the byte is undefined. */
 static u16 UcsAnsiTable[32] = {
@@ -145,6 +147,7 @@ static u16 UcsAnsiTable[32] = {
  * Converts a UTF-32 code point to its Windows-1252 byte. Returns 0 if there
  * is none.
  */
+// 0x8039E310
 u8 OSUTF32toANSI(u32 utf32) {
     int i;
 
@@ -165,7 +168,7 @@ u8 OSUTF32toANSI(u32 utf32) {
     }
 
     return 0;
-} // 0x8039E310
+}
 
 /*
  * UTF-32 to Shift-JIS: one table per high byte of the code point (UcsXX for
@@ -3469,6 +3472,7 @@ static u16* UcsSjisTable[256] = {
  *
  * Converts a UTF-32 code point to Shift-JIS. Returns 0 if there is none.
  */
+// 0x8039E390
 u16 OSUTF32toSJIS(u32 utf32) {
     u16* table;
 
@@ -3482,4 +3486,4 @@ u16 OSUTF32toSJIS(u32 utf32) {
     }
 
     return 0;
-} // 0x8039E390
+}

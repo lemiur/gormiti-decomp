@@ -56,6 +56,7 @@ static void LockUp(void);
  * Installs the function run when the reset button is pressed (NULL restores
  * the default). Returns the previous callback, or NULL if it was the default.
  */
+// 0x8039E410
 OSResetCallback OSSetResetCallback(OSResetCallback callback) {
     BOOL enabled;
     OSResetCallback prevCallback;
@@ -80,7 +81,7 @@ OSResetCallback OSSetResetCallback(OSResetCallback callback) {
     } else {
         return prevCallback;
     }
-} // 0x8039E410
+}
 
 /*
  * OSSetPowerCallback
@@ -88,6 +89,7 @@ OSResetCallback OSSetResetCallback(OSResetCallback callback) {
  * Installs the function run when the power button is pressed (NULL restores
  * the default). Returns the previous callback, or NULL if it was the default.
  */
+// 0x8039E500
 OSPowerCallback OSSetPowerCallback(OSPowerCallback callback) {
     BOOL enabled;
     OSPowerCallback prevCallback;
@@ -112,7 +114,7 @@ OSPowerCallback OSSetPowerCallback(OSPowerCallback callback) {
     } else {
         return prevCallback;
     }
-} // 0x8039E500
+}
 
 /*
  * __OSInitSTM
@@ -120,6 +122,7 @@ OSPowerCallback OSSetPowerCallback(OSPowerCallback callback) {
  * Opens the STM immediate and event hook drivers and hooks the state events.
  * Returns 0 if the firmware has no STM.
  */
+// 0x8039E5F0
 int __OSInitSTM(void) {
     PowerCallback = __OSDefaultPowerCallback;
     ResetCallback = __OSDefaultResetCallback;
@@ -146,13 +149,14 @@ int __OSInitSTM(void) {
     __OSRegisterStateEvent();
     StmReady = 1;
     return 1;
-} // 0x8039E5F0
+}
 
 /*
  * __OSShutdownToSBY
  *
  * Asks the STM to put the console in standby, then locks up.
  */
+// 0x8039E710
 void __OSShutdownToSBY(void) {
     __VIRegs[1] = 0;
 
@@ -163,13 +167,14 @@ void __OSShutdownToSBY(void) {
     StmImInBuf[0] = 0;
     IOS_Ioctl(StmImDesc, STM_IOCTL_SHUTDOWN_TO_STANDBY, StmImInBuf, sizeof(StmImInBuf), StmImOutBuf, sizeof(StmImOutBuf));
     LockUp();
-} // 0x8039E710
+}
 
 /*
  * __OSHotReset
  *
  * Asks the STM for a hot reset, then locks up.
  */
+// 0x8039E790
 void __OSHotReset(void) {
     __VIRegs[1] = 0;
 
@@ -179,7 +184,7 @@ void __OSHotReset(void) {
 
     IOS_Ioctl(StmImDesc, STM_IOCTL_HOT_RESET, StmImInBuf, sizeof(StmImInBuf), StmImOutBuf, sizeof(StmImOutBuf));
     LockUp();
-} // 0x8039E790
+}
 
 /* Returns TRUE while the reset button is held. */
 static BOOL __OSGetResetButtonStateRaw(void) {
@@ -199,6 +204,7 @@ static BOOL __OSGetResetButtonStateRaw(void) {
  * Returns 1 if the request was queued, 0 if one is already in flight, or a
  * negative IOS error.
  */
+// 0x8039E810
 int __OSSetVIForceDimming(BOOL isEnabled, u32 yShift, u32 xShift) {
     BOOL en;
     int res;
@@ -228,13 +234,14 @@ int __OSSetVIForceDimming(BOOL isEnabled, u32 yShift, u32 xShift) {
 
     res = AccessVIDimRegs();
     return res;
-} // 0x8039E810
+}
 
 /*
  * __OSUnRegisterStateEvent
  *
  * Removes the state event hook. Returns 0 on success.
  */
+// 0x8039E910
 s32 __OSUnRegisterStateEvent(void) {
     s32 ret;
 
@@ -254,7 +261,7 @@ s32 __OSUnRegisterStateEvent(void) {
     }
 
     return ret;
-} // 0x8039E910
+}
 
 /* Sends the prepared dimming request to the STM. Returns 1 if queued, else the IOS error. */
 static int AccessVIDimRegs(void) {
@@ -275,10 +282,11 @@ static int AccessVIDimRegs(void) {
  *
  * Completion callback of the VI dimming request.
  */
+// 0x8039E990
 static s32 __OSVIDimReplyHandler(s32 ret, void* arg) {
     StmVdInUse = 0;
     return 0;
-} // 0x8039E990
+}
 
 /* Arms the STM event hook; the reply arrives in __OSStateEventHandler. */
 static void __OSRegisterStateEvent(void) {
@@ -299,11 +307,13 @@ static void __OSRegisterStateEvent(void) {
     OSRestoreInterrupts(enabled);
 }
 
+// 0x8039E9A0
 static void __OSDefaultResetCallback(void) {
-} // 0x8039E9A0
+}
 
+// 0x8039E9B0
 static void __OSDefaultPowerCallback(void) {
-} // 0x8039E9B0
+}
 
 /*
  * __OSStateEventHandler
@@ -311,6 +321,7 @@ static void __OSDefaultPowerCallback(void) {
  * Completion callback of the event hook: runs the reset or power callback
  * and re-arms the hook.
  */
+// 0x8039E9C0
 static s32 __OSStateEventHandler(s32 ret, void* arg) {
     BOOL enabled;
     OSResetCallback resetCb;
@@ -345,7 +356,7 @@ static s32 __OSStateEventHandler(s32 ret, void* arg) {
     }
 
     return 0;
-} // 0x8039E9C0
+}
 
 /* Flushes the instruction cache with interrupts off and spins forever. */
 static void LockUp(void) {

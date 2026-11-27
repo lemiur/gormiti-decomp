@@ -46,6 +46,7 @@ static XY XYPAL[12] = {
     {0x009C, 0x02},
 };
 
+// 0x80391F20
 void SISetSamplingRate(u32 msec) {
     XY* xy;
     BOOL progressive;
@@ -76,8 +77,9 @@ void SISetSamplingRate(u32 msec) {
     progressive = __VIRegs[VI_CLOCK_SEL] & 1;
     SISetXY((progressive ? 2 : 1) * xy[msec].line, xy[msec].count);
     OSRestoreInterrupts(enabled);
-} // 0x80391F20
+}
 
+// 0x80392000
 void SIRefreshSamplingRate(void) {
     SISetSamplingRate(SamplingRate);
-} // 0x80392000
+}

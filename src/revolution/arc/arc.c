@@ -28,6 +28,7 @@ static BOOL ARCGetCurrentDir(ARCHandle* handle, char* path, u32 maxlen);
  * Locates the FST and the file data of an archive in memory. The root entry's
  * length field is the entry count; the name strings follow the entries.
  */
+// 0x803C8DC0
 BOOL ARCInitHandle(void* arcStart, ARCHandle* handle) {
     FSTEntry* FSTEntries;
     ARCHeader* arcHeader = (ARCHeader*)arcStart;
@@ -44,7 +45,7 @@ BOOL ARCInitHandle(void* arcStart, ARCHandle* handle) {
     handle->FSTLength = (u32)arcHeader->fstSize;
     handle->currDir = 0;
     return TRUE;
-} // 0x803C8DC0
+}
 
 /*
  * ARCOpen
@@ -52,6 +53,7 @@ BOOL ARCInitHandle(void* arcStart, ARCHandle* handle) {
  * Opens a file by path. A path that is not found is reported with the current
  * directory.
  */
+// 0x803C8E60
 BOOL ARCOpen(ARCHandle* handle, const char* fileName, ARCFileInfo* af) {
     s32 entry;
     char currentDir[128];
@@ -73,7 +75,7 @@ BOOL ARCOpen(ARCHandle* handle, const char* fileName, ARCFileInfo* af) {
     af->startOffset = filePosition(FSTEntries, entry);
     af->length = fileLength(FSTEntries, entry);
     return TRUE;
-} // 0x803C8E60
+}
 
 /*
  * ARCFastOpen
@@ -81,6 +83,7 @@ BOOL ARCOpen(ARCHandle* handle, const char* fileName, ARCFileInfo* af) {
  * Fills a file info block from an FST entry. Fails for an entry number out of
  * range and for a directory.
  */
+// 0x803C9110
 BOOL ARCFastOpen(ARCHandle* handle, s32 entrynum, ARCFileInfo* af) {
     FSTEntry* FSTEntries = (FSTEntry*)handle->FSTStart;
 
@@ -92,7 +95,7 @@ BOOL ARCFastOpen(ARCHandle* handle, s32 entrynum, ARCFileInfo* af) {
     af->startOffset = filePosition(FSTEntries, entrynum);
     af->length = fileLength(FSTEntries, entrynum);
     return TRUE;
-} // 0x803C9110
+}
 
 /*
  * isSame
@@ -120,6 +123,7 @@ static BOOL isSame(const char* path, const char* string) {
  * Resolves a path, relative to the current directory unless it starts with
  * '/', to an FST entry number. Returns -1 when a component is not found.
  */
+// 0x803C9160
 s32 ARCConvertPathToEntrynum(ARCHandle* handle, const char* pathPtr) {
     const char* ptr;
     char* stringPtr;
@@ -191,7 +195,7 @@ next_hier:
         dirLookAt = i;
         pathPtr += length + 1;
     }
-} // 0x803C9160
+}
 
 /*
  * myStrncpy
@@ -216,6 +220,7 @@ static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
  * Writes the path of a directory entry into path, parent first, and returns
  * the length written. Returns maxlen when the path does not fit.
  */
+// 0x803C93E0
 static u32 entryToPath(ARCHandle* handle, u32 entry, char* path, u32 maxlen) {
     char* name;
     u32 loc;
@@ -235,7 +240,7 @@ static u32 entryToPath(ARCHandle* handle, u32 entry, char* path, u32 maxlen) {
     *(path + loc++) = '/';
     loc += myStrncpy(path + loc, name, maxlen - loc);
     return loc;
-} // 0x803C93E0
+}
 
 /*
  * ARCConvertEntrynumToPath
@@ -280,34 +285,38 @@ static BOOL ARCGetCurrentDir(ARCHandle* handle, char* path, u32 maxlen) {
  *
  * Returns the address of a file's data inside the archive image.
  */
+// 0x803C95B0
 void* ARCGetStartAddrInMem(ARCFileInfo* af) {
     ARCHandle* handle = af->handle;
     return (void*)((u32)handle->archiveStartAddr + af->startOffset);
-} // 0x803C95B0
+}
 
 /*
  * ARCGetLength
  *
  * Returns the length of an open file.
  */
+// 0x803C95D0
 u32 ARCGetLength(ARCFileInfo* af) {
     return af->length;
-} // 0x803C95D0
+}
 
 /*
  * ARCClose
  *
  * Nothing to release for an archive file.
  */
+// 0x803C95E0
 BOOL ARCClose(ARCFileInfo* af) {
     return TRUE;
-} // 0x803C95E0
+}
 
 /*
  * ARCChangeDir
  *
  * Makes a directory the archive's current directory.
  */
+// 0x803C95F0
 BOOL ARCChangeDir(ARCHandle* handle, const char* dirName) {
     s32 entry;
     FSTEntry* FSTEntries;
@@ -321,7 +330,7 @@ BOOL ARCChangeDir(ARCHandle* handle, const char* dirName) {
 
     handle->currDir = (u32)entry;
     return TRUE;
-} // 0x803C95F0
+}
 
 /*
  * ARCOpenDir
@@ -329,6 +338,7 @@ BOOL ARCChangeDir(ARCHandle* handle, const char* dirName) {
  * Starts a directory listing: location is the first entry after the directory,
  * next the first entry past its last child.
  */
+// 0x803C9650
 BOOL ARCOpenDir(ARCHandle* handle, const char* dirName, ARCDir* dir) {
     s32 entry;
     FSTEntry* FSTEntries;
@@ -345,13 +355,14 @@ BOOL ARCOpenDir(ARCHandle* handle, const char* dirName, ARCDir* dir) {
     dir->location = (u32)entry + 1;
     dir->next = nextDir(FSTEntries, entry);
     return TRUE;
-} // 0x803C9650
+}
 
 /*
  * ARCReadDir
  *
  * Returns the next entry of a directory listing, skipping "." entries.
  */
+// 0x803C96D0
 BOOL ARCReadDir(ARCDir* dir, ARCDirEntry* dirent) {
     u32 loc;
     FSTEntry* FSTEntries;
@@ -377,13 +388,14 @@ retry:
 
     dir->location = entryIsDir(FSTEntries, loc) ? nextDir(FSTEntries, loc) : (loc + 1);
     return TRUE;
-} // 0x803C96D0
+}
 
 /*
  * ARCCloseDir
  *
  * Nothing to release for a directory listing.
  */
+// 0x803C9790
 BOOL ARCCloseDir(ARCDir* dir) {
     return TRUE;
-} // 0x803C9790
+}

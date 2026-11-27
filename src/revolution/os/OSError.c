@@ -13,13 +13,14 @@ u32 __OSFpscrEnableBits = FPSCR_ENABLE;
 /*
  * OSReport
  */
+// 0x80395570
 void OSReport(const char* msg, ...) {
     va_list marker;
 
     va_start(marker, msg);
     vprintf(msg, marker);
     va_end(marker);
-} // 0x80395570
+}
 
 /*
  * OSPanic
@@ -27,6 +28,7 @@ void OSReport(const char* msg, ...) {
  * Prints the message with its source position and the back chain, then
  * halts.
  */
+// 0x803955F0
 void OSPanic(const char* file, int line, const char* msg, ...) {
     va_list marker;
     u32 i;
@@ -44,7 +46,7 @@ void OSPanic(const char* file, int line, const char* msg, ...) {
     }
 
     PPCHalt();
-} // 0x803955F0
+}
 
 /*
  * OSSetErrorHandler
@@ -53,6 +55,7 @@ void OSPanic(const char* file, int line, const char* msg, ...) {
  * removing the FPE handler also turns the FP exception enables on or off
  * in every thread's saved context and in the running FPSCR.
  */
+// 0x80395720
 OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
     OSErrorHandler oldHandler;
     BOOL enabled;
@@ -105,7 +108,7 @@ OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
 
     OSRestoreInterrupts(enabled);
     return oldHandler;
-} // 0x80395720
+}
 
 /*
  * __OSUnhandledException
@@ -114,6 +117,7 @@ OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
  * prints a crash report and halts. A program exception raised by an
  * enabled FP exception is reported as OS_ERROR_FPE.
  */
+// 0x803959B0
 void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar) {
     OSTime now;
 
@@ -201,4 +205,4 @@ void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsi
     OSReport("\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n", __OSLastInterrupt, __OSLastInterruptSrr0,
              __OSLastInterruptTime);
     PPCHalt();
-} // 0x803959B0
+}

@@ -93,9 +93,10 @@ static void __OSReturnToMenu(u8 menuMode);
  *
  * Inserts info into the shutdown queue, ordered by priority.
  */
+// 0x8039AA10
 void OSRegisterShutdownFunction(OSShutdownFunctionInfo* info) {
     ENQUEUE_INFO_PRIO(info, &ShutdownFunctionQueue);
-} // 0x8039AA10
+}
 
 /*
  * __OSCallShutdownFunctions
@@ -103,6 +104,7 @@ void OSRegisterShutdownFunction(OSShutdownFunctionInfo* info) {
  * Calls every registered shutdown function in order. Stops after the priority
  * group in which one of them failed. Returns TRUE if all of them succeeded.
  */
+// 0x8039AAA0
 BOOL __OSCallShutdownFunctions(BOOL final, u32 event) {
     OSShutdownFunctionInfo* info;
     int err;
@@ -122,7 +124,7 @@ BOOL __OSCallShutdownFunctions(BOOL final, u32 event) {
 
     err |= !__OSSyncSram();
     return err ? FALSE : TRUE;
-} // 0x8039AAA0
+}
 
 /*
  * __OSShutdownDevices
@@ -130,6 +132,7 @@ BOOL __OSCallShutdownFunctions(BOOL final, u32 event) {
  * Runs the shutdown functions for event (once before and once after interrupts
  * are disabled), then cancels every thread.
  */
+// 0x8039AB50
 void __OSShutdownDevices(u32 event) {
     BOOL disableRecalibration;
     BOOL doRecal;
@@ -170,7 +173,7 @@ void __OSShutdownDevices(u32 event) {
     }
 
     KillThreads();
-} // 0x8039AB50
+}
 
 /*
  * __OSGetDiscState
@@ -220,6 +223,7 @@ static void KillThreads(void) {
  * Powers the console down: into standby, or back to the system menu when
  * WiiConnect24 wants the console to stay up.
  */
+// 0x8039ACD0
 void OSShutdownSystem(void) {
     SCIdleModeInfo idleModeInfo;
     OSIOSRev iosRev;
@@ -260,7 +264,7 @@ void OSShutdownSystem(void) {
         __OSShutdownDevices(SD_EVENT_POWER_OFF);
         __OSShutdownToSBY();
     }
-} // 0x8039ACD0
+}
 
 /*
  * OSRestart
@@ -268,6 +272,7 @@ void OSShutdownSystem(void) {
  * Restarts the program with resetCode: through the channel launcher or by
  * rebooting the disc DOL, or with a hot reset if neither applies.
  */
+// 0x8039ADF0
 void OSRestart(u32 resetCode) {
     u8 type = OSGetAppType();
     __OSStopPlayRecord();
@@ -288,7 +293,7 @@ void OSRestart(u32 resetCode) {
     OSDisableScheduler();
     __OSShutdownDevices(SD_EVENT_RESTART_FOR_ERROR);
     __OSHotResetForError();
-} // 0x8039ADF0
+}
 
 /*
  * __OSReturnToMenu
@@ -354,20 +359,22 @@ static void __OSReturnToMenu(u8 menuMode) {
  *
  * Quits the program and returns to the system menu.
  */
+// 0x8039B160
 void OSReturnToMenu(void) {
     __OSReturnToMenu(MENU_MODE_SYSTEM_MENU);
     OSPanic(__FILE__, 895, "OSReturnToMenu(): Falied to boot system menu.\n");
-} // 0x8039B160
+}
 
 /*
  * OSReturnToDataManager
  *
  * Quits the program and returns to the system menu's data management screen.
  */
+// 0x8039B1A0
 void OSReturnToDataManager(void) {
     __OSReturnToMenu(MENU_MODE_DATA_MANAGER);
     OSPanic(__FILE__, 913, "OSReturnToDataManager(): Falied to boot system menu.\n");
-} // 0x8039B1A0
+}
 
 /*
  * OSGetSettingPagePath
@@ -407,6 +414,7 @@ const char* OSGetSettingPagePath(u32 page) {
  * inserted disc and an ordinary return to the menu, launches the menu, and
  * resets the console if that fails.
  */
+// 0x8039B1E0
 void __OSReturnToMenuForError(void) {
     OSStateFlags state;
     __OSReadStateFlags(&state);
@@ -424,7 +432,7 @@ void __OSReturnToMenuForError(void) {
     __OSHotResetForError();
 
     OSPanic(__FILE__, 1010, "__OSReturnToMenu(): Falied to boot system menu.\n");
-} // 0x8039B1E0
+}
 
 /*
  * __OSHotResetForError
@@ -432,6 +440,7 @@ void __OSReturnToMenuForError(void) {
  * Hot-resets the console. Restores the STM interface first if the program was
  * started from a NAND channel or through a reboot.
  */
+// 0x8039B290
 void __OSHotResetForError(void) {
     if (__OSInNandBoot || __OSInReboot) {
         __OSInitSTM();
@@ -440,7 +449,7 @@ void __OSHotResetForError(void) {
     __OSHotReset();
 
     OSPanic(__FILE__, 1034, "__OSHotReset(): Falied to reset system.\n");
-} // 0x8039B290
+}
 
 /*
  * OSGetResetCode
@@ -448,6 +457,7 @@ void __OSHotResetForError(void) {
  * Returns the reset code: the restart code with bit 31 set if the program was
  * started by a restart, otherwise the reset code the hardware latched.
  */
+// 0x8039B2F0
 u32 OSGetResetCode(void) {
     u32 resetCode;
     if (__OSRebootParams.valid) {
@@ -457,16 +467,17 @@ u32 OSGetResetCode(void) {
     }
 
     return resetCode;
-} // 0x8039B2F0
+}
 
 /*
  * OSResetSystem
  *
  * Obsolete: the reset parameters are ignored and the call always panics.
  */
+// 0x8039B320
 void OSResetSystem(int reset, u32 resetCode, int forceMenu) {
     OSPanic(__FILE__, 1185, "OSResetSystem() is obsoleted. It doesn't work any longer.\n");
-} // 0x8039B320
+}
 
 /*
  * OSSetBootDol

@@ -27,6 +27,7 @@ static int LeapYearDays[MONTH_MAX] = {0, 31, 60, 91, 121, 152, 182, 213, 244, 27
  * between the two reads.
  */
 // ORIGINAL-ASM: time-base reads (mftbu/mftb); an asm function in the public RVL SDK OSTime.c
+// 0x8039DD50
 asm OSTime OSGetTime(void) {
     nofralloc
 @retry:
@@ -36,18 +37,20 @@ asm OSTime OSGetTime(void) {
     cmpw r3, r5
     bne @retry
     blr
-} // 0x8039DD50
+}
 
 // ORIGINAL-ASM: time-base read (mftb); an asm function in the public RVL SDK OSTime.c
+// 0x8039DD70
 asm OSTick OSGetTick(void) {
     nofralloc
     mftb r3
     blr
-} // 0x8039DD70
+}
 
 /*
  * __OSGetSystemTime
  */
+// 0x8039DD80
 OSTime __OSGetSystemTime(void) {
     BOOL enabled;
     OSTime* timeAdjustAddr = (OSTime*)OSPhysicalToCached(OS_SYSTEM_TIME_ADJUST);
@@ -58,11 +61,12 @@ OSTime __OSGetSystemTime(void) {
     OSRestoreInterrupts(enabled);
 
     return result;
-} // 0x8039DD80
+}
 
 /*
  * __OSTimeToSystemTime
  */
+// 0x8039DDF0
 OSTime __OSTimeToSystemTime(OSTime time) {
     BOOL enabled;
     OSTime* timeAdjustAddr = (OSTime*)OSPhysicalToCached(OS_SYSTEM_TIME_ADJUST);
@@ -73,7 +77,7 @@ OSTime __OSTimeToSystemTime(OSTime time) {
     OSRestoreInterrupts(enabled);
 
     return result;
-} // 0x8039DDF0
+}
 
 static BOOL IsLeapYear(int year) {
     return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
@@ -114,6 +118,7 @@ static void GetDates(int days, OSCalendarTime* cal) {
 /*
  * OSTicksToCalendarTime
  */
+// 0x8039DE50
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime* td) {
     int days;
     int secs;
@@ -139,4 +144,4 @@ void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime* td) {
     td->hour = secs / 60 / 60;
     td->min = secs / 60 % 60;
     td->sec = secs % 60;
-} // 0x8039DE50
+}

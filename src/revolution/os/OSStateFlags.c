@@ -36,6 +36,7 @@ static u32 CheckSum(OSStateFlags* flags) {
  *
  * Writes flags, with its checksum filled in, to state.dat. Returns TRUE on success.
  */
+// 0x8039F240
 BOOL __OSWriteStateFlags(OSStateFlags* flags) {
     NANDFileInfo fileInfo;
     s32 result;
@@ -61,7 +62,7 @@ BOOL __OSWriteStateFlags(OSStateFlags* flags) {
     }
 
     return TRUE;
-} // 0x8039F240
+}
 #pragma global_optimizer reset
 
 /*
@@ -70,6 +71,7 @@ BOOL __OSWriteStateFlags(OSStateFlags* flags) {
  * Reads state.dat into flags. A missing, short or corrupt file yields zeroed flags
  * and FALSE; a short read also deletes the file.
  */
+// 0x8039F330
 BOOL __OSReadStateFlags(OSStateFlags* flags) {
     NANDFileInfo fileInfo;
     s32 result;
@@ -96,4 +98,4 @@ BOOL __OSReadStateFlags(OSStateFlags* flags) {
 
     memcpy(flags, &StateFlags, sizeof(OSStateFlags));
     return TRUE;
-} // 0x8039F330
+}

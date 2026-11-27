@@ -40,25 +40,28 @@ __declspec(section ".init") static void __init_data(void);
  *
  * Restarts the console when the buttons held on GameCube pad 3 at boot include the 0x0EEF combination.
  */
+// 0x80006020
 __declspec(section ".init") static void __check_pad3(void) {
     if ((__OSGCPad3Button & 0x0EEF) == 0x0EEF) {
         OSResetSystem(FALSE, 0, FALSE);
     }
-} // 0x80006020
+}
 
 /*
  * __set_debug_bba
  */
+// 0x80006050
 __declspec(section ".init") static void __set_debug_bba(void) {
     Debug_BBA = TRUE;
-} // 0x80006050
+}
 
 /*
  * __get_debug_bba
  */
+// 0x80006060
 __declspec(section ".init") static BOOL __get_debug_bba(void) {
     return Debug_BBA;
-} // 0x80006060
+}
 
 /*
  * __start
@@ -67,6 +70,7 @@ __declspec(section ".init") static BOOL __get_debug_bba(void) {
  * vector is unpacked in place in r14/r15, so the body is assembly.
  */
 // ORIGINAL-ASM: an asm function in the SDK __start.c (xbret/xenoblade and zeldaret/tp have the same body)
+// 0x80006070
 __declspec(section ".init") __declspec(weak) asm void __start(void) {
     nofralloc
 
@@ -191,7 +195,7 @@ _after_init_metro_trk_bba:
     mr r4, r15
     bl main
     b exit
-} // 0x80006070
+}
 
 /*
  * __my_flush_cache
@@ -201,6 +205,7 @@ _after_init_metro_trk_bba:
  */
 // ORIGINAL-ASM: a leaf in .init with a dcbf loop over ctr and HID0 moves (mfspr/mtspr); no public reference
 // has it (rebuilt from the bytes)
+// 0x800061E0
 __declspec(section ".init") static asm void __my_flush_cache(register void* addr, register unsigned int nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -221,7 +226,7 @@ loop:
     sync
     mtspr HID0, r6
     blr
-} // 0x800061E0
+}
 
 /*
  * __copy_rom_section
@@ -255,6 +260,7 @@ __declspec(section ".init") static void __init_bss_section(void* dst, unsigned i
  * Clears the GPRs and loads the stack pointer and the two small-data bases from the linker's symbols.
  */
 // ORIGINAL-ASM: an asm function in the SDK __start.c (xbret/xenoblade and zeldaret/tp have the same body)
+// 0x80006230
 __declspec(section ".init") static asm void __init_registers(void) {
     nofralloc
     li r0, 0
@@ -293,7 +299,7 @@ __declspec(section ".init") static asm void __init_registers(void) {
     lis r13, _SDA_BASE_@h
     ori r13, r13, _SDA_BASE_@l
     blr
-} // 0x80006230
+}
 
 /*
  * __init_data
@@ -301,6 +307,7 @@ __declspec(section ".init") static asm void __init_registers(void) {
  * Copies every section the linker lists in _rom_copy_info to its run address and clears every section in
  * _bss_init_info.
  */
+// 0x800062C0
 __declspec(section ".init") static void __init_data(void) {
     __rom_copy_info* rom;
     __bss_init_info* bss;
@@ -324,4 +331,4 @@ __declspec(section ".init") static void __init_data(void) {
         __init_bss_section(bss->addr, bss->size);
         bss++;
     }
-} // 0x800062C0
+}

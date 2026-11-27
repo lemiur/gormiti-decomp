@@ -10,18 +10,20 @@
  *
  * Empties a list whose objects carry their MEMLink at offset offs.
  */
+// 0x803BE850
 void MEMInitList(MEMList* list, u16 offs) {
     list->head = NULL;
     list->tail = NULL;
     list->num = 0;
     list->offs = offs;
-} // 0x803BE850
+}
 
 /*
  * MEMAppendListObject
  *
  * Adds an object at the tail of the list.
  */
+// 0x803BE870
 void MEMAppendListObject(MEMList* list, void* obj) {
     MEMLink* link;
 
@@ -41,7 +43,7 @@ void MEMAppendListObject(MEMList* list, void* obj) {
         list->tail = obj;
         list->num++;
     }
-} // 0x803BE870
+}
 
 /*
  * MEMRemoveListObject
@@ -73,10 +75,11 @@ void MEMRemoveListObject(MEMList* list, void* obj) {
  *
  * Returns the object after obj, or the head when obj is NULL.
  */
+// 0x803BE8E0
 void* MEMGetNextListObject(MEMList* list, void* obj) {
     if (obj == NULL) {
         return list->head;
     }
 
     return GetLink(list, obj)->next;
-} // 0x803BE8E0
+}

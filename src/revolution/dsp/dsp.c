@@ -17,35 +17,40 @@ static BOOL __DSP_init_flag;
  *
  * Whether the DSP has yet to take the mail written to its mailbox.
  */
+// 0x803B54E0
 BOOL DSPCheckMailToDSP(void) {
     return (__DSPRegs[DSP_REG_MAIL_TO_H] & (1 << 15)) >> 15;
-} // 0x803B54E0
+}
 
 /*
  * DSPCheckMailFromDSP
  */
+// 0x803B54F0
 BOOL DSPCheckMailFromDSP(void) {
     return (__DSPRegs[DSP_REG_MAIL_FROM_H] & (1 << 15)) >> 15;
-} // 0x803B54F0
+}
 
 /*
  * DSPReadMailFromDSP
  */
+// 0x803B5500
 u32 DSPReadMailFromDSP(void) {
     return (__DSPRegs[DSP_REG_MAIL_FROM_H] << 16) | __DSPRegs[DSP_REG_MAIL_FROM_L];
-} // 0x803B5500
+}
 
 /*
  * DSPSendMailToDSP
  */
+// 0x803B5520
 void DSPSendMailToDSP(u32 mail) {
     __DSPRegs[DSP_REG_MAIL_TO_H] = mail >> 16;
     __DSPRegs[DSP_REG_MAIL_TO_L] = mail & 0xFFFF;
-} // 0x803B5520
+}
 
 /*
  * DSPInit
  */
+// 0x803B5540
 void DSPInit(void) {
     BOOL old;
     u16 tmp;
@@ -74,18 +79,20 @@ void DSPInit(void) {
     __DSP_init_flag = 1;
 
     OSRestoreInterrupts(old);
-} // 0x803B5540
+}
 
 /*
  * DSPCheckInit
  */
+// 0x803B5600
 BOOL DSPCheckInit(void) {
     return __DSP_init_flag;
-} // 0x803B5600
+}
 
 /*
  * DSPAddTask
  */
+// 0x803B5610
 DSPTask* DSPAddTask(DSPTask* task) {
     BOOL old;
 
@@ -100,11 +107,12 @@ DSPTask* DSPAddTask(DSPTask* task) {
         __DSP_boot_task(task);
     }
     return task;
-} // 0x803B5610
+}
 
 /*
  * DSPCancelTask
  */
+// 0x803B5680
 DSPTask* DSPCancelTask(DSPTask* task) {
     BOOL old;
 
@@ -114,7 +122,7 @@ DSPTask* DSPCancelTask(DSPTask* task) {
 
     OSRestoreInterrupts(old);
     return task;
-} // 0x803B5680
+}
 
 /*
  * DSPAssertInt
@@ -135,6 +143,7 @@ void DSPAssertInt(void) {
 /*
  * DSPAssertTask
  */
+// 0x803B56C0
 DSPTask* DSPAssertTask(DSPTask* task) {
     s32 old;
 
@@ -159,4 +168,4 @@ DSPTask* DSPAssertTask(DSPTask* task) {
 
     OSRestoreInterrupts(old);
     return NULL;
-} // 0x803B56C0
+}

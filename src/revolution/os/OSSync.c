@@ -14,6 +14,7 @@
  * returns.
  */
 // ORIGINAL-ASM: exception vector body with entry labels; an asm function in the public RVL SDK OSSync.c
+// 0x8039BF20
 static asm void SystemCallVector(void) {
     nofralloc
 entry __OSSystemCallVectorStart
@@ -26,13 +27,14 @@ entry __OSSystemCallVectorStart
     rfi
 entry __OSSystemCallVectorEnd
     nop
-} // 0x8039BF20
+}
 
 /*
  * __OSInitSystemCall
  *
  * Installs SystemCallVector at the system call exception vector.
  */
+// 0x8039BF40
 void __OSInitSystemCall(void) {
     void* addr;
 
@@ -41,4 +43,4 @@ void __OSInitSystemCall(void) {
     DCFlushRangeNoSync(addr, OS_EXCEPTION_VECTOR_SIZE);
     __sync();
     ICInvalidateRange(addr, OS_EXCEPTION_VECTOR_SIZE);
-} // 0x8039BF40
+}

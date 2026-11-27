@@ -23,11 +23,12 @@ static volatile u32 __i2c_ident_first = 0; // volatile: SDK declaration (zeldare
  *
  * Busy-waits for usec microseconds on the system timebase.
  */
+// 0x803AC230
 void WaitMicroTime(s32 usec) {
     OSTime t = __OSGetSystemTime();
 
     while (((__OSGetSystemTime() - t) * 8) / 486 < usec);
-} // 0x803AC230
+}
 
 /* Selects the pin polarity used for the bus. */
 static void VICheckI2C(void) {
@@ -82,6 +83,7 @@ static int wait4ClkHigh(void) {
  *
  * Clocks out the start condition and the slave address byte, then samples the acknowledge bit.
  */
+// 0x803AC2C0
 static int sendSlaveAddr(u8 slaveAddr) {
     int i;
 
@@ -143,13 +145,14 @@ static int sendSlaveAddr(u8 slaveAddr) {
     __VIOpenI2C(1);
     __VISetSCL(0);
     return 1;
-} // 0x803AC2C0
+}
 
 /*
  * __VISendI2CData
  *
  * Writes nBytes from pData to the slave at slaveAddr with interrupts disabled. Returns 1 on success.
  */
+// 0x803AC610
 int __VISendI2CData(u8 slaveAddr, u8* pData, int nBytes) {
     s32 i;
     u8 data;
@@ -257,4 +260,4 @@ int __VISendI2CData(u8 slaveAddr, u8* pData, int nBytes) {
 
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x803AC610
+}

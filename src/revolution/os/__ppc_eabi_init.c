@@ -14,6 +14,7 @@ static void __init_cpp(void);
  * stack is usable (the return address is kept in r31).
  */
 // ORIGINAL-ASM: an asm function in the SDK __ppc_eabi_init.c (public ogws reconstruction has the same body)
+// 0x80006380
 __declspec(section ".init") asm void __init_hardware(void) {
     nofralloc
     mfmsr r0
@@ -25,7 +26,7 @@ __declspec(section ".init") asm void __init_hardware(void) {
     bl __OSCacheInit
     mtlr r31
     blr
-} // 0x80006380
+}
 
 /*
  * __flush_cache
@@ -34,6 +35,7 @@ __declspec(section ".init") asm void __init_hardware(void) {
  * copied in by __start.
  */
 // ORIGINAL-ASM: an asm function in the SDK __ppc_eabi_init.c (public ogws reconstruction has the same body)
+// 0x800063B0
 __declspec(section ".init") asm void __flush_cache(register void* address, register unsigned int size) {
     nofralloc
     lis r5, 0xFFFF
@@ -50,7 +52,7 @@ loop:
     bge loop
     isync
     blr
-} // 0x800063B0
+}
 
 /*
  * __init_user
@@ -60,25 +62,27 @@ loop:
  * branch.
  */
 // ORIGINAL-ASM: an asm function in the SDK __ppc_eabi_init.c (public ogws reconstruction has the same body)
+// 0x803A0740
 asm void __init_user(void) {
     fralloc
     bl __init_cpp
     frfree
     blr
-} // 0x803A0740
+}
 
 /*
  * __init_cpp
  *
  * Runs the static constructors listed in .ctors.
  */
+// 0x803A0760
 static void __init_cpp(void) {
     voidfunctionptr* constructor;
 
     for (constructor = _ctors; *constructor; constructor++) {
         (*constructor)();
     }
-} // 0x803A0760
+}
 
 /*
  * exit
@@ -86,6 +90,7 @@ static void __init_cpp(void) {
  * Runs the static destructors listed in .dtors and halts; there is no
  * process to return to.
  */
+// 0x803A07B0
 __declspec(weak) void exit(int status) {
     voidfunctionptr* destructor;
 
@@ -94,4 +99,4 @@ __declspec(weak) void exit(int status) {
     }
 
     PPCHalt();
-} // 0x803A07B0
+}

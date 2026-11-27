@@ -64,6 +64,7 @@ static OSInterruptMask InterruptPrioTable[] = {
  * thread interrupted between the RAS labels from the beginning.
  */
 // ORIGINAL-ASM: MSR access with entry labels; an asm function in the public RVL SDK OSInterrupt.c
+// 0x803993C0
 asm BOOL OSDisableInterrupts(void) {
     nofralloc
 entry __RAS_OSDisableInterrupts_begin
@@ -73,7 +74,7 @@ entry __RAS_OSDisableInterrupts_begin
 entry __RAS_OSDisableInterrupts_end
     rlwinm r3, r3, 17, 31, 31
     blr
-} // 0x803993C0
+}
 
 /*
  * OSEnableInterrupts
@@ -81,6 +82,7 @@ entry __RAS_OSDisableInterrupts_end
  * Sets MSR[EE] and returns its previous state.
  */
 // ORIGINAL-ASM: MSR access; an asm function in the public RVL SDK OSInterrupt.c
+// 0x803993E0
 asm BOOL OSEnableInterrupts(void) {
     nofralloc
     mfmsr r3
@@ -88,7 +90,7 @@ asm BOOL OSEnableInterrupts(void) {
     mtmsr r4
     rlwinm r3, r3, 17, 31, 31
     blr
-} // 0x803993E0
+}
 
 /*
  * OSRestoreInterrupts
@@ -96,6 +98,7 @@ asm BOOL OSEnableInterrupts(void) {
  * Sets MSR[EE] to level and returns its previous state.
  */
 // ORIGINAL-ASM: MSR access; an asm function in the public RVL SDK OSInterrupt.c
+// 0x80399400
 asm BOOL OSRestoreInterrupts(register BOOL level) {
     nofralloc
     cmpwi level, 0
@@ -109,24 +112,26 @@ _restore:
     mtmsr r5
     rlwinm r3, r4, 17, 31, 31
     blr
-} // 0x80399400
+}
 
 /*
  * __OSSetInterruptHandler
  *
  * Installs handler for interrupt and returns the previous one.
  */
+// 0x80399430
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler) {
     __OSInterruptHandler oldHandler;
 
     oldHandler = InterruptHandlerTable[interrupt];
     InterruptHandlerTable[interrupt] = handler;
     return oldHandler;
-} // 0x80399430
+}
 
+// 0x80399450
 __OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt) {
     return InterruptHandlerTable[interrupt];
-} // 0x80399450
+}
 
 static void ExternalInterruptHandler(register __OSException exception, register OSContext* context);
 
@@ -136,6 +141,7 @@ static void ExternalInterruptHandler(register __OSException exception, register 
  * Clears the handler table and both masks, then masks every source and
  * installs the external interrupt exception handler.
  */
+// 0x80399460
 void __OSInterruptInit(void) {
     InterruptHandlerTable = OSPhysicalToCached(OS_INTERRUPT_TABLE_ADDR);
     memset(InterruptHandlerTable, 0, __OS_INTERRUPT_MAX * sizeof(__OSInterruptHandler));
@@ -149,7 +155,7 @@ void __OSInterruptInit(void) {
     __OSMaskInterrupts(OS_INTERRUPTMASK_MEM | OS_INTERRUPTMASK_DSP | OS_INTERRUPTMASK_AI | OS_INTERRUPTMASK_EXI |
                        OS_INTERRUPTMASK_PI);
     __OSSetExceptionHandler(__OS_EXCEPTION_EXTERNAL_INTERRUPT, ExternalInterruptHandler);
-} // 0x80399460
+}
 
 /*
  * SetInterruptMask
@@ -158,6 +164,7 @@ void __OSInterruptInit(void) {
  * mask from current (a set bit masks the source), and returns mask without
  * that device's sources.
  */
+// 0x80399530
 static u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
     u32 reg;
 
@@ -311,7 +318,7 @@ static u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
         break;
     }
     return mask;
-} // 0x80399530
+}
 
 /*
  * __OSMaskInterrupts
@@ -319,6 +326,7 @@ static u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
  * Adds global to the OS mask and reprograms each affected device. Returns
  * the previous OS mask.
  */
+// 0x80399790
 OSInterruptMask __OSMaskInterrupts(OSInterruptMask global) {
     BOOL enabled;
     OSInterruptMask prev;
@@ -336,7 +344,7 @@ OSInterruptMask __OSMaskInterrupts(OSInterruptMask global) {
     }
     OSRestoreInterrupts(enabled);
     return prev;
-} // 0x80399790
+}
 
 /*
  * __OSUnmaskInterrupts
@@ -344,6 +352,7 @@ OSInterruptMask __OSMaskInterrupts(OSInterruptMask global) {
  * Removes global from the OS mask and reprograms each affected device.
  * Returns the previous OS mask.
  */
+// 0x80399810
 OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
     BOOL enabled;
     OSInterruptMask prev;
@@ -361,7 +370,7 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
     }
     OSRestoreInterrupts(enabled);
     return prev;
-} // 0x80399810
+}
 
 /*
  * __OSDispatchInterrupt
@@ -370,6 +379,7 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
  * the device status registers into an interrupt mask, calls the handler of
  * the highest-priority unmasked source and resumes the interrupted context.
  */
+// 0x80399890
 static void __OSDispatchInterrupt(__OSException exception, OSContext* context) {
     u32 intsr;
     u32 intmr;
@@ -519,7 +529,7 @@ static void __OSDispatchInterrupt(__OSException exception, OSContext* context) {
     }
 
     OSLoadContext(context);
-} // 0x80399890
+}
 
 /*
  * ExternalInterruptHandler
@@ -528,6 +538,7 @@ static void __OSDispatchInterrupt(__OSException exception, OSContext* context) {
  * exception prologue has not, and branches to __OSDispatchInterrupt.
  */
 // ORIGINAL-ASM: first-level exception stub; an asm function in the public RVL SDK OSInterrupt.c
+// 0x80399B40
 static asm void ExternalInterruptHandler(register __OSException exception, register OSContext* context) {
     nofralloc
     stw r0, OS_CONTEXT_R0(context)
@@ -550,4 +561,4 @@ static asm void ExternalInterruptHandler(register __OSException exception, regis
     stw r0, OS_CONTEXT_GQR7(context)
     stwu r1, -8(r1)
     b __OSDispatchInterrupt
-} // 0x80399B40
+}

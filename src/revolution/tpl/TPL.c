@@ -19,6 +19,7 @@
  * Converts the palette's descriptor, header and image offsets (relative to the start of the file) into pointers.
  * Headers already converted are marked unpacked and keep their data pointer.
  */
+// 0x803F6F70
 void TPLBind(TPLPalette* pal)
 {
     u16 i;
@@ -52,18 +53,19 @@ void TPLBind(TPLPalette* pal)
             }
         }
     }
-} // 0x803F6F70
+}
 
 /*
  * TPLGet
  *
  * Returns descriptor id of a bound palette (wrapped to the palette's size).
  */
+// 0x803F7090
 TPLDescriptor* TPLGet(TPLPalette* pal, u32 id)
 {
     id %= pal->numDescriptors;
     return &pal->descriptorArray[id];
-} // 0x803F7090
+}
 
 /*
  * TPLGetGXTexObjFromPalette

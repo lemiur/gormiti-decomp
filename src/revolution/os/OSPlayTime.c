@@ -50,9 +50,10 @@ static __OSExpireAIFadeStruct* __OSExpireAIFade = NULL;
  *
  * TRUE when the ticket puts a limit on the play time.
  */
+// 0x8039FC10
 BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
-} // 0x8039FC10
+}
 
 /*
  * __OSPlayTimeRebootCallback
@@ -91,6 +92,7 @@ static void __OSPlayTimeRebootCallback(OSAlarm* alarm, OSContext* context) {
  * Audio DMA callback that repeats the last stereo sample of the game audio
  * with a decaying volume, so the sound fades out rather than cutting off.
  */
+// 0x8039FC30
 void __OSPlayTimeFadeLastAIDCallback(void) {
     if (__OSExpireAIFade->gameAIDCallback) {
         __OSExpireAIFade->gameAIDCallback();
@@ -130,7 +132,7 @@ void __OSPlayTimeFadeLastAIDCallback(void) {
     }
 
     __OSExpireAIFade->frames++;
-} // 0x8039FC30
+}
 
 /*
  * __OSWriteExpiredFlag
@@ -138,6 +140,7 @@ void __OSPlayTimeFadeLastAIDCallback(void) {
  * Records the running title id in /shared2/expired so the system menu knows
  * the play time ran out. Returns TRUE on success.
  */
+// 0x8039FDF0
 BOOL __OSWriteExpiredFlag(void) {
     s32 rv = 0;
     NANDFileInfo nInfo;
@@ -186,20 +189,21 @@ out:
     }
 
     return rv == 0 ? TRUE : FALSE;
-} // 0x8039FDF0
+}
 
 /*
  * __OSWriteExpiredFlagIfSet
  *
  * Writes the expired flag unless the application turned that off.
  */
+// 0x8039FF10
 BOOL __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag) {
         return __OSWriteExpiredFlag();
     }
 
     return FALSE;
-} // 0x8039FF10
+}
 
 /*
  * __OSPlayTimeRebootThread
@@ -207,6 +211,7 @@ BOOL __OSWriteExpiredFlagIfSet(void) {
  * Fades the screen and the sound out, writes the expired flag and returns to
  * the system menu.
  */
+// 0x8039FF30
 static void* __OSPlayTimeRebootThread(void* args) {
     BOOL enabled;
     u32 frames, fadeShift = 1;
@@ -237,7 +242,7 @@ static void* __OSPlayTimeRebootThread(void* args) {
     OSRestoreInterrupts(enabled);
     OSReturnToMenu();
     return NULL;
-} // 0x8039FF30
+}
 
 /*
  * __OSPlayTimeAlarmExpired
@@ -245,13 +250,14 @@ static void* __OSPlayTimeRebootThread(void* args) {
  * Alarm handler for the end of the play time: calls the application callback
  * if there is one, else starts the forced return to the menu.
  */
+// 0x803A0020
 static void __OSPlayTimeAlarmExpired(OSAlarm* alarm, OSContext* context) {
     if (__OSExpireCallback != 0) {
         __OSExpireCallback();
     } else {
         __OSPlayTimeRebootCallback(alarm, context);
     }
-} // 0x803A0020
+}
 
 /*
  * __OSPlayTimeGetConsumption
@@ -287,6 +293,7 @@ out:
  * Works out from the ticket limits and the recorded consumption what kind of
  * limit applies (*type) and how much play time is left (*playTime).
  */
+// 0x803A00C0
 s32 __OSGetPlayTime(ESTicketView* ticket, __OSPlayTimeType* type, u32* playTime) {
     s32 rv;
     u32 i;
@@ -343,7 +350,7 @@ s32 __OSGetPlayTime(ESTicketView* ticket, __OSPlayTimeType* type, u32* playTime)
 
 out:
     return rv;
-} // 0x803A00C0
+}
 
 /*
  * __OSGetPlayTimeCurrent
@@ -377,6 +384,7 @@ out:
  * Reads the ticket play-time limit and, if there is one, arms the alarm that
  * ends the session 20 seconds after the limit.
  */
+// 0x803A0290
 void __OSInitPlayTime(void) {
     s32 rv;
     u32 limit;
@@ -416,4 +424,4 @@ void __OSInitPlayTime(void) {
 
 out:
     ESP_CloseLib();
-} // 0x803A0290
+}

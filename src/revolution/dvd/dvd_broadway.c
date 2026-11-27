@@ -232,6 +232,7 @@ static inline void nextCommandBuf(int* bufNum) {
  *
  * IOS completion of an ordinary request: reports a break, forwards the result to the caller's callback.
  */
+// 0x803A71A0
 static IOSError doTransactionCallback(IOSError intType, void* context) {
     dvdContext_t* dvdContext = (dvdContext_t*)context;
 
@@ -260,7 +261,7 @@ static IOSError doTransactionCallback(IOSError intType, void* context) {
 
     dvdContext->inUse = FALSE;
     return IOS_ERROR_OK;
-} // 0x803A71A0
+}
 
 /*
  * doCoverCallback
@@ -298,6 +299,7 @@ static IOSError doCoverCallback(IOSError intType, void* context) {
  *
  * IOS completion of DVDLowPrepareCoverRegister: caches the cover register, then as doTransactionCallback.
  */
+// 0x803A7260
 static IOSError doPrepareCoverRegisterCallback(IOSError intType, void* context) {
     dvdContext_t* dvdContext = (dvdContext_t*)context;
 
@@ -324,11 +326,12 @@ static IOSError doPrepareCoverRegisterCallback(IOSError intType, void* context) 
 
     dvdContext->inUse = FALSE;
     return IOS_ERROR_OK;
-} // 0x803A7260
+}
 
 /*
  * DVDLowFinalize
  */
+// 0x803A7320
 BOOL DVDLowFinalize(void) {
     IOSError rv = IOS_Close(DiFD);
 
@@ -339,13 +342,14 @@ BOOL DVDLowFinalize(void) {
 
     DVDLowInitCalled = FALSE;
     return TRUE;
-} // 0x803A7320
+}
 
 /*
  * DVDLowInit
  *
  * First call: starts the IPC client and allocates the command blocks and contexts. Every call opens /dev/di.
  */
+// 0x803A7370
 BOOL DVDLowInit(void) {
     IOSError rv;
 
@@ -389,11 +393,12 @@ BOOL DVDLowInit(void) {
         OSReport("(DVDLowInit) IOS_Open failed, errorcode = %d\n", DiFD);
         return FALSE;
     }
-} // 0x803A7370
+}
 
 /*
  * DVDLowReadDiskID
  */
+// 0x803A75E0
 BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -418,11 +423,12 @@ BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A75E0
+}
 
 /*
  * DVDLowOpenPartition
  */
+// 0x803A7770
 BOOL DVDLowOpenPartition(const u32 partitionWordOffset, const ESTicket* const eTicket, const u32 numCertBytes,
                          const u8* const certificates, ESTitleMeta* tmd, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
@@ -483,7 +489,7 @@ BOOL DVDLowOpenPartition(const u32 partitionWordOffset, const ESTicket* const eT
     }
 
     return TRUE;
-} // 0x803A7770
+}
 
 /*
  * DVDLowOpenPartitionWithTmdAndTicket
@@ -559,6 +565,7 @@ BOOL DVDLowOpenPartitionWithTmdAndTicket(const u32 partitionWordOffset, const ES
 /*
  * DVDLowOpenPartitionWithTmdAndTicketView
  */
+// 0x803A79E0
 BOOL DVDLowOpenPartitionWithTmdAndTicketView(const u32 partitionWordOffset, const ESTicketView* const eTicketView,
                                              const u32 numTmdBytes, const ESTitleMeta* const tmd,
                                              const u32 numCertBytes, const u8* const certificates,
@@ -622,11 +629,12 @@ BOOL DVDLowOpenPartitionWithTmdAndTicketView(const u32 partitionWordOffset, cons
     }
 
     return TRUE;
-} // 0x803A79E0
+}
 
 /*
  * DVDLowGetNoDiscBufferSizes
  */
+// 0x803A7C50
 BOOL DVDLowGetNoDiscBufferSizes(const u32 partitionWordOffset, u32* numTmdBytes, u32* numCertBytes,
                                 DVDLowCallback callback) {
     dvdContext_t* dvdContext;
@@ -672,11 +680,12 @@ BOOL DVDLowGetNoDiscBufferSizes(const u32 partitionWordOffset, u32* numTmdBytes,
     }
 
     return TRUE;
-} // 0x803A7C50
+}
 
 /*
  * DVDLowGetNoDiscOpenPartitionParams
  */
+// 0x803A7E60
 BOOL DVDLowGetNoDiscOpenPartitionParams(const u32 partitionWordOffset, ESTicket* eTicket, u32* numTmdBytes,
                                         ESTitleMeta* tmd, u32* numCertBytes, u8* certificates, u32* dataWordOffset,
                                         u8* h3HashPtr, DVDLowCallback callback) {
@@ -744,7 +753,7 @@ BOOL DVDLowGetNoDiscOpenPartitionParams(const u32 partitionWordOffset, ESTicket*
     }
 
     return TRUE;
-} // 0x803A7E60
+}
 
 /*
  * DVDLowNoDiscOpenPartition
@@ -805,6 +814,7 @@ BOOL DVDLowNoDiscOpenPartition(const ESTicket* const eTicket, const u32 numTmdBy
 /*
  * DVDLowClosePartition
  */
+// 0x803A8100
 BOOL DVDLowClosePartition(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -825,11 +835,12 @@ BOOL DVDLowClosePartition(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A8100
+}
 
 /*
  * DVDLowUnencryptedRead
  */
+// 0x803A8270
 BOOL DVDLowUnencryptedRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -854,11 +865,12 @@ BOOL DVDLowUnencryptedRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCal
     }
 
     return TRUE;
-} // 0x803A8270
+}
 
 /*
  * DVDLowStopMotor
  */
+// 0x803A8410
 BOOL DVDLowStopMotor(BOOL eject, BOOL kill, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -881,7 +893,7 @@ BOOL DVDLowStopMotor(BOOL eject, BOOL kill, DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A8410
+}
 
 /*
  * DVDLowWaitForCoverClose
@@ -911,6 +923,7 @@ BOOL DVDLowWaitForCoverClose(DVDLowCallback callback) {
 /*
  * DVDLowInquiry
  */
+// 0x803A85B0
 BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -931,11 +944,12 @@ BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A85B0
+}
 
 /*
  * DVDLowRequestError
  */
+// 0x803A8720
 BOOL DVDLowRequestError(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -956,17 +970,18 @@ BOOL DVDLowRequestError(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A8720
+}
 
 /*
  * DVDLowSetSpinupFlag
  *
  * Records the spin-up flag that DVDLowReset passes to the drive.
  */
+// 0x803A8890
 BOOL DVDLowSetSpinupFlag(u32 spinUp) {
     spinUpValue = spinUp;
     return TRUE;
-} // 0x803A8890
+}
 
 /*
  * DVDLowNotifyReset
@@ -998,6 +1013,7 @@ BOOL DVDLowNotifyReset(void) {
 /*
  * DVDLowReset
  */
+// 0x803A88A0
 BOOL DVDLowReset(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1019,11 +1035,12 @@ BOOL DVDLowReset(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A88A0
+}
 
 /*
  * DVDLowAudioBufferConfig
  */
+// 0x803A8A20
 BOOL DVDLowAudioBufferConfig(u32 enable, u32 size, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1046,7 +1063,7 @@ BOOL DVDLowAudioBufferConfig(u32 enable, u32 size, DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A8A20
+}
 
 /*
  * DVDLowGetCoverStatus
@@ -1222,6 +1239,7 @@ BOOL DVDLowReadDvdDiscKey(DVDVideoDiscKey* discKey, u32 layer, DVDLowCallback ca
 /*
  * DVDLowReportKey
  */
+// 0x803A8BC0
 BOOL DVDLowReportKey(DVDVideoReportKey* reportKey, u32 format, u32 lsn, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1244,7 +1262,7 @@ BOOL DVDLowReportKey(DVDVideoReportKey* reportKey, u32 format, u32 lsn, DVDLowCa
     }
 
     return TRUE;
-} // 0x803A8BC0
+}
 
 /*
  * DVDLowOffset
@@ -1407,6 +1425,7 @@ BOOL DVDLowRequestRetryNumber(DVDLowCallback callback) {
 /*
  * DVDLowSetMaximumRotation
  */
+// 0x803A8D60
 BOOL DVDLowSetMaximumRotation(u32 subcmd, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1428,11 +1447,12 @@ BOOL DVDLowSetMaximumRotation(u32 subcmd, DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A8D60
+}
 
 /*
  * DVDLowRead
  */
+// 0x803A8EF0
 BOOL DVDLowRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1462,11 +1482,12 @@ BOOL DVDLowRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callb
     }
 
     return TRUE;
-} // 0x803A8EF0
+}
 
 /*
  * DVDLowSeek
  */
+// 0x803A90A0
 BOOL DVDLowSeek(u32 wordOffset, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1488,7 +1509,7 @@ BOOL DVDLowSeek(u32 wordOffset, DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A90A0
+}
 
 /*
  * DVDLowGetCoverReg
@@ -1522,27 +1543,31 @@ u32 DVDLowGetCoverReg(void) {
  *
  * The cover register as last cached by DVDLowPrepareCoverRegister.
  */
+// 0x803A9220
 u32 DVDLowGetCoverRegister(void) {
     return diRegValCache.CoverRegVal;
-} // 0x803A9220
+}
 
 /*
  * DVDLowGetStatusRegister
  */
+// 0x803A9230
 u32 DVDLowGetStatusRegister(void) {
     return statusRegister[0];
-} // 0x803A9230
+}
 
 /*
  * DVDLowGetControlRegister
  */
+// 0x803A9240
 u32 DVDLowGetControlRegister(void) {
     return controlRegister[0];
-} // 0x803A9240
+}
 
 /*
  * DVDLowPrepareCoverRegister
  */
+// 0x803A9250
 BOOL DVDLowPrepareCoverRegister(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1564,11 +1589,12 @@ BOOL DVDLowPrepareCoverRegister(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A9250
+}
 
 /*
  * DVDLowPrepareStatusRegister
  */
+// 0x803A93C0
 BOOL DVDLowPrepareStatusRegister(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1589,11 +1615,12 @@ BOOL DVDLowPrepareStatusRegister(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A93C0
+}
 
 /*
  * DVDLowPrepareControlRegister
  */
+// 0x803A9530
 BOOL DVDLowPrepareControlRegister(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1614,32 +1641,36 @@ BOOL DVDLowPrepareControlRegister(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A9530
+}
 
 /*
  * DVDLowGetImmBufferReg
  */
+// 0x803A96A0
 u32 DVDLowGetImmBufferReg(void) {
     return diRegValCache.ImmRegVal;
-} // 0x803A96A0
+}
 
 /*
  * DVDLowUnmaskStatusInterrupts
  */
+// 0x803A96B0
 BOOL DVDLowUnmaskStatusInterrupts(void) {
     return TRUE;
-} // 0x803A96B0
+}
 
 /*
  * DVDLowMaskCoverInterrupt
  */
+// 0x803A96C0
 BOOL DVDLowMaskCoverInterrupt(void) {
     return TRUE;
-} // 0x803A96C0
+}
 
 /*
  * DVDLowClearCoverInterrupt
  */
+// 0x803A96D0
 BOOL DVDLowClearCoverInterrupt(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
@@ -1660,17 +1691,18 @@ BOOL DVDLowClearCoverInterrupt(DVDLowCallback callback) {
     }
 
     return TRUE;
-} // 0x803A96D0
+}
 
 /*
  * __DVDLowTestAlarm
  *
  * The IOS driver keeps no DVDLow alarm: no alarm is ever ours.
  */
+// 0x803A9840
 BOOL __DVDLowTestAlarm(const OSAlarm* alarm) {
 #pragma unused(alarm)
     return FALSE;
-} // 0x803A9840
+}
 
 /*
  * DVDLowEnableDvdVideo

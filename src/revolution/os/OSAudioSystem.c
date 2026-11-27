@@ -51,6 +51,7 @@ static u8 DSPInitCode[128] = {
  *
  * Programs the audio clock PLL for a 48 kHz or a 32 kHz output rate.
  */
+// 0x803943F0
 static void __AIClockInit(BOOL is48k) {
     u32 reg;
 
@@ -86,7 +87,7 @@ static void __AIClockInit(BOOL is48k) {
 
     __ACRRegs[ACR_AI_PLL_HI] = SET_FIELD(__ACRRegs[ACR_AI_PLL_HI], 0x80000000, 31, 1);
     WAIT_MICROSECONDS(1000);
-} // 0x803943F0
+}
 
 /*
  * __OSInitAudioSystem
@@ -94,6 +95,7 @@ static void __AIClockInit(BOOL is48k) {
  * Boots the DSP with DSPInitCode, saving the main-memory bytes the boot
  * code overwrites at the top of the arena.
  */
+// 0x80394610
 void __OSInitAudioSystem(void) {
     u16 reg16;
     OSTick start;
@@ -156,13 +158,14 @@ void __OSInitAudioSystem(void) {
     }
 
     memcpy(__DSPWorkBuffer, (u8*)OSGetArenaHi() - 128, 128);
-} // 0x80394610
+}
 
 /*
  * __OSStopAudioSystem
  *
  * Halts the DSP and waits for its DMA to drain.
  */
+// 0x803947E0
 void __OSStopAudioSystem(void) {
     u16 reg16;
     OSTick start;
@@ -192,4 +195,4 @@ void __OSStopAudioSystem(void) {
     while (reg16 & 1) {
         reg16 = __DSPRegs[DSP_CONTROL_STATUS];
     }
-} // 0x803947E0
+}

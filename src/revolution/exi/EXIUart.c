@@ -13,6 +13,7 @@ static u32 Enabled;
 /*
  * ProbeBarnacle
  */
+// 0x80390A10
 static BOOL ProbeBarnacle(s32 chan, u32 dev, u32* revision) {
     int err;
     u32 cmd;
@@ -46,8 +47,9 @@ static BOOL ProbeBarnacle(s32 chan, u32 dev, u32* revision) {
     }
 
     return (*revision != 0xFFFFFFFF) ? TRUE : FALSE;
-} // 0x80390A10
+}
 
+// 0x80390B90
 void __OSEnableBarnacle(s32 chan, u32 dev) {
     u32 id;
 
@@ -86,4 +88,4 @@ void __OSEnableBarnacle(s32 chan, u32 dev) {
             break;
         }
     }
-} // 0x80390B90
+}

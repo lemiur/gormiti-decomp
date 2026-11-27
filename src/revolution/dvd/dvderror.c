@@ -25,30 +25,33 @@ DVDErrorInfo __FirstErrorInfo ATTRIBUTE_ALIGN(32);
  *
  * Last link of the chain: reports the outcome of closing the file.
  */
+// 0x803A6290
 static void cbForNandClose(s32 result, NANDCommandBlock* block) {
     if (Callback) {
         Callback((result == 0) ? 1 : 2, NULL);
     }
-} // 0x803A6290
+}
 
 /*
  * cbForNandWrite
  *
  * Closes the file once the error record is written.
  */
+// 0x803A62C0
 static void cbForNandWrite(s32 result, NANDCommandBlock* block) {
     if (NANDCloseAsync(&NandInfo, cbForNandClose, &NandCb) != 0) {
         if (Callback) {
             Callback(2, NULL);
         }
     }
-} // 0x803A62C0
+}
 
 /*
  * cbForNandSeek
  *
  * Positioned at the error slot: stores the next slot index in the record when this is slot 0, then writes it.
  */
+// 0x803A6320
 static void cbForNandSeek(s32 result, NANDCommandBlock* block) {
     if (result == sizeof(DVDErrorInfo) * (1 + NextOffset)) {
         if (NextOffset == 0) {
@@ -65,13 +68,14 @@ static void cbForNandSeek(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6320
+}
 
 /*
  * cbForNandWrite0
  *
  * The header record is written: seeks to the error slot named by NextOffset.
  */
+// 0x803A6420
 static void cbForNandWrite0(s32 result, NANDCommandBlock* block) {
     if (result == sizeof(__FirstErrorInfo)) {
         if (NANDSeekAsync(&NandInfo, (s32)(sizeof(DVDErrorInfo) * (1 + NextOffset)), 0, cbForNandSeek, &NandCb) != 0) {
@@ -82,13 +86,14 @@ static void cbForNandWrite0(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6420
+}
 
 /*
  * cbForNandSeek2
  *
  * Positioned after the header: advances the stored slot index modulo 7 and rewrites the header.
  */
+// 0x803A6580
 static void cbForNandSeek2(s32 result, NANDCommandBlock* block) {
     if (result == sizeof(DVDErrorInfo)) {
         __FirstErrorInfo.nextOffset = (__FirstErrorInfo.nextOffset + 1) % 7;
@@ -101,13 +106,14 @@ static void cbForNandSeek2(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6580
+}
 
 /*
  * cbForNandRead
  *
  * The header record is read: takes NextOffset from it and seeks back to rewrite it. A failed read starts the log over at slot 1.
  */
+// 0x803A6640
 static void cbForNandRead(s32 result, NANDCommandBlock* block) {
     if (result == sizeof(DVDErrorInfo)) {
         NextOffset = __FirstErrorInfo.nextOffset;
@@ -121,13 +127,14 @@ static void cbForNandRead(s32 result, NANDCommandBlock* block) {
             cbForNandWrite(-1, NULL);
         }
     }
-} // 0x803A6640
+}
 
 /*
  * cbForNandSeek0
  *
  * Positioned at the file start: a new log begins at slot 0 with a fresh header.
  */
+// 0x803A6730
 static void cbForNandSeek0(s32 result, NANDCommandBlock* block) {
     if (result == 0) {
         NextOffset = 0;
@@ -141,13 +148,14 @@ static void cbForNandSeek0(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6730
+}
 
 /*
  * cbForNandSeek1
  *
  * Positioned at the header: reads it, or starts a new log when the seek failed.
  */
+// 0x803A67D0
 static void cbForNandSeek1(s32 result, NANDCommandBlock* block) {
     if (result == sizeof(DVDErrorInfo)) {
         if (NANDReadAsync(&NandInfo, (void*)&__FirstErrorInfo, sizeof(__FirstErrorInfo), cbForNandRead, &NandCb) != 0) {
@@ -158,13 +166,14 @@ static void cbForNandSeek1(s32 result, NANDCommandBlock* block) {
             cbForNandSeek0(-1, NULL);
         }
     }
-} // 0x803A67D0
+}
 
 /*
  * cbForNandOpen
  *
  * The file is open: an existing log is read back, a new one gets a fresh header.
  */
+// 0x803A68D0
 static void cbForNandOpen(s32 result, NANDCommandBlock* block) {
     if (result == 0) {
         if (ExistFlag) {
@@ -183,13 +192,14 @@ static void cbForNandOpen(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A68D0
+}
 
 /*
  * cbForNandCreate
  *
  * The file exists or was created: remembers which, then opens it.
  */
+// 0x803A69F0
 static void cbForNandCreate(s32 result, NANDCommandBlock* block) {
     if (result == 0 || result == NAND_RESULT_EXISTS) {
         if (result == NAND_RESULT_EXISTS) {
@@ -206,13 +216,14 @@ static void cbForNandCreate(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A69F0
+}
 
 /*
  * cbForNandCreateDir
  *
  * The directory exists or was created: creates the log file.
  */
+// 0x803A6A90
 static void cbForNandCreateDir(s32 result, NANDCommandBlock* block) {
     if (result == 0 || result == NAND_RESULT_EXISTS) {
         if (NANDPrivateCreateAsync("/shared2/test2/dvderror.dat", NAND_PERM_RWALL, 0, cbForNandCreate, &NandCb) != 0) {
@@ -225,13 +236,14 @@ static void cbForNandCreateDir(s32 result, NANDCommandBlock* block) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6A90
+}
 
 /*
  * cbForPrepareControlRegister
  *
  * Stores the DVD control register in the record (all ones when the read failed), then creates the directory.
  */
+// 0x803A6B30
 static void cbForPrepareControlRegister(u32 intType) {
     if (intType == 1) {
         __ErrorInfo.control = DVDLowGetControlRegister();
@@ -244,13 +256,14 @@ static void cbForPrepareControlRegister(u32 intType) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6B30
+}
 
 /*
  * cbForPrepareStatusRegister
  *
  * Stores the DVD status register in the record (all ones when the read failed), then reads the control register.
  */
+// 0x803A6BC0
 static void cbForPrepareStatusRegister(u32 intType) {
     if (intType == 1) {
         __ErrorInfo.status = DVDLowGetStatusRegister();
@@ -263,7 +276,7 @@ static void cbForPrepareStatusRegister(u32 intType) {
             Callback(2, NULL);
         }
     }
-} // 0x803A6BC0
+}
 
 /*
  * __DVDStoreErrorCode
@@ -271,9 +284,10 @@ static void cbForPrepareStatusRegister(u32 intType) {
  * Starts the chain: records the error and its time, then reads the status and control registers before the NAND
  * file is touched.
  */
+// 0x803A6C40
 void __DVDStoreErrorCode(u32 error, DVDCBCallback callback) {
     __ErrorInfo.error = error;
     __ErrorInfo.dateTime = (u32)OSTicksToSeconds(OSGetTime());
     Callback = callback;
     DVDLowPrepareStatusRegister(cbForPrepareStatusRegister);
-} // 0x803A6C40
+}

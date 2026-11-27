@@ -17,6 +17,7 @@ static void* SaveEnd = NULL;
  * Boots the DOL at bootDol on the disc with no arguments, passing
  * resetCode as the restart code.
  */
+// 0x8039A980
 void __OSReboot(u32 resetCode, u32 bootDol) {
     const char* argv;
 
@@ -28,7 +29,7 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
     argv = NULL; /* an empty, NULL-terminated argument list */
     __OSNextPartitionType = __OSLaunchPartitionType;
     __OSBootDol(bootDol, resetCode | OS_RESET_RESTART, &argv);
-} // 0x8039A980
+}
 
 /*
  * OSSetSaveRegion
@@ -47,10 +48,11 @@ void OSSetSaveRegion(void* start, void* end) {
  *
  * Returns the bounds of the memory region preserved across a reboot.
  */
+// 0x8039A9F0
 void OSGetSaveRegion(void** start, void** end) {
     *start = SaveStart;
     *end = SaveEnd;
-} // 0x8039A9F0
+}
 
 /*
  * OSGetSavedRegion

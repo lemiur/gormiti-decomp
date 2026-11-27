@@ -13,6 +13,7 @@ static OSMutex sRootMutex;
  *
  * Searches the list recursively for the innermost heap whose range contains memBlock.
  */
+// 0x803BD8C0
 static MEMiHeapHead* FindContainHeap_(MEMList* list, const void* memBlock) {
     MEMiHeapHead* heap = NULL;
 
@@ -28,7 +29,7 @@ static MEMiHeapHead* FindContainHeap_(MEMList* list, const void* memBlock) {
         }
     }
     return NULL;
-} // 0x803BD8C0
+}
 
 /*
  * FindListContainHeap_
@@ -53,6 +54,7 @@ static MEMList* FindListContainHeap_(const MEMiHeapHead* heap) {
  * Fills in the common heap head and registers the heap with its parent
  * (the smallest heap containing it, else the root list).
  */
+// 0x803BDA00
 void MEMiInitHeapHead(MEMiHeapHead* heap, u32 signature, void* heapStart,
                       void* heapEnd, u16 optFlag) {
     heap->signature = signature;
@@ -74,7 +76,7 @@ void MEMiInitHeapHead(MEMiHeapHead* heap, u32 signature, void* heapStart,
     OSLockMutex(&sRootMutex);
     MEMAppendListObject(FindListContainHeap_(heap), heap);
     OSUnlockMutex(&sRootMutex);
-} // 0x803BDA00
+}
 
 /*
  * MEMiFinalizeHeap
@@ -93,6 +95,7 @@ void MEMiFinalizeHeap(MEMiHeapHead* heap) {
  *
  * Returns the innermost heap whose range contains memBlock, or NULL.
  */
+// 0x803BDBC0
 MEMiHeapHead* MEMFindContainHeap(const void* memBlock) {
     return FindContainHeap_(&sRootList, memBlock);
-} // 0x803BDBC0
+}

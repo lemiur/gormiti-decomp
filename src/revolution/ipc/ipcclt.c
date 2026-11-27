@@ -74,13 +74,14 @@ static IOSHeapId hid = -1;
  *
  * Length of str, counting at most n bytes; defined here so the IOS_Open callers can inline it.
  */
+// 0x803C0250
 u32 strnlen(const u8* str, u32 n) {
     const u8* s = str;
     while (*s && n-- > 0) {
         ++s;
     }
     return (s - str);
-} // 0x803C0250
+}
 
 /*
  * ipcAllocReq
@@ -160,6 +161,7 @@ static void __ipcSendRequest(void) {
  * Takes the reply IOS posted: converts the request's pointers back to cached addresses, invalidates the
  * buffers IOS wrote, then runs the caller's callback or wakes the sleeping thread.
  */
+// 0x803C0280
 void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     IOSResourceRequest* req;
@@ -235,7 +237,7 @@ void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
 
 err:
     return;
-} // 0x803C0280
+}
 
 /*
  * IpcAckHandler
@@ -271,6 +273,7 @@ static void IpcAckHandler(__OSInterrupt interrupt, OSContext* context) {
  * Dispatches the IPC interrupt: a reply (X1 pending, reply interrupt enabled) and/or an acknowledge (Y2
  * pending, acknowledge interrupt enabled).
  */
+// 0x803C04E0
 void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
     if ((IPCReadReg(IPC_REG_CTRL) & (IPC_REPLY_INT_ENABLE | IPC_X1)) == (IPC_REPLY_INT_ENABLE | IPC_X1)) {
         IpcReplyHandler(interrupt, context);
@@ -279,13 +282,14 @@ void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
     if ((IPCReadReg(IPC_REG_CTRL) & (IPC_ACK_INT_ENABLE | IPC_Y2)) == (IPC_ACK_INT_ENABLE | IPC_Y2)) {
         IpcAckHandler(interrupt, context);
     }
-} // 0x803C04E0
+}
 
 /*
  * IPCCltInit
  *
  * First call only: creates the request heap in the IPC buffer and hooks the IPC interrupt.
  */
+// 0x803C06A0
 IOSError IPCCltInit(void) {
     static u32 initialized = 0;
     u32 i;
@@ -320,13 +324,14 @@ IOSError IPCCltInit(void) {
 
 out:
     return ret;
-} // 0x803C06A0
+}
 
 /*
  * IPCCltReInit
  *
  * Creates a new, smaller request heap from what is left of the IPC buffer (after an IOS reload).
  */
+// 0x803C0760
 IOSError IPCCltReInit(void) {
     u32 i;
     IOSError ret = 0;
@@ -345,7 +350,7 @@ IOSError IPCCltReInit(void) {
 
 out:
     return ret;
-} // 0x803C0760
+}
 
 /*
  * __ios_Ipc1
@@ -384,6 +389,7 @@ error:
  *
  * Second half: queues the request and sends it; a synchronous call sleeps until the reply and returns its status.
  */
+// 0x803C07E0
 static IOSError __ios_Ipc2(IOSRpcRequest* rpc, IOSIpcCb cb) {
     IOSError ret = 0;
     u32 inten;
@@ -430,7 +436,7 @@ static IOSError __ios_Ipc2(IOSRpcRequest* rpc, IOSIpcCb cb) {
     }
 
     return ret;
-} // 0x803C07E0
+}
 
 /*
  * __ios_Open
@@ -460,6 +466,7 @@ error:
  *
  * Opens the resource at path; cb runs with the new descriptor when IOS replies.
  */
+// 0x803C0A50
 IOSError IOS_OpenAsync(const char* path, u32 flags, IOSIpcCb cb, void* cbArg) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -479,13 +486,14 @@ IOSError IOS_OpenAsync(const char* path, u32 flags, IOSIpcCb cb, void* cbArg) {
     ret = __ios_Ipc2(rpc, cb);
 error:
     return ret;
-} // 0x803C0A50
+}
 
 /*
  * IOS_Open
  *
  * Opens the resource at path and returns its descriptor.
  */
+// 0x803C0B70
 IOSError IOS_Open(const char* path, u32 flags) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -506,13 +514,14 @@ IOSError IOS_Open(const char* path, u32 flags) {
 
 error:
     return ret;
-} // 0x803C0B70
+}
 
 /*
  * IOS_CloseAsync
  *
  * Closes fd; cb runs when IOS replies.
  */
+// 0x803C0CA0
 IOSError IOS_CloseAsync(IOSFd fd, IOSIpcCb cb, void* cbArg) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -524,13 +533,14 @@ IOSError IOS_CloseAsync(IOSFd fd, IOSIpcCb cb, void* cbArg) {
     }
 
     return ret;
-} // 0x803C0CA0
+}
 
 /*
  * IOS_Close
  *
  * Closes fd.
  */
+// 0x803C0D60
 IOSError IOS_Close(IOSFd fd) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -542,7 +552,7 @@ IOSError IOS_Close(IOSFd fd) {
     }
 
     return ret;
-} // 0x803C0D60
+}
 
 /*
  * __ios_Read
@@ -573,6 +583,7 @@ error:
  *
  * Reads up to len bytes from fd into buf; cb runs with the byte count when IOS replies.
  */
+// 0x803C0E10
 IOSError IOS_ReadAsync(IOSFd fd, void* buf, u32 len, IOSIpcCb cb, void* cbArg) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -593,13 +604,14 @@ IOSError IOS_ReadAsync(IOSFd fd, void* buf, u32 len, IOSIpcCb cb, void* cbArg) {
 
 error:
     return ret;
-} // 0x803C0E10
+}
 
 /*
  * IOS_Read
  *
  * Reads up to len bytes from fd into buf and returns the byte count.
  */
+// 0x803C0F10
 IOSError IOS_Read(IOSFd fd, void* buf, u32 len) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -620,7 +632,7 @@ IOSError IOS_Read(IOSFd fd, void* buf, u32 len) {
 
 error:
     return ret;
-} // 0x803C0F10
+}
 
 /*
  * __ios_Write
@@ -650,6 +662,7 @@ error:
  *
  * Writes len bytes from buf to fd; cb runs when IOS replies.
  */
+// 0x803C1020
 IOSError IOS_WriteAsync(IOSFd fd, void* buf, u32 len, IOSIpcCb cb, void* cbArg) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -670,13 +683,14 @@ IOSError IOS_WriteAsync(IOSFd fd, void* buf, u32 len, IOSIpcCb cb, void* cbArg) 
 
 error:
     return ret;
-} // 0x803C1020
+}
 
 /*
  * IOS_Write
  *
  * Writes len bytes from buf to fd.
  */
+// 0x803C1120
 IOSError IOS_Write(IOSFd fd, void* buf, u32 len) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -697,7 +711,7 @@ IOSError IOS_Write(IOSFd fd, void* buf, u32 len) {
 
 error:
     return ret;
-} // 0x803C1120
+}
 
 /*
  * __ios_Seek
@@ -726,6 +740,7 @@ error:
  *
  * Moves the position of fd; cb runs with the new position when IOS replies.
  */
+// 0x803C1230
 IOSError IOS_SeekAsync(IOSFd fd, s32 offset, u32 whence, IOSIpcCb cb, void* cbArg) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -746,7 +761,7 @@ IOSError IOS_SeekAsync(IOSFd fd, s32 offset, u32 whence, IOSIpcCb cb, void* cbAr
 
 error:
     return ret;
-} // 0x803C1230
+}
 
 /*
  * __ios_Ioctl
@@ -782,6 +797,7 @@ error:
  *
  * Sends an ioctl with one input and one output buffer; cb runs when IOS replies.
  */
+// 0x803C1310
 IOSError IOS_IoctlAsync(IOSFd fd, s32 cmd, void* input, u32 inputLen, void* output, u32 outputLen, IOSIpcCb cb,
                         void* cbArg) {
     IOSRpcRequest* rpc;
@@ -803,13 +819,14 @@ IOSError IOS_IoctlAsync(IOSFd fd, s32 cmd, void* input, u32 inputLen, void* outp
 
 err:
     return ret;
-} // 0x803C1310
+}
 
 /*
  * IOS_Ioctl
  *
  * Sends an ioctl with one input and one output buffer and returns its result.
  */
+// 0x803C1450
 IOSError IOS_Ioctl(IOSFd fd, s32 cmd, void* input, u32 inputLen, void* output, u32 outputLen) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -830,13 +847,14 @@ IOSError IOS_Ioctl(IOSFd fd, s32 cmd, void* input, u32 inputLen, void* output, u
 
 error:
     return ret;
-} // 0x803C1450
+}
 
 /*
  * __ios_Ioctlv
  *
  * Fills in the command and vector of an ioctlv request, converting every buffer address to physical.
  */
+// 0x803C1580
 static IOSError __ios_Ioctlv(IOSRpcRequest* rpc, s32 cmd, u32 readCount, u32 writeCount, IOSIoVector* vect) {
     IOSError ret = 0;
     IOSResourceRequest* req;
@@ -871,13 +889,14 @@ static IOSError __ios_Ioctlv(IOSRpcRequest* rpc, s32 cmd, u32 readCount, u32 wri
 
 err:
     return ret;
-} // 0x803C1580
+}
 
 /*
  * IOS_IoctlvAsync
  *
  * Sends a vectored ioctl; cb runs when IOS replies.
  */
+// 0x803C16C0
 IOSError IOS_IoctlvAsync(IOSFd fd, s32 cmd, u32 readCount, u32 writeCount, IOSIoVector* vect, IOSIpcCb cb, void* cbArg) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -898,13 +917,14 @@ IOSError IOS_IoctlvAsync(IOSFd fd, s32 cmd, u32 readCount, u32 writeCount, IOSIo
 
 err:
     return ret;
-} // 0x803C16C0
+}
 
 /*
  * IOS_Ioctlv
  *
  * Sends a vectored ioctl (readCount input vectors, then writeCount output vectors) and returns its result.
  */
+// 0x803C17B0
 IOSError IOS_Ioctlv(IOSFd fd, s32 cmd, u32 readCount, u32 writeCount, IOSIoVector* vect) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -925,13 +945,14 @@ IOSError IOS_Ioctlv(IOSFd fd, s32 cmd, u32 readCount, u32 writeCount, IOSIoVecto
 
 err:
     return ret;
-} // 0x803C17B0
+}
 
 /*
  * IOS_IoctlvReboot
  *
  * Sends the vectored ioctl that makes IOS reload; waits on the saved copy of the request, which survives the reload.
  */
+// 0x803C1890
 IOSError IOS_IoctlvReboot(IOSFd fd, s32 cmd, u32 readCount, u32 writeCount, IOSIoVector* vect) {
     IOSRpcRequest* rpc;
     IOSError ret = 0;
@@ -997,4 +1018,4 @@ err:
 
 finish:
     return ret;
-} // 0x803C1890
+}

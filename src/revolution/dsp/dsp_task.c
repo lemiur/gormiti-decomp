@@ -37,6 +37,7 @@ int __DSP_rude_task_pending;
  *
  * DSP interrupt: reads the task monitor mail and schedules the next task.
  */
+// 0x803B57D0
 void __DSPHandler(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     u16 tmp;
@@ -174,7 +175,7 @@ void __DSPHandler(__OSInterrupt interrupt, OSContext* context) {
 
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
-} // 0x803B57D0
+}
 
 /*
  * __DSP_exec_task
@@ -182,6 +183,7 @@ void __DSPHandler(__OSInterrupt interrupt, OSContext* context) {
  * Saves the data memory of the task being switched out (curr, or nothing) and loads the instruction
  * memory and the start or resume state of the next task.
  */
+// 0x803B5C00
 void __DSP_exec_task(DSPTask* curr, DSPTask* next) {
     if (curr != NULL) {
         DSP_SEND_MAIL_SYNC((u32)curr->dram_mmem_addr);
@@ -208,7 +210,7 @@ void __DSP_exec_task(DSPTask* curr, DSPTask* next) {
         DSP_SEND_MAIL_SYNC(next->dram_length);
         DSP_SEND_MAIL_SYNC(next->dram_addr);
     }
-} // 0x803B5C00
+}
 
 /*
  * __DSP_boot_task
@@ -216,6 +218,7 @@ void __DSP_exec_task(DSPTask* curr, DSPTask* next) {
  * Boots the DSP with the first task: waits for the monitor sync mail, then sends the instruction
  * memory load and the start vector.
  */
+// 0x803B5DB0
 void __DSP_boot_task(DSPTask* task) {
     // Retail keeps the one store of the boot mail; only the release-disabled ASSERTMSG1 reads it.
     // volatile: read by a release-disabled assertion, zeldaret/tp libs/revolution/src/dsp/dsp_task.c
@@ -245,13 +248,14 @@ void __DSP_boot_task(DSPTask* task) {
     __DSP_debug_printf("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task->iram_length);
     __DSP_debug_printf("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task->dram_length);
     __DSP_debug_printf("__DSP_boot_task()  : Start Vector  : 0x%08X\n", task->dsp_init_vector);
-} // 0x803B5DB0
+}
 
 /*
  * __DSP_insert_task
  *
  * Inserts a task into the list in priority order.
  */
+// 0x803B5F40
 void __DSP_insert_task(DSPTask* task) {
     DSPTask* temp;
 
@@ -284,7 +288,7 @@ void __DSP_insert_task(DSPTask* task) {
         task->prev = __DSP_last_task;
         __DSP_last_task = task;
     }
-} // 0x803B5F40
+}
 
 /*
  * __DSP_add_task
@@ -311,6 +315,7 @@ void __DSP_add_task(DSPTask* task) {
 /*
  * __DSP_remove_task
  */
+// 0x803B5FE0
 void __DSP_remove_task(DSPTask* task) {
     task->flags = 0;
     task->state = 3;
@@ -336,4 +341,4 @@ void __DSP_remove_task(DSPTask* task) {
     __DSP_curr_task = task->next;
     task->prev->next = task->next;
     task->next->prev = task->prev;
-} // 0x803B5FE0
+}

@@ -8,60 +8,68 @@
  */
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392010
 asm u32 PPCMfmsr(void) {
     nofralloc
     mfmsr r3
     blr
-} // 0x80392010
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392020
 asm void PPCMtmsr(register u32 newMSR) {
     nofralloc
     mtmsr newMSR
     blr
-} // 0x80392020
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392030
 asm u32 PPCMfhid0(void) {
     nofralloc
     mfspr r3, HID0
     blr
-} // 0x80392030
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392040
 asm void PPCMthid0(register u32 newHID0) {
     nofralloc
     mtspr HID0, newHID0
     blr
-} // 0x80392040
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392050
 asm u32 PPCMfl2cr(void) {
     nofralloc
     mfspr r3, L2CR
     blr
-} // 0x80392050
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392060
 asm void PPCMtl2cr(register u32 newL2cr) {
     nofralloc
     mtspr L2CR, newL2cr
     blr
-} // 0x80392060
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392070
 __declspec(weak) asm void PPCMtdec(register u32 newDec) {
     nofralloc
     mtdec newDec
     blr
-} // 0x80392070
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392080
 asm void PPCSync(void) {
     nofralloc
     sc
     blr
-} // 0x80392080
+}
 
 /*
  * PPCHalt
@@ -69,6 +77,7 @@ asm void PPCSync(void) {
  * Stops the program: spins forever after flushing outstanding stores.
  */
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392090
 __declspec(weak) asm void PPCHalt(void) {
     nofralloc
     sync
@@ -77,49 +86,55 @@ loop:
     li r3, 0
     nop
     b loop
-} // 0x80392090
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x803920B0
 asm void PPCMtmmcr0(register u32 newMmcr0) {
     nofralloc
     mtspr MMCR0, newMmcr0
     blr
-} // 0x803920B0
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x803920C0
 asm void PPCMtmmcr1(register u32 newMmcr1) {
     nofralloc
     mtspr MMCR1, newMmcr1
     blr
-} // 0x803920C0
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x803920D0
 asm void PPCMtpmc1(register u32 newPmc1) {
     nofralloc
     mtspr PMC1, newPmc1
     blr
-} // 0x803920D0
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x803920E0
 asm void PPCMtpmc2(register u32 newPmc2) {
     nofralloc
     mtspr PMC2, newPmc2
     blr
-} // 0x803920E0
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x803920F0
 asm void PPCMtpmc3(register u32 newPmc3) {
     nofralloc
     mtspr PMC3, newPmc3
     blr
-} // 0x803920F0
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392100
 asm void PPCMtpmc4(register u32 newPmc4) {
     nofralloc
     mtspr PMC4, newPmc4
     blr
-} // 0x80392100
+}
 
 /*
  * PPCMffpscr
@@ -127,6 +142,7 @@ asm void PPCMtpmc4(register u32 newPmc4) {
  * Returns the FPSCR, read through f31 and the low word of a stack double.
  */
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392110
 asm u32 PPCMffpscr(void) {
     nofralloc
     stwu r1, -0x20(r1)
@@ -137,7 +153,7 @@ asm u32 PPCMffpscr(void) {
     lwz r3, 0xC(r1)
     addi r1, r1, 0x20
     blr
-} // 0x80392110
+}
 
 /*
  * PPCMtfpscr
@@ -145,6 +161,7 @@ asm u32 PPCMffpscr(void) {
  * Loads the FPSCR from the low word of a stack double.
  */
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392130
 asm void PPCMtfpscr(register u32 newFPSCR) {
     nofralloc
     stwu r1, -0x20(r1)
@@ -157,44 +174,49 @@ asm void PPCMtfpscr(register u32 newFPSCR) {
     lfd f31, 0x18(r1)
     addi r1, r1, 0x20
     blr
-} // 0x80392130
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392160
 asm u32 PPCMfhid2(void) {
     nofralloc
     mfspr r3, SPR_HID2
     blr
-} // 0x80392160
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392170
 asm void PPCMthid2(register u32 newhid2) {
     nofralloc
     mtspr SPR_HID2, newhid2
     blr
-} // 0x80392170
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x80392180
 asm void PPCMtwpar(register u32 newwpar) {
     nofralloc
     mtspr WPAR, newwpar
     blr
-} // 0x80392180
+}
 
 /*
  * PPCDisableSpeculation
  *
  * Sets HID0[SPD] so the core makes no speculative cache accesses.
  */
+// 0x80392190
 void PPCDisableSpeculation(void) {
     PPCMthid0(PPCMfhid0() | HID0_SPD);
-} // 0x80392190
+}
 
 // ORIGINAL-ASM: SPR/MSR access; an asm function in the public RVL SDK PPCArch.c
+// 0x803921C0
 asm void PPCSetFpNonIEEEMode(void) {
     nofralloc
     mtfsb1 29
     blr
-} // 0x803921C0
+}
 
 /*
  * PPCMthid4
@@ -203,6 +225,7 @@ asm void PPCSetFpNonIEEEMode(void) {
  * written with the bit set.
  */
 // ASM-HELPER: C function whose two HID4 writes are asm statements in the public RVL SDK PPCArch.c (counted)
+// 0x803921D0
 void PPCMthid4(register u32 newhid4) {
     if (newhid4 & HID4_H4A) {
         asm { mtspr SPR_HID4, newhid4 }
@@ -211,4 +234,4 @@ void PPCMthid4(register u32 newhid4) {
         newhid4 |= HID4_H4A;
         asm { mtspr SPR_HID4, newhid4 }
     }
-} // 0x803921D0
+}

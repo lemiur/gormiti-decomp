@@ -76,6 +76,7 @@ static u32 __AXAuxCpuReadWritePosition;
  *
  * Clears the aux callbacks, contexts and ring buffers and sets the initial ring positions.
  */
+// 0x803AF580
 void __AXAuxInit(void) {
     int i;
     u32* bufferA = (u32*)__AXBufferAuxA;
@@ -103,162 +104,178 @@ void __AXAuxInit(void) {
     memset(__clearAuxA, FALSE, AUX_RING_MAX);
     memset(__clearAuxB, FALSE, AUX_RING_MAX);
     memset(__clearAuxC, FALSE, AUX_RING_MAX);
-} // 0x803AF580
+}
 
 /*
  * __AXAuxQuit
  *
  * Detaches the aux callbacks (invented name).
  */
+// 0x803AF6A0
 void __AXAuxQuit(void) {
     __AXCallbackAuxA = NULL;
     __AXCallbackAuxB = NULL;
     __AXCallbackAuxC = NULL;
-} // 0x803AF6A0
+}
 
 /*
  * __AXGetAuxAInput
  *
  * Returns the buffer the DSP writes aux bus A into, or NULL when no callback is registered.
  */
+// 0x803AF6C0
 void __AXGetAuxAInput(void** out) {
     if (__AXCallbackAuxA != 0) {
         *out = __AXBufferAuxA[__AXAuxDspWritePosition];
     } else {
         *out = NULL;
     }
-} // 0x803AF6C0
+}
 
 /*
  * __AXGetAuxAOutput
  *
  * Returns the buffer the DSP reads aux bus A from.
  */
+// 0x803AF700
 void __AXGetAuxAOutput(void** out) {
     *out = __AXBufferAuxA[__AXAuxDspReadPosition];
-} // 0x803AF700
+}
 
 /*
  * __AXGetAuxAInputDpl2
  *
  * Returns the Dolby Pro Logic II input channel of aux bus A.
  */
+// 0x803AF720
 void __AXGetAuxAInputDpl2(void** out) {
     *out = &__AXBufferAuxA[__AXAuxDspWritePosition][DPL2_SAMPLE_I_BEGIN];
-} // 0x803AF720
+}
 
 /*
  * __AXGetAuxAOutputDpl2R
  *
  * Returns the right channel the DSP reads from aux bus A in Dolby Pro Logic II mode.
  */
+// 0x803AF740
 void __AXGetAuxAOutputDpl2R(void** out) {
     *out = &__AXBufferAuxA[__AXAuxDspReadPosition][DPL2_SAMPLE_R_BEGIN];
-} // 0x803AF740
+}
 
 /*
  * __AXGetAuxAOutputDpl2Ls
  *
  * Returns the left surround channel the DSP reads from aux bus A in Dolby Pro Logic II mode.
  */
+// 0x803AF760
 void __AXGetAuxAOutputDpl2Ls(void** out) {
     *out = &__AXBufferAuxA[__AXAuxDspReadPosition][DPL2_SAMPLE_LS_BEGIN];
-} // 0x803AF760
+}
 
 /*
  * __AXGetAuxAOutputDpl2Rs
  *
  * Returns the right surround channel the DSP reads from aux bus A in Dolby Pro Logic II mode.
  */
+// 0x803AF780
 void __AXGetAuxAOutputDpl2Rs(void** out) {
     *out = &__AXBufferAuxA[__AXAuxDspReadPosition][DPL2_SAMPLE_RS_BEGIN];
-} // 0x803AF780
+}
 
 /*
  * __AXGetAuxBInput
  *
  * Returns the buffer the DSP writes aux bus B into, or NULL when no callback is registered.
  */
+// 0x803AF7A0
 void __AXGetAuxBInput(void** out) {
     if (__AXCallbackAuxB != 0) {
         *out = __AXBufferAuxB[__AXAuxDspWritePosition];
     } else {
         *out = NULL;
     }
-} // 0x803AF7A0
+}
 
 /*
  * __AXGetAuxBOutput
  *
  * Returns the buffer the DSP reads aux bus B from.
  */
+// 0x803AF7E0
 void __AXGetAuxBOutput(void** out) {
     *out = __AXBufferAuxB[__AXAuxDspReadPosition];
-} // 0x803AF7E0
+}
 
 /*
  * __AXGetAuxBInputDpl2
  *
  * Returns the Dolby Pro Logic II input channel of aux bus B.
  */
+// 0x803AF800
 void __AXGetAuxBInputDpl2(void** out) {
     *out = &__AXBufferAuxB[__AXAuxDspWritePosition][DPL2_SAMPLE_I_BEGIN];
-} // 0x803AF800
+}
 
 /*
  * __AXGetAuxBOutputDpl2R
  *
  * Returns the right channel the DSP reads from aux bus B in Dolby Pro Logic II mode.
  */
+// 0x803AF820
 void __AXGetAuxBOutputDpl2R(void** out) {
     *out = &__AXBufferAuxB[__AXAuxDspReadPosition][DPL2_SAMPLE_R_BEGIN];
-} // 0x803AF820
+}
 
 /*
  * __AXGetAuxBOutputDpl2Ls
  *
  * Returns the left surround channel the DSP reads from aux bus B in Dolby Pro Logic II mode.
  */
+// 0x803AF840
 void __AXGetAuxBOutputDpl2Ls(void** out) {
     *out = &__AXBufferAuxB[__AXAuxDspReadPosition][DPL2_SAMPLE_LS_BEGIN];
-} // 0x803AF840
+}
 
 /*
  * __AXGetAuxBOutputDpl2Rs
  *
  * Returns the right surround channel the DSP reads from aux bus B in Dolby Pro Logic II mode.
  */
+// 0x803AF860
 void __AXGetAuxBOutputDpl2Rs(void** out) {
     *out = &__AXBufferAuxB[__AXAuxDspReadPosition][DPL2_SAMPLE_RS_BEGIN];
-} // 0x803AF860
+}
 
 /*
  * __AXGetAuxCInput
  *
  * Returns the buffer the DSP writes aux bus C into, or NULL when no callback is registered.
  */
+// 0x803AF880
 void __AXGetAuxCInput(void** out) {
     if (__AXCallbackAuxC != 0) {
         *out = __AXBufferAuxC[__AXAuxDspWritePosition];
     } else {
         *out = NULL;
     }
-} // 0x803AF880
+}
 
 /*
  * __AXGetAuxCOutput
  *
  * Returns the buffer the DSP reads aux bus C from.
  */
+// 0x803AF8C0
 void __AXGetAuxCOutput(void** out) {
     *out = __AXBufferAuxC[__AXAuxDspReadPosition];
-} // 0x803AF8C0
+}
 
 /*
  * __AXProcessAux
  *
  * Once per frame: publishes the DSP buffers of each aux bus, runs the registered aux callbacks on the CPU buffer (or clears it) and advances the ring.
  */
+// 0x803AF8E0
 void __AXProcessAux(void) {
     __AXAuxADspWrite = __AXBufferAuxA[__AXAuxDspWritePosition];
     __AXAuxADspRead = __AXBufferAuxA[__AXAuxDspReadPosition];
@@ -362,13 +379,14 @@ void __AXProcessAux(void) {
 
     __AXAuxCpuReadWritePosition++;
     __AXAuxCpuReadWritePosition %= AX_STEREO_MAX;
-} // 0x803AF8E0
+}
 
 /*
  * AXRegisterAuxACallback
  *
  * Installs the callback run on aux bus A each frame; a NULL callback clears the bus.
  */
+// 0x803AFC90
 void AXRegisterAuxACallback(AXAuxCallback callback, void* context) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -380,13 +398,14 @@ void AXRegisterAuxACallback(AXAuxCallback callback, void* context) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x803AFC90
+}
 
 /*
  * AXRegisterAuxBCallback
  *
  * Installs the callback run on aux bus B each frame; a NULL callback clears the bus.
  */
+// 0x803AFD00
 void AXRegisterAuxBCallback(AXAuxCallback callback, void* context) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -398,13 +417,14 @@ void AXRegisterAuxBCallback(AXAuxCallback callback, void* context) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x803AFD00
+}
 
 /*
  * AXRegisterAuxCCallback
  *
  * Installs the callback run on aux bus C each frame; a NULL callback clears the bus.
  */
+// 0x803AFD70
 void AXRegisterAuxCCallback(AXAuxCallback callback, void* context) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -416,17 +436,18 @@ void AXRegisterAuxCCallback(AXAuxCallback callback, void* context) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x803AFD70
+}
 
 /*
  * AXGetAuxACallback
  *
  * Returns the callback and context of aux bus A.
  */
+// 0x803AFDE0
 void AXGetAuxACallback(AXAuxCallback* callback, void** context) {
     *callback = __AXCallbackAuxA;
     *context = __AXContextAuxA;
-} // 0x803AFDE0
+}
 
 /*
  * AXGetAuxBCallback

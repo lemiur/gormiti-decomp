@@ -8,5 +8,6 @@
  *
  * The release build drops the output; the calls remain.
  */
+// 0x803B5780
 void __DSP_debug_printf(const char* fmt, ...) {
-} // 0x803B5780
+}

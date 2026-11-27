@@ -16,6 +16,7 @@ u32 __PADSpec;
  *
  * Sets or clears the "do not recalibrate" flag and returns its previous state.
  */
+// 0x803AE8F0
 BOOL __PADDisableRecalibration(BOOL disable) {
     BOOL enabled = OSDisableInterrupts();
     BOOL old = (OS_PAD_FLAGS & PAD_FLAG_NO_RECALIBRATE) ? TRUE : FALSE;
@@ -28,4 +29,4 @@ BOOL __PADDisableRecalibration(BOOL disable) {
 
     OSRestoreInterrupts(enabled);
     return old;
-} // 0x803AE8F0
+}

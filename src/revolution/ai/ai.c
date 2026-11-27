@@ -41,6 +41,7 @@ static void __AI_SRC_INIT(void);
  *
  * Installs the callback run when the audio DMA buffer has been consumed and returns the previous one.
  */
+// 0x803AE950
 AIDCallback AIRegisterDMACallback(AIDCallback callback) {
     AIDCallback old_callback;
     BOOL old;
@@ -50,13 +51,14 @@ AIDCallback AIRegisterDMACallback(AIDCallback callback) {
     __AID_Callback = callback;
     OSRestoreInterrupts(old);
     return old_callback;
-} // 0x803AE950
+}
 
 /*
  * AIInitDMA
  *
  * Programs the audio DMA start address and length (a multiple of 32 bytes).
  */
+// 0x803AE9A0
 void AIInitDMA(u32 start_addr, u32 length) {
     BOOL old;
 
@@ -66,35 +68,41 @@ void AIInitDMA(u32 start_addr, u32 length) {
     __DSPRegs[DSP_REG_AI_DMA_CTRL] =
         (__DSPRegs[DSP_REG_AI_DMA_CTRL] & ~DSP_AI_DMA_LENGTH_MASK) | (u16)((length / AI_DMA_BLOCK_SIZE) & 0xFFFF);
     OSRestoreInterrupts(old);
-} // 0x803AE9A0
+}
 
 BOOL AIGetDMAEnableFlag(void) {
     return (__DSPRegs[DSP_REG_AI_DMA_CTRL] & DSP_AI_DMA_ENABLE) >> 15;
 } // no copy in retail
 
+// 0x803AEA20
 void AIStartDMA(void) {
     __DSPRegs[DSP_REG_AI_DMA_CTRL] = __DSPRegs[DSP_REG_AI_DMA_CTRL] | DSP_AI_DMA_ENABLE;
-} // 0x803AEA20
+}
 
+// 0x803AEA40
 void AIStopDMA(void) {
     __DSPRegs[DSP_REG_AI_DMA_CTRL] = __DSPRegs[DSP_REG_AI_DMA_CTRL] & ~DSP_AI_DMA_ENABLE;
-} // 0x803AEA40
+}
 
+// 0x803AEA60
 u32 AIGetDMABytesLeft(void) {
     return (__DSPRegs[DSP_REG_AI_DMA_LEFT] & DSP_AI_DMA_LENGTH_MASK) * AI_DMA_BLOCK_SIZE;
-} // 0x803AEA60
+}
 
+// 0x803AEA70
 u32 AIGetDMAStartAddr(void) {
     return ((__DSPRegs[DSP_REG_AI_DMA_START_H] & 0x1FFF) << 16) | (__DSPRegs[DSP_REG_AI_DMA_START_L] & 0xFFE0);
-} // 0x803AEA70
+}
 
+// 0x803AEA90
 u32 AIGetDMALength(void) {
     return (__DSPRegs[DSP_REG_AI_DMA_CTRL] & DSP_AI_DMA_LENGTH_MASK) * AI_DMA_BLOCK_SIZE;
-} // 0x803AEA90
+}
 
+// 0x803AEAA0
 BOOL AICheckInit(void) {
     return __AI_init_flag;
-} // 0x803AEAA0
+}
 
 void AISetDSPSampleRate(u32 rate) {
     BOOL old;
@@ -115,9 +123,10 @@ void AISetDSPSampleRate(u32 rate) {
  *
  * Returns the sample rate the DSP is set to (AI_SAMPLERATE_32KHZ or AI_SAMPLERATE_48KHZ).
  */
+// 0x803AEAB0
 u32 AIGetDSPSampleRate(void) {
     return ((__AIRegs[AI_REG_CONTROL] & AI_CONTROL_DSP_RATE) >> 6) ^ 1;
-} // 0x803AEAB0
+}
 
 /*
  * AIInit
@@ -125,6 +134,7 @@ u32 AIGetDSPSampleRate(void) {
  * Resets the audio interface, selects the 32 kHz DSP rate and hooks the audio DMA interrupt. `stack` is the
  * optional 8-byte-aligned stack the DMA callback runs on.
  */
+// 0x803AEAD0
 void AIInit(u8* stack) {
     u32 reg;
 
@@ -154,7 +164,7 @@ void AIInit(u8* stack) {
         __OSUnmaskInterrupts(OS_INTERRUPTMASK_DSP_AI);
         __AI_init_flag = TRUE;
     }
-} // 0x803AEAD0
+}
 
 void AIReset(void) {
     __AI_init_flag = FALSE;
@@ -165,6 +175,7 @@ void AIReset(void) {
  *
  * Audio DMA interrupt: acknowledges it and runs the registered callback, on the callback stack when one was given.
  */
+// 0x803AEC50
 static void __AIDHandler(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     u16 tmp;
@@ -185,7 +196,7 @@ static void __AIDHandler(__OSInterrupt interrupt, OSContext* context) {
     }
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
-} // 0x803AEC50
+}
 
 /*
  * __AICallbackStackSwitch
@@ -193,6 +204,7 @@ static void __AIDHandler(__OSInterrupt interrupt, OSContext* context) {
  * Calls `cb` with the stack pointer moved to the top of __CallbackStack, then restores the old stack.
  */
 // ORIGINAL-ASM: runs the DMA callback on a separate stack; a static asm function in zeldaret/tp and doldecomp/ogws ai.c
+// 0x803AED00
 static asm void __AICallbackStackSwitch(register void* cb) {
     fralloc
     lis r5, __OldStack@ha
@@ -209,7 +221,7 @@ static asm void __AICallbackStackSwitch(register void* cb) {
     lwz r1, 0x0(r5)
     frfree
     blr
-} // 0x803AED00
+}
 
 /*
  * __AI_SRC_INIT
@@ -217,6 +229,7 @@ static asm void __AICallbackStackSwitch(register void* cb) {
  * Calibrates the sample-rate converter: times the interval between sample counter changes at both rates and
  * waits out the settling time that interval selects.
  */
+// 0x803AED70
 static void __AI_SRC_INIT(void) {
     OSTime rising_32khz = 0;
     OSTime rising_48khz = 0;
@@ -258,4 +271,4 @@ static void __AI_SRC_INIT(void) {
     }
     while (rising_48khz + temp > OSGetTime()) {
     }
-} // 0x803AED70
+}

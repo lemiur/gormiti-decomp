@@ -11,6 +11,7 @@
  *
  * Sets the count of sem, with no waiting threads.
  */
+// 0x8039BDF0
 void OSInitSemaphore(OSSemaphore* sem, s32 count) {
     BOOL enabled;
 
@@ -18,7 +19,7 @@ void OSInitSemaphore(OSSemaphore* sem, s32 count) {
     OSInitThreadQueue(&sem->queue);
     sem->count = count;
     OSRestoreInterrupts(enabled);
-} // 0x8039BDF0
+}
 
 /*
  * OSWaitSemaphore
@@ -26,6 +27,7 @@ void OSInitSemaphore(OSSemaphore* sem, s32 count) {
  * Waits for a positive count and decrements it. Returns the count before
  * the decrement.
  */
+// 0x8039BE50
 s32 OSWaitSemaphore(OSSemaphore* sem) {
     BOOL enabled;
     s32 count;
@@ -37,7 +39,7 @@ s32 OSWaitSemaphore(OSSemaphore* sem) {
     sem->count--;
     OSRestoreInterrupts(enabled);
     return count;
-} // 0x8039BE50
+}
 
 /*
  * OSSignalSemaphore
@@ -45,6 +47,7 @@ s32 OSWaitSemaphore(OSSemaphore* sem) {
  * Increments the count and wakes the waiters. Returns the count before the
  * increment.
  */
+// 0x8039BEC0
 s32 OSSignalSemaphore(OSSemaphore* sem) {
     BOOL enabled;
     s32 count;
@@ -54,7 +57,7 @@ s32 OSSignalSemaphore(OSSemaphore* sem) {
     OSWakeupThread(&sem->queue);
     OSRestoreInterrupts(enabled);
     return count;
-} // 0x8039BEC0
+}
 
 /*
  * OSGetSemaphoreCount

@@ -16,6 +16,7 @@ static u32 Enabled = 0;
  *
  * Switches the EXI channel 0 EUART adapter on (two register writes); development consoles only.
  */
+// 0x803BE900
 BOOL EUARTInit(void) {
     BOOL enabled;
     u8 val;
@@ -51,13 +52,14 @@ BOOL EUARTInit(void) {
     __EUARTLastErrorCode = EUART_ERROR_NONE;
     __EUARTSendStop = FALSE;
     return TRUE;
-} // 0x803BE900
+}
 
 /*
  * InitializeUART
  *
  * The baud rate is ignored; the adapter is available on development consoles only.
  */
+// 0x803BEA00
 UARTError InitializeUART(UARTBaudRate rate) {
     if (!(OSGetConsoleType() & 0x10000000)) {
         Enabled = 0;
@@ -66,7 +68,7 @@ UARTError InitializeUART(UARTBaudRate rate) {
         Enabled = UART_ENABLED_MAGIC;
         return kUARTNoError;
     }
-} // 0x803BEA00
+}
 
 /*
  * QueueLength
@@ -94,6 +96,7 @@ static int QueueLength(void) {
  *
  * Sends len bytes, turning each newline into a carriage return, in as many FIFO-sized bursts as it takes.
  */
+// 0x803BEA50
 UARTError WriteUARTN(const void* buf, unsigned long len) {
     u32 cmd;
     int qLen;
@@ -169,4 +172,4 @@ UARTError WriteUARTN(const void* buf, unsigned long len) {
 
     EXIUnlock(0);
     return error;
-} // 0x803BEA50
+}

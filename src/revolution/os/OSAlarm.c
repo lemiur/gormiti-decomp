@@ -39,18 +39,20 @@ static void SetTimer(OSAlarm* alarm) {
 /*
  * __OSInitAlarm
  */
+// 0x80393700
 void __OSInitAlarm(void) {
     if (__OSGetExceptionHandler(__OS_EXCEPTION_DECREMENTER) != DecrementerExceptionHandler) {
         AlarmQueue.head = AlarmQueue.tail = NULL;
         __OSSetExceptionHandler(__OS_EXCEPTION_DECREMENTER, DecrementerExceptionHandler);
         OSRegisterShutdownFunction(&ShutdownFunctionInfo);
     }
-} // 0x80393700
+}
 
+// 0x80393760
 void OSCreateAlarm(OSAlarm* alarm) {
     alarm->handler = NULL;
     alarm->tag = 0;
-} // 0x80393760
+}
 
 /*
  * InsertAlarm
@@ -58,6 +60,7 @@ void OSCreateAlarm(OSAlarm* alarm) {
  * Queues alarm in fire-time order. A periodic alarm ignores fire and fires
  * at the first multiple of its period after start that is still ahead.
  */
+// 0x80393770
 static void InsertAlarm(OSAlarm* alarm, OSTime fire, OSAlarmHandler handler) {
     OSAlarm* next;
     OSAlarm* prev;
@@ -102,13 +105,14 @@ static void InsertAlarm(OSAlarm* alarm, OSTime fire, OSAlarmHandler handler) {
         AlarmQueue.head = AlarmQueue.tail = alarm;
         SetTimer(alarm);
     }
-} // 0x80393770
+}
 
 /*
  * OSSetAlarm
  *
  * Fires handler once, tick time units from now.
  */
+// 0x803939C0
 void OSSetAlarm(OSAlarm* alarm, OSTime tick, OSAlarmHandler handler) {
     BOOL enabled;
 
@@ -116,13 +120,14 @@ void OSSetAlarm(OSAlarm* alarm, OSTime tick, OSAlarmHandler handler) {
     alarm->period = 0;
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
-} // 0x803939C0
+}
 
 /*
  * OSSetPeriodicAlarm
  *
  * Fires handler at start and every period after it.
  */
+// 0x80393A30
 void OSSetPeriodicAlarm(OSAlarm* alarm, OSTime start, OSTime period, OSAlarmHandler handler) {
     BOOL enabled;
 
@@ -131,11 +136,12 @@ void OSSetPeriodicAlarm(OSAlarm* alarm, OSTime start, OSTime period, OSAlarmHand
     alarm->start = __OSTimeToSystemTime(start);
     InsertAlarm(alarm, 0, handler);
     OSRestoreInterrupts(enabled);
-} // 0x80393A30
+}
 
 /*
  * OSCancelAlarm
  */
+// 0x80393AC0
 void OSCancelAlarm(OSAlarm* alarm) {
     OSAlarm* next;
     BOOL enabled;
@@ -164,7 +170,7 @@ void OSCancelAlarm(OSAlarm* alarm) {
     alarm->handler = NULL;
 
     OSRestoreInterrupts(enabled);
-} // 0x80393AC0
+}
 
 /*
  * DecrementerExceptionCallback
@@ -173,6 +179,7 @@ void OSCancelAlarm(OSAlarm* alarm) {
  * on a fresh context with the scheduler held off. Does not return: it
  * resumes the interrupted context.
  */
+// 0x80393BE0
 static void DecrementerExceptionCallback(register __OSException exception, register OSContext* context) {
     OSAlarm* alarm;
     OSAlarm* next;
@@ -218,7 +225,7 @@ static void DecrementerExceptionCallback(register __OSException exception, regis
     OSEnableScheduler();
     __OSReschedule();
     OSLoadContext(context);
-} // 0x80393BE0
+}
 
 /*
  * DecrementerExceptionHandler
@@ -227,6 +234,7 @@ static void DecrementerExceptionCallback(register __OSException exception, regis
  * then continues in C.
  */
 // ORIGINAL-ASM: first-level exception stub; an asm function in the public RVL SDK OSAlarm.c
+// 0x80393E10
 static asm void DecrementerExceptionHandler(register __OSException exception, register OSContext* context) {
     nofralloc
     stw r0, OS_CONTEXT_R0(context)
@@ -249,7 +257,7 @@ static asm void DecrementerExceptionHandler(register __OSException exception, re
     stw r0, OS_CONTEXT_GQR7(context)
     stwu r1, -8(r1)
     b DecrementerExceptionCallback
-} // 0x80393E10
+}
 
 /*
  * OnReset
@@ -257,6 +265,7 @@ static asm void DecrementerExceptionHandler(register __OSException exception, re
  * Shutdown hook: on the final pass, cancels every alarm except the ones
  * DVD still needs.
  */
+// 0x80393E60
 static BOOL OnReset(BOOL final, u32 event) {
     OSAlarm* alarm;
     OSAlarm* next;
@@ -274,15 +283,17 @@ static BOOL OnReset(BOOL final, u32 event) {
     }
 
     return TRUE;
-} // 0x80393E60
+}
 
+// 0x80393EF0
 void OSSetAlarmUserData(OSAlarm* alarm, void* data) {
     alarm->userData = data;
-} // 0x80393EF0
+}
 
+// 0x80393F00
 void* OSGetAlarmUserData(const OSAlarm* alarm) {
     return alarm->userData;
-} // 0x80393F00
+}
 
 /*
  * __OSSetInternalAlarmUserData
@@ -292,16 +303,18 @@ void* OSGetAlarmUserData(const OSAlarm* alarm) {
  *
  * Name: Gormiti link map (os.a OSAlarm.o).
  */
+// 0x80393F10
 void __OSSetInternalAlarmUserData(OSAlarm* alarm, void* data) {
     alarm->userData = data;
     alarm->tag = ALARM_TAG_INTERNAL;
-} // 0x80393F10
+}
 
 /*
  * __OSCancelInternalAlarms
  *
  * Cancels every internal alarm whose user data is data.
  */
+// 0x80393F20
 void __OSCancelInternalAlarms(void* data) {
     BOOL enabled;
     OSAlarm* alarm;
@@ -320,4 +333,4 @@ void __OSCancelInternalAlarms(void* data) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x80393F20
+}

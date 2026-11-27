@@ -253,6 +253,7 @@ static MEMiHeapHead* InitExpHeap_(void* startAddress, void* endAddress,
  *
  * Splits a free block around mblock: leftover regions go back to the free list, the middle becomes a used block.
  */
+// 0x803BDD00
 static void* AllocUsedBlockFromFreeBlock_(MEMiExpHeapHead* expHeap,
                                           MEMiExpHeapMBlockHead* freeBlock,
                                           void* mblock, u32 size,
@@ -302,13 +303,14 @@ static void* AllocUsedBlockFromFreeBlock_(MEMiExpHeapHead* expHeap,
     AppendMBlock_(&expHeap->mbUsedList, newUsed);
 
     return mblock;
-} // 0x803BDD00
+}
 
 /*
  * AllocFromHead_
  *
  * Allocates from the low end of the free list.
  */
+// 0x803BDF30
 static void* AllocFromHead_(MEMiHeapHead* heap, u32 size, int alignment) {
     MEMiExpHeapHead* expHeap = GetExpHeapHeadPtrFromHeapHead_(heap);
 
@@ -341,13 +343,14 @@ static void* AllocFromHead_(MEMiHeapHead* heap, u32 size, int alignment) {
 
     return AllocUsedBlockFromFreeBlock_(expHeap, blockFound, foundMBlock, size,
                                         0);
-} // 0x803BDF30
+}
 
 /*
  * AllocFromTail_
  *
  * Allocates from the high end of the free list.
  */
+// 0x803BE010
 static void* AllocFromTail_(MEMiHeapHead* heap, u32 size, int alignment) {
     MEMiExpHeapHead* expHeap = GetExpHeapHeadPtrFromHeapHead_(heap);
     const BOOL allocFirst = GetAllocMode_(expHeap) == 0;
@@ -379,13 +382,14 @@ static void* AllocFromTail_(MEMiHeapHead* heap, u32 size, int alignment) {
 
     return AllocUsedBlockFromFreeBlock_(expHeap, blockFound, foundMBlock, size,
                                         1);
-} // 0x803BE010
+}
 
 /*
  * RecycleRegion_
  *
  * Returns a region to the free list, merging with adjacent free blocks; FALSE if too small to hold a block head.
  */
+// 0x803BE0E0
 static BOOL RecycleRegion_(MEMiExpHeapHead* expHeap, const MemRegion* region) {
     MEMiExpHeapMBlockHead* freePrev = NULL;
     MemRegion freeRgn = *region;
@@ -423,13 +427,14 @@ static BOOL RecycleRegion_(MEMiExpHeapHead* expHeap, const MemRegion* region) {
                         freePrev);
 
     return TRUE;
-} // 0x803BE0E0
+}
 
 /*
  * MEMCreateExpHeapEx
  *
  * Builds an expanded heap in [startAddress, startAddress + size), 4-aligned.
  */
+// 0x803BE250
 MEMHeapHandle MEMCreateExpHeapEx(void* startAddress, u32 size, u16 optFlag) {
     void* endAddress;
     MEMiHeapHead* heap;
@@ -446,7 +451,7 @@ MEMHeapHandle MEMCreateExpHeapEx(void* startAddress, u32 size, u16 optFlag) {
 
     heap = InitExpHeap_(startAddress, endAddress, optFlag);
     return heap;
-} // 0x803BE250
+}
 
 /*
  * MEMDestroyExpHeap
@@ -463,6 +468,7 @@ void* MEMDestroyExpHeap(MEMHeapHandle heap) {
  *
  * Allocates size bytes; a negative alignment allocates from the heap tail.
  */
+// 0x803BE300
 void* MEMAllocFromExpHeapEx(MEMHeapHandle heap, u32 size, int alignment) {
     void* memory = NULL;
 
@@ -483,7 +489,7 @@ void* MEMAllocFromExpHeapEx(MEMHeapHandle heap, u32 size, int alignment) {
     UnlockHeap(heap);
 
     return memory;
-} // 0x803BE300
+}
 
 /*
  * GetMBlockHeadPtr_
@@ -512,6 +518,7 @@ GetMBlockHeadCPtr_(const void* memBlock) {
  * Grows a used block into the free block right after it, or shrinks it and
  * recycles the tail; returns the new size, or 0 when it cannot grow.
  */
+// 0x803BE3B0
 u32 MEMResizeForMBlockExpHeap(MEMHeapHandle heap, void* memBlock, u32 size) {
     MEMiExpHeapHead* expHeap;
     MEMiExpHeapMBlockHead* block;
@@ -588,13 +595,14 @@ u32 MEMResizeForMBlockExpHeap(MEMHeapHandle heap, void* memBlock, u32 size) {
     UnlockHeap(heap);
 
     return block->blockSize;
-} // 0x803BE3B0
+}
 
 /*
  * MEMFreeToExpHeap
  *
  * Returns a used block (and its alignment padding) to the free list.
  */
+// 0x803BE5B0
 void MEMFreeToExpHeap(MEMHeapHandle heap, void* memBlock) {
     MEMiHeapHead* heapHead;
     MEMiExpHeapHead* expHeap;
@@ -616,13 +624,14 @@ void MEMFreeToExpHeap(MEMHeapHandle heap, void* memBlock) {
     (void)RecycleRegion_(expHeap, &region);
 
     UnlockHeap(heap);
-} // 0x803BE5B0
+}
 
 /*
  * MEMGetTotalFreeSizeForExpHeap
  *
  * Sums the payload sizes of all free blocks.
  */
+// 0x803BE680
 u32 MEMGetTotalFreeSizeForExpHeap(MEMHeapHandle heap) {
     u32 sumSize = 0;
     MEMiExpHeapHead* expHeap = GetExpHeapHeadPtrFromHeapHead_(heap);
@@ -636,13 +645,14 @@ u32 MEMGetTotalFreeSizeForExpHeap(MEMHeapHandle heap) {
 
     UnlockHeap(heap);
     return sumSize;
-} // 0x803BE680
+}
 
 /*
  * MEMGetAllocatableSizeForExpHeapEx
  *
  * Returns the largest payload an allocation of the given alignment could get from a single free block.
  */
+// 0x803BE700
 u32 MEMGetAllocatableSizeForExpHeapEx(MEMHeapHandle heap, int alignment) {
     MEMiExpHeapHead* expHeap;
     MEMiExpHeapMBlockHead* block;
@@ -675,15 +685,16 @@ u32 MEMGetAllocatableSizeForExpHeapEx(MEMHeapHandle heap, int alignment) {
 
     UnlockHeap(heap);
     return maxSize;
-} // 0x803BE700
+}
 
 /*
  * MEMGetSizeForMBlockExpHeap
  *
  * Returns the size of a used block's payload.
  */
+// 0x803BE7E0
 u32 MEMGetSizeForMBlockExpHeap(const void* memBlock) {
     const MEMiExpHeapMBlockHead* block = GetMBlockHeadCPtr_(memBlock);
 
     return block->blockSize;
-} // 0x803BE7E0
+}

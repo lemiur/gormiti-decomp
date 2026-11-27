@@ -55,6 +55,7 @@ static void OSExceptionInit(void);
  * singles, when HID2[PSE] is set) and the FPSCR.
  */
 // ORIGINAL-ASM: an asm function in the public RVL SDK OS.c
+// 0x80392220
 asm void __OSFPRInit(void) {
     nofralloc
 
@@ -137,7 +138,7 @@ skip_ps_init:
 
     mtfsf 0xff, f0
     blr
-} // 0x80392220
+}
 
 /*
  * DisableWriteGatherPipe
@@ -162,6 +163,7 @@ static u32 __OSGetHollywoodRev(void) {
  *
  * Decodes the IOS version and build date the IOS leaves in low memory.
  */
+// 0x80392350
 void __OSGetIOSRev(OSIOSRev* rev) {
     u32 iosVer;
     u32 iosBuild;
@@ -177,7 +179,7 @@ void __OSGetIOSRev(OSIOSRev* rev) {
     rev->month = ((iosBuild >> 20) & 0xF) * 10 + ((iosBuild >> 16) & 0xF);
     rev->date = ((iosBuild >> 12) & 0xF) * 10 + ((iosBuild >> 8) & 0xF);
     rev->year = ((iosBuild >> 4) & 0xF) * 10 + (iosBuild & 0xF) + 2000;
-} // 0x80392350
+}
 
 /*
  * OSGetConsoleType
@@ -186,6 +188,7 @@ void __OSGetIOSRev(OSIOSRev* rev) {
  * code when there is one, otherwise from the Hollywood revision and the
  * MEM2 size; the boot information's value for an unrecognised revision.
  */
+// 0x803923C0
 u32 OSGetConsoleType(void) {
     u32 hwRev;
     u32 gddrSize;
@@ -293,7 +296,7 @@ u32 OSGetConsoleType(void) {
     }
 
     return BootInfo->consoleType;
-} // 0x803923C0
+}
 
 /* Zeroes [base, base + size) and flushes its last 256 KiB out of the cache. */
 static void MemClear(void* base, u32 size) {
@@ -308,6 +311,7 @@ static void MemClear(void* base, u32 size) {
  *
  * Zeroes the MEM1 arena, except the region a restart asked to keep.
  */
+// 0x80392620
 static void ClearArena(void) {
     if (!OSIsRestart()) {
         MemClear(OSGetArenaLo(), (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
@@ -333,13 +337,14 @@ static void ClearArena(void) {
             }
         }
     }
-} // 0x80392620
+}
 
 /*
  * ClearMEM2Arena
  *
  * Zeroes the MEM2 arena, except the region a restart asked to keep.
  */
+// 0x80392800
 static void ClearMEM2Arena(void) {
     if (!OSIsRestart()) {
         MemClear(OSGetMEM2ArenaLo(), (u32)OSGetMEM2ArenaHi() - (u32)OSGetMEM2ArenaLo());
@@ -365,7 +370,7 @@ static void ClearMEM2Arena(void) {
             }
         }
     }
-} // 0x80392800
+}
 
 /*
  * InquiryCallback
@@ -373,6 +378,7 @@ static void ClearMEM2Arena(void) {
  * Completion of the drive inquiry started by OSInit: publishes the device
  * code, or 1 when the inquiry failed.
  */
+// 0x803929F0
 static void InquiryCallback(s32 result, DVDCommandBlock* block) {
     switch (block->state) {
     case 0:
@@ -382,7 +388,7 @@ static void InquiryCallback(s32 result, DVDCommandBlock* block) {
         __OSDeviceCode = 1;
         return;
     }
-} // 0x803929F0
+}
 
 /*
  * CheckTargets
@@ -450,6 +456,7 @@ static void CheckFirmare(void) {
  * Prints the OS banner: kernel build, console type, IOS revision and the
  * memory layout.
  */
+// 0x80392A30
 static void ReportOSInfo(void) {
     u32 consoleType;
     u32 sysMemSize;
@@ -522,7 +529,7 @@ static void ReportOSInfo(void) {
 
     OSReport("MEM1 Arena : 0x%x - 0x%x\n", OSGetMEM1ArenaLo(), OSGetMEM1ArenaHi());
     OSReport("MEM2 Arena : 0x%x - 0x%x\n", OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
-} // 0x80392A30
+}
 
 /*
  * OSInit
@@ -530,6 +537,7 @@ static void ReportOSInfo(void) {
  * Brings up the OS: arenas, exception vectors, interrupts, cache, EXI/SI,
  * threads, audio, IPC and the drive. Runs once.
  */
+// 0x80392CE0
 void OSInit(void) {
     void* bi2StartAddr;
     void* arenaLo;
@@ -691,7 +699,7 @@ void OSInit(void) {
             __OSStartPlayRecord();
         }
     }
-} // 0x80392CE0
+}
 
 /* Low-memory address of the first-level vector of each exception (indexed by exception number). */
 static u32 __OSExceptionLocations[] = {
@@ -706,6 +714,7 @@ static u32 __OSExceptionLocations[] = {
  * exception number), installs the DB integrator the first time, and points
  * every exception at OSDefaultExceptionHandler.
  */
+// 0x80393240
 static void OSExceptionInit(void) {
     __OSException exception;
     void* destAddr;
@@ -766,7 +775,7 @@ static void OSExceptionInit(void) {
 
     /* Restore the patched instruction so the vector can be installed again after a restart. */
     *opCodeAddr = oldOpCode;
-} // 0x80393240
+}
 
 /*
  * __OSDBIntegrator
@@ -776,6 +785,7 @@ static void OSExceptionInit(void) {
  * debugger's handler.
  */
 // ORIGINAL-ASM: an asm function in the public RVL SDK OS.c
+// 0x80393460
 static asm void __OSDBIntegrator(void) {
     nofralloc
 entry __OSDBINTSTART
@@ -789,7 +799,7 @@ entry __OSDBINTSTART
     mtmsr r3
     blr
 entry __OSDBINTEND
-} // 0x80393460
+}
 
 /*
  * __OSDBJump
@@ -798,34 +808,37 @@ entry __OSDBINTEND
  * an exception is vectored to the debugger.
  */
 // ORIGINAL-ASM: an asm function in the public RVL SDK OS.c
+// 0x80393490
 static asm void __OSDBJump(void) {
     nofralloc
 entry __OSDBJUMPSTART
     bla OS_DBJUMPPOINT_ADDR
 entry __OSDBJUMPEND
-} // 0x80393490
+}
 
 /*
  * __OSSetExceptionHandler
  *
  * Installs handler for exception and returns the previous one.
  */
+// 0x803934A0
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler oldHandler;
 
     oldHandler = OSExceptionTable[exception];
     OSExceptionTable[exception] = handler;
     return oldHandler;
-} // 0x803934A0
+}
 
 /*
  * __OSGetExceptionHandler
  *
  * Returns the handler installed for exception.
  */
+// 0x803934C0
 __OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
     return OSExceptionTable[exception];
-} // 0x803934C0
+}
 
 /*
  * OSExceptionVector
@@ -836,6 +849,7 @@ __OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
  * jumps to the exception's handler with address translation on.
  */
 // ORIGINAL-ASM: an asm function in the public RVL SDK OS.c
+// 0x803934D0
 static asm void OSExceptionVector(void) {
     nofralloc
 entry __OSEVStart
@@ -904,7 +918,7 @@ recoverable:
 
 entry __OSEVEnd
     nop
-} // 0x803934D0
+}
 
 /*
  * OSDefaultExceptionHandler
@@ -913,6 +927,7 @@ entry __OSEVEnd
  * exception through __OSUnhandledException.
  */
 // ORIGINAL-ASM: an asm function in the public RVL SDK OS.c
+// 0x80393570
 asm void OSDefaultExceptionHandler(register __OSException exception, register OSContext* context) {
     nofralloc
     stw r0, OS_CONTEXT_R0(context)
@@ -938,7 +953,7 @@ asm void OSDefaultExceptionHandler(register __OSException exception, register OS
 
     stwu r1, -8(r1)
     b __OSUnhandledException
-} // 0x80393570
+}
 
 /*
  * __OSPSInit
@@ -946,6 +961,7 @@ asm void OSDefaultExceptionHandler(register __OSException exception, register OS
  * Enables paired singles and the graphics quantization registers.
  */
 // MATCH-PENDING: R18, the GQR-clearing asm block (li and mtspr) is inline asm in the public RVL SDK OS.c
+// 0x803935D0
 void __OSPSInit(void) {
     PPCMthid2(PPCMfhid2() | 0x80000000 | 0x20000000);
     ICFlashInvalidate();
@@ -962,25 +978,27 @@ void __OSPSInit(void) {
         mtspr GQR6, r3
         mtspr GQR7, r3
     }
-} // 0x803935D0
+}
 
 /*
  * __OSGetDIConfig
  *
  * Returns the low byte of the DVD interface configuration register.
  */
+// 0x80393630
 u32 __OSGetDIConfig(void) {
     return __DIRegs[9] & 0xFF;
-} // 0x80393630
+}
 
 /*
  * OSRegisterVersion
  *
  * Prints a library version banner.
  */
+// 0x80393640
 void OSRegisterVersion(const char* version) {
     OSReport("%s\n", version);
-} // 0x80393640
+}
 
 /* Game code "HAEA" reported while the system menu is the running program. */
 static const char* AppGameNameForSysMenu = "HAEA";
@@ -991,6 +1009,7 @@ static const char* AppGameNameForSysMenu = "HAEA";
  * Returns the four-character game code of the running program, in a static
  * buffer.
  */
+// 0x80393650
 const char* OSGetAppGamename(void) {
     int i;
     const char* temp = (const char*)OSPhysicalToCached(0x3194);
@@ -1008,7 +1027,7 @@ const char* OSGetAppGamename(void) {
     GameNameBuffer[4] = '\0';
 
     return GameNameBuffer;
-} // 0x80393650
+}
 
 /*
  * OSGetAppType
@@ -1016,10 +1035,11 @@ const char* OSGetAppGamename(void) {
  * Returns the application type byte from low memory; the system menu
  * reports 0x40.
  */
+// 0x803936E0
 u8 OSGetAppType(void) {
     if (__OSInIPL) {
         return 0x40;
     }
 
     return *((u8*)OSPhysicalToCached(0x3184)) & 0xFF;
-} // 0x803936E0
+}

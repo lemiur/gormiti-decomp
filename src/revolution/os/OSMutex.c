@@ -59,11 +59,12 @@
  *
  * Makes mutex unlocked, with no waiting threads.
  */
+// 0x8039A560
 void OSInitMutex(OSMutex* mutex) {
     OSInitThreadQueue(&mutex->queue);
     mutex->thread = NULL;
     mutex->count = 0;
-} // 0x8039A560
+}
 
 /*
  * OSLockMutex
@@ -72,6 +73,7 @@ void OSInitMutex(OSMutex* mutex) {
  * Waits while another thread owns it, promoting the owner to the current
  * thread's priority.
  */
+// 0x8039A5A0
 void OSLockMutex(OSMutex* mutex) {
     BOOL enabled;
     OSThread* currentThread;
@@ -99,7 +101,7 @@ void OSLockMutex(OSMutex* mutex) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x8039A5A0
+}
 
 /*
  * OSUnlockMutex
@@ -107,6 +109,7 @@ void OSLockMutex(OSMutex* mutex) {
  * Drops one level of the current thread's lock on mutex. The last unlock
  * releases it, restores the thread's priority and wakes the waiters.
  */
+// 0x8039A680
 void OSUnlockMutex(OSMutex* mutex) {
     BOOL enabled;
     OSThread* currentThread;
@@ -125,13 +128,14 @@ void OSUnlockMutex(OSMutex* mutex) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x8039A680
+}
 
 /*
  * __OSUnlockAllMutex
  *
  * Releases every mutex thread holds, for a thread that exits.
  */
+// 0x8039A750
 void __OSUnlockAllMutex(OSThread* thread) {
     OSMutex* mutex;
 
@@ -141,7 +145,7 @@ void __OSUnlockAllMutex(OSThread* thread) {
         mutex->thread = NULL;
         OSWakeupThread(&mutex->queue);
     }
-} // 0x8039A750
+}
 
 /*
  * __OSCheckMutex
@@ -149,6 +153,7 @@ void __OSUnlockAllMutex(OSThread* thread) {
  * Checks the consistency of mutex: the links of its wait queue, the state
  * and priority order of the waiters, and the lock count.
  */
+// 0x8039A7C0
 static BOOL __OSCheckMutex(OSMutex* mutex) {
     OSThread* thread;
     OSThreadQueue* queue;
@@ -189,7 +194,7 @@ static BOOL __OSCheckMutex(OSMutex* mutex) {
     }
 
     return TRUE;
-} // 0x8039A7C0
+}
 
 /*
  * __OSCheckDeadLock
@@ -197,6 +202,7 @@ static BOOL __OSCheckMutex(OSMutex* mutex) {
  * Returns TRUE if the chain of owners of the mutexes thread waits for leads
  * back to thread.
  */
+// 0x8039A8C0
 BOOL __OSCheckDeadLock(OSThread* thread) {
     OSMutex* mutex;
 
@@ -209,7 +215,7 @@ BOOL __OSCheckDeadLock(OSThread* thread) {
     }
 
     return FALSE;
-} // 0x8039A8C0
+}
 
 /*
  * __OSCheckMutexes
@@ -217,6 +223,7 @@ BOOL __OSCheckDeadLock(OSThread* thread) {
  * Checks that thread owns every mutex in its queue and that each is
  * consistent.
  */
+// 0x8039A900
 BOOL __OSCheckMutexes(OSThread* thread) {
     OSMutex* mutex;
 
@@ -230,4 +237,4 @@ BOOL __OSCheckMutexes(OSThread* thread) {
     }
 
     return TRUE;
-} // 0x8039A900
+}

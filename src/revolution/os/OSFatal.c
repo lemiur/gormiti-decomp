@@ -55,6 +55,7 @@ static void ScreenClear(void* xfb, u16 xfbW, u16 xfbH, GXColor yuv) {
  * the colour yuv. Text starts at (x, y), wraps or breaks lines leading rows
  * further down, and stops at the bottom of the screen.
  */
+// 0x80397400
 static void ScreenReport(void* xfb, u16 xfbW, u16 xfbH, GXColor yuv, s32 x, s32 y, s32 leading, const char* string) {
     u8* ptr;
     s32 width;
@@ -120,9 +121,10 @@ new_line:
             col += width;
         }
     }
-} // 0x80397400
+}
 
 /* Sets up the video interface for a 640 x 480 frame buffer in the console's TV format. */
+// 0x80397730
 static void ConfigureVideo(u16 xfbW, u16 xfbH) {
     GXRenderModeObj mode;
     mode.fbWidth = xfbW;
@@ -165,7 +167,7 @@ static void ConfigureVideo(u16 xfbW, u16 xfbH) {
 
     VIConfigure(&mode);
     VIConfigurePan(0, 0, 640, 480);
-} // 0x80397730
+}
 
 /* Converts rgb to the YUV colour the frame buffer holds. */
 static GXColor RGB2YUV(GXColor rgb) {
@@ -192,6 +194,7 @@ static GXColor RGB2YUV(GXColor rgb) {
  * Shuts the system down as far as the screen goes, then continues in Halt on a
  * fresh stack at the top of the arena to show msg and stop.
  */
+// 0x80397850
 void OSFatal(GXColor fg, GXColor bg, const char* msg) {
     OSBootInfo* bootInfo;
     u32 count;
@@ -245,9 +248,10 @@ void OSFatal(GXColor fg, GXColor bg, const char* msg) {
     FatalParam.bg = bg;
     FatalParam.msg = msg;
     OSSwitchFiber((u32)&Halt, (u32)OSGetArenaHi());
-} // 0x80397850
+}
 
 /* Runs on the new stack: shows the message from FatalParam, then halts the CPU. */
+// 0x80397A40
 static void Halt(void) {
     u32 count;
     OSFontHeader* fontData;
@@ -283,4 +287,4 @@ static void Halt(void) {
     OSDisableInterrupts();
     OSReport("%s\n", fp->msg);
     PPCHalt();
-} // 0x80397A40
+}

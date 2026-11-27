@@ -51,6 +51,7 @@ static Cell* DLExtract(Cell* list, Cell* cell) {
  * Inserts cell into an address-ordered free list, merging it with the
  * neighbouring blocks it touches. Returns the new list head.
  */
+// 0x80393FD0
 static Cell* DLInsert(Cell* list, Cell* cell) {
     Cell* prev;
     Cell* next;
@@ -86,7 +87,7 @@ static Cell* DLInsert(Cell* list, Cell* cell) {
     } else {
         return cell;
     }
-} // 0x80393FD0
+}
 
 /*
  * OSAllocFromHeap
@@ -94,6 +95,7 @@ static Cell* DLInsert(Cell* list, Cell* cell) {
  * First fit: takes the first free block large enough and splits off the
  * remainder when it can hold another block.
  */
+// 0x80394080
 void* OSAllocFromHeap(OSHeapHandle heap, u32 size) {
     struct HeapDesc* hd;
     Cell* cell;
@@ -137,11 +139,12 @@ void* OSAllocFromHeap(OSHeapHandle heap, u32 size) {
     hd->allocated = DLAddFront(hd->allocated, cell);
 
     return (void*)((char*)cell + HEADERSIZE);
-} // 0x80394080
+}
 
 /*
  * OSFreeToHeap
  */
+// 0x80394180
 void OSFreeToHeap(OSHeapHandle heap, void* ptr) {
     struct HeapDesc* hd;
     Cell* cell;
@@ -150,20 +153,21 @@ void OSFreeToHeap(OSHeapHandle heap, void* ptr) {
     hd = &HeapArray[heap];
     hd->allocated = DLExtract(hd->allocated, cell);
     hd->free = DLInsert(hd->free, cell);
-} // 0x80394180
+}
 
 /*
  * OSSetCurrentHeap
  *
  * Returns the previous current heap.
  */
+// 0x80394200
 OSHeapHandle OSSetCurrentHeap(OSHeapHandle heap) {
     OSHeapHandle prev;
 
     prev = __OSCurrHeap;
     __OSCurrHeap = heap;
     return prev;
-} // 0x80394200
+}
 
 /*
  * OSInitAlloc
@@ -171,6 +175,7 @@ OSHeapHandle OSSetCurrentHeap(OSHeapHandle heap) {
  * Places the heap descriptor array at the start of the arena. Returns the
  * first free address after it.
  */
+// 0x80394210
 void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) {
     u32 arraySize;
     OSHeapHandle i;
@@ -195,7 +200,7 @@ void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) {
     ArenaEnd = (void*)OSRoundDown32B(arenaEnd);
 
     return arenaStart;
-} // 0x80394210
+}
 
 /*
  * OSCreateHeap
@@ -203,6 +208,7 @@ void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) {
  * Takes the first unused descriptor and makes [start, end) one free
  * block. Returns -1 when every descriptor is in use.
  */
+// 0x80394280
 OSHeapHandle OSCreateHeap(void* start, void* end) {
     OSHeapHandle heap;
     struct HeapDesc* hd;
@@ -229,4 +235,4 @@ OSHeapHandle OSCreateHeap(void* start, void* end) {
     }
 
     return -1;
-} // 0x80394280
+}

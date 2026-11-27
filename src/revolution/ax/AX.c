@@ -13,9 +13,10 @@ static BOOL __init = FALSE;
  *
  * Starts the AX library in the default output mode.
  */
+// 0x803AEF40
 void AXInit(void) {
     AXInitEx(0);
-} // 0x803AEF40
+}
 
 /*
  * AXInitEx
@@ -43,6 +44,7 @@ void AXInitEx(u32 mode) {
  *
  * AXInit over a caller-supplied voice buffer (see __AXVPBInitSpecifyMem) instead of the library's own.
  */
+// 0x803AEFA0
 void AXInitSpecifyMem(u32 num_voices, void* mem) {
     if (!__init) {
         OSRegisterVersion(__AXVersion);
@@ -56,13 +58,14 @@ void AXInitSpecifyMem(u32 num_voices, void* mem) {
 
         __init = TRUE;
     }
-} // 0x803AEFA0
+}
 
 /*
  * AXQuit
  *
  * Shuts the AX library down, in the reverse of the initialisation order.
  */
+// 0x803AF020
 void AXQuit(void) {
     if (__init) {
         __AXOutQuit();
@@ -74,13 +77,14 @@ void AXQuit(void) {
 
         __init = FALSE;
     }
-} // 0x803AF020
+}
 
 /*
  * AXIsInit
  *
  * Returns whether the AX library is running.
  */
+// 0x803AF070
 BOOL AXIsInit(void) {
     return __init;
-} // 0x803AF070
+}

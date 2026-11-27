@@ -44,6 +44,7 @@ static void __iosCoalesceChunk(IOSChunk* p) {
  *
  * Registers a memory range as an IOS heap and returns its id; the range starts as one free chunk.
  */
+// 0x803C1BC0
 IOSHeapId iosCreateHeap(void* ptr, u32 size) {
     IOSError rv = -4;
     u32 mask;
@@ -80,7 +81,7 @@ IOSHeapId iosCreateHeap(void* ptr, u32 size) {
 finish:
     OSRestoreInterrupts(mask);
     return rv;
-} // 0x803C1BC0
+}
 
 #define CHECK_HEAP_ID(id, err) \
     if (((id) < 0) || ((id) >= 8) || (!__heaps[id].base)) { \
@@ -99,6 +100,7 @@ finish:
  *
  * First-fit allocation from an IOS heap, aligned as requested; returns NULL when nothing fits.
  */
+// 0x803C1CF0
 void* __iosAlloc(IOSHeapId id, u32 size, u32 alignment) {
     u32 mask;
     IOSChunk* p, *best;
@@ -185,22 +187,24 @@ void* __iosAlloc(IOSHeapId id, u32 size, u32 alignment) {
 finish:
     OSRestoreInterrupts(mask);
     return rv;
-} // 0x803C1CF0
+}
 
 /*
  * iosAllocAligned
  *
  * Aligned allocation from an IOS heap.
  */
+// 0x803C1EF0
 void* iosAllocAligned(IOSHeapId id, u32 size, u32 alignment) {
     return __iosAlloc(id, size, alignment);
-} // 0x803C1EF0
+}
 
 /*
  * iosFree
  *
  * Returns a chunk to its IOS heap and merges it with free neighbours.
  */
+// 0x803C1F00
 IOSError iosFree(IOSHeapId id, void* ptr) {
     u32 mask;
     IOSChunk* p;
@@ -266,4 +270,4 @@ IOSError iosFree(IOSHeapId id, void* ptr) {
 finish:
     OSRestoreInterrupts(mask);
     return rv;
-} // 0x803C1F00
+}

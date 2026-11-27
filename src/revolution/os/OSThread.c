@@ -109,8 +109,9 @@ static OSSwitchThreadCallback SwitchThreadCallback = DefaultSwitchThreadCallback
  *
  * Thread switch callback used while none is installed.
  */
+// 0x8039BFA0
 static void DefaultSwitchThreadCallback(OSThread* from, OSThread* to) {
-} // 0x8039BFA0
+}
 
 /*
  * OSSetSwitchThreadCallback
@@ -144,6 +145,7 @@ static void OSSetCurrentThread(OSThread* thread) {
  *
  * Turns the boot context into the default thread and empties the run queues.
  */
+// 0x8039BFB0
 void __OSThreadInit(void) {
     OSThread* thread = &DefaultThread;
     OSPriority prio;
@@ -176,25 +178,27 @@ void __OSThreadInit(void) {
     AddTail(&__OSActiveThreadQueue, thread, linkActive);
     OSClearContext(&IdleContext);
     Reschedule = 0;
-} // 0x8039BFB0
+}
 
 /*
  * OSInitThreadQueue
  *
  * Empties queue.
  */
+// 0x8039C240
 void OSInitThreadQueue(OSThreadQueue* queue) {
     queue->head = queue->tail = NULL;
-} // 0x8039C240
+}
 
 /*
  * OSGetCurrentThread
  *
  * Returns the running thread.
  */
+// 0x8039C250
 OSThread* OSGetCurrentThread(void) {
     return __OSCurrentThread;
-} // 0x8039C250
+}
 
 /*
  * __OSSwitchThread
@@ -250,6 +254,7 @@ static BOOL __OSIsThreadActive(OSThread* thread) {
  *
  * Locks the scheduler; returns the previous lock count.
  */
+// 0x8039C260
 s32 OSDisableScheduler(void) {
     BOOL enabled;
     s32 count;
@@ -258,13 +263,14 @@ s32 OSDisableScheduler(void) {
     count = Reschedule++;
     OSRestoreInterrupts(enabled);
     return count;
-} // 0x8039C260
+}
 
 /*
  * OSEnableScheduler
  *
  * Unlocks the scheduler; returns the previous lock count.
  */
+// 0x8039C2A0
 s32 OSEnableScheduler(void) {
     BOOL enabled;
     s32 count;
@@ -273,7 +279,7 @@ s32 OSEnableScheduler(void) {
     count = Reschedule--;
     OSRestoreInterrupts(enabled);
     return count;
-} // 0x8039C2A0
+}
 
 /*
  * SetRun
@@ -296,6 +302,7 @@ static void SetRun(OSThread* thread) {
  *
  * Takes a ready thread off its run queue.
  */
+// 0x8039C2E0
 static void UnsetRun(OSThread* thread) {
     OSThreadQueue* queue;
 
@@ -309,7 +316,7 @@ static void UnsetRun(OSThread* thread) {
         RunQueueBits &= ~(1u << (OS_PRIORITY_MAX - thread->priority));
     }
     thread->queue = NULL;
-} // 0x8039C2E0
+}
 
 /*
  * __OSGetEffectivePriority
@@ -317,6 +324,7 @@ static void UnsetRun(OSThread* thread) {
  * Returns the base priority of thread, raised to that of the first waiter of
  * every mutex it holds.
  */
+// 0x8039C350
 OSPriority __OSGetEffectivePriority(OSThread* thread) {
     OSPriority priority;
     OSMutex* mutex;
@@ -330,7 +338,7 @@ OSPriority __OSGetEffectivePriority(OSThread* thread) {
         }
     }
     return priority;
-} // 0x8039C350
+}
 
 /*
  * SetEffectivePriority
@@ -338,6 +346,7 @@ OSPriority __OSGetEffectivePriority(OSThread* thread) {
  * Moves thread to priority in whatever queue it is on. Returns the owner of
  * the mutex thread waits for, whose priority may change in turn.
  */
+// 0x8039C390
 static OSThread* SetEffectivePriority(OSThread* thread, OSPriority priority) {
     switch (thread->state) {
     case OS_THREAD_STATE_READY:
@@ -359,7 +368,7 @@ static OSThread* SetEffectivePriority(OSThread* thread, OSPriority priority) {
         break;
     }
     return NULL;
-} // 0x8039C390
+}
 
 /*
  * UpdatePriority
@@ -388,6 +397,7 @@ static void UpdatePriority(OSThread* thread) {
  * Raises thread to priority, passing the raise on along the chain of mutex
  * owners.
  */
+// 0x8039C540
 void __OSPromoteThread(OSThread* thread, OSPriority priority) {
     do {
         if (thread->suspend > 0 || thread->priority <= priority) {
@@ -395,7 +405,7 @@ void __OSPromoteThread(OSThread* thread, OSPriority priority) {
         }
         thread = SetEffectivePriority(thread, priority);
     } while (thread);
-} // 0x8039C540
+}
 
 /*
  * SelectThread
@@ -404,6 +414,7 @@ void __OSPromoteThread(OSThread* thread, OSPriority priority) {
  * idling with interrupts enabled while none is ready. Unless yield is set, the
  * running thread keeps the processor when no ready thread outranks it.
  */
+// 0x8039C590
 static OSThread* SelectThread(BOOL yield) {
     OSContext* currentContext;
     OSThread* currentThread;
@@ -463,31 +474,33 @@ static OSThread* SelectThread(BOOL yield) {
     nextThread->state = OS_THREAD_STATE_RUNNING;
     __OSSwitchThread(nextThread);
     return nextThread;
-} // 0x8039C590
+}
 
 /*
  * __OSReschedule
  *
  * Switches threads if a scheduling change is pending.
  */
+// 0x8039C7C0
 void __OSReschedule(void) {
     if (RunQueueHint) {
         SelectThread(FALSE);
     }
-} // 0x8039C7C0
+}
 
 /*
  * OSYieldThread
  *
  * Gives the processor to the next ready thread of the same or higher priority.
  */
+// 0x8039C7E0
 void OSYieldThread(void) {
     BOOL enabled;
 
     enabled = OSDisableInterrupts();
     SelectThread(TRUE);
     OSRestoreInterrupts(enabled);
-} // 0x8039C7E0
+}
 
 /*
  * OSCreateThread
@@ -495,6 +508,7 @@ void OSYieldThread(void) {
  * Sets thread up to run func(param) on the given stack, suspended. stack is
  * the top of the stack, stackSize its size in bytes.
  */
+// 0x8039C820
 BOOL OSCreateThread(OSThread* thread, OSThreadStartFunction func, void* param, void* stack, u32 stackSize,
                     OSPriority priority, u16 attr) {
     BOOL enabled;
@@ -549,7 +563,7 @@ BOOL OSCreateThread(OSThread* thread, OSThreadStartFunction func, void* param, v
 
     OSRestoreInterrupts(enabled);
     return TRUE;
-} // 0x8039C820
+}
 
 /*
  * OSExitThread
@@ -557,6 +571,7 @@ BOOL OSCreateThread(OSThread* thread, OSThreadStartFunction func, void* param, v
  * Ends the running thread with exit value val. A detached thread is released
  * at once; any other waits, moribund, for OSJoinThread.
  */
+// 0x8039CA90
 void OSExitThread(void* val) {
     BOOL enabled;
     OSThread* currentThread;
@@ -577,13 +592,14 @@ void OSExitThread(void* val) {
     RunQueueHint = TRUE;
     __OSReschedule();
     OSRestoreInterrupts(enabled);
-} // 0x8039CA90
+}
 
 /*
  * OSCancelThread
  *
  * Ends thread from outside, wherever it is queued.
  */
+// 0x8039CB80
 void OSCancelThread(OSThread* thread) {
     BOOL enabled;
 
@@ -623,7 +639,7 @@ void OSCancelThread(OSThread* thread) {
     OSWakeupThread(&thread->queueJoin);
     __OSReschedule();
     OSRestoreInterrupts(enabled);
-} // 0x8039CB80
+}
 
 /*
  * OSJoinThread
@@ -686,6 +702,7 @@ void OSDetachThread(OSThread* thread) {
  * Drops the suspend count of thread and lets it run when it reaches zero.
  * Returns the previous suspend count.
  */
+// 0x8039CD60
 s32 OSResumeThread(OSThread* thread) {
     BOOL enabled;
     s32 suspendCount;
@@ -715,7 +732,7 @@ s32 OSResumeThread(OSThread* thread) {
 
     OSRestoreInterrupts(enabled);
     return suspendCount;
-} // 0x8039CD60
+}
 
 /*
  * OSSuspendThread
@@ -723,6 +740,7 @@ s32 OSResumeThread(OSThread* thread) {
  * Raises the suspend count of thread, taking it off the run queues on the
  * first suspend. Returns the previous suspend count.
  */
+// 0x8039D000
 s32 OSSuspendThread(OSThread* thread) {
     BOOL enabled;
     s32 suspendCount;
@@ -754,13 +772,14 @@ s32 OSSuspendThread(OSThread* thread) {
 
     OSRestoreInterrupts(enabled);
     return suspendCount;
-} // 0x8039D000
+}
 
 /*
  * OSSleepThread
  *
  * Puts the running thread to sleep on queue, in priority order.
  */
+// 0x8039D190
 void OSSleepThread(OSThreadQueue* queue) {
     BOOL enabled;
     OSThread* currentThread;
@@ -774,13 +793,14 @@ void OSSleepThread(OSThreadQueue* queue) {
     RunQueueHint = TRUE;
     __OSReschedule();
     OSRestoreInterrupts(enabled);
-} // 0x8039D190
+}
 
 /*
  * OSWakeupThread
  *
  * Readies every thread sleeping on queue.
  */
+// 0x8039D280
 void OSWakeupThread(OSThreadQueue* queue) {
     BOOL enabled;
     OSThread* thread;
@@ -796,7 +816,7 @@ void OSWakeupThread(OSThreadQueue* queue) {
     }
     __OSReschedule();
     OSRestoreInterrupts(enabled);
-} // 0x8039D280
+}
 
 /*
  * OSSetThreadPriority
@@ -837,6 +857,7 @@ OSPriority OSGetThreadPriority(OSThread* thread) {
  * Runs idleFunction(param) in a thread of the lowest priority, or cancels the
  * idle thread when idleFunction is NULL. Returns the idle thread it started.
  */
+// 0x8039D380
 OSThread* OSSetIdleFunction(OSIdleFunction idleFunction, void* param, void* stack, u32 stackSize) {
     if (idleFunction) {
         if (IdleThread.state == 0) {
@@ -849,7 +870,7 @@ OSThread* OSSetIdleFunction(OSIdleFunction idleFunction, void* param, void* stac
         OSCancelThread(&IdleThread);
     }
     return NULL;
-} // 0x8039D380
+}
 
 /*
  * OSGetIdleFunction
@@ -868,6 +889,7 @@ OSThread* OSGetIdleFunction(void) {
  *
  * Returns TRUE if the links of queue are consistent.
  */
+// 0x8039D420
 static BOOL CheckThreadQueue(OSThreadQueue* queue) {
     OSThread* thread;
 
@@ -886,7 +908,7 @@ static BOOL CheckThreadQueue(OSThreadQueue* queue) {
         }
     }
     return TRUE;
-} // 0x8039D420
+}
 
 /*
  * IsMember
@@ -910,6 +932,7 @@ static BOOL IsMember(OSThreadQueue* queue, OSThread* thread) {
  * Checks the run queues and every active thread for consistency and halts on
  * the first failure. Returns the number of active threads.
  */
+// 0x8039D4C0
 s32 OSCheckActiveThreads(void) {
     OSThread* thread;
     OSPriority prio;
@@ -978,7 +1001,7 @@ s32 OSCheckActiveThreads(void) {
 
     OSRestoreInterrupts(enabled);
     return cThread;
-} // 0x8039D4C0
+}
 
 /*
  * OSClearStack
@@ -1031,17 +1054,19 @@ void* OSGetThreadSpecific(s32 index) {
  *
  * Wakes the thread OSSleepTicks suspended, if it still exists.
  */
+// 0x8039DC20
 static void SleepAlarmHandler(OSAlarm* alarm, OSContext* context) {
     if (__OSIsThreadActive((OSThread*)OSGetAlarmUserData(alarm))) {
         OSResumeThread((OSThread*)OSGetAlarmUserData(alarm));
     }
-} // 0x8039DC20
+}
 
 /*
  * OSSleepTicks
  *
  * Suspends the running thread for ticks timebase ticks.
  */
+// 0x8039DCA0
 void OSSleepTicks(OSTime ticks) {
     BOOL enabled;
     OSThread* currentThread;
@@ -1061,4 +1086,4 @@ void OSSleepTicks(OSTime ticks) {
     OSSuspendThread(currentThread);
     OSCancelAlarm(&alarm);
     OSRestoreInterrupts(enabled);
-} // 0x8039DCA0
+}

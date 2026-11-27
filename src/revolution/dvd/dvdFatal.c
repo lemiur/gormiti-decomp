@@ -133,6 +133,7 @@ const char* __DVDErrorMessageChinaKorea[] = {
  *
  * Shows the "eject the disc and turn off the console" screen in the console's language and halts.
  */
+// 0x803A6DA0
 void __DVDShowFatalMessage(void) {
     const char* msg;
     const char* const* msgArray;
@@ -161,13 +162,14 @@ void __DVDShowFatalMessage(void) {
     msg = (SCGetLanguage() > SC_LANG_DUTCH) ? msgArray[SC_LANG_ENGLISH] : msgArray[SCGetLanguage()];
 
     OSFatal(textColor, bgColor, msg);
-} // 0x803A6DA0
+}
 
 /*
  * DVDSetAutoFatalMessaging
  *
  * Turns the automatic fatal-error screen on or off; returns whether it was on.
  */
+// 0x803A6E70
 BOOL DVDSetAutoFatalMessaging(BOOL enable) {
     BOOL enabled;
     BOOL old;
@@ -184,22 +186,24 @@ BOOL DVDSetAutoFatalMessaging(BOOL enable) {
 
     OSRestoreInterrupts(enabled);
     return old;
-} // 0x803A6E70
+}
 
 /*
  * __DVDGetAutoFatalMessaging
  */
+// 0x803A6ED0
 BOOL __DVDGetAutoFatalMessaging(void) {
     return FatalFunc != NULL;
-} // 0x803A6ED0
+}
 
 /*
  * __DVDPrintFatalMessage
  *
  * Shows the fatal-error screen when automatic messaging is on.
  */
+// 0x803A6EF0
 void __DVDPrintFatalMessage(void) {
     if (FatalFunc != NULL) {
         FatalFunc();
     }
-} // 0x803A6EF0
+}

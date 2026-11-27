@@ -53,6 +53,7 @@ typedef void (*AppLoaderCallback)(AppInitCallback* init, AppGetNextCallback* nex
  * Lays the argument vector out at the end of the 8 KB block at addr: the
  * strings, then the pointer list (as offsets from addr), then argc.
  */
+// 0x80395CB0
 static BOOL PackArgs(void* addr, s32 argc, char** argv) {
     s32 numArgs;
     char* bootInfo2;
@@ -89,13 +90,14 @@ static BOOL PackArgs(void* addr, s32 argc, char** argv) {
     }
 
     return TRUE;
-} // 0x80395CB0
+}
 
 /*
  * Utf16ToArg
  *
  * Writes the bytes of a UTF-16 name as lower-case hex digits.
  */
+// 0x80395E30
 static BOOL Utf16ToArg(char* dstArg, u16* srcName) {
     char* srcPtr;
     char* dstPtr;
@@ -131,7 +133,7 @@ static BOOL Utf16ToArg(char* dstArg, u16* srcName) {
     }
 
     return FALSE;
-} // 0x80395E30
+}
 
 /*
  * PackInstallerArgs
@@ -139,6 +141,7 @@ static BOOL Utf16ToArg(char* dstArg, u16* srcName) {
  * PackArgs for the installer partition: arguments 2 and up at even
  * positions are UTF-16 names and are passed as hex strings.
  */
+// 0x80395F90
 BOOL PackInstallerArgs(void* addr, s32 argc, char* argv[]) {
     s32 numArgs;
     char* bootInfo2;
@@ -182,7 +185,7 @@ BOOL PackInstallerArgs(void* addr, s32 argc, char* argv[]) {
     }
 
     return TRUE;
-} // 0x80395F90
+}
 
 /*
  * Run
@@ -190,6 +193,7 @@ BOOL PackInstallerArgs(void* addr, s32 argc, char* argv[]) {
  * Invalidates the instruction cache and jumps to entryPoint.
  */
 // ORIGINAL-ASM: an asm function in the public RVL SDK OSExec.c
+// 0x80396160
 static asm void Run(register void* entryPoint) {
     fralloc
 
@@ -201,7 +205,7 @@ static asm void Run(register void* entryPoint) {
 
     frfree
     blr
-} // 0x80396160
+}
 
 /* Copies the restart parameters to addr and publishes them at __OSExecParams. */
 static void __OSSetExecParams(const OSExecParams* params, OSExecParams* addr) {
@@ -233,28 +237,31 @@ static void ReadDisc(void* addr, s32 length, s32 offset) {
     }
 }
 
+// 0x803961A0
 static void Callback(s32 result, DVDCommandBlock* block) {
     Prepared = TRUE;
-} // 0x803961A0
+}
 
 /*
  * __OSGetExecParams
  *
  * Copies out the restart parameters left by the previous program, if any.
  */
+// 0x803961B0
 void __OSGetExecParams(OSExecParams* params) {
     if (0x80000000 <= (u32)__OSExecParams) {
         memcpy(params, __OSExecParams, sizeof(OSExecParams));
     } else {
         params->valid = FALSE;
     }
-} // 0x803961B0
+}
 
 static volatile u32 DVDLowIntType; // volatile: set by the DVDLow callback while the caller spins on it
 
+// 0x803961E0
 static void callback(u32 intType) {
     DVDLowIntType = intType;
-} // 0x803961E0
+}
 
 /*
  * CheckDVDLowIntType
@@ -302,6 +309,7 @@ static void CheckDVDLowIntType(u32 intType) {
  * Opens the next game partition on the disc, then launches the IOS the
  * partition's title wants and re-opens the partition under it.
  */
+// 0x803961F0
 void __OSLaunchNextFirmware(void) {
     u8 i;
     int rc = -1;
@@ -475,13 +483,14 @@ void __OSLaunchNextFirmware(void) {
     }
 
     DVDLOW_WAIT();
-} // 0x803961F0
+}
 
 /*
  * __OSLaunchMenu
  *
  * Launches the system menu (title 00000001-00000002).
  */
+// 0x803969F0
 void __OSLaunchMenu(void) {
     s32 rc;
     u32 ticketCnt = 1;
@@ -517,7 +526,7 @@ void __OSLaunchMenu(void) {
 
     while (1) {
     }
-} // 0x803969F0
+}
 
 static s32 GetApploaderPosition(void) {
     static s32 apploaderPosition;
@@ -588,6 +597,7 @@ static BOOL IsNewApploader(AppLoaderStruct* header) {
  *
  * Boots the DOL at doloffset on the disc through the apploader.
  */
+// 0x80396AC0
 void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* regionEnd, BOOL argsUseDefault, s32 argc, char** argv) {
     OSExecParams* params;
     void* dolEntry;
@@ -684,7 +694,7 @@ void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* 
         ICFlashInvalidate();
         Run(REBOOT_LOAD_ADDR);
     }
-} // 0x80396AC0
+}
 
 /*
  * __OSBootDol
@@ -692,6 +702,7 @@ void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* 
  * Boots the DOL at doloffset with argv, passing the offset itself as the
  * first argument.
  */
+// 0x80397220
 void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
     char doloffInString[20];
     s32 argvlen;
@@ -719,4 +730,4 @@ void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
     }
 
     __OSBootDolSimple(-1, restartCode, saveStart, saveEnd, FALSE, argvlen, argvToPass);
-} // 0x80397220
+}

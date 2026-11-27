@@ -78,6 +78,7 @@ static void SIClearTCInterrupt(void) {
     __SIRegs[SI_COMCSR_IDX] = reg;
 }
 
+// 0x80390EE0
 static u32 CompleteTransfer(void) {
     u32 sr;
     u32 i;
@@ -123,7 +124,7 @@ static u32 CompleteTransfer(void) {
     }
 
     return sr;
-} // 0x80390EE0
+}
 
 static void SITransferNext(s32 chan) {
     int i;
@@ -146,6 +147,7 @@ static void SITransferNext(s32 chan) {
     }
 }
 
+// 0x803911E0
 static void SIInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
     u32 reg;
     s32 chan;
@@ -206,7 +208,7 @@ static void SIInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
             }
         }
     }
-} // 0x803911E0
+}
 
 static BOOL SIEnablePollingInterrupt(BOOL enable) {
     BOOL enabled;
@@ -288,6 +290,7 @@ BOOL SIUnregisterPollingHandler(__OSInterruptHandler handler) {
     return FALSE;
 } // no copy in retail
 
+// 0x803915D0
 void SIInit(void) {
     static BOOL Initialized = FALSE;
     if (Initialized) {
@@ -311,8 +314,9 @@ void SIInit(void) {
     SIGetType(2);
     SIGetType(3);
     Initialized = TRUE;
-} // 0x803915D0
+}
 
+// 0x80391690
 static int __SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes, SICallback callback) {
     BOOL enabled;
     u32 rLen;
@@ -351,7 +355,7 @@ static int __SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u3
     __SIRegs[SI_COMCSR_IDX] = comcsr.val;
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x80391690
+}
 
 u32 SISync(void) {
     BOOL enabled;
@@ -398,6 +402,7 @@ void SITransferCommands(void) {
     __SIRegs[SI_STATUS_IDX] = SI_COMCSR_TCINT_MASK;
 } // no copy in retail
 
+// 0x80391840
 u32 SISetXY(u32 x, u32 y) {
     u32 poll;
     BOOL enabled;
@@ -411,7 +416,7 @@ u32 SISetXY(u32 x, u32 y) {
     __SIRegs[SI_POLL_IDX] = poll;
     OSRestoreInterrupts(enabled);
     return poll;
-} // 0x80391840
+}
 
 u32 SIEnablePolling(u32 poll) {
     BOOL enabled;
@@ -485,6 +490,7 @@ BOOL SIGetResponse(s32 chan, void* data) {
     return rc;
 } // no copy in retail
 
+// 0x803918A0
 static void AlarmHandler(OSAlarm* alarm, OSContext* context) {
     s32 chan;
     SIPacket* packet;
@@ -497,8 +503,9 @@ static void AlarmHandler(OSAlarm* alarm, OSContext* context) {
             packet->chan = -1;
         }
     }
-} // 0x803918A0
+}
 
+// 0x80391930
 BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
                 SICallback callback, OSTime delay) {
     BOOL enabled;
@@ -538,7 +545,7 @@ BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputB
     packet->fire = fire;
     OSRestoreInterrupts(enabled);
     return TRUE;
-} // 0x80391930
+}
 
 static void CallTypeAndStatusCallback(s32 chan, u32 type) {
     SITypeCallback callback;
@@ -554,6 +561,7 @@ static void CallTypeAndStatusCallback(s32 chan, u32 type) {
     }
 }
 
+// 0x80391AA0
 static void GetTypeCallback(s32 chan, u32 error, OSContext* context) {
     static u32 cmdFixDevice[4];
     u32 type;
@@ -613,8 +621,9 @@ static void GetTypeCallback(s32 chan, u32 error, OSContext* context) {
 
         CallTypeAndStatusCallback(chan, Type[chan]);
     }
-} // 0x80391AA0
+}
 
+// 0x80391D60
 u32 SIGetType(s32 chan) {
     static u32 cmdTypeAndStatus;
     BOOL enabled;
@@ -649,7 +658,7 @@ u32 SIGetType(s32 chan) {
     SITransfer(chan, &cmdTypeAndStatus, 1, &Type[chan], 3, &GetTypeCallback, OSMicrosecondsToTicks(65));
     OSRestoreInterrupts(enabled);
     return type;
-} // 0x80391D60
+}
 
 u32 SIGetTypeAsync(s32 chan, SITypeCallback callback) {
     BOOL enabled;

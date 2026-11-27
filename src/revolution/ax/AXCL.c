@@ -67,15 +67,17 @@ static u16 __AXAuxCVolume;
 /*
  * __AXGetCommandListCycles
  */
+// 0x803AFE00
 u32 __AXGetCommandListCycles(void) {
     return __AXCommandListCycles;
-} // 0x803AFE00
+}
 
 /*
  * __AXGetCommandListAddress
  *
  * Hands out the list to fill for the next frame and points the writer at the other one.
  */
+// 0x803AFE10
 void* __AXGetCommandListAddress(void) {
     void* list = __AXCommandList + __AXCommandListPosition * AX_CL_SIZE;
 
@@ -85,7 +87,7 @@ void* __AXGetCommandListAddress(void) {
         (u16*)(__AXCommandList + __AXCommandListPosition * AX_CL_SIZE);
 
     return list;
-} // 0x803AFE10
+}
 
 /*
  * __AXWriteToCommandList
@@ -103,6 +105,7 @@ static void __AXWriteToCommandList(u16 cmd) {
  * Builds the DSP command list of one frame. The cycle counts are the DSP time each command costs,
  * summed so the output stage knows how long the frame takes.
  */
+// 0x803AFE40
 void __AXNextFrame(void* surround, void* lr, void** rmt) {
     void* imm;
     void* backup;
@@ -256,11 +259,12 @@ void __AXNextFrame(void* surround, void* lr, void** rmt) {
     __AXCommandListCycles += 30;
 
     DCFlushRange(backup, AX_CL_SIZE);
-} // 0x803AFE40
+}
 
 /*
  * __AXClInit
  */
+// 0x803B0800
 void __AXClInit(void) {
     __AXClMode = AX_OUTPUT_STEREO;
     __AXCommandListPosition = 0;
@@ -271,68 +275,80 @@ void __AXClInit(void) {
 
     __AXAuxCVolume = __AXAuxBVolume = __AXAuxAVolume = __AXMasterVolume =
         AX_MAX_VOLUME;
-} // 0x803B0800
+}
 
 /*
  * __AXClQuit (invented name)
  */
+// 0x803B0850
 void __AXClQuit(void) {
-} // 0x803B0850
+}
 
+// 0x803B0860
 void AXSetMode(u32 mode) {
     __AXClMode = mode;
-} // 0x803B0860
+}
 
+// 0x803B0870
 u32 AXGetMode(void) {
     return __AXClMode;
-} // 0x803B0870
+}
 
 /*
  * AXSetCompressor
  *
  * Enables or disables the output compressor stage of the command list.
  */
+// 0x803B0880
 void AXSetCompressor(BOOL enable) {
     __AXCompressor = enable;
-} // 0x803B0880
+}
 
+// 0x803B0890
 u16 AXGetMasterVolume(void) {
     return __AXMasterVolume;
-} // 0x803B0890
+}
 
+// 0x803B08A0
 u16 AXGetAuxAReturnVolume(void) {
     return __AXAuxAVolume;
-} // 0x803B08A0
+}
 
+// 0x803B08B0
 u16 AXGetAuxBReturnVolume(void) {
     return __AXAuxBVolume;
-} // 0x803B08B0
+}
 
+// 0x803B08C0
 u16 AXGetAuxCReturnVolume(void) {
     return __AXAuxCVolume;
-} // 0x803B08C0
+}
 
 /*
  * AXSetMasterVolume
  *
  * Clamps the volume to AX_MAX_VOLUME.
  */
+// 0x803B08D0
 void AXSetMasterVolume(u16 volume) {
     if (volume > AX_MAX_VOLUME) {
         volume = AX_MAX_VOLUME;
     }
 
     __AXMasterVolume = volume;
-} // 0x803B08D0
+}
 
+// 0x803B08F0
 void AXSetAuxAReturnVolume(u16 volume) {
     __AXAuxAVolume = volume;
-} // 0x803B08F0
+}
 
+// 0x803B0900
 void AXSetAuxBReturnVolume(u16 volume) {
     __AXAuxBVolume = volume;
-} // 0x803B0900
+}
 
+// 0x803B0910
 void AXSetAuxCReturnVolume(u16 volume) {
     __AXAuxCVolume = volume;
-} // 0x803B0910
+}

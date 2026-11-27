@@ -30,6 +30,7 @@ static void DelReqInfo(IOSResourceRequest* req);
  *
  * Clears the request-profiling tables.
  */
+// 0x803C20F0
 void IPCiProfInit(void) {
     u32 i;
 
@@ -44,37 +45,40 @@ void IPCiProfInit(void) {
     memset(IpcHandlePathBuf, 0, sizeof(IpcHandlePathBuf));
     memset(IpcOpenPathBuf, 0, sizeof(IpcOpenPathBuf));
     memset(IpcReqArray, 0, sizeof(IpcReqArray));
-} // 0x803C20F0
+}
 
 /*
  * IPCiProfQueueReq
  *
  * Records a request queued to IOS.
  */
+// 0x803C2240
 void IPCiProfQueueReq(void* req, s32 handle) {
     ++IpcNumPendingReqs;
     ++IpcNumUnIssuedReqs;
     AddReqInfo((IOSResourceRequest*)req);
-} // 0x803C2240
+}
 
 /*
  * IPCiProfAck
  *
  * Counts a queued request as issued once IOS acknowledges it.
  */
+// 0x803C2260
 void IPCiProfAck(void) {
     --IpcNumUnIssuedReqs;
-} // 0x803C2260
+}
 
 /*
  * IPCiProfReply
  *
  * Removes a replied request from the profiling tables.
  */
+// 0x803C2270
 void IPCiProfReply(void* req, s32 handle) {
     --IpcNumPendingReqs;
     DelReqInfo((IOSResourceRequest*)req);
-} // 0x803C2270
+}
 
 /*
  * AddReqInfo
@@ -82,6 +86,7 @@ void IPCiProfReply(void* req, s32 handle) {
  * Copies a request into the first free profiling slot with its start time; an open request also gets its path
  * copied out of the caller's buffer.
  */
+// 0x803C2280
 static void AddReqInfo(IOSResourceRequest* req) {
     u32 i;
 
@@ -105,7 +110,7 @@ static void AddReqInfo(IOSResourceRequest* req) {
             break;
         }
     }
-} // 0x803C2280
+}
 
 /*
  * DelReqInfo
@@ -113,6 +118,7 @@ static void AddReqInfo(IOSResourceRequest* req) {
  * Clears the profiling slot of a replied request; an open reply files the path under the new handle and a close
  * request forgets the handle's path.
  */
+// 0x803C23A0
 static void DelReqInfo(IOSResourceRequest* req) {
     u32 i;
 
@@ -141,4 +147,4 @@ static void DelReqInfo(IOSResourceRequest* req) {
             break;
         }
     }
-} // 0x803C23A0
+}

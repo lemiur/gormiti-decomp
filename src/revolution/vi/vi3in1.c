@@ -220,6 +220,7 @@ void __VISetVolume(u8 volumeL, u8 volumeR) {
  * Picks the DAC video mode from the TV format the boot code left in low memory (the word at offset 0xCC) and
  * writes it with the YUV output select.
  */
+// 0x803ACB50
 void __VISetYUVSEL(VIBool outsel) {
     u8 buffer[2];
     u32 tv;
@@ -246,7 +247,7 @@ void __VISetYUVSEL(VIBool outsel) {
     buffer[1] = (u8)((outsel << 5) | Vdac_Flag_Region);
     __VISendI2CData(DAC_I2C_ADDR, buffer, 2);
     WaitMicroTime(2);
-} // 0x803ACB50
+}
 
 /* Selects the DAC timing mode (inlined into __VISetRevolutionModeSimple; the out-of-line copy is dead-stripped). */
 void __VISetTiming(VITiming timing) {
@@ -263,6 +264,7 @@ void __VISetTiming(VITiming timing) {
  *
  * Switches the EURGB60 output filter.
  */
+// 0x803ACBF0
 void __VISetFilter4EURGB60(VIBool enable) {
     u8 buffer[2];
 
@@ -270,7 +272,7 @@ void __VISetFilter4EURGB60(VIBool enable) {
     buffer[1] = (u8)enable;
     __VISendI2CData(DAC_I2C_ADDR, buffer, 2);
     WaitMicroTime(2);
-} // 0x803ACBF0
+}
 
 /* Enables or disables the VBI data lines (inlined into __VISetRevolutionModeSimple; the out-of-line copy is dead-stripped). */
 void __VISetVBICtrl(VIBool cgms, VIBool wss, VIBool cc) {
@@ -291,6 +293,7 @@ static u8 __wd2 = 0xFF;
  *
  * Writes the three CGMS data words to the DAC.
  */
+// 0x803ACC30
 void __VISetCGMS(void) {
     u8 buffer[3];
 
@@ -299,7 +302,7 @@ void __VISetCGMS(void) {
     buffer[2] = __wd2;
     __VISendI2CData(DAC_I2C_ADDR, buffer, 3);
     WaitMicroTime(2);
-} // 0x803ACC30
+}
 
 /* Clears the CGMS data (inlined into __VISetRevolutionModeSimple; the out-of-line copy is dead-stripped). */
 void __VISetCGMSClear(void) {
@@ -330,6 +333,7 @@ static u8 __gp4 = 0xFF;
  *
  * Writes the wide screen signalling data to the DAC.
  */
+// 0x803ACC90
 void __VISetWSS(void) {
     u8 buffer[3];
 
@@ -338,7 +342,7 @@ void __VISetWSS(void) {
     buffer[2] = (u8)(((__gp4 & 7) << 3) | (__gp3 & 7));
     __VISendI2CData(DAC_I2C_ADDR, buffer, 3);
     WaitMicroTime(2);
-} // 0x803ACC90
+}
 
 /* Sets the wide screen signalling data (inlined into __VISetRevolutionModeSimple; the out-of-line copy is dead-stripped). */
 void VISetWSS(u8 gp1, u8 gp2, u8 gp3, u8 gp4) {
@@ -364,6 +368,7 @@ static u8 __cc4 = 0xFF;
  *
  * Writes the closed-caption bytes to the DAC.
  */
+// 0x803ACD00
 void __VISetClosedCaption(void) {
     u8 buffer[5];
 
@@ -374,7 +379,7 @@ void __VISetClosedCaption(void) {
     buffer[4] = (u8)(__cc4 & 0x7F);
     __VISendI2CData(DAC_I2C_ADDR, buffer, 5);
     WaitMicroTime(2);
-} // 0x803ACD00
+}
 
 /* Sets the closed-caption bytes (inlined into __VISetRevolutionModeSimple; the out-of-line copy is dead-stripped). */
 void VISetClosedCaption(u8 cc1, u8 cc2, u8 cc3, u8 cc4) {
@@ -410,6 +415,7 @@ void __VISetMacrovisionImm(VIMacroVisionObj* mparam) {
  *
  * Writes the Macrovision image for the current copy-protection type and TV format.
  */
+// 0x803ACD70
 void __VISetMacrovision(void) {
     switch (__type) {
     case VI_ACP_TYPE1:
@@ -464,13 +470,14 @@ void __VISetMacrovision(void) {
         __VISetMacrovisionImm(&VIZeroACPType);
         break;
     }
-} // 0x803ACD70
+}
 
 /*
  * __VISetGammaImm
  *
  * Writes a gamma curve (six coefficients, seven input and seven output points) to the DAC.
  */
+// 0x803ADAF0
 void __VISetGammaImm(VIGammaObj* gamma) {
     u8 i, j;
     u8 buffer[34];
@@ -496,16 +503,17 @@ void __VISetGammaImm(VIGammaObj* gamma) {
 
     __VISendI2CData(DAC_I2C_ADDR, buffer, 34);
     WaitMicroTime(2);
-} // 0x803ADAF0
+}
 
 /*
  * __VISetGamma1_0
  *
  * Writes the neutral (1.0) gamma curve.
  */
+// 0x803ADC50
 void __VISetGamma1_0(void) {
     __VISetGammaImm(&gammaSet[VI_GM_1_0]);
-} // 0x803ADC50
+}
 
 static VIGamma __gamma;
 
@@ -514,9 +522,10 @@ static VIGamma __gamma;
  *
  * Writes the gamma curve chosen with VISetGamma.
  */
+// 0x803ADC60
 void __VISetGamma(void) {
     __VISetGammaImm(&gammaSet[__gamma]);
-} // 0x803ADC60
+}
 
 /*
  * VISetGamma
@@ -552,6 +561,7 @@ static VIBool __filter = 0xFF;
  *
  * Writes the trap filter state chosen with VISetTrapFilter.
  */
+// 0x803ADC80
 void __VISetTrapFilter(void) {
     u8 buffer[2];
 
@@ -565,7 +575,7 @@ void __VISetTrapFilter(void) {
 
     __VISendI2CData(DAC_I2C_ADDR, buffer, 2);
     WaitMicroTime(2);
-} // 0x803ADC80
+}
 
 /* Selects the trap filter state and flags it for the next retrace (dead-stripped: no retail caller). */
 void VISetTrapFilter(VIBool filter) {
@@ -584,6 +594,7 @@ static VIOverDrive __level;
  *
  * Writes the RGB overdrive level, which only applies in the RGB video mode.
  */
+// 0x803ADCE0
 void __VISetRGBOverDrive(void) {
     u8 buffer[2];
 
@@ -598,7 +609,7 @@ void __VISetRGBOverDrive(void) {
         __VISendI2CData(DAC_I2C_ADDR, buffer, 2);
         WaitMicroTime(2);
     }
-} // 0x803ADCE0
+}
 
 /* Selects the RGB overdrive level and flags it for the next retrace (inlined into __VISetRevolutionModeSimple). */
 void VISetRGBOverDrive(VIOverDrive level) {
@@ -615,18 +626,20 @@ void VISetRGBOverDrive(VIOverDrive level) {
  *
  * Flags the switch to the RGB video mode for the next retrace.
  */
+// 0x803ADD70
 void VISetRGBModeImm(void) {
     Vdac_Flag_Changed |= 0x80;
-} // 0x803ADD70
+}
 
 /*
  * __VISetRGBModeImm
  *
  * Switches the DAC to the RGB video mode at once.
  */
+// 0x803ADD80
 void __VISetRGBModeImm(void) {
     __VISetVideoMode(VI_VMODE_RGB, VI_DISABLE);
-} // 0x803ADD80
+}
 
 /*
  * __VISetRevolutionModeSimple
@@ -634,6 +647,7 @@ void __VISetRGBModeImm(void) {
  * Programs the DAC for the Wii's default output: closed-caption select and oversampling on, game timing, no
  * VBI data, Macrovision off, neutral gamma.
  */
+// 0x803ADDD0
 void __VISetRevolutionModeSimple(void) {
     u32 dtv;
 
@@ -655,4 +669,4 @@ void __VISetRevolutionModeSimple(void) {
     __VISetTrapFilterImm(VI_DISABLE);
     __VISetGammaImm(&gammaSet[VI_GM_1_0]);
     __current_3in1_video_mode = 0;
-} // 0x803ADDD0
+}

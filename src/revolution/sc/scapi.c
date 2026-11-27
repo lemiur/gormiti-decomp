@@ -16,6 +16,7 @@
  *
  * Reads the aspect-ratio setting (1 is 16:9, anything else 4:3).
  */
+// 0x803C7C40
 u8 SCGetAspectRatio(void) {
     u8 aspect;
 
@@ -28,13 +29,14 @@ u8 SCGetAspectRatio(void) {
     }
 
     return aspect;
-} // 0x803C7C40
+}
 
 /*
  * SCGetDisplayOffsetH
  *
  * Reads the horizontal display offset, clamped to +-32 and made even.
  */
+// 0x803C7CA0
 s8 SCGetDisplayOffsetH(void) {
     s8 offset;
 
@@ -50,13 +52,14 @@ s8 SCGetDisplayOffsetH(void) {
 
     offset &= ~1;
     return offset;
-} // 0x803C7CA0
+}
 
 /*
  * SCGetEuRgb60Mode
  *
  * Reads the EURGB60 (60 Hz PAL) setting (1 is on, anything else off).
  */
+// 0x803C7D20
 u8 SCGetEuRgb60Mode(void) {
     u8 mode;
 
@@ -69,16 +72,17 @@ u8 SCGetEuRgb60Mode(void) {
     }
 
     return mode;
-} // 0x803C7D20
+}
 
 /*
  * SCGetIdleMode
  *
  * Reads the idle-mode setting (WiiConnect24 standby, slot light).
  */
+// 0x803C7D80
 BOOL SCGetIdleMode(SCIdleModeInfo* info) {
     return SCFindByteArrayItem(info, sizeof(*info), SC_ITEM_ID_IPL_IDLE_MODE);
-} // 0x803C7D80
+}
 
 /*
  * SCGetLanguage
@@ -86,6 +90,7 @@ BOOL SCGetIdleMode(SCIdleModeInfo* info) {
  * Reads the system language; when the item is missing the product area picks Japanese or English,
  * and an out-of-range value reads as English.
  */
+// 0x803C7D90
 u8 SCGetLanguage(void) {
     u8 lang;
     s8 area;
@@ -105,13 +110,14 @@ u8 SCGetLanguage(void) {
     }
 
     return lang;
-} // 0x803C7D90
+}
 
 /*
  * SCGetProgressiveMode
  *
  * Reads the progressive-scan setting (1 is on, anything else off).
  */
+// 0x803C7E00
 u8 SCGetProgressiveMode(void) {
     u8 mode;
 
@@ -124,13 +130,14 @@ u8 SCGetProgressiveMode(void) {
     }
 
     return mode;
-} // 0x803C7E00
+}
 
 /*
  * SCGetScreenSaverMode
  *
  * Reads the screen-saver flag (on when missing).
  */
+// 0x803C7E60
 u8 SCGetScreenSaverMode(void) {
     u8 mode;
 
@@ -143,13 +150,14 @@ u8 SCGetScreenSaverMode(void) {
     }
 
     return mode;
-} // 0x803C7E60
+}
 
 /*
  * SCGetSoundMode
  *
  * Reads the sound mode (0 mono, 1 stereo, 2 surround); stereo when missing or out of range.
  */
+// 0x803C7EC0
 u8 SCGetSoundMode(void) {
     u8 mode;
 
@@ -162,13 +170,14 @@ u8 SCGetSoundMode(void) {
     }
 
     return mode;
-} // 0x803C7EC0
+}
 
 /*
  * SCGetCounterBias
  *
  * Reads the real-time-clock counter bias in seconds (189388800 when missing).
  */
+// 0x803C7F20
 u32 SCGetCounterBias(void) {
     u32 bias;
 
@@ -177,49 +186,54 @@ u32 SCGetCounterBias(void) {
     }
 
     return bias;
-} // 0x803C7F20
+}
 
 /*
  * SCGetBtDeviceInfoArray
  *
  * Reads the table of paired Bluetooth devices.
  */
+// 0x803C7F60
 void SCGetBtDeviceInfoArray(SCBtDeviceInfoArray* array) {
     SCFindByteArrayItem(array, sizeof(*array), SC_ITEM_ID_BT_DEVICE_INFO);
-} // 0x803C7F60
+}
 
 /*
  * SCSetBtDeviceInfoArray
  *
  * Replaces the table of paired Bluetooth devices.
  */
+// 0x803C7F70
 BOOL SCSetBtDeviceInfoArray(const SCBtDeviceInfoArray* array) {
     return SCReplaceByteArrayItem(array, sizeof(*array), SC_ITEM_ID_BT_DEVICE_INFO);
-} // 0x803C7F70
+}
 
 /*
  * SCGetBtCmpDevInfoArray
  *
  * Reads the table of companion Bluetooth devices.
  */
+// 0x803C7F80
 void SCGetBtCmpDevInfoArray(SCBtCmpDevInfoArray* array) {
     SCFindByteArrayItem(array, sizeof(*array), SC_ITEM_ID_BT_CMPDEV_INFO);
-} // 0x803C7F80
+}
 
 /*
  * SCSetBtCmpDevInfoArray
  *
  * Replaces the table of companion Bluetooth devices.
  */
+// 0x803C7F90
 BOOL SCSetBtCmpDevInfoArray(const SCBtCmpDevInfoArray* array) {
     return SCReplaceByteArrayItem(array, sizeof(*array), SC_ITEM_ID_BT_CMPDEV_INFO);
-} // 0x803C7F90
+}
 
 /*
  * SCGetBtDpdSensibility
  *
  * Reads the pointer sensitivity, clamped to 1..5 (2 when missing).
  */
+// 0x803C7FA0
 u32 SCGetBtDpdSensibility(void) {
     u32 sensibility;
 
@@ -234,13 +248,14 @@ u32 SCGetBtDpdSensibility(void) {
     }
 
     return sensibility;
-} // 0x803C7FA0
+}
 
 /*
  * SCGetWpadMotorMode
  *
  * Reads the remote rumble flag (on when missing).
  */
+// 0x803C8010
 u8 SCGetWpadMotorMode(void) {
     u8 mode;
 
@@ -253,22 +268,24 @@ u8 SCGetWpadMotorMode(void) {
     }
 
     return mode;
-} // 0x803C8010
+}
 
 /*
  * SCSetWpadMotorMode
  *
  * Stores the remote rumble flag.
  */
+// 0x803C8070
 BOOL SCSetWpadMotorMode(u8 mode) {
     return SCReplaceU8Item(mode, SC_ITEM_ID_BT_MOTOR_MODE);
-} // 0x803C8070
+}
 
 /*
  * SCGetWpadSensorBarPosition
  *
  * Reads the sensor bar position (0 below the screen, 1 above).
  */
+// 0x803C8080
 u8 SCGetWpadSensorBarPosition(void) {
     u8 position;
 
@@ -281,13 +298,14 @@ u8 SCGetWpadSensorBarPosition(void) {
     }
 
     return position;
-} // 0x803C8080
+}
 
 /*
  * SCGetWpadSpeakerVolume
  *
  * Reads the remote speaker volume, at most 127 (89 when missing).
  */
+// 0x803C80E0
 u8 SCGetWpadSpeakerVolume(void) {
     u8 volume;
 
@@ -300,16 +318,17 @@ u8 SCGetWpadSpeakerVolume(void) {
     }
 
     return volume;
-} // 0x803C80E0
+}
 
 /*
  * SCSetWpadSpeakerVolume
  *
  * Stores the remote speaker volume.
  */
+// 0x803C8140
 BOOL SCSetWpadSpeakerVolume(u8 volume) {
     return SCReplaceU8Item(volume, SC_ITEM_ID_BT_SPEAKER_VOLUME);
-} // 0x803C8140
+}
 
 /*
  * SCSimpleAddress (invented name; layout from the target)
@@ -331,6 +350,7 @@ static SCSimpleAddress TempSimpleAddress;
  * unset (all ones, or an all-ones byte).
  * Open: `id` and `enabled` swap callee-saved registers (r29/r30) against the target (register allocation only).
  */
+// 0x803C8150
 BOOL SCGetSimpleAddressRegionIdHi(u8* regionIdHi) {
     u32 id;
     BOOL enabled;
@@ -360,4 +380,4 @@ BOOL SCGetSimpleAddressRegionIdHi(u8* regionIdHi) {
     }
 
     return FALSE;
-} // 0x803C8150
+}

@@ -72,6 +72,7 @@ static void __AXDSPRequestCallback(void* task);
  * Builds one audio frame: syncs the voices, hands the command list to the DSP, runs the aux and user callbacks,
  * and starts the next frame's mix. Returns the DSP cycles the frame has used so far.
  */
+// 0x803B0920
 u32 __AXOutNewFrame(void) {
     AXPROFILE* current;
     u32 cycles;
@@ -142,7 +143,7 @@ u32 __AXOutNewFrame(void) {
     }
 
     return cycles;
-} // 0x803B0920
+}
 
 /*
  * __AXOutAiCallback
@@ -150,6 +151,7 @@ u32 __AXOutNewFrame(void) {
  * Audio DMA callback: does nothing once the DSP program has finished; otherwise starts the next frame once the DSP is ready for it, otherwise asks the DSP to
  * interrupt its current work. In ring buffer mode it also queues the next buffer for the DMA.
  */
+// 0x803B0B80
 void __AXOutAiCallback(void) {
     u32 frame;
 
@@ -175,14 +177,15 @@ void __AXOutAiCallback(void) {
             __AXAiDmaFrame = frame;
         }
     }
-} // 0x803B0B80
+}
 
 /*
  * __AXDSPInitCallback
  */
+// 0x803B0C30
 static void __AXDSPInitCallback(void* task) {
     __AXDSPInitFlag = TRUE;
-} // 0x803B0C30
+}
 
 /*
  * __AXDSPResumeCallback
@@ -190,6 +193,7 @@ static void __AXDSPInitCallback(void* task) {
  * The DSP finished a frame: builds the next one if the audio DMA already asked for it, and reports a frame
  * that ran late to the exceed callback.
  */
+// 0x803B0C40
 static void __AXDSPResumeCallback(void* task) {
     u32 cycles;
 
@@ -204,27 +208,30 @@ static void __AXDSPResumeCallback(void* task) {
     } else {
         __AXOutDspReady = 1;
     }
-} // 0x803B0C40
+}
 
 /*
  * __AXDSPDoneCallback
  */
+// 0x803B0CA0
 static void __AXDSPDoneCallback(void* task) {
     __AXDSPDoneFlag = TRUE;
     OSWakeupThread(&__AXOutThreadQueue);
-} // 0x803B0CA0
+}
 
 /*
  * __AXDSPRequestCallback
  */
+// 0x803B0CB0
 static void __AXDSPRequestCallback(void* task) {
-} // 0x803B0CB0
+}
 
 /*
  * __AXOutInitDSP
  *
  * Describes the AX DSP program to the DSP driver, adds the task and waits for the DSP to start it.
  */
+// 0x803B0CC0
 void __AXOutInitDSP(void) {
     __AXDSPTask.iram_mmem_addr = axDspSlave;
     __AXDSPTask.iram_length = axDspSlaveLength;
@@ -257,13 +264,14 @@ void __AXOutInitDSP(void) {
     while (!__AXDSPInitFlag) {
         ;
     }
-} // 0x803B0CC0
+}
 
 /*
  * __AXOutInit
  *
  * Clears the output buffers, starts the DSP program, hooks the audio DMA and primes the first frames.
  */
+// 0x803B0DB0
 void __AXOutInit(u32 mode) {
     int i;
     u32* dst;
@@ -320,13 +328,14 @@ void __AXOutInit(u32 mode) {
 
     AIStartDMA();
     __AXExceedCallback = NULL;
-} // 0x803B0DB0
+}
 
 /*
  * __AXOutQuit (invented name)
  *
  * Stops the AX DSP program and the audio DMA, and clears the callbacks.
  */
+// 0x803B0FB0
 void __AXOutQuit(void) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -340,13 +349,14 @@ void __AXOutQuit(void) {
 
     __AXExceedCallback = NULL;
     OSRestoreInterrupts(enabled);
-} // 0x803B0FB0
+}
 
 /*
  * AXRegisterCallback
  *
  * Sets the callback run once per audio frame; returns the previous one.
  */
+// 0x803B1020
 AXOutCallback AXRegisterCallback(AXOutCallback callback) {
     AXOutCallback old = __AXUserFrameCallback;
     BOOL enabled = OSDisableInterrupts();
@@ -355,7 +365,7 @@ AXOutCallback AXRegisterCallback(AXOutCallback callback) {
 
     OSRestoreInterrupts(enabled);
     return old;
-} // 0x803B1020
+}
 
 /*
  * AXRmtGetSamplesLeft
@@ -383,6 +393,7 @@ s32 AXRmtGetSamplesLeft(void) {
  *
  * Copies up to num samples of a remote channel to out; returns the number copied.
  */
+// 0x803B1070
 s32 AXRmtGetSamples(s32 chan, s16* out, s32 num) {
     s32 avail = AXRmtGetSamplesLeft();
     s32 actual = num > avail ? avail : num;
@@ -399,13 +410,14 @@ s32 AXRmtGetSamples(s32 chan, s16* out, s32 num) {
 
     DCInvalidateRange(__AXRmtOutBuffer[chan], __AXRmtBuffLen * sizeof(s16));
     return actual;
-} // 0x803B1070
+}
 
 /*
  * AXRmtAdvancePtr
  *
  * Skips num samples of the remote output (at most those available); returns the number skipped.
  */
+// 0x803B1140
 s32 AXRmtAdvancePtr(s32 num) {
     s32 avail = AXRmtGetSamplesLeft();
     s32 actual = num > avail ? avail : num;
@@ -417,4 +429,4 @@ s32 AXRmtAdvancePtr(s32 num) {
     }
 
     return actual;
-} // 0x803B1140
+}

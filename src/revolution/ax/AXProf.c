@@ -13,6 +13,7 @@ static u32 __AXCurrentProfile;
  *
  * Hands out the next slot of the profile ring, or NULL while profiling is off.
  */
+// 0x803B29B0
 AXPROFILE* __AXGetCurrentProfile(void) {
     if (__AXProfileInitialized) {
         AXPROFILE* prof = &__AXProfile[__AXCurrentProfile];
@@ -24,4 +25,4 @@ AXPROFILE* __AXGetCurrentProfile(void) {
     }
 
     return NULL;
-} // 0x803B29B0
+}

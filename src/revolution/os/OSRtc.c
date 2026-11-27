@@ -72,12 +72,13 @@ static BOOL ReadSram(void* buffer) {
  * Called when the EXI channel becomes free again after a write-back found it
  * busy: writes back what is still pending.
  */
+// 0x8039B340
 static void WriteSramCallback(s32 chan, OSContext* context) {
     Scb.sync = WriteSram(&Scb.sram[Scb.offset], Scb.offset, SRAM_SIZE - Scb.offset);
     if (Scb.sync != 0) {
         Scb.offset = SRAM_SIZE;
     }
-} // 0x8039B340
+}
 
 /*
  * WriteSram
@@ -112,13 +113,14 @@ static BOOL WriteSram(void* buffer, u32 offset, u32 size) {
  *
  * Reads the SRAM into the control block and normalises the GBS mode.
  */
+// 0x8039B480
 void __OSInitSram(void) {
     Scb.locked = Scb.enabled = FALSE;
     Scb.sync = ReadSram(&Scb);
     Scb.offset = SRAM_SIZE;
 
     OSSetGbsMode(OSGetGbsMode());
-} // 0x8039B480
+}
 
 /*
  * LockSram
@@ -164,6 +166,7 @@ OSSramEx* __OSLockSramEx(void) {
  * checksum when the first 20 bytes were open and writes back everything from
  * the lowest changed offset on. Returns whether the SRAM is in sync.
  */
+// 0x8039B680
 static BOOL UnlockSram(BOOL commit, u32 offset) {
     u16* p;
 
@@ -199,7 +202,7 @@ static BOOL UnlockSram(BOOL commit, u32 offset) {
     Scb.locked = FALSE;
     OSRestoreInterrupts(Scb.enabled);
     return Scb.sync;
-} // 0x8039B680
+}
 
 /*
  * __OSUnlockSram
@@ -220,15 +223,17 @@ BOOL __OSUnlockSramEx(BOOL commit) {
  *
  * TRUE when everything written to the SRAM has reached the chip.
  */
+// 0x8039B960
 BOOL __OSSyncSram(void) {
     return Scb.sync;
-} // 0x8039B960
+}
 
 /*
  * __OSReadROM
  *
  * Reads length bytes of the RTC chip's ROM, starting at offset, into buffer.
  */
+// 0x8039B970
 BOOL __OSReadROM(void* buffer, s32 length, s32 offset) {
     int err;
     u32 cmd;
@@ -250,13 +255,14 @@ BOOL __OSReadROM(void* buffer, s32 length, s32 offset) {
     err |= !EXIDeselect(RTC_CHAN);
     EXIUnlock(RTC_CHAN);
     return !err;
-} // 0x8039B970
+}
 
 /*
  * OSGetWirelessID
  *
  * Returns the ID of the wireless controller last paired with channel chan.
  */
+// 0x8039BAA0
 u16 OSGetWirelessID(s32 chan) {
     OSSramEx* sram;
     u16 id;
@@ -265,13 +271,14 @@ u16 OSGetWirelessID(s32 chan) {
     id = sram->wirelessPadID[chan];
     __OSUnlockSramEx(FALSE);
     return id;
-} // 0x8039BAA0
+}
 
 /*
  * OSSetWirelessID
  *
  * Records id as the wireless controller paired with channel chan.
  */
+// 0x8039BB20
 void OSSetWirelessID(s32 chan, u16 id) {
     OSSramEx* sram;
 
@@ -283,7 +290,7 @@ void OSSetWirelessID(s32 chan, u16 id) {
     }
 
     __OSUnlockSramEx(FALSE);
-} // 0x8039BB20
+}
 
 /*
  * OSGetGbsMode
@@ -326,6 +333,7 @@ void OSSetGbsMode(u16 mode) {
  *
  * Reads the RTC chip's flag word into *flags.
  */
+// 0x8039BBC0
 BOOL __OSGetRTCFlags(u32* flags) {
     BOOL err;
     u32 cmd;
@@ -349,13 +357,14 @@ BOOL __OSGetRTCFlags(u32* flags) {
     EXIUnlock(RTC_CHAN);
     *flags = cmd;
     return !err;
-} // 0x8039BBC0
+}
 
 /*
  * __OSClearRTCFlags
  *
  * Clears the RTC chip's flag word.
  */
+// 0x8039BCE0
 BOOL __OSClearRTCFlags(void) {
     BOOL err;
     u32 cmd;
@@ -380,4 +389,4 @@ BOOL __OSClearRTCFlags(void) {
     EXIUnlock(RTC_CHAN);
 
     return !err;
-} // 0x8039BCE0
+}

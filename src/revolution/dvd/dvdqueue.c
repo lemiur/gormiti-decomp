@@ -22,6 +22,7 @@ static DVDCommandBlock* PopWaitingQueuePrio(s32 prio);
  *
  * Empties every priority queue: each head points back at itself.
  */
+// 0x803A6010
 void __DVDClearWaitingQueue(void) {
     u32 i;
 
@@ -30,13 +31,14 @@ void __DVDClearWaitingQueue(void) {
         q->next = q;
         q->prev = q;
     }
-} // 0x803A6010
+}
 
 /*
  * __DVDPushWaitingQueue
  *
  * Appends a command block to the tail of its priority queue.
  */
+// 0x803A6050
 int __DVDPushWaitingQueue(s32 prio, DVDCommandBlock* block) {
     BOOL enabled = OSDisableInterrupts();
     DVDCommandBlock* q = (DVDCommandBlock*)&WaitingQueue[prio];
@@ -47,7 +49,7 @@ int __DVDPushWaitingQueue(s32 prio, DVDCommandBlock* block) {
     q->prev = block;
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x803A6050
+}
 
 /*
  * PopWaitingQueuePrio
@@ -76,6 +78,7 @@ static DVDCommandBlock* PopWaitingQueuePrio(s32 prio) {
  *
  * Removes the head of the highest-priority non-empty queue, or returns NULL.
  */
+// 0x803A60C0
 DVDCommandBlock* __DVDPopWaitingQueue(void) {
     u32 i;
     BOOL enabled;
@@ -92,13 +95,14 @@ DVDCommandBlock* __DVDPopWaitingQueue(void) {
 
     OSRestoreInterrupts(enabled);
     return NULL;
-} // 0x803A60C0
+}
 
 /*
  * __DVDCheckWaitingQueue
  *
  * Returns 1 when any priority queue has a waiting command block, else 0.
  */
+// 0x803A6160
 int __DVDCheckWaitingQueue(void) {
     u32 i;
     BOOL enabled;
@@ -115,7 +119,7 @@ int __DVDCheckWaitingQueue(void) {
 
     OSRestoreInterrupts(enabled);
     return 0;
-} // 0x803A6160
+}
 
 /*
  * __DVDGetNextWaitingQueue
@@ -123,6 +127,7 @@ int __DVDCheckWaitingQueue(void) {
  * Returns the head of the highest-priority non-empty queue without removing it,
  * or NULL when every queue is empty.
  */
+// 0x803A61C0
 DVDCommandBlock* __DVDGetNextWaitingQueue(void) {
     u32 i;
     BOOL enabled;
@@ -142,7 +147,7 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void) {
 
     OSRestoreInterrupts(enabled);
     return NULL;
-} // 0x803A61C0
+}
 
 /*
  * __DVDDequeueWaitingQueue
@@ -150,6 +155,7 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void) {
  * Unlinks a command block from whichever queue holds it. Returns 0 when the
  * block is not linked.
  */
+// 0x803A6230
 int __DVDDequeueWaitingQueue(DVDCommandBlock* block) {
     BOOL enabled;
     DVDCommandBlock* prev;
@@ -166,7 +172,7 @@ int __DVDDequeueWaitingQueue(DVDCommandBlock* block) {
     next->prev = prev;
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x803A6230
+}
 
 /*
  * __DVDIsBlockInWaitingQueue

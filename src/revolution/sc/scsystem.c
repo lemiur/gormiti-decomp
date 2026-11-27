@@ -131,6 +131,7 @@ static u32 __SCGetConfBufSize(void);
  * Registers the library version, opens the NAND library and starts the first reload of the
  * configuration file; the job status stays at 1 (busy) until SCCheckStatus reports the result.
  */
+// 0x803C62B0
 void SCInit(void) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -153,7 +154,7 @@ void SCInit(void) {
     if (NANDInit() != 0 || SCReloadConfFileAsync(__SCGetConfBuf(), __SCGetConfBufSize(), NULL) != 0) {
         SetBgJobStatus(2);
     }
-} // 0x803C62B0
+}
 
 /*
  * SetBgJobStatus
@@ -170,6 +171,7 @@ static void SetBgJobStatus(u32 status) {
  * Returns the background job status (0 idle, 1 busy, 2 error). A finished reload (3) is parsed here:
  * a good file becomes the live configuration, a bad one is replaced by an empty configuration.
  */
+// 0x803C6350
 u32 SCCheckStatus(void) {
     BOOL enabled;
     u32 ret;
@@ -204,7 +206,7 @@ u32 SCCheckStatus(void) {
     }
 
     return ret;
-} // 0x803C6350
+}
 
 /*
  * SCReloadConfFileAsync
@@ -212,6 +214,7 @@ u32 SCCheckStatus(void) {
  * Starts the chain of NAND callbacks that reads SYSCONF into bufp and the product info file into
  * the low-memory buffer at 0x3800.
  */
+// 0x803C6470
 s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callback) {
     u32 i;
 
@@ -242,13 +245,14 @@ s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callba
     return NANDPrivateOpenAsync(Control.reloadFileName[Control.reloadFileCount],
                                 &Control.nandFileInfo, NAND_ACCESS_READ, OpenCallbackFromReload,
                                 &Control.nandCommandBlock);
-} // 0x803C6470
+}
 
 /*
  * OpenCallbackFromReload
  *
  * Reload step 1: the file is open, start reading it.
  */
+// 0x803C6590
 static void OpenCallbackFromReload(s32 result, NANDCommandBlock* block) {
     if (result == 0) {
         Control.nandNeedClose = TRUE;
@@ -262,13 +266,14 @@ static void OpenCallbackFromReload(s32 result, NANDCommandBlock* block) {
     }
 
     ErrorFromReload(result);
-} // 0x803C6590
+}
 
 /*
  * ReadCallbackFromReload
  *
  * Reload step 2: a complete read closes the file; a short read is an error.
  */
+// 0x803C6660
 static void ReadCallbackFromReload(s32 result, NANDCommandBlock* block) {
     if (result == Control.reloadSizeExpected[Control.reloadFileCount]) {
         Control.reloadedSize[Control.reloadFileCount] = (u32)result;
@@ -282,13 +287,14 @@ static void ReadCallbackFromReload(s32 result, NANDCommandBlock* block) {
     }
 
     ErrorFromReload((s32)((result == 0) ? -128 : result));
-} // 0x803C6660
+}
 
 /*
  * CloseCallbackFromReload
  *
  * Reload step 3: the file is closed, go on to the next one.
  */
+// 0x803C6750
 static void CloseCallbackFromReload(s32 result, NANDCommandBlock* block) {
     if (result == 0) {
         FinishFromReload();
@@ -296,7 +302,7 @@ static void CloseCallbackFromReload(s32 result, NANDCommandBlock* block) {
     }
 
     ErrorFromReload(result);
-} // 0x803C6750
+}
 
 /*
  * FinishFromReload
@@ -304,6 +310,7 @@ static void CloseCallbackFromReload(s32 result, NANDCommandBlock* block) {
  * Moves on to the next file; after the last one it publishes the status, empties the buffer when
  * the configuration file was missing and terminates the product info text.
  */
+// 0x803C67E0
 static void FinishFromReload(void) {
     u32 status;
 
@@ -343,7 +350,7 @@ nextFile:
     }
 
     SetBgJobStatus(status);
-} // 0x803C67E0
+}
 
 /*
  * ErrorFromReload
@@ -368,9 +375,10 @@ static void ErrorFromReload(s32 result) {
     FinishFromReload();
 }
 
+// 0x803C6910
 static void CloseCallbackFromReloadError(s32 result, NANDCommandBlock* block) {
     FinishFromReload();
-} // 0x803C6910
+}
 
 /*
  * ClearConfBuf
@@ -394,6 +402,7 @@ static void ClearConfBuf(u8* bufp) {
  * Checks the file image (header, item offsets, trailer), then builds the runtime table at the end of the
  * buffer that maps an item id to the slot of its offset. Returns 0 on success, 2 for a damaged file.
  */
+// 0x803C6920
 static u32 ParseConfBuf(u8* bufp, u32 bufSize) {
     u8 *bufTop, *bufEndp;
     u32 numItems, loopItem;
@@ -493,7 +502,7 @@ static u32 ParseConfBuf(u8* bufp, u32 bufSize) {
 
 error:
     return 2;
-} // 0x803C6920
+}
 
 /*
  * ParseGetBEValue
@@ -523,6 +532,7 @@ static BOOL ParseGetBEValue(const u8* bufp, const u8* bufEndp, u32* varp, u32 va
  * Decodes the item at bufp (type/name-length byte, name, size prefix for arrays, data) into itemp.
  * Returns FALSE for an unknown type.
  */
+// 0x803C6B70
 static BOOL UnpackItem(const u8* bufp, SCItem* itemp) {
     SCType type;
 
@@ -571,7 +581,7 @@ static BOOL UnpackItem(const u8* bufp, SCItem* itemp) {
 
 err:
     return (itemp->dataSize != 0);
-} // 0x803C6B70
+}
 
 /*
  * FindItemByID
@@ -598,6 +608,7 @@ static BOOL FindItemByID(SCItemID id, SCItem* itemp) {
  * Removes an item: closes the gap in the offset table and in the item data, fixes the offsets and
  * the runtime reference table, and gives the space back to the free pool.
  */
+// 0x803C6CF0
 void DeleteItemByID(SCItemID id) {
     u8* conf = __SCGetConfBuf();
     u32 targetRef, initialTopOfFreeSpace, moveSize, shrinkSize, i;
@@ -644,7 +655,7 @@ void DeleteItemByID(SCItemID id) {
             __SCSetDirtyFlag();
         }
     }
-} // 0x803C6CF0
+}
 
 /*
  * CreateItemByID
@@ -652,6 +663,7 @@ void DeleteItemByID(SCItemID id) {
  * Appends an item with the table name of id: opens a slot in the offset table, writes the type/name
  * byte, the name, the length prefix for arrays and the data. Returns FALSE when it does not fit.
  */
+// 0x803C6E90
 BOOL CreateItemByID(SCItemID id, SCType type, const u8* data, u32 size) {
     u8* conf = __SCGetConfBuf();
     u8* p;
@@ -759,13 +771,14 @@ BOOL CreateItemByID(SCItemID id, SCType type, const u8* data, u32 size) {
 
 error:
     return FALSE;
-} // 0x803C6E90
+}
 
 /*
  * SCFindByteArrayItem
  *
  * Copies a byte-array item of exactly `size` bytes to data.
  */
+// 0x803C7110
 BOOL SCFindByteArrayItem(void* data, u32 size, SCItemID id) {
     SCItem item;
     BOOL result = FALSE;
@@ -778,13 +791,14 @@ BOOL SCFindByteArrayItem(void* data, u32 size, SCItemID id) {
 
     OSRestoreInterrupts(enabled);
     return result;
-} // 0x803C7110
+}
 
 /*
  * SCReplaceByteArrayItem
  *
  * Overwrites a byte-array item of the same size in place, or deletes a mismatching one and creates it again.
  */
+// 0x803C71F0
 BOOL SCReplaceByteArrayItem(const void* data, u32 size, SCItemID id) {
     SCItem item;
     BOOL result = FALSE;
@@ -810,7 +824,7 @@ BOOL SCReplaceByteArrayItem(const void* data, u32 size, SCItemID id) {
 finish:
     OSRestoreInterrupts(enabled);
     return result;
-} // 0x803C71F0
+}
 
 /*
  * SCFindIntegerItem
@@ -867,45 +881,50 @@ finish:
  *
  * Reads a one-byte integer item.
  */
+// 0x803C7320
 BOOL SCFindU8Item(u8* data, SCItemID id) {
     return SCFindIntegerItem(data, id, 0x60);
-} // 0x803C7320
+}
 
 /*
  * SCFindS8Item
  *
  * Reads a one-byte integer item (stored with the same type as the unsigned one).
  */
+// 0x803C7400
 BOOL SCFindS8Item(s8* data, SCItemID id) {
     return SCFindIntegerItem(data, id, 0x60);
-} // 0x803C7400
+}
 
 /*
  * SCFindU32Item
  *
  * Reads a four-byte integer item.
  */
+// 0x803C74E0
 BOOL SCFindU32Item(u32* data, SCItemID id) {
     return SCFindIntegerItem(data, id, 0xA0);
-} // 0x803C74E0
+}
 
 /*
  * SCReplaceU8Item
  *
  * Writes a one-byte integer item.
  */
+// 0x803C75C0
 BOOL SCReplaceU8Item(u8 data, SCItemID id) {
     return SCReplaceIntegerItem(&data, id, 0x60);
-} // 0x803C75C0
+}
 
 /*
  * __SCFlushSyncCallback
  *
  * Completion callback of a flush started without one: wakes the threads waiting on the control block.
  */
+// 0x803C76D0
 static void __SCFlushSyncCallback(u32 status) {
     OSWakeupThread(&Control.threadQueue);
-} // 0x803C76D0
+}
 
 /*
  * SCFlushAsync
@@ -913,6 +932,7 @@ static void __SCFlushSyncCallback(u32 status) {
  * Writes the configuration back to SYSCONF when it is dirty (state machine in MyNandCallback). With no
  * callback the completion wakes the threads waiting on the control block.
  */
+// 0x803C76E0
 void SCFlushAsync(SCFlushCallback callback) {
     SCControl* ctrl;
     BOOL enabled;
@@ -957,7 +977,7 @@ void SCFlushAsync(SCFlushCallback callback) {
 
         OSRestoreInterrupts(enabled);
     }
-} // 0x803C76E0
+}
 
 /*
  * MyNandCallback
@@ -965,6 +985,7 @@ void SCFlushAsync(SCFlushCallback callback) {
  * Flush state machine: 0 type of SYSCONF, 1 its permissions, 2 delete, 3 type of the directory,
  * 4 create directory, 5 create file, 6 open, 7 write, 8 close, 9 close after an error.
  */
+// 0x803C7900
 static void MyNandCallback(s32 result, NANDCommandBlock* block) {
     SCControl* ctrl = &Control;
 
@@ -1070,7 +1091,7 @@ static void MyNandCallback(s32 result, NANDCommandBlock* block) {
     }
 
     ErrorFromFlush();
-} // 0x803C7900
+}
 
 /*
  * FinishFromFlush

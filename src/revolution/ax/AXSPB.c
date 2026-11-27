@@ -39,9 +39,10 @@ static s32 __AXSpbAL = 0;
 /*
  * __AXGetStudio
  */
+// 0x803B11A0
 AXSTUDIO* __AXGetStudio(void) {
     return &__AXStudio;
-} // 0x803B11A0
+}
 
 // The fades are called out of line from __AXPrintStudio in retail (ogws forces this with DECOMP_DONT_INLINE).
 #pragma dont_inline on
@@ -51,6 +52,7 @@ AXSTUDIO* __AXGetStudio(void) {
  *
  * Splits the accumulated depop level of a main bus into the studio value and a per-sample fade step.
  */
+// 0x803B11B0
 void __AXDepopFadeMain(s32* all, s32* value, s16* depop) {
     if (*all / AX_SAMPLES_PER_FRAME != 0) {
         s32 avg = *all / AX_SAMPLES_PER_FRAME;
@@ -71,13 +73,14 @@ void __AXDepopFadeMain(s32* all, s32* value, s16* depop) {
         *value = 0;
         *depop = 0;
     }
-} // 0x803B11B0
+}
 
 /*
  * __AXDepopFadeRmt
  *
  * The remote-speaker flavour of the fade: 18 samples per frame.
  */
+// 0x803B1220
 void __AXDepopFadeRmt(s32* all, s32* value, s16* depop) {
     if (*all / AX_SAMPLES_PER_FRAME_RMT != 0) {
         s32 avg = *all / AX_SAMPLES_PER_FRAME_RMT;
@@ -98,13 +101,14 @@ void __AXDepopFadeRmt(s32* all, s32* value, s16* depop) {
         *value = 0;
         *depop = 0;
     }
-} // 0x803B1220
+}
 
 #pragma dont_inline reset
 
 /*
  * __AXPrintStudio
  */
+// 0x803B1290
 void __AXPrintStudio(void) {
     __AXDepopFadeMain(&__AXSpbAL, &__AXStudio.L, &__AXStudio.dL);
     __AXDepopFadeMain(&__AXSpbAR, &__AXStudio.R, &__AXStudio.dR);
@@ -133,11 +137,12 @@ void __AXPrintStudio(void) {
     __AXDepopFadeRmt(&__AXSpbAux3, &__AXStudio.Aux3, &__AXStudio.dAux3);
 
     DCFlushRange(&__AXStudio, sizeof(AXSTUDIO));
-} // 0x803B1290
+}
 
 /*
  * __AXSPBInit
  */
+// 0x803B1410
 void __AXSPBInit(void) {
     __AXSpbAux3 = 0;
     __AXSpbAux2 = 0;
@@ -164,19 +169,21 @@ void __AXSPBInit(void) {
     __AXSpbAS = 0;
     __AXSpbAR = 0;
     __AXSpbAL = 0;
-} // 0x803B1410
+}
 
 /*
  * __AXSPBQuit (invented name)
  */
+// 0x803B1470
 void __AXSPBQuit(void) {
-} // 0x803B1470
+}
 
 /*
  * __AXDepopVoice
  *
  * Adds a stopping voice's depop levels to the bus accumulators.
  */
+// 0x803B1480
 void __AXDepopVoice(AXPB* pb) {
     __AXSpbAL += pb->dpop.aL;
     __AXSpbAAL += pb->dpop.aAuxAL;
@@ -202,4 +209,4 @@ void __AXDepopVoice(AXPB* pb) {
     __AXSpbAux1 += pb->rmtDpop.aAux1;
     __AXSpbAux2 += pb->rmtDpop.aAux2;
     __AXSpbAux3 += pb->rmtDpop.aAux3;
-} // 0x803B1480
+}

@@ -38,6 +38,7 @@ static int __EXIAttach(s32 chan, EXICallback extCallback);
 /*
  * SetExiInterruptMask
  */
+// 0x8038F110
 static void SetExiInterruptMask(s32 chan, EXIControl* exi) {
     EXIControl* exi2;
     exi2 = &Ecb[2];
@@ -65,7 +66,7 @@ static void SetExiInterruptMask(s32 chan, EXIControl* exi) {
         }
         break;
     }
-} // 0x8038F110
+}
 
 /*
  * CompleteTransfer
@@ -94,6 +95,7 @@ static void CompleteTransfer(s32 chan) {
     }
 }
 
+// 0x8038F200
 BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
     EXIControl* exi;
     BOOL enabled;
@@ -129,8 +131,9 @@ BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
     REG(chan, EXI_REG_CR) = (type << 2) | 1 | ((len - 1) << 4);
     OSRestoreInterrupts(enabled);
     return TRUE;
-} // 0x8038F200
+}
 
+// 0x8038F480
 BOOL EXIImmEx(s32 chan, void* buf, s32 len, u32 mode) {
     s32 xLen;
 
@@ -147,8 +150,9 @@ BOOL EXIImmEx(s32 chan, void* buf, s32 len, u32 mode) {
     }
 
     return TRUE;
-} // 0x8038F480
+}
 
+// 0x8038F530
 BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
     EXIControl* exi;
     BOOL enabled;
@@ -174,8 +178,9 @@ BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
 
     OSRestoreInterrupts(enabled);
     return TRUE;
-} // 0x8038F530
+}
 
+// 0x8038F630
 BOOL EXISync(s32 chan) {
     EXIControl* exi;
     int rc;
@@ -199,7 +204,7 @@ BOOL EXISync(s32 chan) {
     }
 
     return rc;
-} // 0x8038F630
+}
 
 u32 EXIClearInterrupts(s32 chan, int exi, int tc, int ext) {
     u32 cpr;
@@ -224,6 +229,7 @@ u32 EXIClearInterrupts(s32 chan, int exi, int tc, int ext) {
     return cpr;
 } // no copy in retail
 
+// 0x8038F8B0
 EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback) {
     EXIControl* exi;
     EXICallback prev;
@@ -242,7 +248,7 @@ EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback) {
 
     OSRestoreInterrupts(enabled);
     return prev;
-} // 0x8038F8B0
+}
 
 void EXIProbeReset(void) {
     ExiProbeStartTime[0] = ExiProbeStartTime[1] = 0;
@@ -251,6 +257,7 @@ void EXIProbeReset(void) {
     __EXIProbe(1);
 } // no copy in retail
 
+// 0x8038F940
 static int __EXIProbe(s32 chan) {
     EXIControl* exi;
     BOOL enabled;
@@ -294,7 +301,7 @@ static int __EXIProbe(s32 chan) {
 
     OSRestoreInterrupts(enabled);
     return rc;
-} // 0x8038F940
+}
 
 BOOL EXIProbe(s32 chan) {
     EXIControl* exi = &Ecb[chan];
@@ -330,6 +337,7 @@ static int __EXIAttach(s32 chan, EXICallback extCallback) {
     return 1;
 }
 
+// 0x8038FAC0
 BOOL EXIAttach(s32 chan, EXICallback extCallback) {
     EXIControl* exi;
     BOOL enabled;
@@ -347,8 +355,9 @@ BOOL EXIAttach(s32 chan, EXICallback extCallback) {
     rc = __EXIAttach(chan, extCallback);
     OSRestoreInterrupts(enabled);
     return rc;
-} // 0x8038FAC0
+}
 
+// 0x8038FBE0
 BOOL EXIDetach(s32 chan) {
     EXIControl* exi;
     BOOL enabled;
@@ -371,8 +380,9 @@ BOOL EXIDetach(s32 chan) {
 
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x8038FBE0
+}
 
+// 0x8038FCA0
 BOOL EXISelect(s32 chan, u32 dev, u32 freq) {
     EXIControl* exi;
     u32 cpr;
@@ -405,8 +415,9 @@ BOOL EXISelect(s32 chan, u32 dev, u32 freq) {
 
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x8038FCA0
+}
 
+// 0x8038FDD0
 BOOL EXIDeselect(s32 chan) {
     EXIControl* exi;
     u32 cpr;
@@ -442,8 +453,9 @@ BOOL EXIDeselect(s32 chan) {
     }
 
     return 1;
-} // 0x8038FDD0
+}
 
+// 0x8038FED0
 static void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
     s32 chan;
     EXIControl* exi;
@@ -464,8 +476,9 @@ static void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(context);
     }
-} // 0x8038FED0
+}
 
+// 0x8038FF90
 static void TCIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
     s32 chan;
     EXIControl* exi;
@@ -490,8 +503,9 @@ static void TCIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(context);
     }
-} // 0x8038FF90
+}
 
+// 0x803901B0
 static void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
     s32 chan;
     EXIControl* exi;
@@ -514,8 +528,9 @@ static void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext* context) {
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(context);
     }
-} // 0x803901B0
+}
 
+// 0x80390280
 void EXIInit(void) {
     u32 id;
 
@@ -546,8 +561,9 @@ void EXIInit(void) {
     }
 
     OSRegisterVersion(__EXIVersion);
-} // 0x80390280
+}
 
+// 0x80390450
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi;
     BOOL enabled;
@@ -577,8 +593,9 @@ BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     SetExiInterruptMask(chan, exi);
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x80390450
+}
 
+// 0x80390550
 BOOL EXIUnlock(s32 chan) {
     EXIControl* exi;
     BOOL enabled;
@@ -604,13 +621,15 @@ BOOL EXIUnlock(s32 chan) {
 
     OSRestoreInterrupts(enabled);
     return 1;
-} // 0x80390550
+}
 
+// 0x80390630
 static void UnlockedHandler(s32 chan, OSContext* context) {
     u32 id;
     EXIGetID(chan, 0, &id);
-} // 0x80390630
+}
 
+// 0x80390660
 s32 EXIGetID(s32 chan, u32 dev, u32* id) {
     EXIControl* exi = &Ecb[chan];
     int err;
@@ -674,4 +693,4 @@ s32 EXIGetID(s32 chan, u32 dev, u32* id) {
     }
 
     return err ? 0 : 1;
-} // 0x80390660
+}

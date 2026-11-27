@@ -53,9 +53,10 @@ u32 RecordCheckSum(void) {
  *
  * Alarm handler: resumes the state machine after a wait or a retry delay.
  */
+// 0x8039EB20
 void PlayRecordAlarmCallback(OSAlarm* alarm, OSContext* context) {
     PlayRecordCallback(NAND_RESULT_OK, NULL);
-} // 0x8039EB20
+}
 
 /*
  * PlayRecordCallback
@@ -63,6 +64,7 @@ void PlayRecordAlarmCallback(OSAlarm* alarm, OSContext* context) {
  * Handles the result of the NAND call for the current state, picks the next state and starts its NAND call.
  * A busy NAND (or a full file table when opening) is retried from an alarm one second later.
  */
+// 0x8039EB30
 static void PlayRecordCallback(s32 result, NANDCommandBlock* block) {
     s32 ret = 0;
     PlayRecordLastError = result;
@@ -213,13 +215,14 @@ static void PlayRecordCallback(s32 result, NANDCommandBlock* block) {
     }
 
     PlayRecordLastError = ret;
-} // 0x8039EB30
+}
 
 /*
  * __OSStartPlayRecord
  *
  * Starts the play record updater, which saves the play time to play_rec.dat once a minute.
  */
+// 0x8039EFF0
 void __OSStartPlayRecord(void) {
     if (NANDInit() == NAND_RESULT_OK) {
         PlayRecordGet = FALSE;
@@ -231,13 +234,14 @@ void __OSStartPlayRecord(void) {
         PlayRecordLastError = NAND_RESULT_OK;
         PlayRecordCallback(NAND_RESULT_OK, NULL);
     }
-} // 0x8039EFF0
+}
 
 /*
  * __OSStopPlayRecord
  *
  * Stops the updater, waiting up to 500 ms for a call in flight, and closes the file.
  */
+// 0x8039F050
 void __OSStopPlayRecord(void) {
     BOOL old;
     OSTime start;
@@ -296,4 +300,4 @@ void __OSStopPlayRecord(void) {
     }
     
     PlayRecordState = 9;
-} // 0x8039F050
+}

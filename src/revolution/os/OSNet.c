@@ -129,6 +129,7 @@ static inline NWC24Err GetRTC(int* rtc) {
  * Registers the network shutdown function and suspends the WiiConnect24
  * scheduler, then (outside the IPL) sets the network clock from the RTC.
  */
+// 0x8039F460
 void __OSInitNet(void) {
     NWC24Err cur_err;
     s32 res;
@@ -160,7 +161,7 @@ void __OSInitNet(void) {
             OSReport("Failed to synchronize time with network resource managers. %d\n", cur_err);
         }
     }
-} // 0x8039F460
+}
 
 /*
  * NWC24iPrepareShutdown
@@ -168,6 +169,7 @@ void __OSInitNet(void) {
  * Registers NWC24Shutdown_ and opens the kd request resource manager.
  * Returns 1 when everything succeeded.
  */
+// 0x8039F520
 NWC24Err NWC24iPrepareShutdown(void) {
     NWC24Err rt = NWC24_OK;
 
@@ -186,13 +188,14 @@ NWC24Err NWC24iPrepareShutdown(void) {
     }
 
     return rt;
-} // 0x8039F520
+}
 
 /*
  * NWC24iSynchronizeRtcCounter
  *
  * Reads the RTC and hands it to the kd time resource manager.
  */
+// 0x8039F5E0
 NWC24Err NWC24iSynchronizeRtcCounter(BOOL notify) {
     NWC24Err rt;
     int rtc;
@@ -203,13 +206,14 @@ NWC24Err NWC24iSynchronizeRtcCounter(BOOL notify) {
     }
 
     return NWC24iSetRtcCounter_(rtc, notify ? TRUE : FALSE);
-} // 0x8039F5E0
+}
 
 /*
  * NWC24SuspendScheduler
  *
  * Asks the kd request resource manager to suspend the WiiConnect24 scheduler.
  */
+// 0x8039F680
 NWC24Err NWC24SuspendScheduler(void) {
     static u8 susResult[0x20] IPC_ALIGN;
     NWC24Err rt = NWC24_OK;
@@ -235,7 +239,7 @@ NWC24Err NWC24SuspendScheduler(void) {
     }
 
     return rt;
-} // 0x8039F680
+}
 
 /*
  * NWC24ResumeScheduler
@@ -279,6 +283,7 @@ NWC24Err NWC24ResumeScheduler(void) {
  * Sends the shutdown event to the kd request resource manager; the reply
  * code lands in *result.
  */
+// 0x8039F780
 NWC24Err NWC24iRequestShutdown(u32 event, s32* result) {
     static u32 shtBuffer[8] IPC_ALIGN;
     static u32 shtResult[8] IPC_ALIGN;
@@ -287,7 +292,7 @@ NWC24Err NWC24iRequestShutdown(u32 event, s32* result) {
     shtBuffer[0] = event;
     ret = NWC24iIoctlResourceManagerAsync_(__FUNCTION__, nwc24ShtFd, 0x28, shtBuffer, 0x20, shtResult, 0x20, result);
     return ret;
-} // 0x8039F780
+}
 
 /*
  * NWC24Shutdown_
@@ -295,6 +300,7 @@ NWC24Err NWC24iRequestShutdown(u32 event, s32* result) {
  * Shutdown function: sends the shutdown request, waits for the reply and
  * retries a few times before giving up.
  */
+// 0x8039F7F0
 BOOL NWC24Shutdown_(BOOL final, u32 event) {
     static BOOL shuttingdown;
     static s32 result;
@@ -326,7 +332,7 @@ BOOL NWC24Shutdown_(BOOL final, u32 event) {
     }
 
     return FALSE;
-} // 0x8039F7F0
+}
 
 static u32 nwc24TimeCommonBuffer[8] IPC_ALIGN;
 static u32 nwc24TimeCommonResult[8] IPC_ALIGN;
@@ -336,6 +342,7 @@ static u32 nwc24TimeCommonResult[8] IPC_ALIGN;
  *
  * Sends the RTC counter to the kd time resource manager.
  */
+// 0x8039F8B0
 NWC24Err NWC24iSetRtcCounter_(s32 rtc, BOOL notify) {
     NWC24Err rt = NWC24_OK;
     NWC24Err closeRt = NWC24_OK;
@@ -363,7 +370,7 @@ NWC24Err NWC24iSetRtcCounter_(s32 rtc, BOOL notify) {
     }
 
     return rt;
-} // 0x8039F8B0
+}
 
 /*
  * CallbackAsyncIpc
@@ -371,6 +378,7 @@ NWC24Err NWC24iSetRtcCounter_(s32 rtc, BOOL notify) {
  * Completion callback of the asynchronous ioctl: stores the result in *arg
  * and clears the pending flag.
  */
+// 0x8039F9E0
 static s32 CallbackAsyncIpc(s32 result, void* arg) {
     if (arg != 0) {
         *(s32*)arg = result;
@@ -378,4 +386,4 @@ static s32 CallbackAsyncIpc(s32 result, void* arg) {
 
     NWC24iIsRequestPending = FALSE;
     return 0;
-} // 0x8039F9E0
+}

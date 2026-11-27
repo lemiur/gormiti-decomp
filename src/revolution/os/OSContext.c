@@ -10,6 +10,7 @@
  * halves from context, if the context has saved them.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80394CA0
 static asm void __OSLoadFPUContext(register u32 unused, register OSContext* fpuContext) {
     nofralloc
     lhz r5, fpuContext->state
@@ -91,7 +92,7 @@ _regular_FPRs:
 
 _return:
     blr
-} // 0x80394CA0
+}
 
 /*
  * __OSSaveFPUContext
@@ -100,6 +101,7 @@ _return:
  * halves into context, and marks them saved.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80394DD0
 static asm void __OSSaveFPUContext(register u32 unused1, register u32 unused2, register OSContext* fpuContext) {
     nofralloc
     lhz r3, fpuContext->state
@@ -182,14 +184,15 @@ static asm void __OSSaveFPUContext(register u32 unused1, register u32 unused2, r
 
 _return:
     blr
-} // 0x80394DD0
+}
 
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80394F00
 asm void OSSaveFPUContext(register OSContext* fpuContext) {
     nofralloc
     addi r5, fpuContext, 0
     b __OSSaveFPUContext
-} // 0x80394F00
+}
 
 /*
  * OSSetCurrentContext
@@ -198,6 +201,7 @@ asm void OSSaveFPUContext(register OSContext* fpuContext) {
  * whether it owns the FPU.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80394F10
 asm void OSSetCurrentContext(register OSContext* context) {
     nofralloc
     lis r4, OS_CURRENT_CONTEXT_ADDR@ha
@@ -228,11 +232,12 @@ _disableFPU:
     mtmsr r6
     isync
     blr
-} // 0x80394F10
+}
 
+// 0x80394F70
 OSContext* OSGetCurrentContext(void) {
     return __OSCurrentContext;
-} // 0x80394F70
+}
 
 /*
  * OSSaveContext
@@ -241,6 +246,7 @@ OSContext* OSGetCurrentContext(void) {
  * context is resumed by OSLoadContext.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80394F80
 asm u32 OSSaveContext(register OSContext* context) {
     nofralloc
     stmw r13, context->gpr[13]
@@ -275,7 +281,7 @@ asm u32 OSSaveContext(register OSContext* context) {
     stw r0, context->gpr[3]
     li r3, 0
     blr
-} // 0x80394F80
+}
 
 /*
  * OSLoadContext
@@ -284,6 +290,7 @@ asm u32 OSSaveContext(register OSContext* context) {
  * OSDisableInterrupts is restarted at its beginning.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80395000
 asm void OSLoadContext(register OSContext* context) {
     nofralloc
     lis r4, __RAS_OSDisableInterrupts_begin@ha
@@ -351,14 +358,15 @@ misc:
     lwz r4, context->gpr[4]
     lwz r3, context->gpr[3]
     rfi
-} // 0x80395000
+}
 
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x803950E0
 asm u32 OSGetStackPointer(void) {
     nofralloc
     mr r3, r1
     blr
-} // 0x803950E0
+}
 
 /*
  * OSSwitchFiber
@@ -366,6 +374,7 @@ asm u32 OSGetStackPointer(void) {
  * Calls pc on the stack newsp and switches back when it returns.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x803950F0
 asm void OSSwitchFiber(register u32 pc, register u32 newsp) {
     nofralloc
     mflr r0
@@ -380,7 +389,7 @@ asm void OSSwitchFiber(register u32 pc, register u32 newsp) {
     mtlr r0
     mr r1, r5
     blr
-} // 0x803950F0
+}
 
 /*
  * OSSwitchFiberEx
@@ -388,6 +397,7 @@ asm void OSSwitchFiber(register u32 pc, register u32 newsp) {
  * OSSwitchFiber that passes four arguments to pc.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80395120
 asm void OSSwitchFiberEx(register u32 arg0, register u32 arg1, register u32 arg2, register u32 arg3,
                          register u32 pc, register u32 newsp) {
     nofralloc
@@ -403,7 +413,7 @@ asm void OSSwitchFiberEx(register u32 arg0, register u32 arg1, register u32 arg2
     mtlr r0
     mr r1, r5
     blr
-} // 0x80395120
+}
 
 /*
  * OSClearContext
@@ -411,13 +421,14 @@ asm void OSSwitchFiberEx(register u32 arg0, register u32 arg1, register u32 arg2
  * Marks context as holding no saved state, releasing the FPU if the
  * context owns it.
  */
+// 0x80395150
 void OSClearContext(register OSContext* context) {
     context->mode = 0;
     context->state = 0;
     if (context == __OSFPUContext) {
         __OSFPUContext = NULL;
     }
-} // 0x80395150
+}
 
 /*
  * OSInitContext
@@ -426,6 +437,7 @@ void OSClearContext(register OSContext* context) {
  * of the caller.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x80395180
 asm void OSInitContext(register OSContext* context, register u32 pc, register u32 newsp) {
     nofralloc
     stw pc, OS_CONTEXT_SRR0(context)
@@ -480,7 +492,7 @@ asm void OSInitContext(register OSContext* context, register u32 pc, register u3
     stw r0, OS_CONTEXT_GQR7(context)
 
     b OSClearContext
-} // 0x80395180
+}
 
 /*
  * OSDumpContext
@@ -488,6 +500,7 @@ asm void OSInitContext(register OSContext* context, register u32 pc, register u3
  * Prints context: GPRs, special registers, GQRs, the FPRs and PS1 halves
  * if saved, and up to 16 frames of the back chain.
  */
+// 0x80395240
 void OSDumpContext(OSContext* context) {
     u32 i;
     u32* p;
@@ -537,7 +550,7 @@ void OSDumpContext(OSContext* context) {
     for (i = 0, p = (u32*)context->gpr[1]; p && (u32)p != 0xFFFFFFFF && i++ < 16; p = (u32*)*p) {
         OSReport("0x%08x:   0x%08x    0x%08x\n", p, p[0], p[1]);
     }
-} // 0x80395240
+}
 
 /*
  * OSSwitchFPUContext
@@ -546,6 +559,7 @@ void OSDumpContext(OSContext* context) {
  * to the current context, enables the FPU for it and resumes it.
  */
 // ORIGINAL-ASM: register save/restore and rfi; an asm function in the public RVL SDK OSContext.c
+// 0x803954A0
 static asm void OSSwitchFPUContext(register __OSException exception, register OSContext* context) {
     nofralloc
     mfmsr r5
@@ -585,12 +599,13 @@ _restoreAndExit:
     lwz r3, context->gpr[3]
     lwz r4, context->gpr[4]
     rfi
-} // 0x803954A0
+}
 
 /*
  * __OSContextInit
  */
+// 0x80395530
 void __OSContextInit(void) {
     __OSSetExceptionHandler(__OS_EXCEPTION_FLOATING_POINT, OSSwitchFPUContext);
     __OSFPUContext = NULL;
-} // 0x80395530
+}

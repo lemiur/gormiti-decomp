@@ -39,6 +39,7 @@ static void cbForSeekSync(s32 result, DVDCommandBlock* block);
  * Reads the FST location from the boot info. The root entry's length field
  * is the entry count; the name strings follow the entries.
  */
+// 0x803A0D30
 void __DVDFSInit(void) {
     BootInfo = (void*)OSPhysicalToCached(0);
     FstStart = BootInfo->FSTLocation;
@@ -46,7 +47,7 @@ void __DVDFSInit(void) {
         MaxEntryNum = FstStart->nextEntryOrLength;
         FstStringStart = (char*)FstStart + (MaxEntryNum* sizeof(FSTEntry));
     }
-} // 0x803A0D30
+}
 
 /* For convenience */
 #define entryIsDir(i) (((FstStart[(i)].isDirAndStringOff & 0xff000000) == 0) ? FALSE : TRUE)
@@ -82,6 +83,7 @@ static BOOL isSame(const char* path, const char* string) {
  * Resolves a path, relative to the current directory unless it starts with
  * '/', to an FST entry number. Returns -1 when a component is not found.
  */
+// 0x803A0D60
 s32 DVDConvertPathToEntrynum(const char* pathPtr) {
     const char* ptr;
     char* stringPtr;
@@ -180,7 +182,7 @@ next_hier:
         dirLookAt = i;
         pathPtr += length + 1;
     }
-} // 0x803A0D60
+}
 
 /*
  * DVDFastOpen
@@ -188,6 +190,7 @@ next_hier:
  * Fills a file info block from an FST entry. Fails for an entry number out of
  * range and for a directory.
  */
+// 0x803A1070
 BOOL DVDFastOpen(s32 entrynum, DVDFileInfo* fileInfo) {
     if (entrynum < 0 || entrynum >= MaxEntryNum || entryIsDir(entrynum)) {
         return FALSE;
@@ -199,7 +202,7 @@ BOOL DVDFastOpen(s32 entrynum, DVDFileInfo* fileInfo) {
     fileInfo->cb.state = DVD_STATE_END;
 
     return TRUE;
-} // 0x803A1070
+}
 
 /*
  * DVDOpen
@@ -207,6 +210,7 @@ BOOL DVDFastOpen(s32 entrynum, DVDFileInfo* fileInfo) {
  * Opens a file by path. A path that is not found is reported with the current
  * directory.
  */
+// 0x803A10E0
 BOOL DVDOpen(const char* fileName, DVDFileInfo* fileInfo) {
     s32 entry;
     char currentDir[128];
@@ -229,17 +233,18 @@ BOOL DVDOpen(const char* fileName, DVDFileInfo* fileInfo) {
     fileInfo->cb.state = DVD_STATE_END;
 
     return TRUE;
-} // 0x803A10E0
+}
 
 /*
  * DVDClose
  *
  * Cancels any transfer on the file.
  */
+// 0x803A1200
 BOOL DVDClose(DVDFileInfo* fileInfo) {
     DVDCancel(&(fileInfo->cb));
     return TRUE;
-} // 0x803A1200
+}
 
 /*
  * myStrncpy
@@ -264,6 +269,7 @@ static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
  * Writes the path of a directory entry into path, parent first, and returns
  * the length written. Returns maxlen when the path does not fit.
  */
+// 0x803A1230
 static u32 entryToPath(u32 entry, char* path, u32 maxlen) {
     u32 i;
     char* name;
@@ -298,7 +304,7 @@ static u32 entryToPath(u32 entry, char* path, u32 maxlen) {
 
     loc += myStrncpy(path + loc, name, maxlen - loc);
     return loc;
-} // 0x803A1230
+}
 
 /*
  * DVDConvertEntrynumToPath
@@ -361,6 +367,7 @@ BOOL DVDChangeDir(const char* dirName) {
  * Starts an asynchronous read of length bytes at offset in the file. The
  * file's callback runs when the transfer completes.
  */
+// 0x803A1350
 BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, DVDCallback callback, s32 prio) {
     DVD_ASSERTMSGLINE(845, (0 <= offset) && (offset <= fileInfo->length), "DVDReadAsync(): specified area is out of the file  ");
 
@@ -370,20 +377,21 @@ BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset,
     DVDReadAbsAsyncPrio(&(fileInfo->cb), addr, length, (s32)(fileInfo->startAddr + (offset >> 2)),
                         cbForReadAsync, prio);
     return TRUE;
-} // 0x803A1350
+}
 
 /*
  * cbForReadAsync
  *
  * Completion callback of DVDReadAsyncPrio: passes the result to the file's callback.
  */
+// 0x803A1420
 static void cbForReadAsync(s32 result, DVDCommandBlock* block) {
     DVDFileInfo* fileInfo = (DVDFileInfo*)block; // cb is the first member of DVDFileInfo
 
     if (fileInfo->callback) {
         (fileInfo->callback)(result, fileInfo);
     }
-} // 0x803A1420
+}
 
 /*
  * DVDReadPrio

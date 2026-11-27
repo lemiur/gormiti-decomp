@@ -27,10 +27,11 @@ static void __DVDShowDeviceErrorMessage(void);
  *
  * Records the interrupt type of the finished probe command.
  */
+// 0x803A6F10
 static void lowCallback(u32 intType) {
     lowIntType = intType;
     lowDone = TRUE;
-} // 0x803A6F10
+}
 
 /*
  * __DVDCheckDevice
@@ -39,6 +40,7 @@ static void lowCallback(u32 intType) {
  * DVD-Video report key). Returns TRUE for a genuine drive or when the check does not apply (development console,
  * old IOS); shows the "unauthorized device" or the fatal message and returns FALSE otherwise.
  */
+// 0x803A6F20
 BOOL __DVDCheckDevice(void) {
     u32 checkOffset = 0x460A0000;
     OSIOSRev iosRev;
@@ -141,7 +143,7 @@ recover:
 fatal:
     __DVDShowFatalMessage();
     return FALSE;
-} // 0x803A6F20
+}
 
 /* The "unauthorized device" message per language (indexed by SCGetLanguage). */
 const char* const __DVDDeviceErrorMessage[] = {

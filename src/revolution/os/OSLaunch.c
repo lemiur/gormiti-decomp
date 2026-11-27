@@ -24,6 +24,7 @@
  * Records the running title as the one to return to, then launches it again
  * with resetCode as its argument.
  */
+// 0x803A0530
 void __OSRelaunchTitle(u32 resetCode) {
     s32 rc = 0;
     u32 ticketCnt = 1;
@@ -106,4 +107,4 @@ void __OSRelaunchTitle(u32 resetCode) {
 
     while (1) {
     }
-} // 0x803A0530
+}

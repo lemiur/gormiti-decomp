@@ -63,15 +63,17 @@ static u32 __AXGetSrcCycles(u16 select, const AXPBSRC* src);
  *
  * The number of voices the last sync handed to the DSP.
  */
+// 0x803B15E0
 s32 __AXGetNumVoices(void) {
     return __AXNumVoices;
-} // 0x803B15E0
+}
 
 /*
  * __AXServiceVPB
  *
  * Copies the fields the sync flags select from a voice to the DSP copy of its parameter block (and some back).
  */
+// 0x803B15F0
 void __AXServiceVPB(AXVPB* vpb) {
     AXPB* dst;
     AXPB* src;
@@ -232,7 +234,7 @@ void __AXServiceVPB(AXVPB* vpb) {
     } else if (sync & AX_PBSYNC_RMTIIR) {
         FUNNY_COPY(&dst->rmtIIR, &src->rmtIIR, u16, sizeof(AXPBRMTIIR));
     }
-} // 0x803B15F0
+}
 
 /*
  * __AXDumpVPB
@@ -257,6 +259,7 @@ void __AXDumpVPB(AXVPB* vpb) {
  *
  * Walks the priority stacks, estimates the DSP cycles each running voice costs and syncs the voices that fit.
  */
+// 0x803B1B40
 void __AXSyncPBs(u32 baseCycles) {
     u32 cycles;
     u32 prio;
@@ -349,20 +352,22 @@ void __AXSyncPBs(u32 baseCycles) {
 
     DCFlushRange(__AXPB, __AXMaxVoices * sizeof(AXPB));
     DCFlushRange(__AXITD, __AXMaxVoices * sizeof(AXITD));
-} // 0x803B1B40
+}
 
 /*
  * __AXGetPBs
  */
+// 0x803B1E50
 AXPB* __AXGetPBs(void) {
     return __AXPB;
-} // 0x803B1E50
+}
 
 /*
  * __AXSetPBDefault
  *
  * Resets a voice to the stopped default state.
  */
+// 0x803B1E60
 void __AXSetPBDefault(AXVPB* vpb) {
     vpb->pb.state = AX_VOICE_STOP;
     vpb->pb.itd.flag = 0;
@@ -378,11 +383,12 @@ void __AXSetPBDefault(AXVPB* vpb) {
     vpb->pb.rmtSrc.last_samples[1] = 0;
     vpb->pb.rmtSrc.last_samples[2] = 0;
     vpb->pb.rmtSrc.last_samples[3] = 0;
-} // 0x803B1E60
+}
 
 /*
  * __AXVPBInit
  */
+// 0x803B1EA0
 void __AXVPBInit(void) {
     __AXMaxVoices = AX_VOICE_MAX;
 
@@ -391,7 +397,7 @@ void __AXVPBInit(void) {
     __AXVPB = __s_AXVPB;
 
     __AXVPBInitCommon();
-} // 0x803B1EA0
+}
 
 /*
  * __AXVPBInitSpecifyMem
@@ -400,6 +406,7 @@ void __AXVPBInit(void) {
  * ITD buffers, then voice blocks). Does nothing when the arguments are unusable.
  * Open: the voice-block pointer is computed in r0 where the target reuses r3 (register allocation only).
  */
+// 0x803B1ED0
 void __AXVPBInitSpecifyMem(u32 num_voices, void* mem) {
     if (num_voices > AX_VOICE_MAX || mem == NULL || ((u32)mem & 0x1F) != 0) {
         return;
@@ -412,13 +419,14 @@ void __AXVPBInitSpecifyMem(u32 num_voices, void* mem) {
     __AXVPB = (AXVPB*)(__AXITD + num_voices);
 
     __AXVPBInitCommon();
-} // 0x803B1ED0
+}
 
 /*
  * __AXVPBInitCommon
  *
  * Clears the parameter block arrays and links the voices into the free stack.
  */
+// 0x803B1F20
 static void __AXVPBInitCommon(void) {
     u32 i;
     u32* dst;
@@ -478,22 +486,24 @@ static void __AXVPBInitCommon(void) {
     }
 
     DCFlushRange(__AXPB, __AXMaxVoices * sizeof(AXPB));
-} // 0x803B1F20
+}
 
 
 /*
  * __AXVPBQuit (invented name)
  */
+// 0x803B21B0
 void __AXVPBQuit(void) {
     __AXPB = NULL;
     __AXITD = NULL;
     __AXVPB = NULL;
     __AXMaxVoices = 0;
-} // 0x803B21B0
+}
 
 /*
  * AXSetVoiceSrcType
  */
+// 0x803B21D0
 void AXSetVoiceSrcType(AXVPB* vpb, u32 type) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -521,11 +531,12 @@ void AXSetVoiceSrcType(AXVPB* vpb, u32 type) {
     vpb->sync |= AX_PBSYNC_SELECT;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B21D0
+}
 
 /*
  * AXSetVoiceState
  */
+// 0x803B2290
 void AXSetVoiceState(AXVPB* vpb, u16 state) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -542,11 +553,12 @@ void AXSetVoiceState(AXVPB* vpb, u16 state) {
     }
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2290
+}
 
 /*
  * AXSetVoiceType
  */
+// 0x803B2300
 void AXSetVoiceType(AXVPB* vpb, u16 type) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -554,11 +566,12 @@ void AXSetVoiceType(AXVPB* vpb, u16 type) {
     vpb->sync |= AX_PBSYNC_TYPE;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2300
+}
 
 /*
  * AXSetVoiceAddr
  */
+// 0x803B2350
 void AXSetVoiceAddr(AXVPB* vpb, AXPBADDR* addr) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -616,11 +629,12 @@ void AXSetVoiceAddr(AXVPB* vpb, AXPBADDR* addr) {
     vpb->sync |= AX_PBSYNC_ADDR | AX_PBSYNC_ADPCM;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2350
+}
 
 /*
  * AXSetVoiceCurrentAddr
  */
+// 0x803B2440
 void AXSetVoiceCurrentAddr(AXVPB* vpb, u32 addr) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -629,11 +643,12 @@ void AXSetVoiceCurrentAddr(AXVPB* vpb, u32 addr) {
     vpb->sync |= AX_PBSYNC_CURR_ADDR;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2440
+}
 
 /*
  * AXSetVoiceAdpcm
  */
+// 0x803B24A0
 void AXSetVoiceAdpcm(AXVPB* vpb, AXPBADPCM* adpcm) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -682,11 +697,12 @@ void AXSetVoiceAdpcm(AXVPB* vpb, AXPBADPCM* adpcm) {
     vpb->sync |= AX_PBSYNC_ADPCM;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B24A0
+}
 
 /*
  * AXSetVoiceSrc
  */
+// 0x803B2540
 void AXSetVoiceSrc(AXVPB* vpb, AXPBSRC* src) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -702,11 +718,12 @@ void AXSetVoiceSrc(AXVPB* vpb, AXPBSRC* src) {
     vpb->sync |= AX_PBSYNC_SRC;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2540
+}
 
 /*
  * AXSetVoiceSrcRatio
  */
+// 0x803B25D0
 void AXSetVoiceSrcRatio(AXVPB* vpb, f32 ratio) {
     BOOL enabled = OSDisableInterrupts();
     u32 ratioFixed = 65536.0f * ratio;
@@ -716,11 +733,12 @@ void AXSetVoiceSrcRatio(AXVPB* vpb, f32 ratio) {
     vpb->sync |= AX_PBSYNC_SRC_RATIO;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B25D0
+}
 
 /*
  * AXSetVoiceAdpcmLoop
  */
+// 0x803B2650
 void AXSetVoiceAdpcmLoop(AXVPB* vpb, AXPBADPCMLOOP* loop) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -730,11 +748,12 @@ void AXSetVoiceAdpcmLoop(AXVPB* vpb, AXPBADPCMLOOP* loop) {
     vpb->sync |= AX_PBSYNC_ADPCM_LOOP;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2650
+}
 
 /*
  * AXSetVoiceLpf
  */
+// 0x803B26B0
 void AXSetVoiceLpf(AXVPB* vpb, AXPBLPF* lpf) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -745,11 +764,12 @@ void AXSetVoiceLpf(AXVPB* vpb, AXPBLPF* lpf) {
     vpb->sync |= AX_PBSYNC_LPF;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B26B0
+}
 
 /*
  * AXSetVoiceLpfCoefs
  */
+// 0x803B2720
 void AXSetVoiceLpfCoefs(AXVPB* vpb, u16 a0, u16 b0) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -758,11 +778,12 @@ void AXSetVoiceLpfCoefs(AXVPB* vpb, u16 a0, u16 b0) {
     vpb->sync |= AX_PBSYNC_LPF_COEFS;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2720
+}
 
 /*
  * AXGetLpfCoefs
  */
+// 0x803B2780
 void AXGetLpfCoefs(u16 freq, u16* a, u16* b) {
     // The double cos, cast back: the cosf inline (ogws) emits the .sdata2 constants in another order.
     f32 rf31 = 2.0f - (f32)cos(2 * M_PI * freq / AX_SAMPLE_RATE);
@@ -770,11 +791,12 @@ void AXGetLpfCoefs(u16 freq, u16* a, u16* b) {
 
     *b = 32768 * -rf30;
     *a = 32767 - *b;
-} // 0x803B2780
+}
 
 /*
  * AXSetVoiceBiquad
  */
+// 0x803B2840
 void AXSetVoiceBiquad(AXVPB* vpb, AXPBBIQUAD* biquad) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -791,11 +813,12 @@ void AXSetVoiceBiquad(AXVPB* vpb, AXPBBIQUAD* biquad) {
     vpb->sync |= AX_PBSYNC_BIQUAD;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2840
+}
 
 /*
  * AXSetVoiceBiquadCoefs
  */
+// 0x803B28E0
 void AXSetVoiceBiquadCoefs(AXVPB* vpb, u16 b0, u16 b1, u16 b2, u16 a1, u16 a2) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -807,11 +830,12 @@ void AXSetVoiceBiquadCoefs(AXVPB* vpb, u16 b0, u16 b1, u16 b2, u16 a1, u16 a2) {
     vpb->sync |= AX_PBSYNC_BIQUAD_COEFS;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B28E0
+}
 
 /*
  * AXSetVoiceRmtOn
  */
+// 0x803B2950
 void AXSetVoiceRmtOn(AXVPB* vpb, u16 on) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -819,14 +843,15 @@ void AXSetVoiceRmtOn(AXVPB* vpb, u16 on) {
     vpb->sync |= AX_PBSYNC_REMOTE;
 
     OSRestoreInterrupts(enabled);
-} // 0x803B2950
+}
 
 /*
  * AXGetMaxVoices
  */
+// 0x803B29A0
 s32 AXGetMaxVoices(void) {
     return __AXMaxVoices;
-} // 0x803B29A0
+}
 
 /*
  * __AXGetSrcCycles

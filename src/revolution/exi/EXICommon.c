@@ -11,6 +11,7 @@ static u32 __EXISwap32(u32 val) {
     return val >> 24 & 0x000000FF | val >> 8 & 0x0000FF00 | val << 8 & 0x00FF0000 | val << 24 & 0xFF000000;
 }
 
+// 0x80390D50
 BOOL EXIWriteReg(s32 chan, u32 dev, u32 exiCmd, void* reg, s32 size) {
     BOOL ret = FALSE;
     u32 reg32;
@@ -47,4 +48,4 @@ BOOL EXIWriteReg(s32 chan, u32 dev, u32 exiCmd, void* reg, s32 size) {
     ret |= !EXIDeselect(chan);
     ret |= !EXIUnlock(chan);
     return !ret;
-} // 0x80390D50
+}

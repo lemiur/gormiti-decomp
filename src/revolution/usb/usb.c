@@ -87,6 +87,7 @@ void _usb_disable_log(void)
  *
  * Prints a trace line when tracing is on.
  */
+// 0x80503F00
 void USB_LOG(const char* str, ...)
 {
     va_list vlist;
@@ -97,13 +98,14 @@ void USB_LOG(const char* str, ...)
         vprintf(str, vlist);
         va_end(vlist);
     }
-} // 0x80503F00
+}
 
 /*
  * USB_ERR
  *
  * Prints an error line when error output is on.
  */
+// 0x80503FB0
 void USB_ERR(const char* str, ...)
 {
     va_list vlist;
@@ -114,7 +116,7 @@ void USB_ERR(const char* str, ...)
         vprintf(str, vlist);
         va_end(vlist);
     }
-} // 0x80503FB0
+}
 
 /*
  * IOSAlloc
@@ -153,6 +155,7 @@ static void IOSFree(void* addr)
  *
  * Creates the library's IOS heap, taking its memory from the IPC arena the first time.
  */
+// 0x80504060
 IOSError IUSB_OpenLib(void)
 {
     IOSError rc = IOS_ERROR_OK;
@@ -188,17 +191,18 @@ IOSError IUSB_OpenLib(void)
 out:
     OSRestoreInterrupts(enabled);
     return rc;
-} // 0x80504060
+}
 
 /*
  * IUSB_CloseLib
  *
  * Nothing to release: the heap stays for the next IUSB_OpenLib.
  */
+// 0x80504160
 IOSError IUSB_CloseLib(void)
 {
     return IOS_ERROR_OK;
-} // 0x80504160
+}
 
 /*
  * _intrBlkCtrlIsoCb
@@ -206,6 +210,7 @@ IOSError IUSB_CloseLib(void)
  * IOS completion of an asynchronous request: frees the request's IPC buffers, calls the caller's callback (or the
  * isochronous one) and frees the request.
  */
+// 0x80504170
 static IOSError _intrBlkCtrlIsoCb(IOSError ret, void* ctxt)
 {
     u32 i;
@@ -236,13 +241,14 @@ static IOSError _intrBlkCtrlIsoCb(IOSError ret, void* ctxt)
 
     IOSFree(req);
     return rv;
-} // 0x80504170
+}
 
 /*
  * IUSB_OpenDeviceIds
  *
  * Opens /dev/usb/<did>/<vid>/<pid> and stores the descriptor in *fd.
  */
+// 0x80504310
 IOSError IUSB_OpenDeviceIds(const char* did, u16 vid, u16 pid, IOSFd* fd)
 {
     IOSError rv = IOS_ERROR_OK;
@@ -270,7 +276,7 @@ IOSError IUSB_OpenDeviceIds(const char* did, u16 vid, u16 pid, IOSFd* fd)
 out:
     IOSFree(req);
     return rv;
-} // 0x80504310
+}
 
 /*
  * IUSB_OpenDeviceIdsAsync
@@ -330,6 +336,7 @@ IOSError IUSB_CloseDevice(IOSFd fd)
  *
  * Asynchronous IUSB_CloseDevice.
  */
+// 0x80504460
 IOSError IUSB_CloseDeviceAsync(IOSFd fd, USBCallbackFunc cb, void* cbArg)
 {
     IOSError rv = IOS_ERROR_OK;
@@ -358,7 +365,7 @@ IOSError IUSB_CloseDeviceAsync(IOSFd fd, USBCallbackFunc cb, void* cbArg)
 
 out:
     return rv;
-} // 0x80504460
+}
 
 /*
  * __openDevice
@@ -456,6 +463,7 @@ out:
  *
  * A bulk transfer longer than the short bulk ioctl takes (32-bit length), synchronous or asynchronous.
  */
+// 0x80504590
 static IOSError __LongBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg, u8 async)
 {
     IOSError rv = IOS_ERROR_OK;
@@ -524,13 +532,14 @@ clean:
     IOSFree(vector);
 out:
     return rv;
-} // 0x80504590
+}
 
 /*
  * __IntrBlkMsgInt
  *
  * An interrupt or short bulk transfer (ioctl typ, 16-bit length), synchronous or asynchronous.
  */
+// 0x805048F0
 static IOSError __IntrBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, u8 typ, USBCallbackFunc cb, void* cbArg,
                                 u8 async)
 {
@@ -600,7 +609,7 @@ clean:
     IOSFree(vector);
 out:
     return rv;
-} // 0x805048F0
+}
 
 /*
  * IUSB_ReadIntrMsg
@@ -622,11 +631,12 @@ IOSError IUSB_ReadIntrMsg(IOSFd fd, u32 ep, u32 buflen, char* buf)
  *
  * Asynchronous interrupt read.
  */
+// 0x80504C50
 IOSError IUSB_ReadIntrMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg)
 {
     DCInvalidateRange(buf, buflen);
     return __IntrBlkMsgInt(fd, ep, buflen, buf, USB_IOCTL_INTRMSG, cb, cbArg, 1);
-} // 0x80504C50
+}
 
 /*
  * IUSB_WriteIntrMsg
@@ -679,6 +689,7 @@ IOSError IUSB_ReadBlkMsg(IOSFd fd, u32 ep, u32 buflen, char* buf)
  *
  * Asynchronous bulk read: the short bulk ioctl up to its 16-bit limit, the long one beyond.
  */
+// 0x80504CD0
 IOSError IUSB_ReadBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg)
 {
     IOSError rv;
@@ -691,7 +702,7 @@ IOSError IUSB_ReadBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallba
     }
 
     return rv;
-} // 0x80504CD0
+}
 
 /*
  * IUSB_WriteBlkMsg
@@ -722,6 +733,7 @@ IOSError IUSB_WriteBlkMsg(IOSFd fd, u32 ep, u32 buflen, char* buf)
  *
  * Asynchronous bulk write: the short bulk ioctl up to its 16-bit limit, the long one beyond.
  */
+// 0x80504D70
 IOSError IUSB_WriteBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg)
 {
     IOSError rv;
@@ -734,7 +746,7 @@ IOSError IUSB_WriteBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallb
     }
 
     return rv;
-} // 0x80504D70
+}
 
 /*
  * __CtrlMsgInt
@@ -742,6 +754,7 @@ IOSError IUSB_WriteBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallb
  * A control transfer: the setup packet's fields go to IOS in separate IPC buffers (the 16-bit ones little-endian),
  * synchronous or asynchronous.
  */
+// 0x80504E10
 static IOSError __CtrlMsgInt(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 length, char* data,
                              USBCallbackFunc cb, void* cbArg, u8 async)
 {
@@ -852,7 +865,7 @@ clean:
     IOSFree(vector);
 out:
     return rv;
-} // 0x80504E10
+}
 
 /*
  * IUSB_ReadCtrlMsg
@@ -893,12 +906,13 @@ IOSError IUSB_WriteCtrlMsg(IOSFd fd, u8 reqType, u8 request, u16 value, u16 inde
  *
  * Asynchronous host-to-device control transfer.
  */
+// 0x805053C0
 IOSError IUSB_WriteCtrlMsgAsync(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf,
                                 USBCallbackFunc cb, void* cbArg)
 {
     DCFlushRange(buf, buflen);
     return __CtrlMsgInt(fd, reqType, request, value, index, buflen, buf, cb, cbArg, 1);
-} // 0x805053C0
+}
 
 /*
  * unicode2ascii

@@ -9,6 +9,7 @@
  */
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x803948B0
 asm void DCEnable(void) {
     nofralloc
     sync
@@ -16,9 +17,10 @@ asm void DCEnable(void) {
     ori r3, r3, 0x4000      // HID0[DCE]
     mtspr HID0, r3
     blr
-} // 0x803948B0
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x803948D0
 asm void DCInvalidateRange(register void* addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -33,10 +35,11 @@ loop:
     addi addr, addr, 32
     bdnz loop
     blr
-} // 0x803948D0
+}
 
 /* Ends with sc where the GameCube SDK has sync: the syscall flushes the bus. */
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394900
 asm void DCFlushRange(register void* addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -52,9 +55,10 @@ loop:
     bdnz loop
     sc
     blr
-} // 0x80394900
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394930
 asm void DCStoreRange(register void* addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -70,9 +74,10 @@ loop:
     bdnz loop
     sc
     blr
-} // 0x80394930
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394960
 asm void DCFlushRangeNoSync(register void* addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -87,9 +92,10 @@ loop:
     addi addr, addr, 32
     bdnz loop
     blr
-} // 0x80394960
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394990
 asm void DCZeroRange(register void* addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -104,9 +110,10 @@ loop:
     addi addr, addr, 32
     bdnz loop
     blr
-} // 0x80394990
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x803949C0
 asm void ICInvalidateRange(register void* addr, register u32 nBytes) {
     nofralloc
     cmplwi nBytes, 0
@@ -123,18 +130,20 @@ loop:
     sync
     isync
     blr
-} // 0x803949C0
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394A00
 asm void ICFlashInvalidate(void) {
     nofralloc
     mfspr r3, HID0
     ori r3, r3, 0x800       // HID0[ICFI]
     mtspr HID0, r3
     blr
-} // 0x80394A00
+}
 
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394A10
 asm void ICEnable(void) {
     nofralloc
     isync
@@ -142,7 +151,7 @@ asm void ICEnable(void) {
     ori r3, r3, 0x8000      // HID0[ICE]
     mtspr HID0, r3
     blr
-} // 0x80394A10
+}
 
 /*
  * __LCEnable
@@ -232,6 +241,7 @@ void LCEnable(void) {
  * Invalidates the locked cache's blocks and clears HID2[LCE].
  */
 // ORIGINAL-ASM: cache-block/SPR instructions; an asm function in the public RVL SDK OSCache.c
+// 0x80394A30
 asm void LCDisable(void) {
     nofralloc
     lis r3, 0xE000
@@ -245,7 +255,7 @@ loop:
     rlwinm r4, r4, 0, 4, 2  // clear HID2[LCE]
     mtspr SPR_HID2, r4
     blr
-} // 0x80394A30
+}
 
 /*
  * LCStoreBlocks
@@ -359,6 +369,7 @@ static void L2Init(void) {
  * Machine-check handler: reports and clears locked-cache DMA errors, and
  * halts on any other machine check.
  */
+// 0x80394A60
 static void DMAErrorHandler(OSError error, OSContext* context, ...) {
     u32 hid2;
 
@@ -389,7 +400,7 @@ static void DMAErrorHandler(OSError error, OSContext* context, ...) {
 
     /* The error bits are write-one-to-clear. */
     PPCMthid2(hid2);
-} // 0x80394A60
+}
 
 /*
  * __OSCacheInit
@@ -397,6 +408,7 @@ static void DMAErrorHandler(OSError error, OSContext* context, ...) {
  * Enables the L1 caches and the L2 cache if the boot code left them off,
  * and installs the locked-cache machine-check handler.
  */
+// 0x80394BB0
 void __OSCacheInit(void) {
     if (!(PPCMfhid0() & HID0_ICE)) {
         ICEnable();
@@ -411,4 +423,4 @@ void __OSCacheInit(void) {
     }
 
     OSSetErrorHandler(OS_ERROR_MACHINE_CHECK, DMAErrorHandler);
-} // 0x80394BB0
+}

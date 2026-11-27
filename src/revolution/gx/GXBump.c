@@ -298,7 +298,8 @@ void GXSetTevIndRepeat(GXTevStageID tev_stage) {
 } // no copy in retail
 
 // Empty in the retail build.
-void __GXUpdateBPMask(void) {} // 0x803BBD60
+// 0x803BBD60
+void __GXUpdateBPMask(void) {}
 
 // Sets the mask of the BP registers written for indirect stages.
 // 0x803BBD70

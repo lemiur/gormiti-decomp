@@ -15,15 +15,17 @@ static AXVPB* __AXCallbackStack = NULL;
  *
  * Returns the first voice of a priority stack.
  */
+// 0x803AF080
 AXVPB* __AXGetStackHead(u32 prio) {
     return __AXStackHead[prio];
-} // 0x803AF080
+}
 
 /*
  * __AXServiceCallbackStack
  *
  * Runs the callbacks of the voices the DSP has finished with and returns those voices to the free stack.
  */
+// 0x803AF0A0
 void __AXServiceCallbackStack(void) {
     AXVPB* it = __AXPopCallbackStack();
 
@@ -39,7 +41,7 @@ void __AXServiceCallbackStack(void) {
 
         it = __AXPopCallbackStack();
     }
-} // 0x803AF0A0
+}
 
 /*
  * __AXInitVoiceStacks
@@ -61,29 +63,32 @@ void __AXInitVoiceStacks(void) {
  *
  * Initialises the voice allocator.
  */
+// 0x803AF150
 void __AXAllocInit(void) {
     __AXInitVoiceStacks();
-} // 0x803AF150
+}
 
 /*
  * __AXAllocQuit
  *
  * Releases the voice allocator (invented name).
  */
+// 0x803AF200
 void __AXAllocQuit(void) {
     __AXInitVoiceStacks();
-} // 0x803AF200
+}
 
 /*
  * __AXPushFreeStack
  *
  * Puts a voice at the head of the free stack.
  */
+// 0x803AF2B0
 void __AXPushFreeStack(AXVPB* vpb) {
     vpb->next = __AXStackHead[AX_PRIORITY_FREE];
     __AXStackHead[AX_PRIORITY_FREE] = vpb;
     vpb->priority = AX_PRIORITY_FREE;
-} // 0x803AF2B0
+}
 
 /*
  * __AXPopFreeStack
@@ -105,10 +110,11 @@ AXVPB* __AXPopFreeStack(void) {
  *
  * Queues a voice for its callback.
  */
+// 0x803AF2D0
 void __AXPushCallbackStack(AXVPB* vpb) {
     vpb->next1 = __AXCallbackStack;
     __AXCallbackStack = vpb;
-} // 0x803AF2D0
+}
 
 /*
  * __AXPopCallbackStack
@@ -130,6 +136,7 @@ AXVPB* __AXPopCallbackStack(void) {
  *
  * Unlinks a voice from the priority stack it is in.
  */
+// 0x803AF2E0
 void __AXRemoveFromStack(AXVPB* vpb) {
     u32 prio = vpb->priority;
     AXVPB* head = __AXStackHead[prio];
@@ -150,7 +157,7 @@ void __AXRemoveFromStack(AXVPB* vpb) {
         head->next = tail;
         tail->prev = head;
     }
-} // 0x803AF2E0
+}
 
 /*
  * __AXPushStackHead
@@ -200,6 +207,7 @@ AXVPB* __AXPopStackFromBottom(u32 prio) {
  *
  * Releases a voice: takes it off its priority stack, silences it if it is running and returns it to the free stack.
  */
+// 0x803AF370
 void AXFreeVoice(AXVPB* vpb) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -213,7 +221,7 @@ void AXFreeVoice(AXVPB* vpb) {
     __AXPushFreeStack(vpb);
 
     OSRestoreInterrupts(enabled);
-} // 0x803AF370
+}
 
 /*
  * AXAcquireVoice
@@ -221,6 +229,7 @@ void AXFreeVoice(AXVPB* vpb) {
  * Takes a voice from the free stack or, failing that, steals the oldest voice of a lower priority, and puts it
  * on the given priority stack with the given callback.
  */
+// 0x803AF3F0
 AXVPB* AXAcquireVoice(u32 prio, AXVoiceCallback callback, u32 userContext) {
     BOOL enabled = OSDisableInterrupts();
     AXVPB* vpb = __AXPopFreeStack();
@@ -254,7 +263,7 @@ AXVPB* AXAcquireVoice(u32 prio, AXVoiceCallback callback, u32 userContext) {
 
     OSRestoreInterrupts(enabled);
     return vpb;
-} // 0x803AF3F0
+}
 
 /*
  * AXSetVoicePriority

@@ -6,6 +6,7 @@
  *
  * Makes mq an empty queue over msgArray, which holds msgCount messages.
  */
+// 0x80399BB0
 void OSInitMessageQueue(OSMessageQueue* mq, OSMessage* msgArray, s32 msgCount) {
     OSInitThreadQueue(&mq->queueSend);
     OSInitThreadQueue(&mq->queueReceive);
@@ -13,7 +14,7 @@ void OSInitMessageQueue(OSMessageQueue* mq, OSMessage* msgArray, s32 msgCount) {
     mq->msgCount = msgCount;
     mq->firstIndex = 0;
     mq->usedCount = 0;
-} // 0x80399BB0
+}
 
 /*
  * OSSendMessage
@@ -21,6 +22,7 @@ void OSInitMessageQueue(OSMessageQueue* mq, OSMessage* msgArray, s32 msgCount) {
  * Appends msg to mq. With OS_MESSAGE_BLOCK, waits for a free slot;
  * otherwise returns FALSE when the queue is full.
  */
+// 0x80399C10
 BOOL OSSendMessage(OSMessageQueue* mq, OSMessage msg, s32 flags) {
     BOOL enabled;
     s32 lastIndex;
@@ -44,7 +46,7 @@ BOOL OSSendMessage(OSMessageQueue* mq, OSMessage msg, s32 flags) {
 
     OSRestoreInterrupts(enabled);
     return TRUE;
-} // 0x80399C10
+}
 
 /*
  * OSReceiveMessage
@@ -53,6 +55,7 @@ BOOL OSSendMessage(OSMessageQueue* mq, OSMessage msg, s32 flags) {
  * OS_MESSAGE_BLOCK, waits for a message; otherwise returns FALSE when the
  * queue is empty.
  */
+// 0x80399CE0
 BOOL OSReceiveMessage(OSMessageQueue* mq, OSMessage* msg, s32 flags) {
     BOOL enabled;
 
@@ -77,7 +80,7 @@ BOOL OSReceiveMessage(OSMessageQueue* mq, OSMessage* msg, s32 flags) {
 
     OSRestoreInterrupts(enabled);
     return TRUE;
-} // 0x80399CE0
+}
 
 /*
  * OSJamMessage
