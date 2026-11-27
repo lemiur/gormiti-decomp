@@ -20,8 +20,10 @@ typedef struct AXFX_REVERBHI {
     f32 crosstalk;         // at 0x15C
 } AXFX_REVERBHI;
 
+u32 AXFXReverbHiGetMemSize(AXFX_REVERBHI* fx);
 BOOL AXFXReverbHiInit(AXFX_REVERBHI* fx);
 BOOL AXFXReverbHiShutdown(AXFX_REVERBHI* fx);
+BOOL AXFXReverbHiSettings(AXFX_REVERBHI* fx);
 void AXFXReverbHiCallback(void* chans, void* context);
 
 #ifdef __cplusplus
