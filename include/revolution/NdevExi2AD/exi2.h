@@ -9,7 +9,6 @@ extern "C" {
 #endif
 
 /* Reference: doldecomp/ogws include/revolution/NdevExi2AD/exi2.h */
-BOOL __EXI2Imm(void* mem, s32 size, u32 type);
 void __DBEXIInit(void);
 BOOL __DBEXIReadReg(u32 cmd, void* mem, s32 size);
 BOOL __DBEXIWriteReg(u32 cmd, const void* mem, s32 size);
