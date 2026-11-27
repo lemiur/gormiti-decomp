@@ -1474,7 +1474,7 @@ config.libs = [
     RVLSDKLib(
         "exi",
         [
-            Object(Matching, "revolution/exi/EXIBios.c"),
+            Object(Matching, "revolution/exi/EXIBios.c", extra_cflags=["-schedule off"]),
             Object(Matching, "revolution/exi/EXIUart.c"),
             Object(Matching, "revolution/exi/EXICommon.c"),
         ],
