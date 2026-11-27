@@ -820,7 +820,7 @@ RpMaterial* RpMaterialUVAnimSetCurrentTime(RpMaterial* material, RwReal time) {
     }
 
     return material;
-} // no copy in retail (dead-stripped or inlined)
+} // 0x803078DC
 
 /*
  * ==================== RpMaterialUVAnimAddAnimTime ====================
