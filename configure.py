@@ -2050,7 +2050,7 @@ config.libs = [
     RVLSDKLib(
         "usb",
         [
-            Object(NonMatching, "revolution/usb/usb.c"),
+            Object(Matching, "revolution/usb/usb.c"),
         ],
     ),
 ]
