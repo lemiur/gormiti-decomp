@@ -423,6 +423,26 @@ AVP_TEST(sbss_counters_in_the_wrong_order) {
     CHECK(fx_has(bad, "ORDER", true));
 }
 
+/* Function-local statics are named "@LOCAL@<function>@<name>" and are zero-filled and equal in size too: swapped, they
+ * differ only in which name sits at which address. */
+AVP_TEST(local_statics_in_the_wrong_order) {
+    AvpArena *a = avp_arena();
+    const FxAsmObj objs[] = {{"@LOCAL@f__Fv@s_counter", 0, 4, FX_BODY(".skip 4")},
+                             {"@LOCAL@g__Fv@s_dmy", 4, 4, FX_BODY(".skip 4")}};
+    const char *asm_text = fx_data_asm(".bss", 0x80400000u, 0x80400008u, objs, FX_N(objs));
+    ShsmDol *d = fx_dol_parse(fx_dol1(7, FX_START, fx_fill(0, 16)));
+    GcAsmUnit *au = gc_parse_asm_data(a, avp_str(asm_text), d);
+    const char *good[] = {"@LOCAL@f__Fv@s_counter", "@LOCAL@g__Fv@s_dmy"};
+    int sz[] = {4, 4};
+    GcLayoutResult *ok = fx_result_new();
+    gc_compare_unit(a, ok, au, gc_built_sections(a, bss_elf(good, sz, 2), au->names, NULL), NULL);
+    fx_check_no_differences(ok);
+    const char *swapped[] = {"@LOCAL@g__Fv@s_dmy", "@LOCAL@f__Fv@s_counter"};
+    GcLayoutResult *bad = fx_result_new();
+    gc_compare_unit(a, bad, au, gc_built_sections(a, bss_elf(swapped, sz, 2), au->names, NULL), NULL);
+    CHECK(fx_has(bad, "ORDER", true));
+}
+
 AVP_TEST(loose_ctors_section) {
     AvpArena *a = avp_arena();
     const char *asm_text = "\n# 0x80300000..0x80300004 | size: 0x4\n.section .ctors, \"a\"\n.balign 4\n\t.4byte __sinit_x_cpp\n";

@@ -76,12 +76,25 @@ int gc_pair_score(const GcObj *r, const GcObj *b) {
     return gc_content_equal(r, b) ? 2 : 1;
 }
 
-/* "lbl_" and at least one hex digit, nothing else: the placeholder name symbols.txt gives an object by its address */
+/* A name that is its object's place: "lbl_" and at least one hex digit (the placeholder symbols.txt gives an object by
+ * its address), or a function-local static's "@LOCAL@<function>@<name>" (the name the map and symbols.txt record; a
+ * trailing "@<digits>" is the linker's disambiguator). Objects of this kind paired by position must be the same
+ * symbol. */
 static bool is_addr_named(const char *name) {
+    if (strncmp(name, "@LOCAL@", 7) == 0) return name[7] != 0;
     if (strncmp(name, "lbl_", 4) != 0 || !name[4]) return false;
     for (const char *p = name + 4; *p; p++)
         if (!isxdigit((unsigned char)*p)) return false;
     return true;
+}
+
+/* the names of two place-named objects are the same symbol (ignoring a trailing "@<digits>" disambiguator) */
+static bool same_place_name(const char *x, const char *y) {
+    size_t nx = strlen(x), ny = strlen(y);
+    const char *sx = strrchr(x, '@'), *sy = strrchr(y, '@');
+    if (sx && sx > x + 6 && sx[1] && strspn(sx + 1, "0123456789") == strlen(sx + 1)) nx = (size_t)(sx - x);
+    if (sy && sy > y + 6 && sy[1] && strspn(sy + 1, "0123456789") == strlen(sy + 1)) ny = (size_t)(sy - y);
+    return nx == ny && memcmp(x, y, nx) == 0;
 }
 
 /* score * 2^40 minus the offset distance (capped at 2^20, so a section's worth of pairs stays below one score point) */
@@ -497,7 +510,7 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
            must be the same symbol: their name is their place. MWCC lays uninitialised small data out in reverse
            order of definition, so two zero-filled .sbss/.bss counters defined in the wrong order are equal in size
            and content and differ only in which name sits at which address. */
-        if (is_addr_named(r->name) && is_addr_named(b->name) && strcmp(r->name, b->name) != 0)
+        if (is_addr_named(r->name) && is_addr_named(b->name) && !same_place_name(r->name, b->name))
             add(&c, "ORDER",
                 avp_pyfmt(a, "%s: retail +0x%X holds %s, built +0x%X holds %s (same size, defined in another order)",
                           r->name, r->off, r->name, b->off, b->name),
