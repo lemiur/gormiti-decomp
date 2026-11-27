@@ -43,4 +43,9 @@ struct FMOD_SINT64P {
     };
 };
 
+// A 24 bit sample as its three bytes, least significant first (Gormiti DWARF, FMOD_INT24, fmod_dsp_convert.cpp).
+struct FMOD_INT24 {
+    unsigned char val[3];
+};
+
 #endif /* _FMOD_TYPES_H */

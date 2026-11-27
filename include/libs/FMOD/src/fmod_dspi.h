@@ -15,6 +15,10 @@
 #include <libs/FMOD/src/fmod_memory.h>
 #include <libs/FMOD/src/fmod_plugin.h>
 
+// The Wii's conversion of float samples to 16 bit PCM (fmod_dsp_convert_wii.cpp), used by DSPI::convert.
+extern "C" void FMOD_DSP_Convert_FloatToPCM16( void *outbuffer, void *inbuffer, unsigned int length,
+                                               int destchannelstep, int srcchannelstep, float volume );
+
 namespace FMOD {
 
 class SystemI;
@@ -105,6 +109,7 @@ public:
     FMOD_RESULT getOutput( int index, DSPI **outputdsp, DSPConnectionI **output, bool protect );
     FMOD_RESULT insertInputBetween( DSPI *dsptoinsert, int inputindex, DSPConnectionI **connection_out );
     FMOD_RESULT updateTreeLevel( int level );
+    FMOD_RESULT updateDSPTick( unsigned int tick );
     static FMOD_RESULT validate( DSP *dsp, DSPI **dspi );
 
     // Inline helpers behind DSP::setActive and DSP::setBypass (mFlags bits 0x2 and 0x4). Retail has
