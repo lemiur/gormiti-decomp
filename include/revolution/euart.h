@@ -46,8 +46,7 @@ typedef enum EUARTError {
     EUART_ERROR_INTERNAL = 5
 } EUARTError;
 
-/* EXI clock selection of the EUART adapter (4, EXI_FREQ_16M): a .sdata2 constant ahead of the OS library's, not
-   euart's own. */
+/* EXI clock selection of the EUART adapter (EXI_FREQ_16M); defined in EXICommon.c. */
 extern const u32 __EXIFreq;
 
 BOOL EUARTInit(void);

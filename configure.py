@@ -1476,7 +1476,7 @@ config.libs = [
         [
             Object(NonMatching, "revolution/exi/EXIBios.c"),
             Object(NonMatching, "revolution/exi/EXIUart.c"),
-            Object(NonMatching, "revolution/exi/EXICommon.c"),
+            Object(Matching, "revolution/exi/EXICommon.c"),
         ],
     ),
     RVLSDKLib(
@@ -1645,7 +1645,7 @@ config.libs = [
     RVLSDKLib(
         "euart",
         [
-            Object(NonMatching, "revolution/euart/euart.c"),
+            Object(Matching, "revolution/euart/euart.c"),
         ],
     ),
     RVLSDKLib(
