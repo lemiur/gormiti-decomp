@@ -1961,7 +1961,7 @@ config.libs = [
             Object(Matching, "libs/FMOD/src/fmod_dsp.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_output.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_sound.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_system.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_system.cpp"),
         ],
     ),
     FMODLib(

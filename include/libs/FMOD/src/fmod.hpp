@@ -151,12 +151,14 @@ public:
     FMOD_RESULT F_API getAdvancedSettings( FMOD_ADVANCEDSETTINGS *settings );
     FMOD_RESULT F_API setSpeakerMode( FMOD_SPEAKERMODE speakermode );
     FMOD_RESULT F_API getSpeakerMode( FMOD_SPEAKERMODE *speakermode );
+    FMOD_RESULT F_API setCallback( FMOD_SYSTEM_CALLBACK callback );
     FMOD_RESULT F_API getNumPlugins( FMOD_PLUGINTYPE plugintype, int *numplugins );
     FMOD_RESULT F_API getPluginHandle( FMOD_PLUGINTYPE plugintype, int index, unsigned int *handle );
     FMOD_RESULT F_API getPluginInfo( unsigned int handle, FMOD_PLUGINTYPE *plugintype, char *name,
                                      int namelen, unsigned int *version );
     FMOD_RESULT F_API createDSPByPlugin( unsigned int handle, DSP **dsp );
     FMOD_RESULT F_API init( int maxchannels, FMOD_INITFLAGS flags, void *extradriverdata );
+    FMOD_RESULT F_API close();
     FMOD_RESULT F_API update();
     FMOD_RESULT F_API set3DSettings( float dopplerscale, float distancefactor, float rolloffscale );
     FMOD_RESULT F_API get3DSettings( float *dopplerscale, float *distancefactor, float *rolloffscale );
@@ -168,6 +170,7 @@ public:
                                                FMOD_VECTOR *forward, FMOD_VECTOR *up );
     FMOD_RESULT F_API getStreamBufferSize( unsigned int *filebuffersize, unsigned int *filebuffersizetype );
     FMOD_RESULT F_API getVersion( unsigned int *version );
+    FMOD_RESULT F_API getChannelsPlaying( int *channels );
     FMOD_RESULT F_API getHardwareChannels( int *num2d, int *num3d, int *total );
     FMOD_RESULT F_API getSoundRAM( int *currentalloced, int *maxalloced, int *total );
     FMOD_RESULT F_API createSound( const char *name_or_data, FMOD_MODE mode,
@@ -187,6 +190,9 @@ public:
     FMOD_RESULT F_API getReverbAmbientProperties( FMOD_REVERB_PROPERTIES *prop );
     FMOD_RESULT F_API getDSPClock( unsigned int *hi, unsigned int *lo );
     FMOD_RESULT F_API setUserData( void *userdata );
+    FMOD_RESULT F_API getUserData( void **userdata );
+    FMOD_RESULT F_API getMemoryInfo( unsigned int memorybits, unsigned int event_memorybits, unsigned int *memoryused,
+                                     unsigned int *memoryused_array );
 };
 
 /*
