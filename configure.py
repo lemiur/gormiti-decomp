@@ -1697,7 +1697,7 @@ config.libs = [
     RVLSDKLib(
         "arc",
         [
-            Object(NonMatching, "revolution/arc/arc.c"),
+            Object(Matching, "revolution/arc/arc.c"),
         ],
     ),
     BTELib(
