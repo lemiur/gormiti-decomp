@@ -1691,7 +1691,7 @@ config.libs = [
     RVLSDKLib(
         "esp",
         [
-            Object(NonMatching, "revolution/esp/esp.c"),
+            Object(Matching, "revolution/esp/esp.c"),
         ],
     ),
     RVLSDKLib(
