@@ -1474,8 +1474,8 @@ config.libs = [
     RVLSDKLib(
         "exi",
         [
-            Object(NonMatching, "revolution/exi/EXIBios.c"),
-            Object(NonMatching, "revolution/exi/EXIUart.c"),
+            Object(Matching, "revolution/exi/EXIBios.c"),
+            Object(Matching, "revolution/exi/EXIUart.c"),
             Object(Matching, "revolution/exi/EXICommon.c"),
         ],
     ),
