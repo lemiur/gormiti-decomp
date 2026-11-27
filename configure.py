@@ -1311,7 +1311,7 @@ config.libs = [
     RenderWareLib(
         "RwCore",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/babbox.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/babbox.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/babinary.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/babincam.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/babinfrm.c"),

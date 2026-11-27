@@ -18,6 +18,7 @@ typedef struct RwBBox {
 RwBBox* RwBBoxCalculate(RwBBox* boundBox, const RwV3d* verts, RwInt32 numVerts);
 RwBBox* RwBBoxInitialize(RwBBox* boundBox, const RwV3d* vertex);
 RwBBox* RwBBoxAddPoint(RwBBox* boundBox, const RwV3d* vertex);
+RwBool RwBBoxContainsPoint(const RwBBox* boundBox, const RwV3d* vertex);
 
 #ifdef __cplusplus
 }
