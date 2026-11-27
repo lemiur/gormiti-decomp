@@ -53,6 +53,7 @@ open, and their callers are not R18 findings.
 | header | helper | evidence |
 |---|---|---|
 | `include/revolution/os/OSFastCast.h` | `OSInitFastCast`, `__OSu16tof32`, `__OSf32tou8`, `__OSf32tou16`, `__OSf32tos16` | the SDK header `OSFastCast.h` (doldecomp/ogws, xbret/xenoblade; imported with SHSM's SDK header tree, `include/revolution/os/OSFastCast.h`): GQR set-up and quantised `psq_l`/`psq_st` casts; a GQR and a quantised load or store have no C spelling. Included by RenderWare's `vtxfmt.c`; the other callers (THP, HBM math and layout units) are not reconstructed yet. |
+| `include/libs/bullet/src/LinearMath/btScalar.h` | `btSqrt` | Climax's Wii square root in Bullet's `btScalar.h` (in place of upstream's `sqrtf`): a `frsqrte` estimate, one Newton-Raphson step in single and one in double precision, then `y * (1/sqrt(y))`. The Final ELF keeps an out-of-line weak copy (`btSqrt(float)`, 0x48 bytes, in `game/System/Physics/BulletPhysics.cpp`), declared at `btScalar.h:234` with the DWARF locals `in_x`, `x`, `c_half`, `c_three`, `E`, `w0`, `w1`, `result` and one line per instruction; the Debug build has the same sequence; every Bullet unit inlines it. |
 
 ## Listed inline-asm helpers (R18 original-helper exception; counted)
 
