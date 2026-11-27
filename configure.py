@@ -1281,7 +1281,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baworld.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baworobj.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/climaxcommon.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe.c"),
