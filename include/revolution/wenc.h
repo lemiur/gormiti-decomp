@@ -1,6 +1,7 @@
 // Reference: SHSM include/revolution/wenc.h
 // Reference: ThePlayerRolo/sdk_2009-12-11 include/revolution/wenc.h
 // Reference: yannicksuter/mscharged-decomp libs/RVL_SDK/include/revolution/wenc/wenc.h (WENC_FLAG_USER_INFO)
+// Reference: doldecomp/ogws include/revolution/WENC/wenc.h (the WENCInfo members)
 #ifndef REVOLUTION_WENC_H
 #define REVOLUTION_WENC_H
 
@@ -18,8 +19,14 @@ enum {
 };
 
 /* Encoder state carried from one packet to the next (0x20 bytes). */
-typedef struct {
-    u8 data[32];
+typedef struct WENCInfo {
+    /* 0x00 */ s32 xn;  /* the last decoded sample */
+    /* 0x04 */ s32 dl;  /* the quantiser step */
+    /* 0x08 */ s32 qn;  /* the last quantised difference */
+    /* 0x0C */ s32 dn;  /* the residue of the last difference */
+    /* 0x10 */ s32 dlh; /* the step halved */
+    /* 0x14 */ s32 dlq; /* the step quartered */
+    /* 0x18 */ u8 padding[8];
 } WENCInfo;
 
 s32 WENCGetEncodeData(WENCInfo* info, u32 flag, const s16* pcmData, s32 samples, u8* adpcmData);
