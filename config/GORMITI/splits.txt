@@ -5767,7 +5767,7 @@ revolution/sc/scapi_prdinfo.c:
 	.sdata      start:0x807553E0 end:0x807553F0
 
 revolution/wenc/wenc.c:
-	.text       start:0x803C84C4 end:0x803C87A0
+	.text       start:0x803C84C4 end:0x803C879C
 	.rodata     start:0x80512978 end:0x805129B8
 	.sdata2     start:0x8075DEF0 end:0x8075DEF8
 
@@ -7154,7 +7154,7 @@ revolution/NdevExi2AD/DebuggerDriver.c:
 	.sbss       start:0x80759588 end:0x807595A0
 
 revolution/NdevExi2AD/exi2.c:
-	.text       start:0x8050376C end:0x80503F00
+	.text       start:0x8050376C end:0x80503EF8
 
 revolution/usb/usb.c:
 	.text       start:0x80503F00 end:0x8050544C

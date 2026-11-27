@@ -108,3 +108,8 @@ block_relocations:
   # WPADEncrypt tb+0x698 (0x806E70C4, a word of the encryption table), not a pointer into AXAux's
   # __AXBufferAuxB; the reference blocks the link once AXAux is compiled from source.
   - source: .data:0x805929D0
+  # WPADEncrypt tb+0xA4 and tb+0x518, words of the same table (SHSM blocks tb+0xA4 too).
+  - source: .data:0x805923DC
+  - source: .data:0x80592850
+  # WUD _wudPatchData+0x5C (0x80010138), a word of the Bluetooth firmware patch, not a pointer.
+  - source: .data:0x805936AC

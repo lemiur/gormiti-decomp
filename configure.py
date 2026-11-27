@@ -1481,10 +1481,10 @@ config.libs = [
             Object(NonMatching, "revolution/wpad/WPAD.c"),
             Object(NonMatching, "revolution/wpad/WPADHIDParser.c"),
             Object(NonMatching, "revolution/wpad/WPADEncrypt.c"),
-            Object(NonMatching, "revolution/wpad/WPADMem.c"),
+            Object(Matching, "revolution/wpad/WPADMem.c"),
             Object(NonMatching, "revolution/wpad/lint.c"),
             Object(NonMatching, "revolution/wpad/WUD.c"),
-            Object(NonMatching, "revolution/wpad/WUDHidHost.c"),
+            Object(Matching, "revolution/wpad/WUDHidHost.c"),
         ],
     ),
     ZlibLib(
@@ -1569,7 +1569,7 @@ config.libs = [
         "mtx",
         [
             Object(NonMatching, "revolution/mtx/mtx.c"),
-            Object(NonMatching, "revolution/mtx/mtxvec.c"),
+            Object(Matching, "revolution/mtx/mtxvec.c"),
             Object(NonMatching, "revolution/mtx/mtx44.c"),
         ],
     ),
@@ -1597,7 +1597,7 @@ config.libs = [
     RVLSDKLib(
         "sp",
         [
-            Object(NonMatching, "revolution/sp/sp.c"),
+            Object(Matching, "revolution/sp/sp.c"),
         ],
     ),
     RVLSDKLib(
@@ -1718,7 +1718,9 @@ config.libs = [
     RVLSDKLib(
         "wenc",
         [
-            Object(NonMatching, "revolution/wenc/wenc.c"),
+            # wenc.c: exact only under GC/3.0a5.2 (Wii/1.0 and the other Wii/ versions: 53 differing rows, GC/3.0a5: 49);
+            # the map gives WENCGetEncodeData 4-byte alignment, as the GC compilers emit.
+            Object(NonMatching, "revolution/wenc/wenc.c", mw_version="GC/3.0a5.2"),
         ],
     ),
     RVLSDKLib(
@@ -1823,8 +1825,8 @@ config.libs = [
     RVLSDKLib(
         "mix",
         [
-            Object(NonMatching, "revolution/mix/mix.c"),
-            Object(NonMatching, "revolution/mix/remote.c"),
+            Object(Matching, "revolution/mix/mix.c"),
+            Object(Matching, "revolution/mix/remote.c"),
         ],
     ),
     BulletLib(
@@ -2076,8 +2078,10 @@ config.libs = [
     RVLSDKLib(
         "NdevExi2A",
         [
-            Object(NonMatching, "revolution/NdevExi2AD/DebuggerDriver.c"),
-            Object(NonMatching, "revolution/NdevExi2AD/exi2.c"),
+            # NdevExi2A: GC/3.0a5 with the SDK flags (the map gives every function 4-byte alignment; every Wii/ version
+            # differs, GC/3.0a5 is exact). SHSM's build of the library was -O0 -inline off.
+            Object(Matching, "revolution/NdevExi2AD/DebuggerDriver.c", mw_version="GC/3.0a5"),
+            Object(NonMatching, "revolution/NdevExi2AD/exi2.c", mw_version="GC/3.0a5"),
         ],
     ),
     RVLSDKLib(

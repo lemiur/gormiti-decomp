@@ -12,6 +12,7 @@ list from this file, and `build/tools/ledger.exe exceptions-check` checks it aga
 | `revolution/os/OSPlayRecord` | `PlayRecordAlarmCallback`, `PlayRecordCallback`, `__OSStartPlayRecord`, `__OSStopPlayRecord` (4 functions, 1792 bytes; unit parked) | R17 (steering) | SHSM's ruling carried over: `RecordCheckSum` is public and parameterless (`u32 RecordCheckSum(void)`) where zeldaret/tp and doldecomp/ogws keep it `static u32 RecordCheckSum(OSPlayRecord* record)`; the public form is what places `PlayRecord` first in `.bss`. The Final map lists two dead-stripped functions before `PlayRecordAlarmCallback` (`__OSCreatePlayRecord`, `__OSReadPlayRecord`, no reference text) that may be the real first users of `PlayRecord`; unproven. Byte-exact as ported. |
 | `revolution/os/OS` | `__OSPSInit` (84 bytes; unit Matching, linked) | R18 | C with an `asm { }` block, zeldaret/tp `OS.c`'s text: `li r3, 0` and the eight `mtspr GQRn, r3`. The `li` puts the block outside the special-purpose-register ruling (only `mfspr`/`mtspr` statements are exempt), so it is an R18 finding under the rules as written. Byte-exact; kept as the best-known state. Treating an original asm block inside a C function as `ORIGINAL-ASM` would need a user ruling. |
 | `revolution/os/OSStateFlags` | `__OSWriteStateFlags` (unit parked) | R17 (steering) | SHSM's ruling carried over: `#pragma global_optimizer off` around the function, inferred from the bytes only (retail keeps the final file-close test as a compare and branch). `__OSReadStateFlags` is exact without it. The Final map lists a dead-stripped `__OSCreateStateFlags` (no reference text) before it. |
+| `revolution/mtx/mtx` | `PSMTXIdentity`, `PSMTXTrans`, `PSMTXScale` (3 functions, 136 bytes; unit parked) | R18 | zeldaret/tp `mtx.c`'s text: C functions whose bodies are `asm { }` blocks on `register` parameters and locals (paired-single stores of the constants 0.0f and 1.0f). `PSMTXRotTrig` (176 bytes, exact) has the same shape (an `frsp` block and the axis switch in assembly); the checker reports its R18 on its one caller, `PSMTXRotRad` (see "MTX, SP, WENC, NdevExi2A and MIX rulings"). Byte-exact; kept as the best-known state, like `__OSPSInit`. Treating these SDK paired-single functions as `ORIGINAL-ASM` (the RVL SDK's own form of them) would need a user ruling. The same R18 shape is in the dead-stripped `PSMTXConcatArray`, `PSMTXTranspose`, `__PSMTXRotAxisRadInternal`, `PSMTXQuat`, `PSMTXReflect` (mtx) and `PSMTX44Identity` (mtx44, the only [match] finding of that unit). |
 
 ## RULE-EXCEPTION
 
@@ -44,6 +45,8 @@ MetroTRK's `__exception.s`). Listed apart and left out of both counts and totals
 | `revolution/os/OS` | `__OSFPRInit`, `__OSDBIntegrator`, `__OSDBJump`, `OSExceptionVector`, `OSDefaultExceptionHandler` (5 functions, 580 bytes) | `mtmsr`/`mfspr HID2` and the FPR and paired-single clears, the debugger integrator and jump stubs, the first-level exception vector and default handler that run with no C frame; `asm` functions in the public RVL SDK `OS.c` (source marker at each). `__OSPSInit` is listed under MATCH-PENDING. |
 | `revolution/os/OSExec` (unit parked) | `Run` (60 bytes) | `ICFlashInvalidate`, `sync`/`isync`, then `mtctr`/`bctr` to the entry point; an `asm` function in the public RVL SDK `OSExec.c`. |
 | `revolution/os/__start` | `__start`, `__init_registers`, `__my_flush_cache` (3 functions, 572 bytes, in .init) | the entry point runs before there is a stack or small-data registers: `__init_registers` clears the GPRs and loads r1/r2/r13 from `_stack_addr`, `_SDA2_BASE_`, `_SDA_BASE_`; `__start` builds the first frame by hand and keeps argc/argv in r14/r15 (xbret/xenoblade's and zeldaret/tp's `asm` text, with this SDK's call order). `__my_flush_cache` (no public reference; rebuilt from the bytes) is a `nofralloc` leaf: a `dcbf` loop over `ctr` and an HID0[ICFI] pulse through `mfspr`/`mtspr`. |
+| `revolution/mtx/mtx` (unit parked) | `PSMTXCopy`, `PSMTXConcat`, `PSMTXInverse`, `PSMTXTransApply` (4 functions, 580 bytes) | paired-single matrix copy, product, inverse and translate (`psq_l`/`psq_st`, `ps_madds0`/`ps_madds1`, `PSMTXConcat`'s hand-made frame saving f14, f15, f31 and reading `Unit01`); `asm` functions in zeldaret/tp `mtx.c` (the RVL SDK `mtx.c`). Source marker at each. The dead-stripped `PSMTXInvXpose` and `PSMTXScaleApply` are `asm` functions too (no copy in this link). |
+| `revolution/mtx/mtxvec` | `PSMTXMultVec` (84 bytes) | the paired-single matrix-vector product; an `asm` function in zeldaret/tp `mtxvec.c`. The dead-stripped `PSMTXMultVecArray`, `PSMTXMultVecSR`, `PSMTXMultVecArraySR` (and mtx44's `PSMTX44Copy`, `PSMTX44Concat`, `PSMTX44Transpose`) are `asm` functions with no copy in this link. |
 
 ### Header-level asm inlines (ORIGINAL-ASM)
 
@@ -342,6 +345,104 @@ SHSM's sdk-axfx and sdk-nand-2 rulings carry over unless a paragraph says otherw
   NANDCheck `nandCalcUsage`, `NANDCheck` (tp), `NANDGetAvailableArea` (modelled on `nandUserAreaCallback`).
 - **OS header request (SHSM, still open):** NANDCore spells the power-off shutdown event `NAND_SHUTDOWN_EVENT 2`; the OS
   owner should export tp's `OS_SD_EVENT_*` constants in `revolution/os/OSReset.h`.
+
+## MTX, SP, WENC, NdevExi2A and MIX rulings (lane 5)
+
+Ports of zeldaret/tp's `revolution/mtx` (`mtx.c`, `mtxvec.c`, `mtx44.c`) and `dolphin/sp/sp.c`, doldecomp/ogws's
+`WENC/wenc.c`, and SHSM's `revolution/NdevExi2AD` (2 units) and `revolution/mix` (`mix.c`, `mix_rmt.c` as our
+`remote.c`), against this game's Dec 2009 bytes. The Final map names every object (`mtx.a mtx.o`, `sp.a sp.o`,
+`wenc.a wenc.o`, `NdevExi2A.a DebuggerDriver.o`/`exi2.o`, `mix.a mix.o`/`remote.o`) and lists the dead-stripped
+functions of each; SDK C units keep the reference's bodies for them, marked `// no copy in retail`.
+
+- **MTX (tp text, the whole unit list in the map's order).** tp's `mtx44.c` is a later revision: this link's
+  `mtx44.o` ends at `PSMTX44Transpose` and has no `mtxUnit` table, so the port stops there. `C_MTXOrtho` (mtx44) is
+  exact. `PSMTXRotRad` is 93.23%: retail inlines MSL's `sinf` as `(float)sin(x)` (`bl sin` then `frsp`), while
+  `include/math.h` declares `float sinf(float x);` out of line (`bl sinf`). With `inline float sinf(float x) { return
+  sin(x); }` beside `cosf` (MSL's form) every mtx.c function is exact (experiment, reverted: math.h is shared, only
+  additions are allowed in this lane). No source unit calls `sinf` today. Open item for the header owner. `tanf` was
+  added to math.h for the dead-stripped `C_MTXPerspective` and `C_MTXLightPerspective`. The checker also reports
+  `PSMTXRotRad` as R18 ("inline-asm helper `PSMTXRotTrig` called only here"): `PSMTXRotTrig` is a public SDK function
+  with an address of its own, not a helper; a checker false positive to fix when the R18 ruling above is made.
+- **SP (tp's GameCube text).** `SPPrepareSound`'s voice-sync masks are the Wii AX bits (`AX_PBSYNC_ADDR |
+  AX_PBSYNC_ADPCM | AX_PBSYNC_SRC`, plus `AX_PBSYNC_ADPCM_LOOP` for the looped ADPCM case: 0x18400, 0x58400), where tp
+  has the GameCube values (0x61000, 0x161000); the dead-stripped `SPPrepareEnd` takes `AX_PBSYNC_LOOP_FLAG |
+  AX_PBSYNC_END_ADDR` (tp 0xA000), by the same translation, unconfirmed.
+- **WENC `GC/3.0a5.2` (per object, PROVISIONAL).** ogws's text matches only under `GC/3.0a5.2` (every `Wii/` version
+  53 or 54 differing rows, `GC/3.0a3`..`GC/3.0a5` 49 rows and two relocations); the map gives `WENCGetEncodeData`
+  4-byte alignment, as the GC compilers emit. `WENCInfo` takes ogws's members.
+- **NdevExi2A `GC/3.0a5` with the SDK flags (per object).** Every function of this game's library is 4-byte aligned
+  and inlines `__EXI2Select`, `__EXI2Deselect`, `__EXI2Sync`, `__EXISwap32` and the mailbox helpers; SHSM's text is
+  exact under `GC/3.0a5` with the RVL SDK profile (`-O4,p -inline auto -ipa file`), not with SHSM's `-O0 -inline off`
+  (which gives SHSM's sizes). `__DBMtrHandler`, `__DBIntrHandler` and `__EXI2Imm` are local in this map, so they are
+  `static` (and `__EXI2Imm` left `exi2.h`). `DebuggerDriver`'s `.sbss` order (`__DBMtrCallback` .. `__DBRecvDataSize`)
+  and its `.sdata` `l_byOffsetCounter` were checked against symbols.txt.
+- **Split ends of `wenc.c` and `exi2.c`.** Both are GC-compiled objects followed by a 16-aligned one, and their
+  splits.txt `.text` ends included the alignment fill that the map gives to the next object (`*fill*` before
+  `esp.o` and `usb.o`), so `match --data` reports the layout 4 and 8 bytes short although every function is exact.
+  The ends are moved to the last function's end (0x803C879C, 0x80503EF8), as for `bte/sdp_utils.c`; this needs a
+  re-split before the units can flip.
+- **MIX (SHSM's ruling, adapted).** The map confirms SHSM's split: `mix.a` holds `mix.o` and `remote.o`, so the
+  "unit name unconfirmed" note is gone. Our map names SHSM's invented `__MIXUpdateRmtChannel` and
+  `__MIXResetRmtChannel` `__MIXRmtUpdateSettings` and `__MIXRmtResetChannel`, the init flag `__init`, and puts
+  `__s_MIXRmtChannel` (global, `.bss`) and `__MIXRmtChannel` (`.sbss`) in `remote.o`. `MIXInitSpecifyMem` (SHSM lacks
+  it; no public source) is modelled on `MIXInit` with the caller's memory holding the `MIXChannel` table followed by
+  the `MIXRmtChannel` table; its `!AXIsInit() || mem == NULL` early return is the form the bytes take. Still
+  invented: the `MIXRmtChannel` type and field names, the `MIX_MODE_*`, `MIX_FLAG_*`, `MIX_CTRL_*`,
+  `MIX_RMT_MODE_*` and `MIX_MAX_VOICES` macros, `MIXSetAuxC`'s and the `auxC`/`vC*` field names. The dead-stripped
+  MIX functions the map lists (`MIXGetSoundMode`, `MIXAdjustInput` .. `MIXGetFader`, `MIXRmtAux*`, `MIXRmtSetAux` ..
+  `MIXRmtGetFader`) are not written yet (tp has the GameCube `MIX*` ones; the remote ones have no reference text).
+  mix's `.sbss` order (`__MIXChannel`, `__init`, `__MIXMaxVoices`, `__MIXSoundMode`) was checked against symbols.txt.
+
+## WPAD and WUD rulings (lane 5: WUD, WUDHidHost, WPADEncrypt, WPADMem, lint)
+
+Ports of SHSM's `revolution/wud/WUD.c`, `wud/WUDHidHost.c`, `wpad/WPADEncrypt.c` and `wpad/WPADMem.c` (from
+yannicksuter/mscharged-decomp R4QK01) to our `revolution/wpad/` unit paths, against this game's Dec 2009 bytes, with
+zeldaret/tp's `SDK_AUG2010` variants where this drop follows them. `lint.c` has no public text and is rebuilt from the
+bytes. SHSM's sdk-wpad-3 rulings carry over unless a paragraph says otherwise.
+
+- **No debug printer in this drop.** None of the three link maps has `DEBUGPrint` or `WUD_DEBUGPrint` (no
+  `debug_msg` object): the call sites are gone from the source with the printer, which accounts for most of the size
+  differences against SHSM (`App_MEMalloc` 20 bytes against 80, `WPADiCreateKey` 1496 against 1776). The ports drop
+  every print; WUDHidHost keeps them as `#define DEBUGPrint(...) ((void)0)`.
+- **WUD renames.** Every WUD function with a retail copy takes the Final map's `__wud*` name and the statics its `_wud*`
+  names (`SyncHandler` is `__wudSyncHandler`, `WUDSecurityCallback` is `__wudSecurityEventStackCallback`, the map's
+  `__wudPowerMangeEventStackCallback` spelling kept); inlined helpers take the Debug map's names (`GormitiDebug.MAP`,
+  `wpadD.a WUD.o`). The control block is `__rvl_wudcb` (tp's later name). `__wudProcSyncEvent` and
+  `__wudProcDeleteEvent` are paired with the reference's `WUDiAutoSync` and `WUDiDeleteAllLinkKeys` by position only
+  (marked unconfirmed at the code). Fifteen reference `WUDi*` globals the Final map lacks are statics here; their
+  `wud.h` declarations were removed (no other user).
+- **WUD init sequence (delta, from the bytes).** This drop adds an init state that polls `BTA_DmIsDeviceUp` with a
+  frame counter (`WUD_STATE_INIT_WAIT_FOR_DEVICE_UP` = 1, the inlined `__wudInitWaitForDeviceUp`; the init states
+  after it are renumbered) and a `u8` at control-block offset 0x748 (`waitDeviceUpFrames`, name invented); `WUDInit`
+  sets both. `waitStartSearchFrames` is an `s8` at 0x749. `__wudSyncHandler`'s switch has an explicit empty
+  `case WUD_STATE_SYNC_9`. The `OSPanic` line numbers (2745, 5387, 5544) are written with `#line` (embedded line
+  numbers ruling).
+- **WUD.c dead functions (SHSM's ruling).** Reference functions the Final map lists `UNUSED` in WUD.o
+  (`WUDGetAllocatedMemSize`, `WUDSetClearDeviceCallback`, `WUDStartSyncDevice`, `WUDStartSyncSimple`,
+  `WUDStartSyncSpDevice`, `WUDStartClearDevice`, `WUDGetConnectable`, `_WUDEnableTestMode`, `_WUDStartSyncDevice`,
+  `_WUDDeleteStoredDevice`, `WUDRegisterDevice`, `WUDiGetQueueSizeForHandle`, `WUDiGetNotAckNumForHandle`) keep the
+  reference bodies, marked `// no copy in retail`. `UNUSED` functions no reference has (`WUDRegisterWbcBuf`,
+  `WUDSetSyncDeviceCallback`, `_WUDGetHostAddr` and others) are not written.
+- **`WPADControlBlock` is tp's `SDK_AUG2010` layout** (0xBE0 bytes; `__rvl_wpadcb` is 0x2F80, `__rvl_p_wpadcb` points
+  at it; `key`/`ft`/`sb` at 0xB0C/0xB1C/0xB24, `extState` 0xB85, `memBlock` 0xB8C, from the WPADEncrypt and WPADMem
+  bytes). SHSM's member names are kept, tp's added; members no unit has read yet are `field_0x...`. The SHSM externs
+  `_wpd`/`_wpdcb` (no such symbols here) were replaced by `__rvl_wpadcb`/`__rvl_p_wpadcb`. `WPADDevConfig` is 0x30
+  bytes; `WPAD_NZFILTER_MPLS` and the Motion Plus config types were added.
+- **`WPADWriteExtReg` takes the device select (delta).** `WPADWriteExtReg(chan, buf, len, u8 type, addr, cb)`: all six
+  callers in `WPADControlBLC` pass 0xA4; the address is `WM_EXT_REG_ADDR_DYN(type, addr)` (tp's `& 0xFFFF` form).
+- **`WPADiDecode` tests the extension state (delta).** Retail wraps the decode loop in `extState == 2 || extState == 3`;
+  in SHSM's drop the same test sat in WPADHIDParser before the call.
+- **`block_relocations` (config.yml).** WPADEncrypt `tb+0xA4` (.data:0x805923DC, SHSM's entry) and `tb+0x518`
+  (0x80592850), and WUD `_wudPatchData+0x5C` (0x805936AC, the patch word 0x80010138) are data, not pointers. Until the
+  split is regenerated, `match.exe --data` reports these words as relocation differences on WPADEncrypt and WUD
+  (bytes identical).
+- **lint.c.** The map's object name. A number is a `u32` array (element 0 the digit count, then 32-bit digits, least
+  significant first); prototypes in `wpad/__wpad.h`, parameter names invented. `LINTMul` stays at 96.65% (register
+  choice for the high word of the 64-bit sum; branch structure identical): the unit is parked. LINTSub's two quirks
+  (the length trim starts one word past the top digit; the second borrow test reads past `bLen`) are labelled at the
+  code (R36).
+- **Open items.** `_dev_handle_index` (declared in `__wpad.h`) has no symbol in this link, and `__wpad.h`/`__wud.h`
+  still declare `DEBUGPrint`/`WUD_DEBUGPrint`; the WPAD.c worker should settle them.
 
 ## Permuter uses
 
