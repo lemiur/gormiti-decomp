@@ -178,6 +178,10 @@ extern RxExecutionContext _rxExecCtxGlobal;
 extern RxHeap* _rxHeapGlobal;
 extern RwBool RxPipelineInstanced;
 
+/* The size the pipeline heap is created with, and the most nodes a pipeline holds (p2core.c). */
+extern RwUInt32 _rxHeapInitialSize;
+extern RwUInt32 _rxPipelineMaxNodes;
+
 void _rxPacketDestroy(RxPacket* packet);
 
 /* A new, empty pipeline (p2core.c). */

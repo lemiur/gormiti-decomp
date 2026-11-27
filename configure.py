@@ -1353,7 +1353,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/os/wii/osintf.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2altmdl.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap.c", extra_cflags=["-O4,p", "-func_align 4"]),
