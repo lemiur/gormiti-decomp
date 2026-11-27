@@ -1194,7 +1194,7 @@ config.libs = [
         [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/fsyst/rtfsmgr.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/fsyst/rtfsyst.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/fsyst/rtfsyst.c"),
         ],
     ),
     RenderWareLib(
