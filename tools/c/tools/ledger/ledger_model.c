@@ -87,7 +87,16 @@ LedgerExcRows ledger_parse_exceptions(AvpArena *a, AvpStr text) {
             for (size_t i = 0; i < r->ticks[0].n; i++) avp_vec_push(&r->units, ledger_unit_key(a, r->ticks[0].v[i]));
             for (size_t i = 0; i < r->ticks[1].n; i++) avp_vec_push(&r->functions, r->ticks[1].v[i]);
         } else if (strcmp(table, "rulings") == 0 && cells.n) {
-            for (size_t i = 0; i < r->ticks[0].n; i++) avp_vec_push(&r->functions, r->ticks[0].v[i]);
+            /* `ident` (file scope, `unit`): the code spans holding a '/' are units, the others identifiers that
+               unit's source declares (check_rules reads the row the same way) */
+            bool file_scope = avp_str_contains(cells.v[0], AVP_S("file scope"));
+            for (size_t i = 0; i < r->ticks[0].n; i++) {
+                AvpStr t = r->ticks[0].v[i];
+                if (file_scope && avp_str_contains(t, AVP_S("/")))
+                    avp_vec_push(&r->units, ledger_unit_key(a, t));
+                else
+                    avp_vec_push(&r->functions, t);
+            }
         }
         avp_vec_push(&rows, r);
     }

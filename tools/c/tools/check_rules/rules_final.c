@@ -163,6 +163,22 @@ static AvpStr path_func_key(AvpArena *a, const RlFinding *f) {
     return rl_fmt(a, "%.*s\x01%.*s", AVP_SF(f->path), AVP_SF(f->func));
 }
 
+/* A file-scope finding (no enclosing function) is admitted by a Review rulings row for its rule, the unit whose own
+ * source holds it and an identifier its message quotes ('name'). */
+static bool file_ruling_admits(AvpArena *a, const AvpSet *rulings, const RlFinding *f) {
+    if (!avp_str_startswith(f->path, AVP_S("src/"))) return false;
+    AvpStr unit = rl_unit_key(a, f->path), rule = avp_str(f->rule);
+    for (size_t k = 0; k < f->msg.n; k++) {
+        if (f->msg.p[k] != '\'') continue;
+        size_t e = k + 1;
+        while (e < f->msg.n && f->msg.p[e] != '\'') e++;
+        if (e >= f->msg.n) break;
+        if (avp_set_has(rulings, rl_file_ruling_key(a, rule, unit, avp_strn(f->msg.p + k + 1, e - k - 1)))) return true;
+        k = e;
+    }
+    return false;
+}
+
 void rl_apply_allow(RlChecker *ck) {
     AvpArena *a = ck->a;
     AvpSet *allowed_asm = avp_set_new();
@@ -177,6 +193,12 @@ void rl_apply_allow(RlChecker *ck) {
             avp_str_contains(f->msg, AVP_S("'register'")) && avp_set_has(allowed_asm, path_func_key(a, f))) {
             f->status = "allowed";
             f->reason = AVP_S("register variable of a listed inline-asm helper");
+            continue;
+        }
+        if (!strcmp(f->status, "violation") && !f->func.n && ck->cfg.file_rulings &&
+            file_ruling_admits(a, ck->cfg.file_rulings, f)) {
+            f->status = "allowed";
+            f->reason = rl_fmt(a, "review ruling in %.*s", AVP_SF(source));
             continue;
         }
         if (strcmp(f->status, "violation") || !f->func.n) continue;

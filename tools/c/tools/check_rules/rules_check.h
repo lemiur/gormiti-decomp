@@ -35,6 +35,7 @@ typedef struct {
     AvpSet *asm_helpers;  /* Allow.asm_helpers: "unit\x01function" */
     AvpStr allow_source;  /* Allow.source ("" without an exceptions record) */
     AvpSet *rulings;      /* Allow.rulings: "rulefunction" */
+    AvpSet *file_rulings; /* Review rulings rows for a file-scope declaration: rule, unit, identifier (rl_file_ruling_key) */
     AvpSet *pending;      /* Allow.pending: function names (read by no check) */
     AvpSet *pending_rows; /* MATCH-PENDING rows: "unit\x01function\x01Rn"; an empty Rn admits any [match] rule */
 } RlConfig;
@@ -44,6 +45,9 @@ void rl_parse_units(AvpArena *a, RlConfig *cfg, AvpStr configure_text);
 void rl_parse_include_dirs(AvpArena *a, RlConfig *cfg, AvpStr configure_text);
 /* Allow.from_markdown(text, source): the ORIGINAL-ASM and inline-asm-helper sets (the per-file checks read only those). */
 void rl_allow_from_markdown(AvpArena *a, RlConfig *cfg, AvpStr text, AvpStr source);
+/* The key of a Review rulings row that admits rule's finding on the file-scope declaration of ident in unit (a
+ * path under src/ without extension, as rl_unit_key gives it). */
+AvpStr rl_file_ruling_key(AvpArena *a, AvpStr rule, AvpStr unit, AvpStr ident);
 /* main(): configure.py (or `configure`) and docs/exceptions.md (or `allow`) under root; missing files leave the
  * tables empty, as main does. */
 void rl_config_load(AvpArena *a, RlConfig *cfg, const char *root, const char *configure, const char *allow);

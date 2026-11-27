@@ -297,10 +297,15 @@ static AvpStr strip_main(AvpStr u) { return avp_str_startswith(u, AVP_S("main/")
 
 static AvpStr pair_key(AvpArena *a, AvpStr unit, AvpStr fn) { return rl_fmt(a, "%.*s\x01%.*s", AVP_SF(unit), AVP_SF(fn)); }
 
+AvpStr rl_file_ruling_key(AvpArena *a, AvpStr rule, AvpStr unit, AvpStr ident) {
+    return rl_fmt(a, "%.*s\x01%.*s\x01%.*s", AVP_SF(rule), AVP_SF(unit), AVP_SF(ident));
+}
+
 void rl_allow_from_markdown(AvpArena *a, RlConfig *cfg, AvpStr text, AvpStr source) {
     if (!cfg->original_asm) cfg->original_asm = avp_set_new();
     if (!cfg->asm_helpers) cfg->asm_helpers = avp_set_new();
     if (!cfg->rulings) cfg->rulings = avp_set_new();
+    if (!cfg->file_rulings) cfg->file_rulings = avp_set_new();
     if (!cfg->pending) cfg->pending = avp_set_new();
     if (!cfg->pending_rows) cfg->pending_rows = avp_set_new();
     cfg->allow_source = source;
@@ -355,8 +360,26 @@ void rl_allow_from_markdown(AvpArena *a, RlConfig *cfg, AvpStr text, AvpStr sour
             shsm_re_iter_init(&it, rnum, cells.v[1], 0, AVP_END);
             AvpStrVec rules = {0};
             while (shsm_re_iter_next(&it, &m)) avp_vec_push(&rules, shsm_re_group(&m, 0));
+            /* `ident` (file scope, `unit`): a file-scope declaration, admitted only for that unit's own source (code
+             * spans holding a '/' are the units, the others the declared identifiers); any other row names
+             * functions */
+            AvpStrVec units = {0}, idents = {0};
             for (size_t f = 0; f < ticks[0].n; f++)
-                for (size_t r = 0; r < rules.n; r++) avp_set_add(cfg->rulings, pair_key(a, rules.v[r], ticks[0].v[f]));
+                avp_vec_push(avp_str_contains(ticks[0].v[f], AVP_S("/")) ? &units : &idents, ticks[0].v[f]);
+            if (avp_str_contains(cells.v[0], AVP_S("file scope")) && units.n) {
+                for (size_t u = 0; u < units.n; u++)
+                    for (size_t f = 0; f < idents.n; f++)
+                        for (size_t r = 0; r < rules.n; r++)
+                            avp_set_add(cfg->file_rulings,
+                                        rl_file_ruling_key(a, rules.v[r], rl_unit_key(a, strip_main(units.v[u])),
+                                                           idents.v[f]));
+            } else {
+                for (size_t f = 0; f < ticks[0].n; f++)
+                    for (size_t r = 0; r < rules.n; r++)
+                        avp_set_add(cfg->rulings, pair_key(a, rules.v[r], ticks[0].v[f]));
+            }
+            avp_vec_free(&units);
+            avp_vec_free(&idents);
             avp_vec_free(&rules);
         } else if (avp_str_startswith(section, AVP_S("MATCH-PENDING")) && cells.n && ticks[0].n) {
             for (size_t f = 0; f < ticks[0].n; f++) avp_set_add(cfg->pending, ticks[0].v[f]);
@@ -407,6 +430,7 @@ void rl_config_load(AvpArena *a, RlConfig *cfg, const char *root, const char *co
     cfg->original_asm = avp_set_new();
     cfg->asm_helpers = avp_set_new();
     cfg->rulings = avp_set_new();
+    cfg->file_rulings = avp_set_new();
     cfg->pending = avp_set_new();
     cfg->pending_rows = avp_set_new();
     const char *cpath = configure ? configure : avp_path_join(a, root, "configure.py");

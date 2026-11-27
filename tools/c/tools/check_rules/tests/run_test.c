@@ -266,4 +266,38 @@ AVP_TEST(exceptions_and_allow) {
     CHECK_STR(ck->findings.v[0].units[0], "src/t.c");
 }
 
+/* A Review rulings row of the form `ident` (file scope, `unit`) admits a file-scope finding of its rule on that
+ * identifier in that unit's own source, and nothing else. */
+AVP_TEST(file_scope_review_ruling) {
+    const char *paths[] = {"src/lib/t.c"};
+    const char *texts[] = {"extern int gX;\n\n/* f */\nint f(void) {\n    return gX;\n}\n"};
+    RlChecker *ck = run3(paths, texts, 1, NULL, NULL);
+    CHECK_EQ_I64(count(ck, "R2", "match", "violation", "'gX'"), 1);
+    const char *head = "## Review rulings (counted)\n\n| function | rule | ruling |\n|---|---|---|\n";
+    ck = run3(paths, texts, 1, NULL,
+              avp_cz(avp_arena(), avp_str_concat(avp_arena(), avp_str(head),
+                                                 AVP_S("| `gX` (file scope, `lib/t`) | R2 | upstream text |\n"))));
+    CHECK_EQ_I64(count(ck, "R2", "match", "allowed", "'gX'"), 1);
+    CHECK_EQ_I64(count(ck, "R2", "match", "violation", "'gX'"), 0);
+    /* the same identifier and unit, another rule */
+    ck = run3(paths, texts, 1, NULL,
+              avp_cz(avp_arena(), avp_str_concat(avp_arena(), avp_str(head),
+                                                 AVP_S("| `gX` (file scope, `lib/t`) | R17 | upstream text |\n"))));
+    CHECK_EQ_I64(count(ck, "R2", "match", "violation", "'gX'"), 1);
+    /* another unit */
+    ck = run3(paths, texts, 1, NULL,
+              avp_cz(avp_arena(), avp_str_concat(avp_arena(), avp_str(head),
+                                                 AVP_S("| `gX` (file scope, `lib/u`) | R2 | upstream text |\n"))));
+    CHECK_EQ_I64(count(ck, "R2", "match", "violation", "'gX'"), 1);
+    /* another identifier */
+    ck = run3(paths, texts, 1, NULL,
+              avp_cz(avp_arena(), avp_str_concat(avp_arena(), avp_str(head),
+                                                 AVP_S("| `gY` (file scope, `lib/t`) | R2 | upstream text |\n"))));
+    CHECK_EQ_I64(count(ck, "R2", "match", "violation", "'gX'"), 1);
+    /* a function row of the same name never admits a file-scope finding */
+    ck = run3(paths, texts, 1, NULL,
+              avp_cz(avp_arena(), avp_str_concat(avp_arena(), avp_str(head), AVP_S("| `gX` | R2 | upstream text |\n"))));
+    CHECK_EQ_I64(count(ck, "R2", "match", "violation", "'gX'"), 1);
+}
+
 AVP_TEST_MAIN("check_rules_run")

@@ -85,7 +85,9 @@ type: the function is named by the identifier after them. Macro bodies are never
 
 - **`docs/exceptions.md`** is read for: the `ORIGINAL-ASM` table (unit, function), the `Listed inline-asm
   helpers` table (unit, function, helper), and the `Review rulings` table (function, rule). A finding of rule R in a
-  function with a ruling for R is reported as allowed. The unit column is the source path under `src/` without
+  function with a ruling for R is reported as allowed. A row whose function cell reads
+  `` `ident` (file scope, `<unit>`) `` (code spans holding a `/` are units) admits instead a finding of R with no
+  enclosing function, in that unit's own source file, whose message quotes `'ident'` (a file-scope declaration). The unit column is the source path under `src/` without
   extension (`revolution/os/OSTime`).
 - **`// RULE-EXCEPTION: <rule>, <reason>`** (also `/* */`; `R14/R30` for several rules). The reason must say why
   the bytes need it (at least 12 characters, 3 words). It covers its own line (trailing form), or the next
