@@ -1893,7 +1893,7 @@ config.libs = [
         [
             Object(Matching, "libs/FMOD/src/fmod.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_async.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_channel_emulated.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_channel_emulated.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_channel_real.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_channel_realmanual3d.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_channel_software.cpp"),
