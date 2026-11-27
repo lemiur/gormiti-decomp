@@ -330,6 +330,7 @@ AvpStr rl_report_text(RlChecker *ck, AvpStr tiers, bool no_summary, bool all_fun
         avp_vec_push(&out, avp_pyfmt(a, "# MATCH-PENDING in a Matching unit: %S::%S", &pend.v[i]->path,
                                      &pend.v[i]->name));
     }
+    rl_pending_stale(ck, &out);
     avp_vec_push(&out, rl_exit_code(ck) ? AVP_S("# result: FAIL: match-tier findings in Matching units")
                                         : AVP_S("# result: ok"));
     AvpStr text = avp_str_join(a, AVP_S("\n"), out.v, out.n);

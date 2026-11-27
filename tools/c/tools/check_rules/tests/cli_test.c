@@ -139,6 +139,59 @@ AVP_TEST(report_text) {
     CHECK(avp_str_startswith(n, AVP_S("# MATCH-PENDING in a Matching unit: src/m.c::f\n# result: FAIL")));
 }
 
+/* checker() with a docs/exceptions.md text read into the allow tables. */
+static RlChecker *checker_md(const char *const *paths, const char *const *texts, const char *md) {
+    AvpArena *a = avp_arena();
+    AvpStrVec P = strs(paths), T = strs(texts);
+    RlConfig cfg = {0};
+    cfg.unit_status = avp_map_new();
+    AvpStr *v = AVP_NEW(a, AvpStr);
+    *v = AVP_S("Matching");
+    avp_map_put(cfg.unit_status, avp_str(paths[0] + 4), NULL)->p = v;
+    rl_allow_from_markdown(a, &cfg, avp_str(md), AVP_S("docs/exceptions.md"));
+    RlChecker *ck = rl_checker_from(a, &P, &T, &cfg);
+    for (size_t i = 0; i < P.n; i++) avp_vec_push(&ck->scan, P.v[i]);
+    ck->classes_note = AVP_S("R13 slot checks skipped: no classes.json given");
+    rl_checker_run(ck);
+    return ck;
+}
+
+/* a MATCH-PENDING row admits its (unit, function, rule): open work, not a gate failure */
+AVP_TEST(match_pending_rows) {
+    static const char *const paths[] = {"src/m.c", NULL};
+    static const char *const texts[] = {
+        "/* f */\nint f(void) { volatile int v = 0; return v; } // 0x80001000\n"
+        "/* g */\nint g(void) { volatile int v = 0; return v; } // 0x80001010\n", NULL};
+    /* listed function and rule: not blocking, still MATCH-PENDING and counted under match-pending */
+    RlChecker *ck = checker_md(paths, texts,
+                               "## MATCH-PENDING\n| unit | function(s) | rule | deviation |\n|---|---|---|---|\n"
+                               "| `m` | `f`, `g` (8 bytes; unit Matching) | R17 | why |\n");
+    REQUIRE(!ck->failed && !ck->error);
+    CHECK(rl_exit_code(ck) == 0);
+    AvpStr t = rl_report_text(ck, (AvpStr){0}, false, false);
+    CHECK(avp_str_contains(t, AVP_S("MATCH-PENDING match=")));
+    CHECK(avp_str_contains(t, AVP_S("match-pending=2 blocking-findings=0")));
+    CHECK(avp_str_endswith(t, AVP_S("# result: ok\n")));
+    CHECK(!avp_str_contains(t, AVP_S("stale")));
+    /* only f listed: g still blocks */
+    ck = checker_md(paths, texts, "## MATCH-PENDING\n| `m` | `f` | R17 | why |\n");
+    CHECK(rl_exit_code(ck) == 1);
+    t = rl_report_text(ck, (AvpStr){0}, false, false);
+    CHECK(avp_str_contains(t, AVP_S("match-pending=2 blocking-findings=1")));
+    /* listed for a different rule: still blocking */
+    ck = checker_md(paths, texts, "## MATCH-PENDING\n| `m` | `f`, `g` | R18 | why |\n");
+    CHECK(rl_exit_code(ck) == 1);
+    /* no rule in column 2: any [match] rule */
+    ck = checker_md(paths, texts, "## MATCH-PENDING\n| `main/m` | `f`, `g` | see text | why |\n");
+    CHECK(rl_exit_code(ck) == 0);
+    /* a row whose function has no [match] finding any more is a note, not an error */
+    ck = checker_md(paths, texts, "## MATCH-PENDING\n| `m` | `f`, `g`, `h` | R17 | why |\n");
+    CHECK(rl_exit_code(ck) == 0);
+    t = rl_report_text(ck, (AvpStr){0}, false, false);
+    CHECK(avp_str_contains(t, AVP_S("# note: stale MATCH-PENDING row (no [match] finding any more): m::h R17\n")));
+    CHECK(!avp_str_contains(t, AVP_S("m::f")));
+}
+
 AVP_TEST(report_json) {
     static const char *const paths[] = {"src/m.c", NULL};
     static const char *const texts[] = {"/* f */\nint f(void) { return 0; } // 0x80001000\n", NULL};

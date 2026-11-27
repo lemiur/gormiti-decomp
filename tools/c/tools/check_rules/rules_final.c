@@ -236,11 +236,64 @@ void rl_compute_units(RlChecker *ck) {
     }
 }
 
+/* The short name of the function whose body holds the finding (the finding's own, else the enclosing definition). */
+static AvpStr finding_function(const RlChecker *ck, const RlFinding *f) {
+    AvpStr name = f->func;
+    if (!name.p || !name.n) {
+        for (size_t i = 0; i < ck->functions.n; i++) {
+            const RlFunctionRec *r = &ck->functions.v[i];
+            if (avp_str_eq(r->path, f->path) && r->line <= f->line && f->line <= r->end_line) name = r->name;
+        }
+    }
+    AvpStr before, after;
+    while (avp_str_partition(name, AVP_S("::"), &before, &after)) name = after;
+    return name;
+}
+
+/* A docs/exceptions.md MATCH-PENDING row lists (unit, function, rule); an empty rule admits any [match] rule. */
+static bool pending_row(const RlChecker *ck, AvpStr ukey, AvpStr fn, AvpStr rule) {
+    AvpArena *a = ck->a;
+    const AvpSet *rows = ck->cfg.pending_rows;
+    return rows && (avp_set_has(rows, rl_fmt(a, "%.*s\x01%.*s\x01%.*s", AVP_SF(ukey), AVP_SF(fn), AVP_SF(rule))) ||
+                    avp_set_has(rows, rl_fmt(a, "%.*s\x01%.*s\x01", AVP_SF(ukey), AVP_SF(fn))));
+}
+
 bool rl_blocking(RlChecker *ck, const RlFinding *f) {
     if (strcmp(f->status, "violation") || strcmp(f->tier, "match")) return false;
-    for (size_t i = 0; i < f->nunits; i++)
-        if (avp_str_eqz(rl_checker_status_of(ck, f->units[i]), "Matching")) return true;
+    AvpStr fn = finding_function(ck, f);
+    for (size_t i = 0; i < f->nunits; i++) {
+        if (!avp_str_eqz(rl_checker_status_of(ck, f->units[i]), "Matching")) continue;
+        /* a listed MATCH-PENDING function is open work, kept and not counted, but it does not fail the gate */
+        if (fn.n && pending_row(ck, rl_unit_key(ck->a, f->units[i]), fn, avp_str(f->rule))) continue;
+        return true;
+    }
     return false;
+}
+
+void rl_pending_stale(RlChecker *ck, AvpStrVec *out) {
+    AvpArena *a = ck->a;
+    if (!ck->cfg.pending_rows) return;
+    AvpStrVec rows = avp_set_sorted(ck->cfg.pending_rows);
+    for (size_t i = 0; i < rows.n; i++) {
+        AvpStrVec parts = avp_str_split(rows.v[i], AVP_S("\x01"), -1);
+        if (parts.n != 3) continue;
+        AvpStr unit = parts.v[0], fn = parts.v[1], rule = parts.v[2];
+        bool seen_unit = false, live = false;
+        for (size_t p = 0; p < ck->checked.n; p++)
+            if (avp_str_eq(rl_unit_key(a, ck->checked.v[p]), unit)) seen_unit = true;
+        if (!seen_unit) continue; /* the unit is not part of this run */
+        for (size_t k = 0; k < ck->findings.n && !live; k++) {
+            const RlFinding *f = &ck->findings.v[k];
+            if (strcmp(f->status, "violation") || strcmp(f->tier, "match")) continue;
+            if (!avp_str_eq(rl_unit_key(a, f->path), unit) || !avp_str_eq(finding_function(ck, f), fn)) continue;
+            if (!rule.n || avp_str_eqz(rule, f->rule)) live = true;
+        }
+        if (!live)
+            avp_vec_push(out, avp_pyfmt(a, "# note: stale MATCH-PENDING row (no [match] finding any more): %S::%S %S",
+                                        &unit, &fn, &rule));
+        avp_vec_free(&parts);
+    }
+    avp_vec_free(&rows);
 }
 
 int rl_exit_code(RlChecker *ck) {

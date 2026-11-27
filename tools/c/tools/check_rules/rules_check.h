@@ -36,6 +36,7 @@ typedef struct {
     AvpStr allow_source;  /* Allow.source ("" without an exceptions record) */
     AvpSet *rulings;      /* Allow.rulings: "rulefunction" */
     AvpSet *pending;      /* Allow.pending: function names (read by no check) */
+    AvpSet *pending_rows; /* MATCH-PENDING rows: "unit\x01function\x01Rn"; an empty Rn admits any [match] rule */
 } RlConfig;
 
 /* parse_units(configure_text) and parse_include_dirs(configure_text) into cfg (maps created on demand). */
@@ -136,6 +137,9 @@ void rl_checker_run(RlChecker *ck);
 /* exit_code() and blocking(f) */
 int rl_exit_code(RlChecker *ck);
 bool rl_blocking(RlChecker *ck, const RlFinding *f);
+/* Notes for the MATCH-PENDING rows of docs/exceptions.md whose function has no [match] finding any more (rows of
+ * units outside this run are not judged). */
+void rl_pending_stale(RlChecker *ck, AvpStrVec *out);
 /* The stage-3 phases (rules_vtables.c, rules_cross.c, rules_final.c). */
 void rl_check_cross_file(RlChecker *ck);
 void rl_check_vtables(RlChecker *ck);
