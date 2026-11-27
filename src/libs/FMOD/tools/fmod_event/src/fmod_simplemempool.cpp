@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_simplemempool.cpp
 /*
  * fmod_simplemempool.cpp: FMOD::SimpleMemPool, the Event system's bump allocator. Allocation tags carry
- * the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_simplemempool.obj)
 

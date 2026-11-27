@@ -35,6 +35,19 @@ void  *mspace_malloc( mspace msp, size_t bytes );
 void   mspace_free( mspace msp, void *mem );
 void  *mspace_realloc( mspace msp, void *mem, size_t newsize );
 
+// The rest of the mspace interface. FMOD compiles these but calls none of them: the Gormiti map lists each
+// UNUSED in dlmalloc.obj, so they are declared only.
+struct mallinfo;
+void   *mspace_calloc( mspace msp, size_t n_elements, size_t elem_size );
+void   *mspace_memalign( mspace msp, size_t alignment, size_t bytes );
+void  **mspace_independent_calloc( mspace msp, size_t n_elements, size_t elem_size, void *chunks[] );
+void  **mspace_independent_comalloc( mspace msp, size_t n_elements, size_t sizes[], void *chunks[] );
+int     mspace_trim( mspace msp, size_t pad );
+size_t  mspace_footprint( mspace msp );
+size_t  mspace_max_footprint( mspace msp );
+struct mallinfo mspace_mallinfo( mspace msp );
+int     mspace_mallopt( int param_number, int value );
+
 } // namespace FMOD
 
 #endif /* _FMOD_DLMALLOC_H */

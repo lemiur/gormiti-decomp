@@ -68,8 +68,8 @@ public:
     FMOD_RESULT F_API setMode( FMOD_MODE mode );
     FMOD_RESULT F_API getMode( FMOD_MODE *mode );
     FMOD_RESULT F_API setLoopCount( int loopcount );
-    FMOD_RESULT F_API getMusicNumChannels( int *numchannels );
-    FMOD_RESULT F_API setMusicChannelVolume( int channel, float volume );
+    FMOD_RESULT F_API getMusicNumChannels( int *numchannels );                 // no copy in retail (map: UNUSED)
+    FMOD_RESULT F_API setMusicChannelVolume( int channel, float volume );      // no copy in retail (map: UNUSED)
     FMOD_RESULT F_API setUserData( void *userdata );
     FMOD_RESULT F_API getUserData( void **userdata );
     FMOD_RESULT F_API getMemoryInfo( unsigned int memorybits, unsigned int event_memorybits, unsigned int *memoryused,

@@ -2,7 +2,7 @@
 /*
  * fmod_compositionconditions.cpp: the Event system's music composition conditions
  * (FMOD::RefCountCondition, ParameterCondition, MusicStateCondition, ConstantCondition). Allocation tags
- * carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_compositionconditions.obj)
 

@@ -3,7 +3,7 @@
  * fmod_channelgroupi.cpp: FMOD::ChannelGroupI, the internal channel group behind FMOD::ChannelGroup.
  * A group holds child groups, channels, group-wide volume/pitch/pause/mute state and an optional DSP
  * head inserted before its mix target.
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_channelgroupi.obj)
 // Names and layout: Gormiti link map and DWARF (fmodex.a fmod_channelgroupi.obj)

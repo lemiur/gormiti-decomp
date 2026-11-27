@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_speakerlevels_pool.cpp
 /*
  * fmod_speakerlevels_pool.cpp: FMOD::SpeakerLevelsPool, the system's pool of speaker level buffers.
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_speakerlevels_pool.obj)
 

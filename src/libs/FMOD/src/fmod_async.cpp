@@ -2,8 +2,7 @@
 /*
  * fmod_async.cpp: the async threads that open FMOD_NONBLOCKING sounds and run registered callbacks.
  * Unit named from its "fmod_async.cpp" strings (allocation tags). Allocation tags carry the original
- * file's line numbers, restored with #line at each tagged statement (docs/exceptions.md, "FMOD rulings
- * (fmod-1)").
+ * file's line numbers, restored with #line at each tagged statement (#line, from the target's constants).
  */
 
 #include <libs/FMOD/src/fmod.h>
@@ -35,12 +34,13 @@ AsyncThread::AsyncThread
 Inlined into getAsyncThread; its out-of-line copy is dead-stripped (Gormiti map: UNUSED).
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): its construction is inlined into getAsyncThread; without the body the unit no longer emits the weak ~Thread retail places here (__dt__Q24FMOD6ThreadFv) and its layout changes.
 AsyncThread::AsyncThread() {
     mCrit         = NULL;
     mThreadActive = false;
     mBusy         = false;
     mDone         = false;
-}
+} // no copy in retail (inlined)
 
 /*
 ====================
@@ -154,6 +154,7 @@ Creates the thread's lock, starts the thread and links it into the list of async
 Inlined into getAsyncThread; its out-of-line copy is dead-stripped (Gormiti map: UNUSED).
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into AsyncThread::getAsyncThread (63% without it).
 FMOD_RESULT AsyncThread::init( bool owned, SystemI *system ) {
     FMOD_RESULT result;
 
@@ -177,7 +178,7 @@ FMOD_RESULT AsyncThread::init( bool owned, SystemI *system ) {
     FMOD_OS_CriticalSection_Leave( gGlobal->mAsyncCrit );
 
     return FMOD_OK;
-}
+} // no copy in retail (inlined)
 
 /*
 ====================

@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_output.cpp
 /*
  * fmod_output.cpp: FMOD::Output, the base of the sound outputs. Allocation tags carry the original
- * file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * file's line numbers (#line, from the target's constants).
  * Names and layout: Gormiti link map and DWARF (fmodex.a fmod_output.obj)
  */
 // Unit name and boundary: retail string "fmod_output.cpp" and Gormiti link map (fmodex.a fmod_output.obj)

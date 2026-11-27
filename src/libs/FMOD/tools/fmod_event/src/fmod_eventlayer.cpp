@@ -2,7 +2,7 @@
 /*
  * fmod_eventlayer.cpp: FMOD::EventLayer, a layer of a complex event: its sounds, its envelopes and the
  * DSP network and channel group they play through. Allocation tags carry the original file's line
- * numbers (docs/exceptions.md, "FMOD rulings (fmod-1)"): the #line directives restore them.
+ * numbers (#line, from the target's constants): the #line directives restore them.
  */
 // Names and layout: Gormiti link map and DWARF (fmod_event.a fmod_eventlayer.obj)
 

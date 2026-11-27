@@ -2,7 +2,7 @@
 /*
  * fmod_eventcategoryi.cpp: FMOD::EventCategoryI, a category of events (volume, pitch, pause, mute,
  * DSP channel group network, max playbacks and event stealing). Allocation tags carry the original
- * file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)"): the #line directives restore
+ * file's line numbers (#line, from the target's constants): the #line directives restore
  * them.
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventcategoryi.obj)

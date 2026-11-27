@@ -31,6 +31,7 @@ Points the state at the system list head and the pool and clears the rest. Inlin
 constructor of gGlobalMem; its out-of-line copy is dead-stripped (Gormiti map: UNUSED).
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into __sinit_\fmod_globals_cpp through Global::Global (38% without it).
 void Global::init() {
     mSystemHead        = &gSystemHeadMem;
     mMemPool           = &gSystemPoolMem;
@@ -42,6 +43,6 @@ void Global::init() {
     mSystemCallback    = NULL;
     mMemoryTypeFlags   = 0;
     mFileCrit          = NULL;
-} // no copy in retail (dead-stripped)
+} // no copy in retail (inlined)
 
 } // namespace FMOD

@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_dsp_soundcard.cpp
 /*
  * fmod_dsp_soundcard.cpp: FMOD::DSPSoundCard, the DSP unit at the head of the DSP tree. Allocation tags
- * carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_dsp_soundcard.obj)
 

@@ -3,7 +3,7 @@
 /*
  * fmod_eventgroupi.cpp: FMOD::EventGroupI, a group of events in an event project: lookup by name and
  * index, loading and freeing event data, event instances and instance stealing. Allocation tags
- * carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)"): the #line
+ * carry the original file's line numbers (#line, from the target's constants): the #line
  * directives restore them.
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventgroupi.obj)

@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_output_emulated.cpp
 /*
  * fmod_output_emulated.cpp: FMOD::OutputEmulated, the output of a system that has no sound device.
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_output_emulated.obj)
 

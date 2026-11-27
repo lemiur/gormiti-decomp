@@ -3,7 +3,7 @@
 /*
  * fmod_eventimpl_simple.cpp: FMOD::EventImplSimple, the body of a simple event (one sound
  * definition, played through one EventSound). Allocation tags carry the original file's line
- * numbers (docs/exceptions.md, "FMOD rulings (fmod-1)"): the #line directives restore them.
+ * numbers (#line, from the target's constants): the #line directives restore them.
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventimpl_simple.obj)
 // Unit parked (NonMatching). Open diffs: update, updateSound, createStreams, buildSoundBankList (walls in

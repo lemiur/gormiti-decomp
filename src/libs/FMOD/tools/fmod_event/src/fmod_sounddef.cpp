@@ -3,8 +3,7 @@
  * fmod_sounddef.cpp: FMOD::SoundDef and SoundDefDef, the sound definitions of an event project (what a
  * sound of an event plays: a list of weighted entries, and how an entry, a volume, a pitch and an offset
  * are picked each time), and the entry classes SoundDefWaveform, SoundDefOscillator, SoundDefNull and
- * SoundDefProgrammer. Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD
- * rulings (fmod-1)"): the #line directives restore them.
+ * SoundDefProgrammer. Allocation tags carry the original file's line numbers (#line, from the target's constants): the #line directives restore them.
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_sounddef.obj)
 // Names and layout: Gormiti link map and DWARF (fmod_event.a fmod_sounddef.obj)
@@ -29,6 +28,7 @@ Inlined into the constructors of the entry kinds. Retail's constructors share th
 m_osctype, so the kind starts as "none" and each constructor sets its own.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into the SoundDefWaveform constructors and their callers.
 SoundDefEntry::SoundDefEntry() {
     m_entrytype = SOUNDDEF_ENTRYTYPE_NONE;
     m_weight    = 100;
@@ -54,6 +54,7 @@ SoundDefWaveform::release
 Frees the source file name. Inlined into SoundDef::release.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into SoundDef::release.
 FMOD_RESULT SoundDefWaveform::release() {
     if ( m_sourcefilename ) {
 #line 75
@@ -142,11 +143,12 @@ three before SoundDef::release's). The body is an unconfirmed reconstruction fro
 to the allocator's free.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into SoundDef::release.
 FMOD_RESULT SoundDefDef::release() {
     FMOD_Memory_Free( this );
 
     return FMOD_OK;
-} // no copy in retail (dead-stripped)
+} // no copy in retail (inlined)
 
 /*
 ====================
@@ -194,6 +196,7 @@ SoundDefDef::getVolumeRandMethod
 Inlined into SoundDef::getVolume.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into SoundDef::getVolume.
 RandMethod SoundDefDef::getVolumeRandMethod() {
     return (RandMethod)( ( m_flags >> SOUNDDEF_FLAGS_VOLUMERAND_SHIFT ) & 1 );
 } // no copy in retail (inlined)
@@ -205,6 +208,7 @@ SoundDefDef::getPitchRandMethod
 Inlined into SoundDef::getPitch.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into SoundDef::getPitch.
 RandMethod SoundDefDef::getPitchRandMethod() {
     return (RandMethod)( ( m_flags >> SOUNDDEF_FLAGS_PITCHRAND_SHIFT ) & 1 );
 } // no copy in retail (inlined)
@@ -278,6 +282,7 @@ copy of 0xD4 bytes that retail dropped; only its allocation tag string is needed
 before SoundDef::release's in .data). The body is an unconfirmed reconstruction from that evidence.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): without it SoundDef::release no longer matches and the unit's data layout changes.
 FMOD_RESULT SoundDef::init( SoundDef *src ) {
     m_def        = src->m_def;
     m_numentries = src->m_numentries;
@@ -291,7 +296,7 @@ FMOD_RESULT SoundDef::init( SoundDef *src ) {
     }
 
     return FMOD_OK;
-} // no copy in retail (dead-stripped)
+} // no copy in retail (inlined)
 
 /*
 ====================
@@ -342,6 +347,7 @@ Shuffles the sound's table of entry indices, and keeps the first entry from repe
 of the previous order. Inlined into getEntry.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into SoundDef::getEntry (74% without it).
 void SoundDef::shuffle( EventSound *sound ) {
     int last = sound->m_shuffletable[m_numentries - 1];
 

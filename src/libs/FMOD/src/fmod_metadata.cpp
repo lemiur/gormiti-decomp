@@ -61,6 +61,8 @@ TagNode::release
 
 Frees the tag name, payload buffer and node itself. Inlined into callers; its out-of-line copy is
 dead-stripped in retail (Gormiti map: UNUSED).
+Evidence for the body: Metadata::release, add and addTag inline it (without it they lose 0x1F8 bytes of
+code and the "fmod_metadata.cpp" tags of its frees).
 ====================
 */
 FMOD_RESULT TagNode::release() {
@@ -88,6 +90,7 @@ TagNode::update
 
 Replaces the tag's data if it changed, or marks it updated without reallocating if identical.
 Inlined into callers; its out-of-line copy is dead-stripped in retail (Gormiti map: UNUSED).
+Evidence for the body: Metadata::addTag inlines it.
 ====================
 */
 FMOD_RESULT TagNode::update( void *data, unsigned int datalen ) {

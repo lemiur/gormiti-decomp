@@ -2,7 +2,7 @@
 /*
  * fmod_output_software.cpp: FMOD::OutputSoftware, the output that mixes every voice in software.
  * Names and layout: Gormiti link map and DWARF (fmod_output_software.obj). Allocation tags carry the original
- * file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_output_software.obj)
 

@@ -2,7 +2,7 @@
 /*
  * fmod_musicsystemi.cpp: the Event system's music system (FMOD::MusicSystemI), the reverb settings it
  * applies to the music's channels (FMOD::MusicSettings) and the prompt for one cue (FMOD::CuePrompt).
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_musicsystemi.obj)
 
@@ -139,6 +139,7 @@ the constructor; the dB result is a local, without which MWCC folds the two retu
 pools the threshold last.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into MusicSettings::setBaseReverbLevel and its neighbour (73% without it).
 float gainTodB( float gain ) {
     if ( gain <= 0.001f ) {
         return -60.0f;
@@ -146,7 +147,7 @@ float gainTodB( float gain ) {
 
     float dB = 20.0f * (float)log10( gain );
     return dB;
-} // inlined (dead-stripped)
+} // no copy in retail (inlined)
 
 /*
 ====================

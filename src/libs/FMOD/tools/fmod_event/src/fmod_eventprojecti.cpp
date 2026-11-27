@@ -4,7 +4,7 @@
  * fmod_eventprojecti.cpp: FMOD::EventProjectI, a loaded event project: its event groups and events,
  * lookups by name and index, the event table and instance pool, loading and releasing. Also Bundle,
  * the sound banks and groups a sample data request resolves to. Allocation tags carry the original
- * file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)"): the #line directives restore
+ * file's line numbers (#line, from the target's constants): the #line directives restore
  * them.
  */
 // Names and layout: Gormiti link map and DWARF (fmod_event.a fmod_eventprojecti.obj)

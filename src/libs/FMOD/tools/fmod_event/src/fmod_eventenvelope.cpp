@@ -1,8 +1,7 @@
 // Reference: SHSM src/fmod/fmod_eventenvelope.cpp
 /*
  * fmod_eventenvelope.cpp: FMOD::EventEnvelope, EventEnvelopeDef and EventEnvelopePoint, the envelopes of
- * an event project. Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD
- * rulings (fmod-1)").
+ * an event project. Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventenvelope.obj)
 
@@ -96,6 +95,7 @@ common-subexpression pass, so removeNode loads the link again, as in retail (Gor
 this loop shares the load).
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into EventEnvelope::release (39% without it).
 FMOD_RESULT EventEnvelopeDef::release() {
     if ( m_dsp_name ) {
 #line 187
@@ -121,7 +121,7 @@ FMOD_RESULT EventEnvelopeDef::release() {
     }
 
     return FMOD_OK;
-} // no copy in retail
+} // no copy in retail (inlined)
 
 /*
 ====================

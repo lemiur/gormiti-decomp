@@ -97,12 +97,13 @@ Lower-cases an ASCII capital letter; any other character passes through. FMOD_st
 inline it; its out-of-line copy is dead-stripped in retail (Gormiti map: UNUSED, 0x1c bytes).
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into FMOD_stricmp and FMOD_strnicmp.
 char FMOD_tolower( char c ) {
     if ( c >= 'A' && c <= 'Z' ) {
         c += 'a' - 'A';
     }
     return c;
-} // no copy in retail (dead-stripped or inlined)
+} // no copy in retail (inlined)
 
 /*
 ====================

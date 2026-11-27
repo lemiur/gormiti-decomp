@@ -1,8 +1,7 @@
 // Reference: SHSM src/fmod/fmod_eventinstancepool.cpp
 /*
  * fmod_eventinstancepool.cpp: FMOD::EventInstancePool, prebuilt simple-event instances handed out
- * round robin. Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD
- * rulings (fmod-1)"): the #line directives restore them.
+ * round robin. Allocation tags carry the original file's line numbers (#line, from the target's constants): the #line directives restore them.
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventinstancepool.obj)
 
@@ -115,6 +114,7 @@ EventInstancePool::buildEventInstance
 Builds one instance: a simple event with one sound, all from mempool.
 ====================
 */
+// Body kept (Gormiti map: UNUSED out-of-line copy): inlined into EventInstancePool::init (51% without it).
 FMOD_RESULT EventInstancePool::buildEventInstance( EventI **event, SimpleMemPool *mempool ) {
     EventI *eventi;
 
@@ -133,7 +133,7 @@ FMOD_RESULT EventInstancePool::buildEventInstance( EventI **event, SimpleMemPool
     *event        = eventi;
 
     return FMOD_OK;
-} // no copy in retail (dead-stripped or inlined)
+} // no copy in retail (inlined)
 
 /*
 ====================

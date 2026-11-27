@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_buckethash.cpp
 /*
  * fmod_buckethash.cpp: FMOD::BucketHash, the Event system's open-addressing hash table. Allocation tags
- * carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_buckethash.obj)
 

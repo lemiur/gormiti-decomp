@@ -3,7 +3,7 @@
  * fmod_reverbi.cpp: FMOD::ReverbI, the internal reverb object behind FMOD::Reverb. A reverb has four
  * instances, each with its own reverb DSP, its properties and, for every real channel of the system, the
  * channel's properties and the connection that feeds the instance.
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Names and layout: Gormiti link map and DWARF (fmodex.a fmod_reverbi.obj)
 

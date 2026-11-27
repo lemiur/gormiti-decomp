@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_eventreverb.cpp
 /*
  * fmod_eventreverb.cpp: FMOD::ReverbDef and FMOD::EventReverbI, the Event system's reverbs.
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  */
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventreverb.obj)
 

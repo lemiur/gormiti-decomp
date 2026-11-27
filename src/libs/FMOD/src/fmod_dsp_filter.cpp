@@ -1,8 +1,7 @@
 // Reference: SHSM src/fmod/fmod_dsp_filter.cpp
 /*
  * fmod_dsp_filter.cpp: FMOD::DSPFilter, the base DSP unit that mixes its inputs and runs a
- * filter callback. Allocation tags carry the original file's line numbers (docs/exceptions.md,
- * "FMOD rulings (fmod-1)").
+ * filter callback. Allocation tags carry the original file's line numbers (#line, from the target's constants).
  * Names and layout: Gormiti link map and DWARF (fmodex.a fmod_dsp_filter.obj)
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_dsp_filter.obj)

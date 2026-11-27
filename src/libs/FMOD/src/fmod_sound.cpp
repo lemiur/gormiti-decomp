@@ -343,47 +343,6 @@ FMOD_RESULT Sound::setLoopCount( int loopcount ) {
     return soundi->setLoopCount( loopcount );
 } // 0x804A4AA8
 
-/*
-====================
-Sound::getMusicNumChannels
-====================
-*/
-FMOD_RESULT Sound::getMusicNumChannels( int *numchannels ) {
-    FMOD_RESULT result;
-    SoundI     *soundi;
-
-    result = SoundI::validate( this, &soundi );
-    if ( result != FMOD_OK ) {
-        return result;
-    }
-
-    if ( soundi->mOpenState != FMOD_OPENSTATE_READY && soundi->mOpenState != FMOD_OPENSTATE_SETPOSITION ) {
-        return FMOD_ERR_NOTREADY;
-    }
-
-    return soundi->getMusicNumChannels( numchannels );
-} // no copy in retail (dead-stripped)
-
-/*
-====================
-Sound::setMusicChannelVolume
-====================
-*/
-FMOD_RESULT Sound::setMusicChannelVolume( int channel, float volume ) {
-    FMOD_RESULT result;
-    SoundI     *soundi;
-
-    result = SoundI::validate( this, &soundi );
-    if ( result != FMOD_OK ) {
-        return result;
-    }
-
-    if ( soundi->mOpenState != FMOD_OPENSTATE_READY && soundi->mOpenState != FMOD_OPENSTATE_SETPOSITION ) {
-        return FMOD_ERR_NOTREADY;
-    }
-
-    return soundi->setMusicChannelVolume( channel, volume );
-} // no copy in retail (dead-stripped)
 
 /*
 ====================

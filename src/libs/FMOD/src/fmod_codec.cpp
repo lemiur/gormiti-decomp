@@ -1,7 +1,7 @@
 // Reference: SHSM src/fmod/fmod_codec.cpp
 /*
  * fmod_codec.cpp: FMOD::Codec base methods (release, read, metadata, length and positioning).
- * Allocation tags carry the original file's line numbers (docs/exceptions.md, "FMOD rulings (fmod-1)").
+ * Allocation tags carry the original file's line numbers (#line, from the target's constants).
  * Names and layout: Gormiti link map and DWARF (fmodex.a fmod_codec.obj)
  */
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_codec.obj)
