@@ -10,7 +10,6 @@ extern "C" {
 
 /* Library-internal declarations owned by revolution/nand/nand.c. */
 
-void nandComposePerm(u8* perm, const u32 ownerAcc, const u32 groupAcc, const u32 othersAcc);
 
 #ifdef __cplusplus
 }
