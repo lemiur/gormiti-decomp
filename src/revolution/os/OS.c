@@ -945,7 +945,7 @@ asm void OSDefaultExceptionHandler(register __OSException exception, register OS
  *
  * Enables paired singles and the graphics quantization registers.
  */
-// ORIGINAL-ASM: the GQR-clearing block is inline asm in the public RVL SDK OS.c
+// MATCH-PENDING: R18, the GQR-clearing asm block (li and mtspr) is inline asm in the public RVL SDK OS.c
 void __OSPSInit(void) {
     PPCMthid2(PPCMfhid2() | 0x80000000 | 0x20000000);
     ICFlashInvalidate();
