@@ -1346,7 +1346,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dlraster.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dlrendst.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dlsprite.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dltexdic.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/driver/wii/dltexdic.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dltextur.c"),
             Object(Matching, "libs/Spirit/Graphics/src/driver/wii/dltoken.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe.c"),
