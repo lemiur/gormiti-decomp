@@ -1454,7 +1454,7 @@ config.libs = [
             Object(NonMatching, "libs/ZLib/src/inflate.c"),
             Object(NonMatching, "libs/ZLib/src/inftrees.c"),
             Object(NonMatching, "libs/ZLib/src/trees.c"),
-            Object(NonMatching, "libs/ZLib/src/zutil.c"),
+            Object(Matching, "libs/ZLib/src/zutil.c"),
         ],
     ),
     RVLSDKLib(
