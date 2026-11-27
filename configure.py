@@ -1332,7 +1332,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baraster.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/baresamp.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/baresour.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/bastream.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/bastream.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/basync.c", extra_cflags=["-inline noauto"]),  # retail inlines no call (docs/toolchain.md)
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/batextur.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/batkbin.c"),
