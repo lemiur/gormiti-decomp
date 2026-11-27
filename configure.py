@@ -448,6 +448,33 @@ def ZlibLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     }
 
 
+# Bullet Physics (libs/bullet): the zlib profile, i.e. the game's flags without its trailing -O3 (the base
+# -O4,p with -func_align 4): under -O3 btUnionFind's sortIslands and the btAlignedObjectArray quickSortInternal
+# and swap it instantiates differ (43 rows); every function of the ported units matches at -O4,p. The Bullet
+# source root is on the include path (Bullet's headers include each other as "LinearMath/btScalar.h"), and
+# -cwd include resolves the bare same-directory names ("btVector3.h") from the including header's directory.
+cflags_bullet = [
+    *cflags_base,
+    "-func_align 4",
+    "-fp_contract off",
+    "-use_lmw_stmw on",
+    "-str noreuse",
+    "-ipa file",
+    "-cwd include",
+    "-i include/libs/bullet/src",
+]
+
+
+def BulletLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
+    return {
+        "lib": lib_name,
+        "mw_version": "Wii/1.0",
+        "cflags": cflags_bullet,
+        "progress_category": "middleware",
+        "objects": objects,
+    }
+
+
 def GameLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
@@ -1800,7 +1827,7 @@ config.libs = [
             Object(NonMatching, "revolution/mix/remote.c"),
         ],
     ),
-    MiddlewareLib(
+    BulletLib(
         "libbulletcollision",
         [
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.cpp"),
@@ -1870,7 +1897,7 @@ config.libs = [
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector.cpp"),
         ],
     ),
-    MiddlewareLib(
+    BulletLib(
         "libbulletdynamics",
         [
             Object(NonMatching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint.cpp"),
@@ -1882,13 +1909,13 @@ config.libs = [
             Object(NonMatching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp"),
         ],
     ),
-    MiddlewareLib(
+    BulletLib(
         "libbulletmath",
         [
             Object(NonMatching, "libs/bullet/src/LinearMath/btAlignedAllocator.cpp"),
         ],
     ),
-    MiddlewareLib(
+    BulletLib(
         "libBulletBinConverter",
         [
             Object(NonMatching, "libs/bullet/Extras/BulletBinaryConverter/BinaryConverter.cpp"),

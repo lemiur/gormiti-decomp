@@ -1,0 +1,9 @@
+/*
+ * cstdlib: MSL C++'s wrapper of stdlib.h. Minimal: the C header's declarations, at global scope.
+ */
+#ifndef _MSL_CSTDLIB
+#define _MSL_CSTDLIB
+
+#include <stdlib.h>
+
+#endif

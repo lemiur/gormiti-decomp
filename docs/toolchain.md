@@ -71,7 +71,8 @@ Base cflags (dtk-template / SHSM): `-nodefaults -proc gekko -align powerpc -enum
 | `RenderWareLib` | `RwCore RPworld RPCollis RPCrowd RPId Rp* Rt* rtanim rtdict` | `Wii/1.0` | `cflags_game` | SHSM |
 | `FMODLib` | `fmodex`, `fmod_event` | `Wii/1.0` | `cflags_game -i include/fmod` | SHSM rules its own FMOD `Wii/1.0a` (4.2), but records that `MusicSettings::MusicSettings` hoists its loop-invariant copy under `Wii/1.0` and later, "reproducing Gormiti's copy". Gormiti's FMOD is therefore taken as a 4.3 build; to confirm per unit. |
 | `ZlibLib` | `Zlib` | `Wii/1.0` | `cflags_zlib`: `cflags_game` without its trailing `-O3` (so the base `-O4,p` holds: level 4, speed, peephole, schedule), `-i include/libs/ZLib/include` | ruled by the inflate side, see below |
-| `MiddlewareLib` | `libbulletcollision libbulletdynamics libbulletmath libBulletBinConverter YanAI libMobiclip` | `Wii/1.0` | `cflags_game` | none: a guess. Mobiclip is a prebuilt vendor library (banner `0x4302_145`) |
+| `BulletLib` | `libbulletcollision libbulletdynamics libbulletmath libBulletBinConverter` | `Wii/1.0` | `cflags_bullet`: the zlib profile (`cflags_game` without its trailing `-O3`, so the base `-O4,p -inline auto` holds, with `-func_align 4`), `-cwd include -i include/libs/bullet/src` | ruled by `btUnionFind`, see below |
+| `MiddlewareLib` | `YanAI libMobiclip` | `Wii/1.0` | `cflags_game` | none: a guess. Mobiclip is a prebuilt vendor library (banner `0x4302_145`) |
 
 zlib (`libs/ZLib`, all six live units matched). The source is upstream zlib 1.2.3, unchanged (SHSM's port): the
 version string `"1.2.3"` (`.sdata`), `inflate_copyright`'s map size (0x2F), the map's `UNUSED` members and their
@@ -86,6 +87,33 @@ the DWARF's `libs/ZLib/include/`; the MSL `string.h`, `stdlib.h`, `stddef.h`, `e
 compiles to the size the map gives its `UNUSED` entry, `crc32_combine` (0x3D4) only at `-O4,p`. `compress.c`,
 `deflate.c`, `infback.c` and `trees.c` are linked with no live function or data (all members `UNUSED`, empty
 `.text`); they have no source and stay `NonMatching`: nothing of theirs is in the image.
+
+Bullet (`libs/bullet`, 11 units ported, every function exact, still `NonMatching`). The base is the Bullet 2.74
+release (the svn trunk of its release day, `bulletphysics/bullet3` git `3317f172`), not 2.75: of the 309 functions
+with an out-of-line copy whose declaration line the Final DWARF records, all but those of the files named below sit
+on 2.74's lines, while 2.75 moves `btCollisionShape.h`, `btCollisionWorld.h`, `btConvexInternalShape.h`,
+`btRigidBody.h`, the constraint headers and others; `btCollisionObject`'s constructor stores `1e30f` (2.75 has
+`BT_LARGE_FLOAT`) and does not call `setIdentity` (2.75 does); `btRigidBody::m_angularFactor` is a float (a
+`btVector3` after 2.74) and `btActionInterface` (added on the release day) is present. The svn trunk graft that
+brought `btInternalEdgeUtility` (git `d4c36334`) also brought `btScalar.h`, `btVector3.h`, `btQuaternion.h`,
+`btMatrix3x3.h`, `btHashMap.h`, `btTransformUtil.h` and `btGjkEpa2.cpp`, which sit on that revision's lines (only
+that revision of `btScalar.h` puts `btSqrt` at line 234); the trunk `btVector4::maxAxis4` is why
+`btPersistentManifold::sortCachedPoints` loads `-1e18f` where 2.74 has `-1e30`. Climax replaced `btSqrt`'s body (35
+lines longer, the DWARF's locals `in_x`, `x`, `c_half`, `c_three`, `E`, `w0`, `w1`, `result`) by an `asm` block: a
+`frsqrte` estimate and two Newton-Raphson steps, the first in single precision, inlined at every call; the other
+math wrappers are upstream (`sinf` and the like are MSL's float inlines over the double functions: `bl sin`). The
+profiler is compiled out (`BT_NO_PROFILE`: no `CProfileManager`, `CProfileNode` or `btClock` in any ELF). The headers
+sit at the DWARF's `libs/bullet/src/` paths; units include their own directory's headers by the source-root path
+(`"BulletCollision/CollisionDispatch/btCollisionObject.h"`). Profile: under `cflags_game` (`-O3` last) the small
+units already match, but `btUnionFind` differs in 43 rows (`sortIslands`, and the `quickSortInternal` and `swap` of
+`btAlignedObjectArray` it instantiates); at `-O4,p` with `-func_align 4` all 11 units match. `-inline noauto` breaks
+`btUnionFind` (123 rows) and `btCollisionObject` (18 rows); `-inline smart`, `deferred`, `auto,deferred` and
+`level=8` give the same bytes as `auto`. Every compiler from `Wii/1.0RC1` to `Wii/1.7` gives the same bytes for these
+units (`0x4201_127` is worse), so `Wii/1.0` stays. The dead-stripped functions (`btAlignedAllocDefault`,
+`btUnionFind::allocate`, `btBulletCollisionProbe`, ...) compile to the sizes of the map's `UNUSED` entries. The
+objects' symbol bindings agree with `symbols.txt`; the vtables of `btDispatcher`, `btCollisionShape`,
+`btTriangleCallback` and `btInternalTriangleIndexCallback` are emitted in their own objects, as the Debug map shows,
+and the Final map lists them nowhere, not even as `UNUSED`.
 
 RenderWare (first linked unit, `libs/Spirit/Graphics/tool/dict/rtdict.c`, ported from SHSM): all 7 functions match
 under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` gives the same 7/7 under `Wii/1.0a`,
@@ -132,7 +160,7 @@ in 24,232 functions.
 |---|---|---|---|---|---|
 | `game` | 2788932 | 510 | 510 | GameLib | `Wii/1.0` |
 | `fmodex` | 328952 | 71 | 71 | FMODLib | `Wii/1.0` |
-| `libbulletcollision` | 263860 | 65 | 65 | MiddlewareLib | `Wii/1.0` |
+| `libbulletcollision` | 263860 | 65 | 65 | BulletLib | `Wii/1.0` |
 | `fmod_event` | 234000 | 25 | 25 | FMODLib | `Wii/1.0` |
 | `bte` | 186248 | 68 | 0 | BTELib | `GC/3.0a5` (+ `Wii/1.0` glue, per SHSM) |
 | `libMobiclip` | 148944 | 41 | 0 | MiddlewareLib | `Wii/1.0` |
@@ -142,7 +170,7 @@ in 24,232 functions.
 | `wpad` | 94040 | 7 | 0 | RVLSDKLib | `Wii/1.0` |
 | `YanAI` | 88168 | 11 | 11 | MiddlewareLib | `Wii/1.0` |
 | `MSL_C.PPCEABI.bare.H` | 68904 | 71 | 0 | MSLLib | `Wii/1.0` |
-| `libbulletdynamics` | 62000 | 7 | 7 | MiddlewareLib | `Wii/1.0` |
+| `libbulletdynamics` | 62000 | 7 | 7 | BulletLib | `Wii/1.0` |
 | `os` | 58664 | 35 | 0 | RVLSDKLib | `Wii/1.0` |
 | `MSL_C++.PPCEABI.bare.H` | 42120 | 4 | 0 | MSLLib | `Wii/1.0` |
 | `RpMatFx` | 37876 | 8 | 8 | RenderWareLib | `Wii/1.0` |
@@ -155,7 +183,7 @@ in 24,232 functions.
 | `vi` | 18976 | 3 | 0 | RVLSDKLib | `Wii/1.0` |
 | `nand` | 15744 | 6 | 0 | RVLSDKLib | `Wii/1.1` (PROVISIONAL) |
 | `ax` | 14964 | 10 | 0 | RVLSDKLib | `Wii/1.0` |
-| `libBulletBinConverter` | 14820 | 1 | 1 | MiddlewareLib | `Wii/1.0` |
+| `libBulletBinConverter` | 14820 | 1 | 1 | BulletLib | `Wii/1.0` |
 | `mix` | 14428 | 2 | 0 | RVLSDKLib | `Wii/1.0` |
 | `Zlib` | 13364 | 10 | 10 | ZlibLib | `Wii/1.0` |
 | `RpHAnim` | 11464 | 3 | 3 | RenderWareLib | `Wii/1.0` |
@@ -193,7 +221,7 @@ in 24,232 functions.
 | `wenc` | 728 | 1 | 0 | RVLSDKLib | `Wii/1.0` |
 | `base` | 528 | 1 | 0 | RVLSDKLib | `Wii/1.0` |
 | `tpl` | 320 | 1 | 0 | RVLSDKLib | `Wii/1.0` |
-| `libbulletmath` | 224 | 1 | 1 | MiddlewareLib | `Wii/1.0` |
+| `libbulletmath` | 224 | 1 | 1 | BulletLib | `Wii/1.0` |
 | `pad` | 92 | 1 | 0 | RVLSDKLib | `Wii/1.0` |
 | `RtPitexd` | 0 | 1 | 1 | RenderWareLib | `Wii/1.0` |
 | `RpAnisot` | 0 | 1 | 1 | RenderWareLib | `Wii/1.0` |

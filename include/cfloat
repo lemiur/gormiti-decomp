@@ -1,0 +1,9 @@
+/*
+ * cfloat: MSL C++'s wrapper of float.h. Minimal: the C header's macros.
+ */
+#ifndef _MSL_CFLOAT
+#define _MSL_CFLOAT
+
+#include <float.h>
+
+#endif
