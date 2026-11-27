@@ -68,4 +68,12 @@ What it does:
   `libs/Spirit/Graphics/...`, SHSM `zlib/X.c` is `libs/ZLib/src/X.c`, SHSM `MetroTRK/<public layout>` is
   `MetroTRK/<map layout>`. SHSM's zlib `adler32`, `crc32` and `zutil` compile to 100% here unchanged (see
   `docs/toolchain.md`): the smallest candidates for the first ported unit.
+- **RenderWare header layout.** Headers sit under `include/` at the directory the DWARF file tables give them,
+  relative to `Z:\Gormiti\Code\Main\`, and are included by that path: SHSM `include/rwsdk/plcore/X.h` is
+  `include/libs/Spirit/Graphics/src/RwCore/plcore/X.h` (also `badevice.h`), SHSM `include/rwsdk/{baimage,baraster,
+  batextur,batypehf}.h` are in `src/RwCore/`, the SDK headers `rpcriter.h` and `rpdbgerr.h` in
+  `libs/Spirit/Graphics/include/wii/`, toolkit headers beside their toolkit (`tool/dict/rtdict.h`). The original
+  toolkits include the SDK's concatenated `rwplcore.h`/`rwcore.h` instead; the per-module headers keep one
+  declaration each. SHSM's `rwtypes.h` has no DWARF counterpart and sits at `include/libs/Spirit/Graphics/rwtypes.h`
+  (header name unconfirmed). A header ported from SHSM carries `// Reference: SHSM <path>`.
 - Library `.text` sizes, DWARF coverage and per-library compiler hypotheses: `docs/toolchain.md`.

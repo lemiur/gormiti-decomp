@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 0 / 24232 | 0 / 5227980 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 0 / 24232 | 0 / 5227980 |
+| **matched under the rules** (headline) | 7 / 24232 | 1360 / 5227980 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 7 / 24232 | 1360 / 5227980 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 0 | 0 |
-| linked from source in total (objdiff "complete") | 0 | 0 |
-| `Matching` units | 0 / 1232 | |
+| linked from source in total (objdiff "complete") | 7 | 1360 |
+| `Matching` units | 1 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -4689,13 +4689,13 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/tool/quat/rtquat` | `RtQuatConvertFromMatrix` | 0x8034EBCC | 308 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/quat/rtquat` | `RtQuatRotate` | 0x8034ED00 | 992 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/quat/rtquat` | `RtQuatQueryRotate` | 0x8034F0E0 | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaInit` | 0x8034F238 | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaDestruct` | 0x8034F290 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaGetCurrentDict` | 0x8034F2B8 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaSetCurrentDict` | 0x8034F2C0 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictFindNamedEntry` | 0x8034F2C8 | 152 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictDestroy` | 0x8034F360 | 272 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaStreamReadDict` | 0x8034F470 | 792 | parked, not written |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaInit` | 0x8034F238 | 88 | matched |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaDestruct` | 0x8034F290 | 40 | matched |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaGetCurrentDict` | 0x8034F2B8 | 8 | matched |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaSetCurrentDict` | 0x8034F2C0 | 8 | matched |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictFindNamedEntry` | 0x8034F2C8 | 152 | matched |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictDestroy` | 0x8034F360 | 272 | matched |  |
+| `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaStreamReadDict` | 0x8034F470 | 792 | matched |  |
 | `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitMeshBoneRLEValidate` | 0x8034F788 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitMeshSetBoneRLE` | 0x8034F790 | 296 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitCreateGeometryMesh` | 0x8034F8B8 | 420 | parked, not written |  |

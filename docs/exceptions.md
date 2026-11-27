@@ -14,6 +14,7 @@ list from this file, and `build/tools/ledger.exe exceptions-check` checks it aga
 
 | location | rule | deviation |
 |---|---|---|
+| `src/libs/Spirit/Graphics/tool/dict/rtdict.c` (`RtDictFindNamedEntry`) | R30 | `entry` is declared at function scope before `getNameCB`; the Debug build's DWARF declares the entry (`ptrDictEntry`) in the loop body after `getNameCB`, and the Final DWARF records it nowhere. Declared there it gets the target's register numbering; a pure declaration move (user's ruling, 2026-11-15, "Locals against the DWARF"). Counted. |
 
 ## ORIGINAL-ASM
 

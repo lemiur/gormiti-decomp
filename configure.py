@@ -1374,7 +1374,7 @@ config.libs = [
     RenderWareLib(
         "rtdict",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/tool/dict/rtdict.c"),
+            Object(Matching, "libs/Spirit/Graphics/tool/dict/rtdict.c"),
         ],
     ),
     RenderWareLib(

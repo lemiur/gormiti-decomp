@@ -80,6 +80,18 @@ unchanged with `ZlibLib` (`Wii/1.0`, `cflags_game -i include/zlib`, SHSM's MSL h
 the inflate-side residue is a different zlib revision or a flag, to be found when the unit is ported. No flag
 sweep has been run.
 
+RenderWare (first linked unit, `libs/Spirit/Graphics/tool/dict/rtdict.c`, ported from SHSM): all 7 functions match
+under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` gives the same 7/7 under `Wii/1.0a`,
+`Wii/1.1` and `Wii/1.3`, so the unit does not tell the versions apart and `Wii/1.0` stays.
+
+Which CodeWarrior installation built each compile unit: the MSL include directories in the Final ELF's line-table
+directory lists name the install. `CW for Wii v1.1`: the game (509 units), FBXml, YanAI, zlib, Bullet and the
+RenderWare plugins and toolkits (`libs/Spirit/Graphics/plugin`, `tool`, 89 units). `CW for Wii v1.2`: FMOD (96).
+`Radix Studio\Nintendo Revolution`: the RenderWare core (`libs/Spirit/Graphics/src`, 52). An install's product version
+is not the compiler build it ships; `Wii/1.1` in `tools/compilers/` is 4.3 build 151, and no `Wii/1.2` folder exists.
+A hypothesis for the per-library sweeps, not a ruling: where a library's units do not tell the versions apart, the
+helper's version stays.
+
 ## Libraries and sizes
 `.text` bytes per library from the Final link map (its `.text` section lines), units in `splits.txt`, and how many
 of them have a DWARF compile unit. Total `.text` is 0x4FD30C (5,231,372 bytes); objdiff counts 5,227,980 code bytes
