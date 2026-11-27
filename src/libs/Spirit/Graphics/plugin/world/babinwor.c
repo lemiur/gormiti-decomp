@@ -285,9 +285,9 @@ static RpWorldSector* WorldSectorStreamRead(RwStream* stream, RwUInt8** memory, 
 
     if (!status) {
         if (rwObjectTestPrivateFlags(world, rpWORLDSINGLEMALLOC)) {
-            WorldSectorDeinstanceAll((RpSector*)sector);
+            _rpWorldSectorDeinstanceAll((RpSector*)sector);
         } else {
-            WorldSectorDestroyRecurse((RpSector*)sector);
+            _rpWorldSectorDestroyRecurse((RpSector*)sector);
         }
         return NULL;
     }
@@ -404,9 +404,9 @@ static RpPlaneSector* PlaneSectorStreamRead(RwStream* stream, RwUInt8** memory, 
     if (!status) {
         if (plane->leftSubTree != NULL) {
             if (rwObjectTestPrivateFlags(world, rpWORLDSINGLEMALLOC)) {
-                WorldSectorDeinstanceAll(plane->leftSubTree);
+                _rpWorldSectorDeinstanceAll(plane->leftSubTree);
             } else {
-                WorldSectorDestroyRecurse(plane->leftSubTree);
+                _rpWorldSectorDestroyRecurse(plane->leftSubTree);
             }
             plane->leftSubTree = NULL;
         }

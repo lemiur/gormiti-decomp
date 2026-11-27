@@ -37,7 +37,7 @@ typedef struct RpVertexNormal {
  * it, its bounding boxes, its meshes and the pipeline that renders it.
  * Size 0x88, from retail's sector plugin registry; bfbbdecomp/bfbb's GameCube RpWorldSector is 0x90
  * with a second atomic list (noCollAtomicsInWorldSector, 0x40) that this build does not have:
- * WorldSectorDeinstanceAll walks the atomic ties from 0x38 and the light ties from 0x40, and frees
+ * _rpWorldSectorDeinstanceAll walks the atomic ties from 0x38 and the light ties from 0x40, and frees
  * the meshes at 0x78.
  */
 typedef struct RpWorldSector {

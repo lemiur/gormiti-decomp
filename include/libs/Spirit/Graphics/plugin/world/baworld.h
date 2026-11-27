@@ -93,8 +93,8 @@ extern RwPluginRegistry worldTKList;
  * Tear down a BSP subtree read into a world's single allocation (the world sectors' instanced
  * data only), or one allocated sector by sector. Called by the stream reader on a failure.
  */
-void WorldSectorDeinstanceAll(RpSector* sector);
-void WorldSectorDestroyRecurse(RpSector* sector);
+void _rpWorldSectorDeinstanceAll(RpSector* sector);
+void _rpWorldSectorDestroyRecurse(RpSector* sector);
 
 /*
  * The world pipelines' module open and close, and the world pipeline attach step of
