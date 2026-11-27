@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 
 ###
-# Generates build files for the project.
-# This file also includes the project configuration,
-# such as compiler flags and the object matching status.
+# The project table: compiler flags, libraries and the object matching status.
+# Read (interpreted, never run by Python) by build/tools/configure.exe, which
+# generates build.ninja and the related files.
 #
 # Usage:
-#   python3 configure.py
-#   ninja
+#   build/tools/configure.exe
+#   tools/bin/ninja.exe
 #
-# Append --help to see available options.
+# Not runnable with Python: the generator is the C port of dtk-template's
+# tools/project.py (tools/c/tools/project). Build the C tools with tools/build_c.cmd.
 ###
 
 import argparse
@@ -132,9 +133,15 @@ parser.add_argument(
     action="store_false",
     help="disable progress calculation",
 )
+parser.add_argument(
+    "--objcache",
+    action=argparse.BooleanOptionalAction,
+    default=False,
+    help="serve MWCC compiles from the shared object cache (build/tools/objcache.exe)",
+)
 args = parser.parse_args()
 
-# Prefer locally pinned tools (see AGENTS.md "Toolchain") over downloads.
+# Prefer locally pinned tools (see docs/toolchain.md) over downloads.
 # tools/bin/ holds the release binaries, tools/compilers/ the mwcceppc versions.
 _LOCAL_TOOLS = {
     "dtk": Path("tools/bin/dtk.exe"),
@@ -163,6 +170,7 @@ config.non_matching = args.non_matching
 config.sjiswrap_path = args.sjiswrap
 config.ninja_path = args.ninja
 config.progress = args.progress
+config.objcache = args.objcache
 if not is_windows():
     config.wrapper = args.wrapper
 # Don't build asm unless we're --non-matching

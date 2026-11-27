@@ -15,25 +15,25 @@ Toolchain and library profiles are in `docs/toolchain.md`; the inputs are in `or
    `tools/bin/dtk.exe elf2dol orig/GORMITI/GormitiFinal.elf orig/GORMITI/sys/main.dol`.
 2. Copy `dtk.exe`, `ninja.exe`, `objdiff-cli.exe`, `sjiswrap.exe` and the `binutils/` folder into `tools/bin/`, and the
    CodeWarrior folders `Wii/` and `GC/` into `tools/compilers/` (versions and hashes in `docs/toolchain.md`).
-3. `python configure.py`, then `tools/bin/ninja.exe`.
+3. Build the C tools, `tools/build_c.cmd` (CMake and Visual Studio 2022; `--test` also runs the CTest suite), then
+   `build/tools/configure.exe` and `tools/bin/ninja.exe`.
 
-## The all-asm gate (interim, until the C `gate` tool is ported)
-Every unit is `NonMatching`, so the link takes every object from dtk's split asm. From a clean tree:
-```
-rm -rf build/GORMITI build.ninja objdiff.json compile_commands.json .ninja_log .ninja_deps
-python configure.py
-tools/bin/ninja.exe            # exit 0 required: it runs the CHECK step (dtk shasum -c config/GORMITI/build.sha1)
-tools/bin/dtk.exe shasum -c config/GORMITI/build.sha1
-```
-Green means `build/GORMITI/main.dol: OK` and ninja's exit code 0. The same ninja run writes the objdiff report,
-`build/GORMITI/report.json`. A clean build takes about 15 seconds.
+## The gate
+Every unit is `NonMatching`, so the link takes every object from dtk's split asm. The gate is one command,
+`build/tools/gate.exe` (`docs/tools.md`): on a clean tree it rebuilds from scratch in `build/gate/tree`
+(`build/tools/configure.exe`, then `tools/bin/ninja.exe`, whose CHECK step runs `dtk shasum -c
+config/GORMITI/build.sha1`), then checks the checksum, coverage, regressions against
+`config/GORMITI/baseline_report.json`, data layout, rules and the ledger. On the all-asm tree it prints
+`GATE OK 1ee4a081a067879913c917b865980a2500067eb8 units=0 functions=0 (<s>s)`; a clean gate takes about 15
+seconds. Coverage accepts zero `Matching` units only while the committed baseline links none either. The same
+ninja run writes the objdiff report, `build/GORMITI/report.json`.
 
 ## symbols.txt and splits.txt
 Regenerate with `bash tools/setup/import.sh` (Git Bash), then one `tools/bin/ninja.exe`: dtk's split step rewrites
 both files once (it adds `data:` hints and the linker-generated `_rom_copy_info`, `_bss_init_info`,
 `_eti_init_info`, and trims the last `.dtors`/`extabindex`/`.init` ranges). The committed files are that rewritten
 state; the import followed by one split reproduces them byte for byte. The importer is awk and shell, a one-time
-setup step outside the build; port it to C with the other tools.
+setup step outside the build (interim: the one non-C tool left; port it to C when the inputs need regenerating).
 
 What it does:
 1. **Map.** `dtk map config` on the Final map fails ("Duplicate TU in .debug_info") because the map lists the
@@ -62,8 +62,7 @@ What it does:
    (`.a`) in link order, plain objects as `game`, every unit `NonMatching`.
 
 ## Notes for the next steps
-- **Tool port (step 4).** Needed first: `configure` (replace `tools/project.py`), `gate`, `match`, the importer above.
-  Everything is under version `GORMITI`.
+- **Tool port.** Done for the C tools (`tools/c`, from SHSM); the importer above is still awk and shell.
 - **Unit port (step 7).** SHSM paths differ from this project's for the DWARF-named middleware: SHSM `fmod/X.cpp` is
   here `libs/FMOD/src/X.cpp` (or `libs/FMOD/wii/src/`, `libs/FMOD/tools/fmod_event/src/`), SHSM `rwsdk/...` is
   `libs/Spirit/Graphics/...`, SHSM `zlib/X.c` is `libs/ZLib/src/X.c`, SHSM `MetroTRK/<public layout>` is
