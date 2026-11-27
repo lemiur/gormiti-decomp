@@ -324,6 +324,17 @@ SHSM's sdk-axfx and sdk-nand-2 rulings carry over unless a paragraph says otherw
   NANDCheck `nandCalcUsage`, `NANDCheck` (tp), `NANDGetAvailableArea` (modelled on `nandUserAreaCallback`).
 - **OS header request (SHSM, still open):** NANDCore spells the power-off shutdown event `NAND_SHUTDOWN_EVENT 2`; the OS
   owner should export tp's `OS_SD_EVENT_*` constants in `revolution/os/OSReset.h`.
+| `btSubsimplexConvexCast::calcTimeOfImpact` | R17 | Bullet 2.74 `src/BulletCollision/NarrowPhaseCollision/btSubSimplexConvexCast.cpp`, verbatim: `bool hasResult` is set twice and never read (the Debug build's DWARF lists the local; the optimiser drops it in Final). Surviving lineage source (coordinator's ruling for lane 7). |
+| `btGjkPairDetector::getClosestPoints` | R17 | Bullet 2.74 `src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector.cpp`, verbatim: the empty `else { }` after `m_lastUsedMethod = 3`. Surviving lineage source. |
+| `btConvexPlaneCollisionAlgorithm::processCollision` | R17 | Bullet 2.74 `src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm.cpp`, verbatim: the never-read locals `hasCollision` and `planeConstant` (both in the Debug build's DWARF). Surviving lineage source. |
+| `btDefaultCollisionConfiguration::btDefaultCollisionConfiguration` | R17 | Bullet 2.74 `src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration.cpp`, verbatim: `int sl = sizeof(btConvexSeparatingDistanceUtil);`, never read (in the Debug build's DWARF). Surviving lineage source. |
+| `dBoxBox2` | R17 | Bullet 2.74 `src/BulletCollision/CollisionDispatch/btBoxBoxDetector.cpp` (ODE's box-box test), verbatim: the column offsets `R1+0`, `R2+0`, written in parallel with `+1` and `+2`. Surviving lineage source. |
+| `btQuantizedBvh::buildTree` | R17 | Bullet 2.74 `src/BulletCollision/BroadphaseCollision/btQuantizedBvh.cpp`, verbatim: an empty `else` block. Surviving lineage source. |
+| `btQuantizedBvh::walkStacklessQuantizedTreeAgainstRay` | R2 | Bullet 2.74 `btQuantizedBvh.cpp`, verbatim: `extern btIDebugDraw* debugDrawerPtr;` inside the `#ifdef VISUALLY_ANALYZE_BVH` block, which this build does not compile. Surviving lineage source. |
+| `btQuantizedBvh::walkStacklessQuantizedTree` | R2 | Bullet 2.74 `btQuantizedBvh.cpp`, verbatim: the same `extern btIDebugDraw* debugDrawerPtr;` inside `#ifdef VISUALLY_ANALYZE_BVH`, not compiled. Surviving lineage source. |
+| `sortMaxDown` | R17 | Bullet 2.74 `src/BulletCollision/BroadphaseCollision/btAxisSweep3.h`, verbatim: `pHandlePrev->m_minEdges[axis]++;;` in `btAxisSweep3Internal::sortMaxDown` (a doubled semicolon). Surviving lineage source. |
+| `btDbvtAabbMm::Classify` | R17 | Bullet trunk d4c36334 `src/BulletCollision/BroadphaseCollision/btDbvt.h`, verbatim: the `case (1+0+0):` style labels that spell out the sign bits. Surviving lineage source. |
+| `Select` | R17, R18 | Bullet trunk d4c36334 `btDbvt.h`, verbatim: the `DBVT_IMPL_SSE` branch of `Select` (its `floats`/`ints` union locals and its `__asm` block). That branch is compiled only under `BT_USE_SSE && _WIN32`, and btScalar.h defines `BT_USE_SSE` only for MSVC and Apple i386, so no assembly reaches this build: the Wii build takes the generic C branch. Surviving lineage source. |
 
 ## Permuter uses
 
