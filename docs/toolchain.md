@@ -82,7 +82,10 @@ optimisation level differs from SHSM: under `cflags_game` (`-O3` last) `adler32`
 others exact. `-O4` written last is not the same: it also sets `func_align 16`. No compiler version changes the
 result (`Wii/1.0` through `Wii/1.7` agree; `Wii/1.0a`, `1.0RC1` and `0x4201_127` are worse). The headers sit at
 the DWARF's `libs/ZLib/include/`; the MSL `string.h`, `stdlib.h`, `stddef.h`, `errno.h` and `limits.h` come from
-`include/` (`crc32.c` needs `limits.h` for its four-table BYFOUR path).
+`include/` (`crc32.c` needs `limits.h` for its four-table BYFOUR path). Every dead-stripped function of the six units
+compiles to the size the map gives its `UNUSED` entry, `crc32_combine` (0x3D4) only at `-O4,p`. `compress.c`,
+`deflate.c`, `infback.c` and `trees.c` are linked with no live function or data (all members `UNUSED`, empty
+`.text`); they have no source and stay `NonMatching`: nothing of theirs is in the image.
 
 RenderWare (first linked unit, `libs/Spirit/Graphics/tool/dict/rtdict.c`, ported from SHSM): all 7 functions match
 under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` gives the same 7/7 under `Wii/1.0a`,
