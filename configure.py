@@ -1166,7 +1166,7 @@ config.libs = [
         "RPCollis",
         [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/collis/collbuild.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/collis/colldata.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/collis/colldata.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/collis/collquery.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/collis/ctbuild.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/collis/ctdata.c"),
