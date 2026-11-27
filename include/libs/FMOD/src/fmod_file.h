@@ -68,6 +68,9 @@ public:
     void *mBuffer;                                  // 0x188
     void *mBufferMemory;                            // 0x18C
 
+    static unsigned int gBufferSize;                // the block size the next File is created with (setFileSystem)
+    static bool         gUsesUserCallbacks;         // set by setFileSystem when the application supplied file callbacks
+
     File();
     FMOD_RESULT init( unsigned int length, int blocksize );
     static FMOD_RESULT shutDown();                  // releases every file thread
@@ -80,10 +83,17 @@ public:
     // Reads count items of sizebytes each into buffer (buffered; fmod_file.cpp).
     FMOD_RESULT read( void *buffer, unsigned int size, unsigned int count, unsigned int *rd );
     FMOD_RESULT getByte( unsigned char *val );
+    FMOD_RESULT getByte( unsigned short *val );     // dead-stripped (Gormiti map: UNUSED)
+    FMOD_RESULT getByte( unsigned int *val );       // dead-stripped (Gormiti map: UNUSED)
+    FMOD_RESULT getByte( signed char *val );        // dead-stripped (Gormiti map: UNUSED)
+    FMOD_RESULT getByte( short *val );              // dead-stripped (Gormiti map: UNUSED)
     FMOD_RESULT getByte( int *val );                // reads a signed byte
     FMOD_RESULT getWord( unsigned short *val );
     FMOD_RESULT getWord( unsigned int *val );
+    FMOD_RESULT getWord( short *val );              // dead-stripped (Gormiti map: UNUSED)
     FMOD_RESULT getWord( int *val );                // reads a signed 16 bit word
+    FMOD_RESULT getDword( unsigned int *val );      // dead-stripped (Gormiti map: UNUSED)
+    FMOD_RESULT getDword( int *val );               // dead-stripped (Gormiti map: UNUSED)
 
     // ---- added for fmod_eventgroupi ----
     // Moves the file position; mode is SEEK_SET, SEEK_CUR or SEEK_END.
@@ -92,7 +102,9 @@ public:
     FMOD_RESULT tell( unsigned int *position );
     // ---- end fmod_eventgroupi ----
     FMOD_RESULT setStartOffset( unsigned int offset );
+    FMOD_RESULT getStartOffset( unsigned int *offset ); // dead-stripped (Gormiti map: UNUSED)
     FMOD_RESULT enableDoubleBuffer( unsigned int sizebytes, void *oldbuffer );
+    FMOD_RESULT getName( char **name );             // dead-stripped (Gormiti map: UNUSED)
     FMOD_RESULT setName( char *name );              // sets mName
 
     // vtable pointer at 0x190: the first virtual below
@@ -102,7 +114,7 @@ public:
     virtual FMOD_RESULT reallyClose() = 0;          // slot 0x14, name from a derived override
     virtual FMOD_RESULT reallyRead( void *buffer, unsigned int size, unsigned int *rd ) = 0; // slot 0x18, name from a derived override
     virtual FMOD_RESULT reallySeek( unsigned int ) = 0; // slot 0x1C, name from a derived override
-    virtual FMOD_RESULT reallyCancel();             // slot 0x20, the base does nothing
+    virtual FMOD_RESULT reallyCancel() { return FMOD_OK; } // slot 0x20, the base does nothing; inline (weak)
 private:
     FMOD_RESULT getFileThread();                    // finds or starts the thread of this file's device
 }; // size 0x194 (Gormiti DWARF); retail ~0x194 (estimate from accesses)
@@ -126,8 +138,5 @@ public:
 };
 
 } // namespace FMOD
-
-extern unsigned int gBufferSize;                    // the block size the next File is created with (setFileSystem)
-extern bool         gUsesUserCallbacks;             // set by setFileSystem when the application supplied file callbacks
 
 #endif
