@@ -170,7 +170,7 @@ void	btTriangleMeshShape::processAllTriangles(btTriangleCallback* callback,const
 		{
 		}
 
-t	// Not matched: register allocation in the inlined TestTriangleAgainstAabb2 (the triangle pointer
+		// Not matched: register allocation in the inlined TestTriangleAgainstAabb2 (the triangle pointer
 		// gets a copy in r8 where retail keeps r4); the local class name's unique ID also differs.
 		// 0x8043E260
 		virtual void internalProcessTriangleIndex(btVector3* triangle,int partId,int triangleIndex)
