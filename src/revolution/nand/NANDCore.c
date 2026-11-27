@@ -315,6 +315,7 @@ s32 nandConvertErrorCode(const ISFSError err) {
     }
 
     OSReport("CAUTION!  Unexpected error code [%d] was found.\n", err);
+    /* The reference's own block: this buf has a stack slot of its own in retail (sp+0x40; the loop's is sp+0xC0). */
     {
         char buf[128] __attribute__((aligned(64)));
         sprintf(buf, "ISFS unexpected error code: %d", err);
