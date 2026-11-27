@@ -1328,7 +1328,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/balist.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/bamatrix.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/bamemory.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baraster.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baresamp.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/baresour.c"),
