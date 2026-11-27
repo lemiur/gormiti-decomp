@@ -131,6 +131,7 @@ s32 NANDSimpleSafeOpen(const char* path, NANDFileInfo* info, u8 accType, void* b
 s32 NANDSimpleSafeClose(NANDFileInfo* info);
 s32 NANDSimpleSafeOpenAsync(const char* path, NANDFileInfo* info, u8 accType, void* buf, u32 length, NANDCallback cb, NANDCommandBlock* block);
 s32 NANDSimpleSafeCloseAsync(NANDFileInfo* info, NANDCallback cb, NANDCommandBlock* block);
+s32 NANDSimpleSafeCancelAsync(NANDFileInfo* info, NANDCallback cb, NANDCommandBlock* block);
 
 /* File types NANDPrivateGetTypeAsync reports (nandGetType: a directory read succeeds only on a directory). */
 #define NAND_FILE_TYPE_FILE 1
