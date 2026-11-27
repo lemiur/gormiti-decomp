@@ -356,11 +356,9 @@ functions of each; SDK C units keep the reference's bodies for them, marked `// 
 
 - **MTX (tp text, the whole unit list in the map's order).** tp's `mtx44.c` is a later revision: this link's
   `mtx44.o` ends at `PSMTX44Transpose` and has no `mtxUnit` table, so the port stops there. `C_MTXOrtho` (mtx44) is
-  exact. `PSMTXRotRad` is 93.23%: retail inlines MSL's `sinf` as `(float)sin(x)` (`bl sin` then `frsp`), while
-  `include/math.h` declares `float sinf(float x);` out of line (`bl sinf`). With `inline float sinf(float x) { return
-  sin(x); }` beside `cosf` (MSL's form) every mtx.c function is exact (experiment, reverted: math.h is shared, only
-  additions are allowed in this lane). No source unit calls `sinf` today. Open item for the header owner. `tanf` was
-  added to math.h for the dead-stripped `C_MTXPerspective` and `C_MTXLightPerspective`. The checker also reports
+  exact. `PSMTXRotRad` needs MSL's inline `sinf` (`(float)sin(x)`: `bl sin` then `frsp`), which main's
+  `include/math.h` defines; every mtx.c function is exact. Both units stay parked: the checker reports R18 in the dead-stripped asm-block bodies (`PSMTXConcatArray`, `PSMTXTranspose`, `PSMTXRotAxisRad`, `PSMTXQuat`, `PSMTXReflect`, `PSMTX44Identity`), which have no ledger row, and on `PSMTXRotRad` (below); open for a ruling. The dead-stripped `C_MTXPerspective`
+  and `C_MTXLightPerspective` use main's inline `tanf`. The checker also reports
   `PSMTXRotRad` as R18 ("inline-asm helper `PSMTXRotTrig` called only here"): `PSMTXRotTrig` is a public SDK function
   with an address of its own, not a helper; a checker false positive to fix when the R18 ruling above is made.
 - **SP (tp's GameCube text).** `SPPrepareSound`'s voice-sync masks are the Wii AX bits (`AX_PBSYNC_ADDR |
