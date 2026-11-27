@@ -21,6 +21,8 @@ extern "C" {
 #define WPAD_EXT_REG_DPD          0xB0
 
 #define WM_EXT_REG_ADDR(type_, addr_)     (((addr_) & 0xFFFF) | ((WPAD_EXT_REG_##type_) << 16) | (1 << 26))
+// Same layout with the device select (a WPAD_EXT_REG_* value) known only at run time (WPADWriteExtReg).
+#define WM_EXT_REG_ADDR_DYN(type_, addr_) (((addr_) & 0xFFFF) | ((type_) << 16) | (1 << 26))
 
 // Controller memory addresses (the 16-bit address of a read/write data report).
 #define WM_MEM_ADDR(addr_)               ((addr_) & 0xFFFF)
@@ -114,6 +116,10 @@ extern "C" {
 #define WPAD_COMMAND_CMD_MAX_LEN 24
 #define WPAD_COMMAND_EXT_MAX_LEN 12
 
+// Digits of the certificate check's product buffer (tp's LINT_NUM_MAX_BUFSIZ: a count word, 64 digits and one
+// spare).
+#define WPAD_CERT_LINT_BUFSIZE (1 + 64 + 1)
+
 // Size in bytes of one receive buffer slot (WPADRxStatus).
 #define WPAD_RX_DATASIZE 96
 
@@ -122,6 +128,7 @@ typedef enum WPADNZFilter {
     WPAD_NZFILTER_ACC,
     WPAD_NZFILTER_DPD,
     WPAD_NZFILTER_EXT,
+    WPAD_NZFILTER_MPLS,
     WPAD_MAX_NZFILTERS
 } WPADNZFilter;
 
@@ -179,6 +186,7 @@ typedef struct WPADDevConfig {
     /* 0x26 */ WPADAccGravityUnit acc1g;
     /* 0x2C */ u8 motor;
     /* 0x2D */ u8 volume;
+    /* 0x2E */ u8 field_0x2E[0x30 - 0x2E];
 } WPADDevConfig;
 
 typedef struct WPADStick {
@@ -208,6 +216,26 @@ typedef union WPADExtConfig {
     WPADClConfig cl;
 } WPADExtConfig;
 
+// Motion Plus calibration of one range (tp's WPADMplsCalibration).
+typedef struct WPADMplsCalibration {
+    /* 0x00 */ f32 pitchZero;
+    /* 0x04 */ f32 pitchScale;
+    /* 0x08 */ f32 yawZero;
+    /* 0x0C */ f32 yawScale;
+    /* 0x10 */ f32 rollZero;
+    /* 0x14 */ f32 rollScale;
+    /* 0x18 */ s32 degrees;
+} WPADMplsCalibration;
+
+// Motion Plus configuration read from the extension: the high- and low-speed calibrations and the block's check
+// values (tp keeps it inside its WPADExtConfig; here it is the control block member after extConf).
+typedef struct WPADMplsConfig {
+    /* 0x00 */ WPADMplsCalibration high;
+    /* 0x1C */ WPADMplsCalibration low;
+    /* 0x38 */ u32 calibCRC;
+    /* 0x3C */ u16 calibID;
+} WPADMplsConfig;
+
 // Pending memory/register access of a channel (tp's WPADMEMControlBlock, kept inside the control block here).
 typedef struct WPADMemBlock {
     /* 0x00 */ BOOL used;
@@ -217,9 +245,10 @@ typedef struct WPADMemBlock {
     /* 0x10 */ WPADCallback callback;
 } WPADMemBlock;
 
-// Control block of one channel, 0x9C0 bytes (retail layout of the Jun 2009 SDK; neither tp's nor ogws's matches).
-// Members named field_0x... are accessed but their purpose is not established yet. Names follow tp and ogws
-// (doldecomp/ogws WPADInternal.h has the same layout up to 0x988).
+// Control block of one channel, 0xBE0 bytes: the layout of tp's SDK_AUG2010 variant (key at 0xB0C, ft 0xB1C, sb
+// 0xB24, extState 0xB85, memBlock 0xB8C in WPADEncrypt and WPADMem; __rvl_wpadcb is 4 * 0xBE0 bytes). Names follow
+// SHSM's header, then tp's for the members this drop added (Motion Plus and the extension certificate check); tp's
+// "maybe" names are tp's guesses. Members named field_0x... are not established yet.
 typedef struct WPADControlBlock {
     /* 0x000 */ WPADMEMGameInfo gameInfo;
     /* 0x038 */ s32 gameInfoErr[2];
@@ -232,72 +261,115 @@ typedef struct WPADControlBlock {
     /* 0x838 */ WPADInfo info;
     /* 0x850 */ WPADInfo* infoOut;
     /* 0x854 */ WPADDevConfig devConf;
-    /* 0x882 */ WPADExtConfig extConf;
-    /* 0x89C */ WPADCallback cmdBlkCallback;
-    /* 0x8A0 */ WPADExtensionCallback extensionCallback;
-    /* 0x8A4 */ WPADConnectCallback connectCallback;
-    /* 0x8A8 */ WPADSamplingCallback samplingCallback;
-    /* 0x8AC */ void* samplingBuf;
-    /* 0x8B0 */ u32 samplingBufIndex;
-    /* 0x8B4 */ u32 samplingBufLength;
-    /* 0x8B8 */ u32 dataFormat;
-    /* 0x8BC */ s32 status;
-    /* 0x8C0 */ u8 statusReqBusy;
-    /* 0x8C1 */ u8 devType;
-    /* 0x8C2 */ u8 devMode;
-    /* 0x8C3 */ s8 devHandle;
-    /* 0x8C4 */ s32 field_0x8C4;
-    /* 0x8C8 */ u8 rxBufIndex;
-    /* 0x8C9 */ u8 field_0x8C9;
-    /* 0x8CA */ u8 defaultDpdSize;
-    /* 0x8CB */ u8 currentDpdCommand;
-    /* 0x8CC */ u8 pendingDpdCommand;
-    /* 0x8CD */ u8 radioQuality;
-    /* 0x8CE */ u8 radioQualityOkMs;
-    /* 0x8CF */ u8 audioFrames;
-    /* 0x8D0 */ BOOL motorBusy;
-    /* 0x8D4 */ BOOL motorRunning;
-    /* 0x8D8 */ BOOL used;
-    /* 0x8DC */ BOOL handshakeFinished;
-    /* 0x8E0 */ BOOL oldFw;
-    /* 0x8E4 */ OSThreadQueue threadQueue;
-    /* 0x8F0 */ OSTime lastUpdateTime;
-    /* 0x8F8 */ u16 filterDiff[WPAD_MAX_NZFILTERS];
-    /* 0x8FE */ u16 filterSame[WPAD_MAX_NZFILTERS];
-    /* 0x908 */ OSTime lastReportSendTime;
-    /* 0x910 */ u8 cmdTimeoutAction;
-    /* 0x911 */ u8 calibrated;
-    /* 0x912 */ u16 recalibrateCount;
-    /* 0x914 */ u8 key[16];
-    /* 0x924 */ u8 ft[8];
-    /* 0x92C */ u8 sb[8];
-    /* 0x934 */ u8 wmReadDataBuf[64];
-    /* 0x974 */ void* wmReadDataPtr;
-    /* 0x978 */ u32 wmReadAddr;
-    /* 0x97C */ s32 wmReadErr;
-    /* 0x980 */ u16 wmReadLength;
-    /* 0x982 */ u8 keyIdx;
-    /* 0x983 */ u8 radioSensitivity;
-    /* 0x984 */ u16 packetCnt;
-    /* 0x986 */ u8 disconnect;
-    /* 0x987 */ u8 lastReportId;
-    /* 0x988 */ WPADCallback getInfoCB;
-    /* 0x98C */ u8 getInfoBusy;
-    /* 0x98D */ u8 extState;
-    /* 0x98E */ u8 savePower;
-    /* 0x98F */ u8 blcBattery;
-    /* 0x990 */ u8 savedDevType;
-    /* 0x991 */ u8 extWasDisconnected;
-    /* 0x992 */ s16 reconnectExtMs;
-    /* 0x994 */ u8 dpdBusy;
-    /* 0x998 */ WPADMemBlock memBlock;
-    /* 0x9AC */ u8 field_0x9AC[0x9C0 - 0x9AC];
+    /* 0x884 */ WPADExtConfig extConf;
+    /* 0x8A0 */ WPADMplsConfig mplsConf;
+    /* 0x8E0 */ WPADCallback cmdBlkCallback;
+    /* 0x8E4 */ WPADExtensionCallback extensionCallback;
+    /* 0x8E8 */ WPADConnectCallback connectCallback;
+    /* 0x8EC */ WPADSamplingCallback samplingCallback;
+    /* 0x8F0 */ void* samplingBuf;
+    /* 0x8F4 */ u32 samplingBufIndex;
+    /* 0x8F8 */ u32 samplingBufLength;
+    /* 0x8FC */ u32 dataFormat;
+    /* 0x900 */ s32 status;
+    /* 0x904 */ u8 statusReqBusy;
+    /* 0x905 */ u8 devType;
+    /* 0x906 */ u8 devMode;
+    /* 0x907 */ s8 devHandle;
+    /* 0x908 */ s32 field_0x908;
+    /* 0x90C */ u8 rxBufIndex;
+    /* 0x90D */ u8 field_0x90D;
+    /* 0x90E */ u8 defaultDpdSize;
+    /* 0x90F */ u8 currentDpdCommand;
+    /* 0x910 */ u8 pendingDpdCommand;
+    /* 0x911 */ u8 radioQuality;
+    /* 0x912 */ u8 radioQualityOkMs;
+    /* 0x913 */ u8 audioFrames;
+    /* 0x914 */ BOOL motorBusy;
+    /* 0x918 */ BOOL motorRunning;
+    /* 0x91C */ BOOL used;
+    /* 0x920 */ BOOL handshakeFinished;
+    /* 0x924 */ BOOL oldFw;
+    /* 0x928 */ OSThreadQueue threadQueue;
+    /* 0x930 */ WPADCallback vsmCallback;
+    /* 0x934 */ u8 controlMplsBusy;
+    /* 0x935 */ u8 mplsCBReadBuf[2];
+    /* 0x937 */ u8 mplsCBCounter;
+    /* 0x938 */ u8 pendingMplsCommand;
+    /* 0x939 */ u8 noParseMplsCount;
+    /* 0x93A */ u8 isInitingMpls;
+    /* 0x93B */ u8 hasReadExtType2;
+    /* 0x93C */ u8 field_0x93C;
+    /* 0x93D */ u8 parseMPState;
+    /* 0x93E */ u8 wmParamOffset;
+    /* 0x93F */ u8 certWorkCounter;
+    /* 0x940 */ u16 certWorkMs;
+    /* 0x942 */ s16 certStateWorkMs;
+    /* 0x944 */ s8 certChallengeRandomBit;
+    /* 0x945 */ u8 certWorkBusy;
+    /* 0x946 */ s8 certValidityStatus;
+    /* 0x947 */ s8 certState;
+    /* 0x948 */ u32* certParamPtr;
+    /* 0x94C */ u32 certLintX[1 + 16 + 1];
+    /* 0x994 */ u32 certLintY[1 + 16 + 1];
+    /* 0x9DC */ u32 certLintBig[WPAD_CERT_LINT_BUFSIZE];
+    /* 0xAE4 */ s32 field_0xAE4;
+    /* 0xAE8 */ OSTime lastUpdateTime;
+    /* 0xAF0 */ u16 filterDiff[WPAD_MAX_NZFILTERS];
+    /* 0xAF8 */ u16 filterSame[WPAD_MAX_NZFILTERS];
+    /* 0xB00 */ OSTime lastReportSendTime;
+    /* 0xB08 */ u8 cmdTimeoutAction;
+    /* 0xB09 */ u8 calibrated;
+    /* 0xB0A */ u16 recalibrateCount;
+    /* 0xB0C */ u8 key[16];
+    /* 0xB1C */ u8 ft[8];
+    /* 0xB24 */ u8 sb[8];
+    /* 0xB2C */ u8 wmReadDataBuf[64];
+    /* 0xB6C */ void* wmReadDataPtr;
+    /* 0xB70 */ u32 wmReadAddr;
+    /* 0xB74 */ s32 wmReadErr;
+    /* 0xB78 */ u16 wmReadLength;
+    /* 0xB7A */ u8 keyIdx;
+    /* 0xB7B */ u8 radioSensitivity;
+    /* 0xB7C */ u16 packetCnt;
+    /* 0xB7E */ u8 disconnect;
+    /* 0xB7F */ u8 lastReportId;
+    /* 0xB80 */ WPADCallback getInfoCB;
+    /* 0xB84 */ u8 getInfoBusy;
+    /* 0xB85 */ u8 extState;
+    /* 0xB86 */ u8 savePower;
+    /* 0xB87 */ u8 blcBattery;
+    /* 0xB88 */ u8 savedDevType;
+    /* 0xB89 */ u8 extWasDisconnected;
+    /* 0xB8A */ s16 reconnectExtMs;
+    /* 0xB8C */ WPADMemBlock memBlock;
+    /* 0xBA0 */ WPADCallback controlMplsCB;
+    /* 0xBA4 */ u8 parseMPBuf;
+    /* 0xBA5 */ u8 certProbeByte;
+    /* 0xBA6 */ u8 dpdBusy;
+    /* 0xBA7 */ u8 interleaveFlags;
+    /* 0xBA8 */ u32 mplsCBReadAddress;
+    /* 0xBAC */ u8 mplsCBState;
+    /* 0xBAD */ u8 mplsUptimeMs;
+    /* 0xBAE */ s8 certMayVerifyByCalibBlock;
+    /* 0xBAF */ u8 field_0xBAF[0xBB1 - 0xBAF];
+    /* 0xBB1 */ u8 certProbeStartingValue;
+    /* 0xBB2 */ u16 lastMplsCalibID;
+    /* 0xBB4 */ u32 lastMplsCalibCRC;
+    /* 0xBB8 */ u8 noParseExtCount;
+    /* 0xBB9 */ s8 extErr;
+    /* 0xBBA */ u8 extDataLength;
+    /* 0xBBB */ u8 extDevType;
+    /* 0xBBC */ u8 currPwmDuty;
+    /* 0xBBD */ u8 pendingPwmDuty;
+    /* 0xBBE */ u8 field_0xBBE[0xBC0 - 0xBBE];
+    /* 0xBC0 */ u8 extDataBuf[32];
 } __attribute__((aligned(32))) WPADControlBlock;
 
-// The per-channel control blocks (WPAD.c): _wpdcb[chan] points at _wpd[chan].
-extern WPADControlBlock _wpd[WPAD_MAX_CONTROLLERS];
+// The per-channel control blocks (WPAD.c): __rvl_p_wpadcb[chan] points at __rvl_wpadcb[chan].
 extern s8 _dev_handle_index[16];
-extern WPADControlBlock* _wpdcb[WPAD_MAX_CONTROLLERS];
+extern WPADControlBlock __rvl_wpadcb[WPAD_MAX_CONTROLLERS];
+extern WPADControlBlock* __rvl_p_wpadcb[WPAD_MAX_CONTROLLERS];
 
 // WPAD.c: asks a controller for its status (battery, extension, LEDs) and stores it in `info`.
 s32 WPADGetInfoAsync(s32 chan, WPADInfo* info, WPADCallback callback);
@@ -331,10 +403,20 @@ void WPADiDecode(s32 chan, void* buf, u16 len, u16 offset);
 
 // WPADMem.c
 void WPADiClearMemBlock(s32 chan);
-s32 WPADWriteExtReg(s32 chan, void* buf, u16 len, u16 addr, WPADCallback callback);
+s32 WPADWriteExtReg(s32 chan, void* buf, u16 len, u8 type, u16 addr, WPADCallback callback);
 
 // wpad_debug_msg.c: the release build keeps the call sites of the debug printer and drops its body.
 void DEBUGPrint(const char* fmt, ...);
+
+// lint.c: long-integer arithmetic for the extension certificate check. A number is a u32 array: element 0 the
+// digit count, then the 32-bit digits, least significant first. Parameter names are invented. The operands are
+// not const-qualified: MWCC lets loads through a const pointer move past stores, and LINTLshift's schedule shows
+// they did not.
+int LINTCmp(u32* a, u32* b);
+void LINTLshift(u32* dst, u32* src, u32 shift);
+int LINTMsb(u32* a);
+void LINTSub(u32* dst, u32* a, u32* b);
+void LINTMul(u32* dst, u32* a, u32* b);
 
 // WPAD.c: default entry points of the Balance Board (WBC) hooks. Each reports its own name through DEBUGPrint and
 // returns -1 (no controller).
