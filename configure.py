@@ -1336,7 +1336,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/basync.c", extra_cflags=["-inline noauto"]),  # retail inlines no call (docs/toolchain.md)
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/batextur.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/batkbin.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/batkreg.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/batkreg.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/batypehf.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/bavector.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dl2drend.c"),
