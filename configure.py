@@ -1299,7 +1299,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtools.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe.c", extra_cflags=["-O4,p", "-func_align 4"]),
         ],
     ),
     RenderWareLib(
