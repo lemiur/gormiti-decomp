@@ -1,0 +1,234 @@
+// Climax's Bullet shape converter (libBulletBinConverter): no public source exists. Reconstructed from the target,
+// this game's DWARF (Final and Debug builds: parameters, locals and the line of every instruction) and the link
+// maps (definition order, and the functions the Final link dropped).
+#include "libs/bullet/Extras/BulletBinaryConverter/BinaryConverter.h"
+
+#include <string.h>
+
+// Reverses the byte order of a 32-bit value. No copy in retail (inlined into its callers).
+int IntReverseByteOrder(int i)
+{
+	unsigned char b1, b2, b3, b4;
+
+	b1 = i & 255;
+	b2 = (i >> 8) & 255;
+	b3 = (i >> 16) & 255;
+	b4 = (i >> 24) & 255;
+
+	return ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + b4;
+}
+
+// Reverses the byte order of a float. No copy in retail (inlined into its callers).
+float FloatReverseByteOrder(float f)
+{
+	int* tmp = (int*)&f;
+	int rtmp = IntReverseByteOrder(*tmp);
+	return *(float*)&rtmp;
+}
+
+// 0x80451D7C
+BulletBinaryConverter::BulletBinaryConverter(BulletObjectsHandler* objHandler)
+	: m_currentBuffer(NULL), m_currentBufferCapacity(0), m_objHandler(objHandler)
+{
+}
+
+// 0x80451D9C
+BulletBinaryConverter::~BulletBinaryConverter()
+{
+}
+
+// 0x80451DDC
+bool BulletBinaryConverter::loadFromMemory(const char* data, unsigned long size)
+{
+	reset();
+	return read(data, size);
+}
+
+// 0x80451E50
+btVector3 BulletBinaryConverter::readVector3()
+{
+	btVector3 vect(0, 0, 0);
+	vect.setX(readFloat());
+	vect.setY(readFloat());
+	vect.setZ(readFloat());
+
+	return vect;
+}
+
+// 0x80452040
+btCollisionShape* BulletBinaryConverter::readCapsuleShape()
+{
+	float radius = readFloat();
+	float height = readFloat();
+	return new btCapsuleShape(radius, height);
+}
+
+// 0x804521B8
+btCollisionShape* BulletBinaryConverter::readPlaneShape()
+{
+	btVector3 normal = readVector3();
+	float constant = readFloat();
+	return new btStaticPlaneShape(normal, constant);
+}
+
+// 0x80452454
+btCollisionShape* BulletBinaryConverter::readCylinderShape()
+{
+	float radius = readFloat();
+	float height = readFloat();
+	return new btCylinderShape(btVector3(radius, height, radius));
+}
+
+// 0x804525DC
+btCollisionShape* BulletBinaryConverter::readBoxShape()
+{
+	btVector3 halfExt = readVector3();
+	btBoxShape* shape = new btBoxShape(halfExt);
+	return shape;
+}
+
+// 0x804528EC
+btCollisionShape* BulletBinaryConverter::readSphereShape()
+{
+	float radius = readFloat();
+	btSphereShape* shape = new btSphereShape(radius);
+	return shape;
+}
+
+// 0x804529E8
+btConvexHullShape* BulletBinaryConverter::readConvexHullShape()
+{
+	btConvexHullShape* hull = new btConvexHullShape();
+	int numPoints = readInt();
+	for (int i = 0; i < numPoints; i++)
+	{
+		hull->addPoint(readVector3());
+	}
+	return hull;
+}
+
+// 0x80452C9C
+btBvhTriangleMeshShape* BulletBinaryConverter::readTriMesh()
+{
+	btStridingMeshInterface* meshInterface = readStridingMesh();
+	btBvhTriangleMeshShape* shape = new btBvhTriangleMeshShape(meshInterface, true, true);
+	return shape;
+}
+
+// No copy in retail (inlined into its callers).
+float BulletBinaryConverter::readFloat()
+{
+	float value = 0.0f;
+	readBuff((char*)&value, sizeof(float));
+
+	value = FloatReverseByteOrder(value);
+
+	return value;
+}
+
+// No copy in retail (dead-stripped).
+short BulletBinaryConverter::readShort()
+{
+	short value = 0;
+	readBuff((char*)&value, sizeof(short));
+
+	value = (short)((value << 8) + ((value >> 8) & 255));
+
+	return value;
+}
+
+// 0x80453688
+int BulletBinaryConverter::readInt()
+{
+	int value = 0;
+	readBuff((char*)&value, sizeof(int));
+
+	value = IntReverseByteOrder(value);
+
+	return value;
+}
+
+// No copy in retail (inlined into its callers).
+void BulletBinaryConverter::readBuff(char* dst, unsigned long readSize)
+{
+	if (m_currentBufferSize >= readSize)
+	{
+		memcpy(dst, m_currentBuffer, readSize);
+		m_currentBuffer += readSize;
+		m_currentBufferSize -= readSize;
+	}
+	else
+	{
+		m_currentBuffer += m_currentBufferSize;
+		m_currentBufferSize = 0;
+	}
+}
+
+// No copy in retail (inlined into its callers).
+void BulletBinaryConverter::reset()
+{
+	if (m_currentBuffer)
+	{
+		delete[] m_currentBuffer;
+	}
+	m_currentBuffer = NULL;
+	m_currentBufferSize = 0;
+	m_currentBufferCapacity = 0;
+}
+
+// 0x80454B40
+btCollisionShape* BulletBinaryConverter::readCollisionShape()
+{
+	int shapeType = readInt();
+	btVector3 localScaling = readVector3();
+	btCollisionShape* shape = NULL;
+	switch (shapeType)
+	{
+	case STATIC_PLANE_PROXYTYPE:
+		shape = readPlaneShape();
+		break;
+	case BOX_SHAPE_PROXYTYPE:
+		shape = readBoxShape();
+		break;
+	case SPHERE_SHAPE_PROXYTYPE:
+		shape = readSphereShape();
+		break;
+	case CYLINDER_SHAPE_PROXYTYPE:
+		shape = readCylinderShape();
+		break;
+	case CAPSULE_SHAPE_PROXYTYPE:
+		shape = readCapsuleShape();
+		break;
+	case TRIANGLE_MESH_SHAPE_PROXYTYPE:
+	case SCALED_TRIANGLE_MESH_SHAPE_PROXYTYPE:
+		shape = readTriMesh();
+		break;
+	case CONVEX_HULL_SHAPE_PROXYTYPE:
+		shape = readConvexHullShape();
+		break;
+	case COMPOUND_SHAPE_PROXYTYPE:
+		shape = readCompaundShape();
+		break;
+	case GIMPACT_SHAPE_PROXYTYPE:
+		{
+			eGIMPACT_SHAPE_TYPE gimpshapeType = (eGIMPACT_SHAPE_TYPE)readInt();
+			switch (gimpshapeType)
+			{
+			case CONST_GIMPACT_TRIMESH_SHAPE:
+				shape = readTriMesh();
+				break;
+			case CONST_GIMPACT_COMPOUND_SHAPE:
+				shape = readGimpactCompaundShape();
+				break;
+			}
+		}
+		break;
+	}
+
+	if (shape)
+	{
+		shape->setLocalScaling(localScaling);
+	}
+
+	return shape;
+}
