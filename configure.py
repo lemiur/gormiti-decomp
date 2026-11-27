@@ -1240,7 +1240,7 @@ config.libs = [
     RenderWareLib(
         "RpRandom",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/random/mertwist.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/random/mertwist.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/random/rprandom.c"),
         ],
     ),
