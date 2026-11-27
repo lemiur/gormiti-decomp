@@ -1447,7 +1447,7 @@ config.libs = [
         [
             Object(Matching, "libs/ZLib/src/adler32.c"),
             Object(NonMatching, "libs/ZLib/src/compress.c"),
-            Object(NonMatching, "libs/ZLib/src/crc32.c"),
+            Object(Matching, "libs/ZLib/src/crc32.c"),
             Object(NonMatching, "libs/ZLib/src/deflate.c"),
             Object(NonMatching, "libs/ZLib/src/infback.c"),
             Object(NonMatching, "libs/ZLib/src/inffast.c"),

@@ -41,6 +41,7 @@ open, and their callers are not R18 findings.
 
 | function | rule | ruling |
 |---|---|---|
+| `make_crc_table` | R17 | zlib 1.2.3 `crc32.c`: `static volatile int first` is upstream's guard against concurrent table builds, in the `DYNAMIC_CRC_TABLE` branch this build does not compile (the function is not in the binary; `crc_table` comes from `crc32.h`); evidence note at the declaration. As SHSM ruled for the same text. |
 
 ## Permuter uses
 
