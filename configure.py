@@ -1314,7 +1314,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/babbox.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/babinary.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/babincam.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/babinfrm.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/babinfrm.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/babintex.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/bacamera.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/bacamval.c"),
