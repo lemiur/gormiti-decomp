@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 1405 / 24232 | 325264 / 5227980 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 1405 / 24232 | 325264 / 5227980 |
-| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 0 | 0 |
-| linked from source in total (objdiff "complete") | 1405 | 325264 |
-| `Matching` units | 135 / 1232 | |
+| **matched under the rules** (headline) | 1987 / 24222 | 463832 / 5224412 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 1987 / 24222 | 463832 / 5224412 |
+| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 10 | 3568 |
+| linked from source in total (objdiff "complete") | 1997 | 467400 |
+| `Matching` units | 207 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -3352,22 +3352,22 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/YanAI/GeometryTests/GTPolyCube` | `polygon_contains_point_3d__FiPA3_CfPCfPf` | 0x802E8E00 | 608 | parked, not written |  |
 | `libs/YanAI/GeometryTests/GTPolyCube` | `segment_intersects_cube__FPCfPCf` | 0x802E9060 | 616 | parked, not written |  |
 | `libs/YanAI/GeometryTests/GTPolyCube` | `polygon_intersects_cube__FiPA3_CfPCfii` | 0x802E92C8 | 528 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpCreate` | 0x802E94D8 | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpInitialize` | 0x802E95A4 | 492 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpDestroy` | 0x802E9790 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpGetMatrix` | 0x802E97F4 | 1248 | parked, not written |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpCreate` | 0x802E94D8 | 204 | parked, 100% |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpInitialize` | 0x802E95A4 | 492 | parked, 100% |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpDestroy` | 0x802E9790 | 100 | parked, 100% |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpGetMatrix` | 0x802E97F4 | 1248 | parked, 100% |  |
 | `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtQuatSetupSlerpCache` | 0x802E9CD4 | 1192 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/intsec/rtintsec` | `RtIntersectionSphereTriangle` | 0x802EA17C | 2084 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/intsec/rtintsec` | `RtIntersectionBBoxTriangle` | 0x802EA9A0 | 5036 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionOpen` | 0x802EBD4C | 32 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionClose` | 0x802EBD6C | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataDestructor` | 0x802EBD7C | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataConstructor` | 0x802EBDD0 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataStreamGetSize` | 0x802EBDDC | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataStreamWrite` | 0x802EBE14 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataStreamRead` | 0x802EBEA8 | 440 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionAtomicInit` | 0x802EC060 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/colldata` | `RpCollisionPluginAttach` | 0x802EC070 | 348 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionOpen` | 0x802EBD4C | 32 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionClose` | 0x802EBD6C | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataDestructor` | 0x802EBD7C | 84 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataConstructor` | 0x802EBDD0 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataStreamGetSize` | 0x802EBDDC | 56 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataStreamWrite` | 0x802EBE14 | 148 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionDataStreamRead` | 0x802EBEA8 | 440 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionAtomicInit` | 0x802EC060 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/colldata` | `RpCollisionPluginAttach` | 0x802EC070 | 348 | matched |  |
 | `libs/Spirit/Graphics/plugin/collis/collquery` | `WorldForAllTriIntsecLine` | 0x802EC1CC | 2860 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/collis/collquery` | `WorldForAllTriIntsecBBox` | 0x802ECCF8 | 1572 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/collis/collquery` | `WorldForAllTriIntsecSphere` | 0x802ED31C | 2136 | parked, not written |  |
@@ -3379,40 +3379,40 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/collis/collquery` | `MorphGeomForAllTriIntsecSphere` | 0x802EFA14 | 732 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/collis/collquery` | `RpCollisionWorldForAllIntersections` | 0x802EFCF0 | 232 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/collis/collquery` | `RpAtomicForAllIntersections` | 0x802EFDD8 | 600 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeCreate` | 0x802F0030 | 324 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeDestroy` | 0x802F0174 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamGetSize` | 0x802F0184 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamWrite` | 0x802F01B0 | 520 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamRead` | 0x802F03B8 | 456 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamReadPre36001` | 0x802F0580 | 776 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationCreate` | 0x802F0888 | 312 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationDestroy` | 0x802F09C0 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationCreateFrames` | 0x802F0A4C | 396 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationStreamRead` | 0x802F0BD8 | 464 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryCtor` | 0x802F0DA8 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryDtor` | 0x802F0DB8 | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryCopy` | 0x802F0ED0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryStreamRead` | 0x802F0ED4 | 928 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryStreamWrite` | 0x802F1274 | 564 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryStreamSize` | 0x802F14A8 | 236 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `_rpDMorphGeometryPluginAttach` | 0x802F1594 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `RpDMorphGeometryCreateDMorphTargets` | 0x802F1610 | 216 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `RpDMorphGeometryGetNumDMorphTargets` | 0x802F16E8 | 32 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicLinearBuild` | 0x802F1708 | 1360 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicCtor` | 0x802F1C58 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicDtor` | 0x802F1C70 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicCopy` | 0x802F1CFC | 276 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicAlways` | 0x802F1E10 | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicRights` | 0x802F1E68 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `_rpDMorphAtomicPluginAttach` | 0x802F1E70 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicInitialize` | 0x802F1EE8 | 32 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicGetDMorphValues` | 0x802F1F08 | 184 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicSetAnimation` | 0x802F1FC0 | 664 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicAddTime` | 0x802F2258 | 392 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicSetAnimLoopCallBack` | 0x802F23E0 | 28 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/rpdmorph` | `DMorphOpen` | 0x802F23FC | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/rpdmorph` | `DMorphClose` | 0x802F2410 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/dmorph/rpdmorph` | `RpDMorphPluginAttach` | 0x802F2424 | 108 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeCreate` | 0x802F0030 | 324 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeDestroy` | 0x802F0174 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamGetSize` | 0x802F0184 | 44 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamWrite` | 0x802F01B0 | 520 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamRead` | 0x802F03B8 | 456 | matched |  |
+| `libs/Spirit/Graphics/plugin/collis/ctdata` | `_rpCollTreeStreamReadPre36001` | 0x802F0580 | 776 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationCreate` | 0x802F0888 | 312 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationDestroy` | 0x802F09C0 | 140 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationCreateFrames` | 0x802F0A4C | 396 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphanim` | `RpDMorphAnimationStreamRead` | 0x802F0BD8 | 464 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryCtor` | 0x802F0DA8 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryDtor` | 0x802F0DB8 | 280 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryCopy` | 0x802F0ED0 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryStreamRead` | 0x802F0ED4 | 928 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryStreamWrite` | 0x802F1274 | 564 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `DMorphGeometryStreamSize` | 0x802F14A8 | 236 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `_rpDMorphGeometryPluginAttach` | 0x802F1594 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `RpDMorphGeometryCreateDMorphTargets` | 0x802F1610 | 216 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphgeom` | `RpDMorphGeometryGetNumDMorphTargets` | 0x802F16E8 | 32 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicLinearBuild` | 0x802F1708 | 1360 | parked, 99.9% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicCtor` | 0x802F1C58 | 24 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicDtor` | 0x802F1C70 | 140 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicCopy` | 0x802F1CFC | 276 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicAlways` | 0x802F1E10 | 88 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `DMorphAtomicRights` | 0x802F1E68 | 8 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `_rpDMorphAtomicPluginAttach` | 0x802F1E70 | 120 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicInitialize` | 0x802F1EE8 | 32 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicGetDMorphValues` | 0x802F1F08 | 184 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicSetAnimation` | 0x802F1FC0 | 664 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicAddTime` | 0x802F2258 | 392 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/dmphintp` | `RpDMorphAtomicSetAnimLoopCallBack` | 0x802F23E0 | 28 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/dmorph/rpdmorph` | `DMorphOpen` | 0x802F23FC | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/rpdmorph` | `DMorphClose` | 0x802F2410 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/dmorph/rpdmorph` | `RpDMorphPluginAttach` | 0x802F2424 | 108 | matched |  |
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `TkGcnDVDFSGetFileObject` | 0x802F2490 | 36 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `TkGcnDVDFSGetDeviceName` | 0x802F24B4 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `TkGcnDVDFSClose` | 0x802F24BC | 20 | parked, not written |  |
@@ -3428,32 +3428,32 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `TkGcnDVDFSystemFileGetStatus` | 0x802F2D7C | 64 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `TkGcnDVDFSFileExists` | 0x802F2DBC | 4 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `RtGcnDVDFSystemInit` | 0x802F2DC0 | 812 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerOpen` | 0x802F30EC | 48 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerOpen` | 0x802F30EC | 48 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerClose` | 0x802F311C | 192 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerIsNewFSRegistrable` | 0x802F31DC | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerRegister` | 0x802F3240 | 296 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerIsNewFSRegistrable` | 0x802F31DC | 100 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerRegister` | 0x802F3240 | 296 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerUnregister` | 0x802F3368 | 488 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerGetFileSystemFromName` | 0x802F3550 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerIsFSNameInUse` | 0x802F35E4 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerFOpenOnFS` | 0x802F36A8 | 380 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtGetFileSystemFromDeviceName` | 0x802F3824 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerSetDefaultFileSystem` | 0x802F3898 | 8 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerGetFileSystemFromName` | 0x802F3550 | 148 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerIsFSNameInUse` | 0x802F35E4 | 196 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerFOpenOnFS` | 0x802F36A8 | 380 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtGetFileSystemFromDeviceName` | 0x802F3824 | 116 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerSetDefaultFileSystem` | 0x802F3898 | 8 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerGetDefaultFileSystem` | 0x802F38A0 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFopen` | 0x802F38A8 | 504 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFclose` | 0x802F3AA0 | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFread` | 0x802F3AF8 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFwrite` | 0x802F3B40 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFseek` | 0x802F3B88 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFeof` | 0x802F3C28 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFexist` | 0x802F3C38 | 312 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFtell` | 0x802F3D70 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSInit` | 0x802F3D78 | 368 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtGetFileNameFromDeviceName` | 0x802F3EE8 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSBuildFileName` | 0x802F3F6C | 200 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSFileExists` | 0x802F4034 | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSIsEOF` | 0x802F408C | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFileSystemTriggerCallBack` | 0x802F40D8 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `rtFSTriggerFileOutstandingOpCallback` | 0x802F4120 | 104 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFopen` | 0x802F38A8 | 504 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFclose` | 0x802F3AA0 | 88 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFread` | 0x802F3AF8 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFwrite` | 0x802F3B40 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFseek` | 0x802F3B88 | 160 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFeof` | 0x802F3C28 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFexist` | 0x802F3C38 | 312 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFtell` | 0x802F3D70 | 8 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSInit` | 0x802F3D78 | 368 | matched |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtGetFileNameFromDeviceName` | 0x802F3EE8 | 132 | matched |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSBuildFileName` | 0x802F3F6C | 200 | matched |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSFileExists` | 0x802F4034 | 88 | matched |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFSIsEOF` | 0x802F408C | 76 | matched |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `_rtFileSystemTriggerCallBack` | 0x802F40D8 | 72 | matched |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsyst` | `rtFSTriggerFileOutstandingOpCallback` | 0x802F4120 | 104 | matched |  |
 | `libs/Spirit/Graphics/plugin/lodatm/rplodatm` | `LODAtomicCallBackSelectLOD` | 0x802F4188 | 312 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/lodatm/rplodatm` | `LODAtomicCallBackRender` | 0x802F42C0 | 212 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/lodatm/rplodatm` | `LODAtomicCallBackReadChunk` | 0x802F4394 | 468 | parked, not written |  |
@@ -3489,18 +3489,18 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/matfx/gcn/effectPipesGcn` | `_rpMatFXPipelineWorldSectorSetup` | 0x802F6F9C | 12 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/gcn/effectPipesGcn` | `_rpMatFXSetupDualRenderState` | 0x802F6FA8 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/gcn/effectPipesGcn` | `_rpMatFXSetupBumpMapTexture` | 0x802F6FB0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureOpen` | 0x802F6FB4 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureClose` | 0x802F6FF4 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureConstructor` | 0x802F7034 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureDestructor` | 0x802F7040 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureCopy` | 0x802F70E8 | 368 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureStreamGetSize` | 0x802F7258 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureStreamWrite` | 0x802F72F8 | 324 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureStreamRead` | 0x802F743C | 932 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `_rpMultiTexturePluginAttach` | 0x802F77E0 | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `_rpMaterialRegisterMultiTexturePlugin` | 0x802F784C | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `RpMultiTextureGetEffect` | 0x802F7918 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `RpMaterialGetMultiTexture` | 0x802F7920 | 48 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureOpen` | 0x802F6FB4 | 64 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureClose` | 0x802F6FF4 | 64 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureConstructor` | 0x802F7034 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureDestructor` | 0x802F7040 | 168 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureCopy` | 0x802F70E8 | 368 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureStreamGetSize` | 0x802F7258 | 160 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureStreamWrite` | 0x802F72F8 | 324 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `MultiTextureStreamRead` | 0x802F743C | 932 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `_rpMultiTexturePluginAttach` | 0x802F77E0 | 108 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `_rpMaterialRegisterMultiTexturePlugin` | 0x802F784C | 204 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `RpMultiTextureGetEffect` | 0x802F7918 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/multiTex` | `RpMaterialGetMultiTexture` | 0x802F7920 | 48 | matched |  |
 | `libs/Spirit/Graphics/plugin/matfx/multiTexEffect` | `_rpMTEffectSystemInit` | 0x802F7950 | 52 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/multiTexEffect` | `_rpMTEffectRegisterPlatform` | 0x802F7984 | 40 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/multiTexEffect` | `_rpMTEffectOpen` | 0x802F79AC | 820 | parked, not written |  |
@@ -3516,23 +3516,23 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/matfx/multiTexEffect` | `RpMTEffectSetName` | 0x802F8C90 | 68 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/multiTexEffect` | `RpMTEffectGetName` | 0x802F8CD4 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/multiTexEffect` | `RpMTEffectAddRef` | 0x802F8CDC | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcn` | `_rpMultiTexturePlatformPluginsAttach` | 0x802F8CEC | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `GameCubeMTEffectStreamGetSize` | 0x802F8D54 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `GameCubeMTEffectStreamWrite` | 0x802F8D94 | 1140 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `GameCubeMTEffectStreamRead` | 0x802F9208 | 1116 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `_rpGameCubeMTDataPluginAttach` | 0x802F9664 | 36 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `RpGameCubeMTEffectCreate` | 0x802F9688 | 368 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `RpGameCubeMTEffectGetConfig` | 0x802F97F8 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `RpGameCubeTevIndUnpack` | 0x802F9800 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GameCubeMTOpen` | 0x802F9850 | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GameCubeMTClose` | 0x802F9894 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GameCubeMTEffectSetupTevStage` | 0x802F9898 | 320 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GetTexFrameMatrix` | 0x802F99D8 | 628 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTEffectSend` | 0x802F9C4C | 2300 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTEffectClean` | 0x802FA548 | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTMeshRenderCallBack` | 0x802FA644 | 584 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTPipePluginAttach` | 0x802FA88C | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `RpMultiTextureSetGameCubeMTCallBacks` | 0x802FA8D0 | 20 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcn` | `_rpMultiTexturePlatformPluginsAttach` | 0x802F8CEC | 104 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `GameCubeMTEffectStreamGetSize` | 0x802F8D54 | 64 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `GameCubeMTEffectStreamWrite` | 0x802F8D94 | 1140 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `GameCubeMTEffectStreamRead` | 0x802F9208 | 1116 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `_rpGameCubeMTDataPluginAttach` | 0x802F9664 | 36 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `RpGameCubeMTEffectCreate` | 0x802F9688 | 368 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `RpGameCubeMTEffectGetConfig` | 0x802F97F8 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData` | `RpGameCubeTevIndUnpack` | 0x802F9800 | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GameCubeMTOpen` | 0x802F9850 | 68 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GameCubeMTClose` | 0x802F9894 | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GameCubeMTEffectSetupTevStage` | 0x802F9898 | 320 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `GetTexFrameMatrix` | 0x802F99D8 | 628 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTEffectSend` | 0x802F9C4C | 2300 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTEffectClean` | 0x802FA548 | 252 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTMeshRenderCallBack` | 0x802FA644 | 584 | parked, 77.2% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `_rpGameCubeMTPipePluginAttach` | 0x802FA88C | 68 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe` | `RpMultiTextureSetGameCubeMTCallBacks` | 0x802FA8D0 | 20 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/matfx/gcn/nbtGen` | `CalcNBTSetup` | 0x802FA8E4 | 244 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/gcn/nbtGen` | `TriStripNBTDataSetup8` | 0x802FA9D8 | 376 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/gcn/nbtGen` | `TriStripNBTDataSetup16` | 0x802FAB50 | 376 | parked, not written |  |
@@ -3578,61 +3578,61 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/matfx/rpmatfx` | `RpMatFXMaterialSetDualTexture` | 0x802FE084 | 196 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/rpmatfx` | `RpMatFXMaterialGetDualTexture` | 0x802FE148 | 76 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/matfx/rpmatfx` | `RpMatFXMaterialSetUVTransformMatrices` | 0x802FE194 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimFramesLinkToHierarchy` | 0x802FE1E4 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimOpen` | 0x802FE278 | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimClose` | 0x802FE360 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimConstructor` | 0x802FE3B0 | 28 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimDestructor` | 0x802FE3CC | 272 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimCopy` | 0x802FE4DC | 248 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimWrite` | 0x802FE5D4 | 444 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimRead` | 0x802FE790 | 588 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimSize` | 0x802FE9DC | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimPluginAttach` | 0x802FEA3C | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyCreate` | 0x802FEAE8 | 348 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyDestroy` | 0x802FEC44 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyCreateSubHierarchy` | 0x802FED08 | 392 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyAttach` | 0x802FEE90 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyGetMatrixArray` | 0x802FEF24 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimFrameGetHierarchy` | 0x802FEF2C | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimIDGetIndex` | 0x802FEF3C | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimHierarchyUpdateFramesOnly` | 0x802FEF80 | 2076 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyUpdateMatrices` | 0x802FF79C | 1796 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameApply` | 0x802FFEA0 | 372 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameInterpolate` | 0x80300014 | 1308 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameBlend` | 0x80300530 | 1292 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameStreamRead` | 0x80300A3C | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameStreamWrite` | 0x80300AF0 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameStreamGetSize` | 0x80300B90 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameMulRecip` | 0x80300BA0 | 448 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameAdd` | 0x80300D60 | 332 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldSectorRenderCallBack` | 0x80300EAC | 220 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSDivideBox` | 0x80300F88 | 216 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSCalculateSectorBounds` | 0x80301060 | 356 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSCopyAndTagSectors` | 0x803011C4 | 516 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `GetEntireSector` | 0x803013C8 | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSSetViewPosition` | 0x80301494 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldConstructor` | 0x80301510 | 268 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldDestructor` | 0x8030161C | 192 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorConstructor` | 0x803016DC | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorDestructor` | 0x80301714 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSHook` | 0x80301790 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSUnhook` | 0x8030180C | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorGetChunkSize` | 0x80301878 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorWriteChunk` | 0x803018A4 | 136 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorReadChunk` | 0x8030192C | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldGetChunkSize` | 0x803019DC | 36 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldWriteChunk` | 0x80301A00 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldReadChunk` | 0x80301A64 | 240 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSPluginAttach` | 0x80301B54 | 244 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `_rpPVSDestroyPolyList` | 0x80301C48 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `_rpPVSDestroyPoly` | 0x80301C98 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `PVSGetNumSectors` | 0x80301CE8 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `_rpPVSWorldGetNumWorldSectors` | 0x80301D4C | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/random/mertwist` | `RpRandomMT` | 0x80301DB8 | 472 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/random/rprandom` | `RandomClose` | 0x80301F90 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/random/rprandom` | `RandomOpen` | 0x80301FEC | 620 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/random/rprandom` | `RpRandom` | 0x80302258 | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/random/rprandom` | `RpRandomPluginAttach` | 0x8030230C | 68 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimFramesLinkToHierarchy` | 0x802FE1E4 | 148 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimOpen` | 0x802FE278 | 232 | parked, 92.5% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimClose` | 0x802FE360 | 80 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimConstructor` | 0x802FE3B0 | 28 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimDestructor` | 0x802FE3CC | 272 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimCopy` | 0x802FE4DC | 248 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimWrite` | 0x802FE5D4 | 444 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimRead` | 0x802FE790 | 588 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimSize` | 0x802FE9DC | 96 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimPluginAttach` | 0x802FEA3C | 172 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyCreate` | 0x802FEAE8 | 348 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyDestroy` | 0x802FEC44 | 196 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyCreateSubHierarchy` | 0x802FED08 | 392 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyAttach` | 0x802FEE90 | 148 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyGetMatrixArray` | 0x802FEF24 | 8 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimFrameGetHierarchy` | 0x802FEF2C | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimIDGetIndex` | 0x802FEF3C | 68 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `HAnimHierarchyUpdateFramesOnly` | 0x802FEF80 | 2076 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/rphanim` | `RpHAnimHierarchyUpdateMatrices` | 0x802FF79C | 1796 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameApply` | 0x802FFEA0 | 372 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameInterpolate` | 0x80300014 | 1308 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameBlend` | 0x80300530 | 1292 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameStreamRead` | 0x80300A3C | 180 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameStreamWrite` | 0x80300AF0 | 160 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameStreamGetSize` | 0x80300B90 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameMulRecip` | 0x80300BA0 | 448 | matched |  |
+| `libs/Spirit/Graphics/plugin/hanim/stdkey` | `RpHAnimKeyFrameAdd` | 0x80300D60 | 332 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldSectorRenderCallBack` | 0x80300EAC | 220 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSDivideBox` | 0x80300F88 | 216 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSCalculateSectorBounds` | 0x80301060 | 356 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSCopyAndTagSectors` | 0x803011C4 | 516 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `GetEntireSector` | 0x803013C8 | 204 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSSetViewPosition` | 0x80301494 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldConstructor` | 0x80301510 | 268 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldDestructor` | 0x8030161C | 192 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorConstructor` | 0x803016DC | 56 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorDestructor` | 0x80301714 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSHook` | 0x80301790 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSUnhook` | 0x8030180C | 108 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorGetChunkSize` | 0x80301878 | 44 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorWriteChunk` | 0x803018A4 | 136 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSSectorReadChunk` | 0x8030192C | 176 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldGetChunkSize` | 0x803019DC | 36 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldWriteChunk` | 0x80301A00 | 100 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `PVSWorldReadChunk` | 0x80301A64 | 240 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvs` | `RpPVSPluginAttach` | 0x80301B54 | 244 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `_rpPVSDestroyPolyList` | 0x80301C48 | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `_rpPVSDestroyPoly` | 0x80301C98 | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `PVSGetNumSectors` | 0x80301CE8 | 100 | matched |  |
+| `libs/Spirit/Graphics/plugin/pvs/rppvsaux` | `_rpPVSWorldGetNumWorldSectors` | 0x80301D4C | 108 | matched |  |
+| `libs/Spirit/Graphics/plugin/random/mertwist` | `RpRandomMT` | 0x80301DB8 | 472 | matched |  |
+| `libs/Spirit/Graphics/plugin/random/rprandom` | `RandomClose` | 0x80301F90 | 92 | matched |  |
+| `libs/Spirit/Graphics/plugin/random/rprandom` | `RandomOpen` | 0x80301FEC | 620 | matched |  |
+| `libs/Spirit/Graphics/plugin/random/rprandom` | `RpRandom` | 0x80302258 | 180 | matched |  |
+| `libs/Spirit/Graphics/plugin/random/rprandom` | `RpRandomPluginAttach` | 0x8030230C | 68 | matched |  |
 | `libs/Spirit/Graphics/plugin/spline/rpspline` | `_splSetBspline` | 0x80302350 | 660 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/spline/rpspline` | `_splBuildCoefficientMatrix` | 0x803025E4 | 2824 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/spline/rpspline` | `_splCreateSpline` | 0x803030EC | 4724 | parked, not written |  |
@@ -3646,322 +3646,322 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/spline/rpspline` | `RpSplineDestroy` | 0x80304D24 | 140 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/spline/rpspline` | `RpSplineCreate` | 0x80304DB0 | 540 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/spline/rpspline` | `RpSplinePluginAttach` | 0x80304FCC | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataOpen` | 0x8030500C | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataClose` | 0x80305020 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataCopy` | 0x80305034 | 460 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataStreamRead` | 0x80305200 | 660 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataStreamWrite` | 0x80305494 | 520 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataGetSize` | 0x8030569C | 256 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataListStreamWrite` | 0x8030579C | 272 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectConstruct` | 0x803058AC | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectDestruct` | 0x803058BC | 272 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectCopy` | 0x803059CC | 372 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectStreamRead` | 0x80305B40 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectStreamWrite` | 0x80305BE8 | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectGetSize` | 0x80305C20 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpGeometryGetUserDataArrayCount` | 0x80305CC0 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpGeometryGetUserDataArray` | 0x80305D08 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RwFrameGetUserDataArrayCount` | 0x80305D30 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RwFrameGetUserDataArray` | 0x80305D78 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpMaterialGetUserDataArrayCount` | 0x80305DA0 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpMaterialGetUserDataArray` | 0x80305DE8 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetName` | 0x80305E10 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetFormat` | 0x80305E18 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetInt` | 0x80305E20 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetString` | 0x80305E30 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataPluginAttach` | 0x80305E40 | 692 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameApply` | 0x803060F4 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameInterpolate` | 0x80306144 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameBlend` | 0x803061EC | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameMulRecip` | 0x80306280 | 228 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameAdd` | 0x80306364 | 164 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameDataInitFromMatrix` | 0x80306408 | 52 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameApply` | 0x8030643C | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameInterpolate` | 0x80306524 | 216 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameBlend` | 0x803065FC | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameMulRecip` | 0x803066C0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameAdd` | 0x803066C4 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameDataInitFromMatrix` | 0x803066C8 | 352 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimOpen` | 0x80306828 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimClose` | 0x803068BC | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimPluginAttach` | 0x8030691C | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimConstructor` | 0x803069C8 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimDestructor` | 0x80306A08 | 212 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimCopy` | 0x80306ADC | 320 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCreateConsistantMatrices` | 0x80306C1C | 288 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimWrite` | 0x80306D3C | 360 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimRead` | 0x80306EA4 | 1068 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimSize` | 0x803072D0 | 328 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCustomDataStreamRead` | 0x80307418 | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCustomDataStreamWrite` | 0x803074C4 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCustomDataStreamGetSize` | 0x8030753C | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimDestroy` | 0x80307544 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimAddRef` | 0x803075B8 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimApplyUpdate` | 0x803075CC | 752 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimGetName` | 0x803078BC | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimGetInterpolator` | 0x803078C4 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimSetCurrentTime` | 0x803078DC | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimAddAnimTime` | 0x80307954 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimExists` | 0x803079CC | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameInit` | 0x80307A7C | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameStreamRead` | 0x80307B28 | 220 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameStreamWrite` | 0x80307C04 | 236 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameStreamGetSize` | 0x80307CF0 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpReadWorldRights` | 0x80307D30 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpWriteWorldRights` | 0x80307DAC | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpSizeWorldRights` | 0x80307E28 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpReadSectRights` | 0x80307E50 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpWriteSectRights` | 0x80307ECC | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpSizeSectRights` | 0x80307F48 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `WorldSectorStreamRead` | 0x80307F70 | 1428 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `PlaneSectorStreamRead` | 0x80308504 | 1032 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `RpWorldStreamRead` | 0x8030890C | 1440 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpBinaryWorldClose` | 0x80308EAC | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpBinaryWorldOpen` | 0x80308EC0 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpTidyDestroyClump` | 0x80308ED4 | 272 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpTidyDestroyAtomic` | 0x80308FE4 | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpReadAtomicRights` | 0x80309098 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpWriteAtomicRights` | 0x80309114 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpSizeAtomicRights` | 0x80309190 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `AtomicSync` | 0x803091B8 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `AtomicDefaultRenderCallBack` | 0x80309200 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpAtomicCloneAndAttach` | 0x8030927C | 392 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `GeometryListStreamRead` | 0x80309404 | 716 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpInitCameraExt` | 0x803096D0 | 28 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpDeInitCameraExt` | 0x803096EC | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpInitLightExt` | 0x803096F0 | 28 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpDeInitLightExt` | 0x8030970C | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `DestroyClumpLight` | 0x80309710 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `DestroyClumpCamera` | 0x80309770 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpCallBack` | 0x803097D0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `DestroyClumpAtomic` | 0x803097D4 | 184 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpAtomicStreamRead` | 0x8030988C | 1396 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpAtomicResyncInterpolatedSphere` | 0x80309E00 | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicGetWorldBoundingSphere` | 0x80309F58 | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpClumpClose` | 0x8030A0B0 | 188 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetFreeListCreateParams` | 0x8030A16C | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpClumpOpen` | 0x8030A178 | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpClumpRegisterExtensions` | 0x8030A274 | 124 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataOpen` | 0x8030500C | 20 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataClose` | 0x80305020 | 20 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataCopy` | 0x80305034 | 460 | parked, 95.7% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataStreamRead` | 0x80305200 | 660 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataStreamWrite` | 0x80305494 | 520 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataGetSize` | 0x8030569C | 256 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataListStreamWrite` | 0x8030579C | 272 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectConstruct` | 0x803058AC | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectDestruct` | 0x803058BC | 272 | parked, 96.4% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectCopy` | 0x803059CC | 372 | parked, 96.9% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectStreamRead` | 0x80305B40 | 168 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectStreamWrite` | 0x80305BE8 | 56 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `UserDataObjectGetSize` | 0x80305C20 | 160 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpGeometryGetUserDataArrayCount` | 0x80305CC0 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpGeometryGetUserDataArray` | 0x80305D08 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RwFrameGetUserDataArrayCount` | 0x80305D30 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RwFrameGetUserDataArray` | 0x80305D78 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpMaterialGetUserDataArrayCount` | 0x80305DA0 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpMaterialGetUserDataArray` | 0x80305DE8 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetName` | 0x80305E10 | 8 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetFormat` | 0x80305E18 | 8 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetInt` | 0x80305E20 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataArrayGetString` | 0x80305E30 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/userdata/rpusrdat` | `RpUserDataPluginAttach` | 0x80305E40 | 692 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameApply` | 0x803060F4 | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameInterpolate` | 0x80306144 | 168 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameBlend` | 0x803061EC | 148 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameMulRecip` | 0x80306280 | 228 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameAdd` | 0x80306364 | 164 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/linear` | `RpUVAnimLinearKeyFrameDataInitFromMatrix` | 0x80306408 | 52 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameApply` | 0x8030643C | 232 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameInterpolate` | 0x80306524 | 216 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameBlend` | 0x803065FC | 196 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameMulRecip` | 0x803066C0 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameAdd` | 0x803066C4 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/param` | `RpUVAnimParamKeyFrameDataInitFromMatrix` | 0x803066C8 | 352 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimOpen` | 0x80306828 | 148 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimClose` | 0x803068BC | 96 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimPluginAttach` | 0x8030691C | 172 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimConstructor` | 0x803069C8 | 64 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimDestructor` | 0x80306A08 | 212 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimCopy` | 0x80306ADC | 320 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCreateConsistantMatrices` | 0x80306C1C | 288 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimWrite` | 0x80306D3C | 360 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimRead` | 0x80306EA4 | 1068 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `UVAnimSize` | 0x803072D0 | 328 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCustomDataStreamRead` | 0x80307418 | 172 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCustomDataStreamWrite` | 0x803074C4 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `_rpUVAnimCustomDataStreamGetSize` | 0x8030753C | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimDestroy` | 0x80307544 | 116 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimAddRef` | 0x803075B8 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimApplyUpdate` | 0x803075CC | 752 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpUVAnimGetName` | 0x803078BC | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimGetInterpolator` | 0x803078C4 | 24 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimSetCurrentTime` | 0x803078DC | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimAddAnimTime` | 0x80307954 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/rpuvanim` | `RpMaterialUVAnimExists` | 0x803079CC | 176 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameInit` | 0x80307A7C | 172 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameStreamRead` | 0x80307B28 | 220 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameStreamWrite` | 0x80307C04 | 236 | matched |  |
+| `libs/Spirit/Graphics/plugin/uvanim/stdkey` | `RpUVAnimKeyFrameStreamGetSize` | 0x80307CF0 | 64 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpReadWorldRights` | 0x80307D30 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpWriteWorldRights` | 0x80307DAC | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpSizeWorldRights` | 0x80307E28 | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpReadSectRights` | 0x80307E50 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpWriteSectRights` | 0x80307ECC | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpSizeSectRights` | 0x80307F48 | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `WorldSectorStreamRead` | 0x80307F70 | 1428 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `PlaneSectorStreamRead` | 0x80308504 | 1032 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `RpWorldStreamRead` | 0x8030890C | 1440 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpBinaryWorldClose` | 0x80308EAC | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/babinwor` | `_rpBinaryWorldOpen` | 0x80308EC0 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpTidyDestroyClump` | 0x80308ED4 | 272 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpTidyDestroyAtomic` | 0x80308FE4 | 180 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpReadAtomicRights` | 0x80309098 | 124 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpWriteAtomicRights` | 0x80309114 | 124 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpSizeAtomicRights` | 0x80309190 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `AtomicSync` | 0x803091B8 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `AtomicDefaultRenderCallBack` | 0x80309200 | 124 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpAtomicCloneAndAttach` | 0x8030927C | 392 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `GeometryListStreamRead` | 0x80309404 | 716 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpInitCameraExt` | 0x803096D0 | 28 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpDeInitCameraExt` | 0x803096EC | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpInitLightExt` | 0x803096F0 | 28 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpDeInitLightExt` | 0x8030970C | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `DestroyClumpLight` | 0x80309710 | 96 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `DestroyClumpCamera` | 0x80309770 | 96 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpCallBack` | 0x803097D0 | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `DestroyClumpAtomic` | 0x803097D4 | 184 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `ClumpAtomicStreamRead` | 0x8030988C | 1396 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpAtomicResyncInterpolatedSphere` | 0x80309E00 | 344 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicGetWorldBoundingSphere` | 0x80309F58 | 344 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpClumpClose` | 0x8030A0B0 | 188 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetFreeListCreateParams` | 0x8030A16C | 12 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpClumpOpen` | 0x8030A178 | 252 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `_rpClumpRegisterExtensions` | 0x8030A274 | 124 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpGetNumAtomics` | 0x8030A2F0 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpRender` | 0x8030A31C | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpForAllAtomics` | 0x8030A3AC | 112 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpForAllCameras` | 0x8030A41C | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpForAllLights` | 0x8030A494 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicCreate` | 0x8030A50C | 332 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetGeometry` | 0x8030A658 | 204 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpRender` | 0x8030A31C | 144 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpForAllAtomics` | 0x8030A3AC | 112 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpForAllCameras` | 0x8030A41C | 120 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpForAllLights` | 0x8030A494 | 120 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicCreate` | 0x8030A50C | 332 | parked, 96.0% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetGeometry` | 0x8030A658 | 204 | parked, 84.5% |  |
 | `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicOverrideAlpha` | 0x8030A724 | 28 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicOverridesAlpha` | 0x8030A740 | 20 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicOverrideAlphaCurrent` | 0x8030A754 | 52 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetAlpha` | 0x8030A788 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicDestroy` | 0x8030A798 | 184 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicClone` | 0x8030A850 | 416 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpClone` | 0x8030A9F0 | 688 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpCreate` | 0x8030ACA0 | 192 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpDestroy` | 0x8030AD60 | 276 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpAddAtomic` | 0x8030AE74 | 40 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicDestroy` | 0x8030A798 | 184 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicClone` | 0x8030A850 | 416 | parked, 96.1% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpClone` | 0x8030A9F0 | 688 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpCreate` | 0x8030ACA0 | 192 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpDestroy` | 0x8030AD60 | 276 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpAddAtomic` | 0x8030AE74 | 40 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpRemoveAtomic` | 0x8030AE9C | 36 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicStreamRead` | 0x8030AEC0 | 52 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpStreamRead` | 0x8030AEF4 | 3468 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicRegisterPlugin` | 0x8030BC80 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpRegisterPlugin` | 0x8030BCB0 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicRegisterPluginStream` | 0x8030BCE0 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetStreamAlwaysCallBack` | 0x8030BD08 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetStreamRightsCallBack` | 0x8030BD20 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicGetPluginOffset` | 0x8030BD38 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetFrame` | 0x8030BD48 | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `_rpGeometryOpen` | 0x8030BD84 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `_rpGeometryClose` | 0x8030BD9C | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryAddMorphTargets` | 0x8030BDB0 | 676 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryTriangleSetMaterial` | 0x8030C054 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryForAllMaterials` | 0x8030C0E4 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryLock` | 0x8030C160 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryUnlock` | 0x8030C1BC | 664 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryForAllMeshes` | 0x8030C454 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryCreate` | 0x8030C4A4 | 1000 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryAddRef` | 0x8030C88C | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryDestroy` | 0x8030C89C | 236 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryRegisterPlugin` | 0x8030C988 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryRegisterPluginStream` | 0x8030C9B8 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryGetPluginOffset` | 0x8030C9E0 | 16 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicStreamRead` | 0x8030AEC0 | 52 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpStreamRead` | 0x8030AEF4 | 3468 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicRegisterPlugin` | 0x8030BC80 | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpClumpRegisterPlugin` | 0x8030BCB0 | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicRegisterPluginStream` | 0x8030BCE0 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetStreamAlwaysCallBack` | 0x8030BD08 | 24 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetStreamRightsCallBack` | 0x8030BD20 | 24 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicGetPluginOffset` | 0x8030BD38 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/baclump` | `RpAtomicSetFrame` | 0x8030BD48 | 60 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `_rpGeometryOpen` | 0x8030BD84 | 24 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `_rpGeometryClose` | 0x8030BD9C | 20 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryAddMorphTargets` | 0x8030BDB0 | 676 | parked, 97.8% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryTriangleSetMaterial` | 0x8030C054 | 144 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryForAllMaterials` | 0x8030C0E4 | 124 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryLock` | 0x8030C160 | 92 | parked, 95.0% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryUnlock` | 0x8030C1BC | 664 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryForAllMeshes` | 0x8030C454 | 80 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryCreate` | 0x8030C4A4 | 1000 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryAddRef` | 0x8030C88C | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryDestroy` | 0x8030C89C | 236 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryRegisterPlugin` | 0x8030C988 | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryRegisterPluginStream` | 0x8030C9B8 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryGetPluginOffset` | 0x8030C9E0 | 16 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `GeometryStreamGetSizeActual` | 0x8030C9F0 | 176 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamGetSize` | 0x8030CAA0 | 96 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamWrite` | 0x8030CB00 | 892 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamRead` | 0x8030CE7C | 3348 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `LightTidyDestroyLight` | 0x8030DB90 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `LightSync` | 0x8030DBEC | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightSetRadius` | 0x8030DBF0 | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightSetColor` | 0x8030DC34 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightGetConeAngle` | 0x8030DC88 | 692 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightSetConeAngle` | 0x8030DF3C | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightRegisterPlugin` | 0x8030DF98 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightRegisterPluginStream` | 0x8030DFC8 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightStreamRead` | 0x8030DFF0 | 440 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightDestroy` | 0x8030E1A8 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightCreate` | 0x8030E208 | 240 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `_rpLightClose` | 0x8030E2F8 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/balight` | `_rpLightOpen` | 0x8030E370 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpReadMaterialRights` | 0x8030E400 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpWriteMaterialRights` | 0x8030E47C | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpSizeMaterialRights` | 0x8030E4F8 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialSetFreeListCreateParams` | 0x8030E520 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpMaterialOpen` | 0x8030E52C | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpMaterialClose` | 0x8030E5BC | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialDestroy` | 0x8030E620 | 136 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialClone` | 0x8030E6A8 | 672 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialSetTexture` | 0x8030E948 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialRegisterPlugin` | 0x8030E9A8 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialRegisterPluginStream` | 0x8030E9D8 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialGetPluginOffset` | 0x8030EA00 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialStreamRead` | 0x8030EA10 | 912 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamRead` | 0x8030CE7C | 3348 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `LightTidyDestroyLight` | 0x8030DB90 | 92 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `LightSync` | 0x8030DBEC | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightSetRadius` | 0x8030DBF0 | 68 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightSetColor` | 0x8030DC34 | 84 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightGetConeAngle` | 0x8030DC88 | 692 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightSetConeAngle` | 0x8030DF3C | 92 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightRegisterPlugin` | 0x8030DF98 | 48 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightRegisterPluginStream` | 0x8030DFC8 | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightStreamRead` | 0x8030DFF0 | 440 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightDestroy` | 0x8030E1A8 | 96 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `RpLightCreate` | 0x8030E208 | 240 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `_rpLightClose` | 0x8030E2F8 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/balight` | `_rpLightOpen` | 0x8030E370 | 144 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpReadMaterialRights` | 0x8030E400 | 124 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpWriteMaterialRights` | 0x8030E47C | 124 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpSizeMaterialRights` | 0x8030E4F8 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialSetFreeListCreateParams` | 0x8030E520 | 12 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpMaterialOpen` | 0x8030E52C | 144 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `_rpMaterialClose` | 0x8030E5BC | 100 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialDestroy` | 0x8030E620 | 136 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialClone` | 0x8030E6A8 | 672 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialSetTexture` | 0x8030E948 | 96 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialRegisterPlugin` | 0x8030E9A8 | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialRegisterPluginStream` | 0x8030E9D8 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialGetPluginOffset` | 0x8030EA00 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialStreamRead` | 0x8030EA10 | 912 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialStreamGetSize` | 0x8030EDA0 | 100 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/bamateri` | `RpMaterialStreamWrite` | 0x8030EE04 | 380 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListDeinitialize` | 0x8030EF80 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListInitialize` | 0x8030F010 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListGetMaterial` | 0x8030F024 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListAppendMaterial` | 0x8030F034 | 312 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListFindMaterialIndex` | 0x8030F16C | 52 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListDeinitialize` | 0x8030EF80 | 144 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListInitialize` | 0x8030F010 | 20 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListGetMaterial` | 0x8030F024 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListAppendMaterial` | 0x8030F034 | 312 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListFindMaterialIndex` | 0x8030F16C | 52 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListStreamGetSize` | 0x8030F1A0 | 188 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListStreamWrite` | 0x8030F25C | 532 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListStreamRead` | 0x8030F470 | 1284 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshHeaderCreate` | 0x8030F974 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshClose` | 0x8030F98C | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshOpen` | 0x8030F9E4 | 436 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpBuildMeshCreate` | 0x8030FB98 | 296 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpBuildMeshDestroy` | 0x8030FCC0 | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshDestroy` | 0x8030FD2C | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpBuildMeshAddTriangle` | 0x8030FD98 | 412 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshHeaderForAllMeshes` | 0x8030FF34 | 128 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshWrite` | 0x8030FFB4 | 536 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshRead` | 0x803101CC | 652 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshSize` | 0x80310458 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `SortPolygons` | 0x803104CC | 384 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `SortPolygonsInTriListMesh` | 0x8031064C | 756 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripAddEdge` | 0x80310940 | 228 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripBinEntryArrayDestroy` | 0x80310A24 | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripBinEntryArrayCreate` | 0x80310AF0 | 348 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripGetTriEdge` | 0x80310C4C | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripMarkTriUsed` | 0x80310CF8 | 396 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripFollow` | 0x80310E84 | 1124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripStripTris` | 0x803112E8 | 3008 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripJoin` | 0x80311EA8 | 984 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripMeshGenerate` | 0x80312280 | 1588 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `RpBuildMeshGenerateDefaultTriStrip` | 0x803128B4 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `_rpTriListMeshGenerate` | 0x803128C0 | 664 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bameshop` | `_rpMeshOptimise` | 0x80312B58 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `RpWorldSetDefaultSectorPipeline` | 0x80312C00 | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `RpAtomicSetDefaultPipeline` | 0x80312C3C | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `_rpWorldPipelineClose` | 0x80312C78 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `_rpWorldPipelineOpen` | 0x80312CA0 | 236 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `_rpWorldPipeAttach` | 0x80312D8C | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/basector` | `_rpSectorOpen` | 0x80312D94 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/basector` | `_rpSectorClose` | 0x80312DA8 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/basector` | `RpWorldSectorRender` | 0x80312DBC | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/basector` | `RpWorldSectorRegisterPlugin` | 0x80312DD0 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/basector` | `RpWorldSectorRegisterPluginStream` | 0x80312E00 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `WorldBuildMeshAtomicSector` | 0x80312E28 | 636 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldSectorDeinstanceAll` | 0x803130A4 | 236 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldSectorDestroyRecurse` | 0x80313190 | 524 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `WorldClose` | 0x8031339C | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `WorldOpen` | 0x80313404 | 188 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpSectorDefaultRenderCallBack` | 0x803134C0 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldSetupSectorBoundingBoxes` | 0x8031354C | 352 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldRegisterWorld` | 0x803136AC | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldLock` | 0x80313760 | 152 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldUnlock` | 0x803137F8 | 220 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldSectorGetWorld` | 0x803138D4 | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldDestroy` | 0x803139BC | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldSetSectorRenderCallBack` | 0x80313AD4 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldGetSectorRenderCallBack` | 0x80313AEC | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldCreate` | 0x80313AF4 | 1032 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldForAllClumps` | 0x80313EFC | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldForAllMaterials` | 0x80313F74 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldForAllWorldSectors` | 0x80313FF0 | 156 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldRegisterPlugin` | 0x8031408C | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldRegisterPluginStream` | 0x803140BC | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldPluginAttach` | 0x803140E4 | 360 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldObjectOpen` | 0x8031424C | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldObjectClose` | 0x80314364 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCameraBeginUpdate` | 0x803143F8 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCameraEndUpdate` | 0x80314428 | 32 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCameraSync` | 0x80314448 | 164 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitCameraExt` | 0x803144EC | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyCameraExt` | 0x80314548 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitCameraExt` | 0x803145CC | 128 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `_rpLightTieDestroy` | 0x8031464C | 112 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `_rpTieDestroy` | 0x803146BC | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAttachAtomicSphere` | 0x80314740 | 424 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAtomicSync` | 0x803148E8 | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitAtomicExt` | 0x803149E4 | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyAtomicExt` | 0x80314A1C | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitAtomicExt` | 0x80314A20 | 208 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitClumpExt` | 0x80314AF0 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyClumpExt` | 0x80314B18 | 244 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitClumpExt` | 0x80314C0C | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldLightSync` | 0x80314C10 | 660 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitLightExt` | 0x80314EA4 | 36 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyLightExt` | 0x80314EC8 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitLightExt` | 0x80314F70 | 164 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldSyncCamera` | 0x80315014 | 908 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAddClumpAtomic` | 0x803153A0 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldRemoveClumpAtomic` | 0x803153FC | 240 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAddClumpLight` | 0x803154EC | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldRemoveClumpLight` | 0x8031558C | 220 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAddClumpCamera` | 0x80315668 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldRemoveClumpCamera` | 0x803156C8 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeGeometryMesh` | 0x803156F8 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `readGeometryMesh` | 0x80315710 | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeGeometryMesh` | 0x80315768 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeGeometryNative` | 0x80315774 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `readGeometryNative` | 0x8031577C | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeGeometryNative` | 0x803157C0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeWorldSectorNative` | 0x803157C4 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `readWorldSectorNative` | 0x803157CC | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeWorldSectorNative` | 0x80315810 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeSectorMesh` | 0x80315814 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `readSectorMesh` | 0x80315864 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeSectorMesh` | 0x803158C8 | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `_rpWorldObjRegisterExtensions` | 0x80315900 | 784 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddCamera` | 0x80315C10 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveCamera` | 0x80315C64 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RwCameraGetWorld` | 0x80315C90 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddAtomic` | 0x80315CA0 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveAtomic` | 0x80315CFC | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpAtomicGetWorld` | 0x80315DC8 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddClump` | 0x80315DD4 | 240 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveClump` | 0x80315EC4 | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RwCameraForAllSectorsInFrustum` | 0x80315FC0 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpClumpGetWorld` | 0x80316038 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddLight` | 0x80316044 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveLight` | 0x803160E4 | 212 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpLightGetWorld` | 0x803161B8 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxWorldRenderAtomics` | 0x803161C4 | 256 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxWorldSectorRender` | 0x803162C4 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicSetPass` | 0x8031632C | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicSetLightMask` | 0x80316340 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicGetPass` | 0x80316354 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxLightSetFlags` | 0x80316360 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxLightGetFlags` | 0x80316368 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicRenderPass` | 0x80316370 | 228 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicRender` | 0x80316454 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxWorldRender` | 0x803164BC | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxSetTexture` | 0x803165A4 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLSetRenderCallbacks` | 0x803165B4 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLConvertMatrix` | 0x803165C4 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLHDRPrelightApply` | 0x80316628 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLHDRPrelightRemove` | 0x803166A0 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rpGCHWLightingApplyDirectionalLight` | 0x80316718 | 480 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsGlobalEnable` | 0x803168F8 | 284 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsLocalEnable` | 0x80316A14 | 972 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsListInit` | 0x80316DE0 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsListFlush` | 0x80316DEC | 256 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsLocalQueue` | 0x80316EEC | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtCnst` | 0x80316F3C | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtDest` | 0x80316F4C | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtCopy` | 0x80316F50 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rpDlLightPluginAttach` | 0x80316F54 | 76 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/bamatlst` | `_rpMaterialListStreamRead` | 0x8030F470 | 1284 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshHeaderCreate` | 0x8030F974 | 24 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshClose` | 0x8030F98C | 88 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshOpen` | 0x8030F9E4 | 436 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpBuildMeshCreate` | 0x8030FB98 | 296 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpBuildMeshDestroy` | 0x8030FCC0 | 108 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshDestroy` | 0x8030FD2C | 108 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpBuildMeshAddTriangle` | 0x8030FD98 | 412 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshHeaderForAllMeshes` | 0x8030FF34 | 128 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshWrite` | 0x8030FFB4 | 536 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshRead` | 0x803101CC | 652 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bamesh` | `_rpMeshSize` | 0x80310458 | 116 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `SortPolygons` | 0x803104CC | 384 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `SortPolygonsInTriListMesh` | 0x8031064C | 756 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripAddEdge` | 0x80310940 | 228 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripBinEntryArrayDestroy` | 0x80310A24 | 204 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripBinEntryArrayCreate` | 0x80310AF0 | 348 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripGetTriEdge` | 0x80310C4C | 172 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripMarkTriUsed` | 0x80310CF8 | 396 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripFollow` | 0x80310E84 | 1124 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripStripTris` | 0x803112E8 | 3008 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripJoin` | 0x80311EA8 | 984 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `TriStripMeshGenerate` | 0x80312280 | 1588 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `RpBuildMeshGenerateDefaultTriStrip` | 0x803128B4 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `_rpTriListMeshGenerate` | 0x803128C0 | 664 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/bameshop` | `_rpMeshOptimise` | 0x80312B58 | 168 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `RpWorldSetDefaultSectorPipeline` | 0x80312C00 | 60 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `RpAtomicSetDefaultPipeline` | 0x80312C3C | 60 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `_rpWorldPipelineClose` | 0x80312C78 | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `_rpWorldPipelineOpen` | 0x80312CA0 | 236 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew` | `_rpWorldPipeAttach` | 0x80312D8C | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/basector` | `_rpSectorOpen` | 0x80312D94 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/basector` | `_rpSectorClose` | 0x80312DA8 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/basector` | `RpWorldSectorRender` | 0x80312DBC | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/basector` | `RpWorldSectorRegisterPlugin` | 0x80312DD0 | 48 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/basector` | `RpWorldSectorRegisterPluginStream` | 0x80312E00 | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `WorldBuildMeshAtomicSector` | 0x80312E28 | 636 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldSectorDeinstanceAll` | 0x803130A4 | 236 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldSectorDestroyRecurse` | 0x80313190 | 524 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `WorldClose` | 0x8031339C | 104 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `WorldOpen` | 0x80313404 | 188 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpSectorDefaultRenderCallBack` | 0x803134C0 | 140 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldSetupSectorBoundingBoxes` | 0x8031354C | 352 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `_rpWorldRegisterWorld` | 0x803136AC | 180 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldLock` | 0x80313760 | 152 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldUnlock` | 0x803137F8 | 220 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldSectorGetWorld` | 0x803138D4 | 232 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldDestroy` | 0x803139BC | 280 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldSetSectorRenderCallBack` | 0x80313AD4 | 24 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldGetSectorRenderCallBack` | 0x80313AEC | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldCreate` | 0x80313AF4 | 1032 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldForAllClumps` | 0x80313EFC | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldForAllMaterials` | 0x80313F74 | 124 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldForAllWorldSectors` | 0x80313FF0 | 156 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldRegisterPlugin` | 0x8031408C | 48 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldRegisterPluginStream` | 0x803140BC | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworld` | `RpWorldPluginAttach` | 0x803140E4 | 360 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldObjectOpen` | 0x8031424C | 280 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldObjectClose` | 0x80314364 | 148 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCameraBeginUpdate` | 0x803143F8 | 48 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCameraEndUpdate` | 0x80314428 | 32 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCameraSync` | 0x80314448 | 164 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitCameraExt` | 0x803144EC | 92 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyCameraExt` | 0x80314548 | 132 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitCameraExt` | 0x803145CC | 128 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `_rpLightTieDestroy` | 0x8031464C | 112 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `_rpTieDestroy` | 0x803146BC | 132 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAttachAtomicSphere` | 0x80314740 | 424 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAtomicSync` | 0x803148E8 | 252 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitAtomicExt` | 0x803149E4 | 56 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyAtomicExt` | 0x80314A1C | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitAtomicExt` | 0x80314A20 | 208 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitClumpExt` | 0x80314AF0 | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyClumpExt` | 0x80314B18 | 244 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitClumpExt` | 0x80314C0C | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldLightSync` | 0x80314C10 | 660 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldInitLightExt` | 0x80314EA4 | 36 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldCopyLightExt` | 0x80314EC8 | 168 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldDeInitLightExt` | 0x80314F70 | 164 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldSyncCamera` | 0x80315014 | 908 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAddClumpAtomic` | 0x803153A0 | 92 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldRemoveClumpAtomic` | 0x803153FC | 240 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAddClumpLight` | 0x803154EC | 160 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldRemoveClumpLight` | 0x8031558C | 220 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldAddClumpCamera` | 0x80315668 | 96 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `WorldRemoveClumpCamera` | 0x803156C8 | 48 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeGeometryMesh` | 0x803156F8 | 24 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `readGeometryMesh` | 0x80315710 | 88 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeGeometryMesh` | 0x80315768 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeGeometryNative` | 0x80315774 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `readGeometryNative` | 0x8031577C | 68 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeGeometryNative` | 0x803157C0 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeWorldSectorNative` | 0x803157C4 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `readWorldSectorNative` | 0x803157CC | 68 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeWorldSectorNative` | 0x80315810 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `writeSectorMesh` | 0x80315814 | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `readSectorMesh` | 0x80315864 | 100 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `sizeSectorMesh` | 0x803158C8 | 56 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `_rpWorldObjRegisterExtensions` | 0x80315900 | 784 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddCamera` | 0x80315C10 | 84 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveCamera` | 0x80315C64 | 44 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RwCameraGetWorld` | 0x80315C90 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddAtomic` | 0x80315CA0 | 92 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveAtomic` | 0x80315CFC | 204 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpAtomicGetWorld` | 0x80315DC8 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddClump` | 0x80315DD4 | 240 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveClump` | 0x80315EC4 | 252 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RwCameraForAllSectorsInFrustum` | 0x80315FC0 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpClumpGetWorld` | 0x80316038 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldAddLight` | 0x80316044 | 160 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpWorldRemoveLight` | 0x803160E4 | 212 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/baworobj` | `RpLightGetWorld` | 0x803161B8 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxWorldRenderAtomics` | 0x803161C4 | 256 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxWorldSectorRender` | 0x803162C4 | 104 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicSetPass` | 0x8031632C | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicSetLightMask` | 0x80316340 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicGetPass` | 0x80316354 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxLightSetFlags` | 0x80316360 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxLightGetFlags` | 0x80316368 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicRenderPass` | 0x80316370 | 228 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/climaxcommon` | `RwClimaxAtomicRender` | 0x80316454 | 104 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxWorldRender` | 0x803164BC | 232 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxSetTexture` | 0x803165A4 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLSetRenderCallbacks` | 0x803165B4 | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLConvertMatrix` | 0x803165C4 | 100 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLHDRPrelightApply` | 0x80316628 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform` | `RwClimaxRVLHDRPrelightRemove` | 0x803166A0 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rpGCHWLightingApplyDirectionalLight` | 0x80316718 | 480 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsGlobalEnable` | 0x803168F8 | 284 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsLocalEnable` | 0x80316A14 | 972 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsListInit` | 0x80316DE0 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsListFlush` | 0x80316DEC | 256 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rwGCLightsLocalQueue` | 0x80316EEC | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtCnst` | 0x80316F3C | 16 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtDest` | 0x80316F4C | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtCopy` | 0x80316F50 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rpDlLightPluginAttach` | 0x80316F54 | 76 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rxGCInstanceMorphUpdate` | 0x80316FA0 | 440 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rwDlV3dInterp` | 0x80317158 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGCResEntryWaitDone` | 0x8031715C | 136 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rwDlV3dInterp` | 0x80317158 | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGCResEntryWaitDone` | 0x8031715C | 136 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGCDefaultRenderCallback` | 0x803171E4 | 932 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGameCubeAllInOneSetInstanceCallBack` | 0x80317588 | 12 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGameCubeAllInOneSetReinstanceCallBack` | 0x80317594 | 12 | parked, not written |  |
@@ -3969,10 +3969,10 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `RxGameCubeAllInOneSetRenderCallBack` | 0x803175AC | 12 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `RxGameCubePreInstanceSetOptimize` | 0x803175B8 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `RxGameCubePreInstanceGetOptimize` | 0x803175C0 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `IndicesRemap` | 0x803175C8 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `IndexDataCreateRemapped` | 0x8031763C | 388 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `VertexDataCreateRemapped` | 0x803177C0 | 688 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `VertexDataCreateMaps` | 0x80317A70 | 1924 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `IndicesRemap` | 0x803175C8 | 116 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `IndexDataCreateRemapped` | 0x8031763C | 388 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `VertexDataCreateRemapped` | 0x803177C0 | 688 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond` | `VertexDataCreateMaps` | 0x80317A70 | 1924 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst` | `rwGCNPosGetSize` | 0x803181F4 | 100 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst` | `rwGCNNrmGetSize` | 0x80318258 | 68 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst` | `rwGCNClrGetSize` | 0x8031829C | 100 | parked, not written |  |
@@ -3984,38 +3984,38 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst` | `_rwGCNVtxFmtInstNBTCmp` | 0x8031AC70 | 1752 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst` | `_rwGCNVtxFmtInstClr` | 0x8031B348 | 2380 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst` | `_rwGCNVtxFmtInstTex` | 0x8031BC94 | 2760 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer` | `_rwGCNDisplayListGetStride` | 0x8031C75C | 976 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer` | `_rwGCNDisplayListGetSize` | 0x8031CB2C | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer` | `_rwGCNDisplayListInitialize` | 0x8031CB7C | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `ReconditionVertexIndexData` | 0x8031CB90 | 1068 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VtxDescInitOptimized` | 0x8031CFBC | 528 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VertexDataSetupOptimized` | 0x8031D1CC | 540 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `IndexDataSetupOptimized` | 0x8031D3E8 | 408 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `_rwDlGeometryInstanceOptimized` | 0x8031D580 | 996 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VtxDescInitFast` | 0x8031D964 | 488 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VertexDataFastSetup` | 0x8031DB4C | 216 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `_rwDlGeometryInstanceFast` | 0x8031DC24 | 852 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `ReconditionVertexIndexData` | 0x8031DF78 | 1120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VtxDescInitOptimized` | 0x8031E3D8 | 528 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VertexDataSetupOptimized` | 0x8031E5E8 | 540 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `IndexDataSetupOptimized` | 0x8031E804 | 408 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `_rwDlWorldSectorInstanceOptimized` | 0x8031E99C | 992 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VtxDescInitFast` | 0x8031ED7C | 488 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VertexDataFastSetup` | 0x8031EF64 | 220 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `_rwDlWorldSectorInstanceFast` | 0x8031F040 | 864 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNTriStripGetStats` | 0x8031F3A0 | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNInstanceIndicesCopy` | 0x8031F4F8 | 400 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNInstanceIndices` | 0x8031F688 | 556 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `WriteHeaders` | 0x8031F8B4 | 456 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNDisplayListFill` | 0x8031FA7C | 2188 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpNativeRead` | 0x80320308 | 764 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpNativeWrite` | 0x80320604 | 852 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpGeometryNativeSize` | 0x80320958 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpGeometryNativeWrite` | 0x80320984 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpGeometryNativeRead` | 0x803209CC | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeSize` | 0x803209DC | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeWrite` | 0x80320A30 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeRead` | 0x80320A90 | 16 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer` | `_rwGCNDisplayListGetStride` | 0x8031C75C | 976 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer` | `_rwGCNDisplayListGetSize` | 0x8031CB2C | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer` | `_rwGCNDisplayListInitialize` | 0x8031CB7C | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `ReconditionVertexIndexData` | 0x8031CB90 | 1068 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VtxDescInitOptimized` | 0x8031CFBC | 528 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VertexDataSetupOptimized` | 0x8031D1CC | 540 | parked, 81.4% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `IndexDataSetupOptimized` | 0x8031D3E8 | 408 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `_rwDlGeometryInstanceOptimized` | 0x8031D580 | 996 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VtxDescInitFast` | 0x8031D964 | 488 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `VertexDataFastSetup` | 0x8031DB4C | 216 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom` | `_rwDlGeometryInstanceFast` | 0x8031DC24 | 852 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `ReconditionVertexIndexData` | 0x8031DF78 | 1120 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VtxDescInitOptimized` | 0x8031E3D8 | 528 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VertexDataSetupOptimized` | 0x8031E5E8 | 540 | parked, 81.4% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `IndexDataSetupOptimized` | 0x8031E804 | 408 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `_rwDlWorldSectorInstanceOptimized` | 0x8031E99C | 992 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VtxDescInitFast` | 0x8031ED7C | 488 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `VertexDataFastSetup` | 0x8031EF64 | 220 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld` | `_rwDlWorldSectorInstanceFast` | 0x8031F040 | 864 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNTriStripGetStats` | 0x8031F3A0 | 344 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNInstanceIndicesCopy` | 0x8031F4F8 | 400 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNInstanceIndices` | 0x8031F688 | 556 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `WriteHeaders` | 0x8031F8B4 | 456 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools` | `_rwGCNDisplayListFill` | 0x8031FA7C | 2188 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpNativeRead` | 0x80320308 | 764 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpNativeWrite` | 0x80320604 | 852 | parked, 96.3% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpGeometryNativeSize` | 0x80320958 | 44 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpGeometryNativeWrite` | 0x80320984 | 72 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpGeometryNativeRead` | 0x803209CC | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeSize` | 0x803209DC | 84 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeWrite` | 0x80320A30 | 96 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeRead` | 0x80320A90 | 16 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rpDlAtomicPipelineCreate` | 0x80320AA0 | 180 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultLightingCallback` | 0x80320B54 | 588 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCDefaultReinstance` | 0x80320DA0 | 632 | parked, not written |  |
@@ -4023,47 +4023,47 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultInstanceCallback` | 0x80321184 | 176 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicAllInOneNode` | 0x80321234 | 648 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicAllInOnePipelineInit` | 0x803214BC | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rpDlSectorPipelineCreate` | 0x803214F8 | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCSectorDefaultLightingCallback` | 0x803215AC | 340 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCSectorDefaultInstanceCallback` | 0x80321700 | 156 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCWorldSectorAllInOneNode` | 0x8032179C | 496 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCWorldSectorAllInOnePipelineInit` | 0x8032198C | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFuncDummy` | 0x803219C4 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc1` | 0x803219C8 | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc2` | 0x80321AE0 | 156 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc3` | 0x80321B7C | 200 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc4` | 0x80321C44 | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc5` | 0x80321CF4 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc6` | 0x80321D24 | 156 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rpDlSectorPipelineCreate` | 0x803214F8 | 180 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCSectorDefaultLightingCallback` | 0x803215AC | 340 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCSectorDefaultInstanceCallback` | 0x80321700 | 156 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCWorldSectorAllInOneNode` | 0x8032179C | 496 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCWorldSectorAllInOnePipelineInit` | 0x8032198C | 56 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFuncDummy` | 0x803219C4 | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc1` | 0x803219C8 | 280 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc2` | 0x80321AE0 | 156 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc3` | 0x80321B7C | 200 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc4` | 0x80321C44 | 176 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc5` | 0x80321CF4 | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `MatFunc6` | 0x80321D24 | 156 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup` | `_rwDlObjectRenderSetup` | 0x80321DC0 | 2284 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer` | `_rwGCNVertexBufferHeaderGetSize` | 0x803226AC | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer` | `_rwGCNVertexBufferGetSize` | 0x803226C0 | 820 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer` | `_rwGCNVertexBufferInitialize` | 0x803229F4 | 1264 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer` | `_rwGCNVertexBufferHeaderGetSize` | 0x803226AC | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer` | `_rwGCNVertexBufferGetSize` | 0x803226C0 | 820 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer` | `_rwGCNVertexBufferInitialize` | 0x803229F4 | 1264 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtools` | `_rwGCNVertexBufferFill` | 0x80322EE4 | 1204 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwVertexDescriptorInit` | 0x80323398 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetVAT` | 0x803233C4 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetElementAttr` | 0x803233CC | 552 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetElementDesc` | 0x803235F4 | 1040 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetNumIndexedAttr` | 0x80323A04 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rwDlVtxFmtSetup` | 0x80323A0C | 600 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpGameCubeVtxFmtGetDefault` | 0x80323C64 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rxDlVertexFmtConst` | 0x80323C70 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rxDlVertexFmtDest` | 0x80323C7C | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpDlVtxFmtOpen` | 0x80323CE0 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpDlVtxFmtClose` | 0x80323D30 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpDlVtxFmtPluginAttach` | 0x80323D44 | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtSetNormal` | 0x80323DF4 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtInit` | 0x80323E00 | 112 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtCreate` | 0x80323E70 | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtDestroy` | 0x80323EBC | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeGeometrySetVtxFmt` | 0x80323EE4 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rxWorldDevicePluginAttach` | 0x80323F68 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpCreatePlatformMaterialPipelines` | 0x80323FA8 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpDestroyPlatformMaterialPipelines` | 0x80323FB0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpCreatePlatformWorldSectorPipelines` | 0x80323FB4 | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpDestroyPlatformWorldSectorPipelines` | 0x80324020 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpCreatePlatformAtomicPipelines` | 0x80324074 | 112 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpDestroyPlatformAtomicPipelines` | 0x803240E4 | 84 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwVertexDescriptorInit` | 0x80323398 | 44 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetVAT` | 0x803233C4 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetElementAttr` | 0x803233CC | 552 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetElementDesc` | 0x803235F4 | 1040 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc` | `_rwGCNVertexDescSetNumIndexedAttr` | 0x80323A04 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rwDlVtxFmtSetup` | 0x80323A0C | 600 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpGameCubeVtxFmtGetDefault` | 0x80323C64 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rxDlVertexFmtConst` | 0x80323C70 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rxDlVertexFmtDest` | 0x80323C7C | 100 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpDlVtxFmtOpen` | 0x80323CE0 | 80 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpDlVtxFmtClose` | 0x80323D30 | 20 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `_rpDlVtxFmtPluginAttach` | 0x80323D44 | 176 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtSetNormal` | 0x80323DF4 | 12 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtInit` | 0x80323E00 | 112 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtCreate` | 0x80323E70 | 76 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeVtxFmtDestroy` | 0x80323EBC | 40 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt` | `RpGameCubeGeometrySetVtxFmt` | 0x80323EE4 | 132 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rxWorldDevicePluginAttach` | 0x80323F68 | 64 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpCreatePlatformMaterialPipelines` | 0x80323FA8 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpDestroyPlatformMaterialPipelines` | 0x80323FB0 | 4 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpCreatePlatformWorldSectorPipelines` | 0x80323FB4 | 108 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpDestroyPlatformWorldSectorPipelines` | 0x80324020 | 84 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpCreatePlatformAtomicPipelines` | 0x80324074 | 112 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe` | `_rpDestroyPlatformAtomicPipelines` | 0x803240E4 | 84 | matched |  |
 | `libs/Spirit/Graphics/tool/anim/rtanim` | `AnimOpen` | 0x80324138 | 96 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/anim/rtanim` | `AnimClose` | 0x80324198 | 84 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/anim/rtanim` | `RtAnimInitialize` | 0x803241EC | 68 | parked, not written |  |
@@ -4086,36 +4086,36 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/tool/anim/rtanim` | `RtAnimInterpolatorSetCurrentTime` | 0x8032504C | 68 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/anim/rtanim` | `RtAnimInterpolatorBlend` | 0x80325090 | 176 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/anim/rtanim` | `RtAnimInterpolatorCreateSubInterpolator` | 0x80325140 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxCalculate` | 0x8032519C | 184 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxInitialize` | 0x80325254 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxAddPoint` | 0x8032527C | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxContainsPoint` | 0x803252F8 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `ChunkIsComplex` | 0x80325384 | 188 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `_rwStreamReadChunkHeader` | 0x80325440 | 384 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `_rwStreamWriteVersionedChunkHeader` | 0x803255C0 | 128 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamFindChunk` | 0x80325640 | 316 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemLittleEndian32` | 0x8032577C | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemLittleEndian16` | 0x80325840 | 200 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemNative32` | 0x80325908 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemNative16` | 0x803259CC | 200 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamWriteReal` | 0x80325A94 | 352 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamWriteInt32` | 0x80325BF4 | 352 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamWriteInt16` | 0x80325D54 | 356 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadInt16` | 0x80325EB8 | 316 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadReal` | 0x80325FF4 | 312 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadInt32` | 0x8032612C | 312 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadChunkHeaderInfo` | 0x80326264 | 136 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babincam` | `RwCameraRegisterPluginStream` | 0x803262EC | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babincam` | `RwCameraStreamRead` | 0x80326314 | 352 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babinfrm` | `RwFrameRegisterPluginStream` | 0x80326474 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babinfrm` | `_rwFrameListDeinitialize` | 0x8032649C | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babinfrm` | `_rwFrameListStreamRead` | 0x803264E8 | 908 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureRegisterPluginStream` | 0x80326874 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureStreamGetSize` | 0x8032689C | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureStreamWrite` | 0x80326900 | 384 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureStreamRead` | 0x80326A80 | 584 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babintex` | `destroyTexture` | 0x80326CC8 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTexDictionaryStreamRead` | 0x80326CF8 | 764 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxCalculate` | 0x8032519C | 184 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxInitialize` | 0x80325254 | 40 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxAddPoint` | 0x8032527C | 124 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babbox` | `RwBBoxContainsPoint` | 0x803252F8 | 140 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `ChunkIsComplex` | 0x80325384 | 188 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `_rwStreamReadChunkHeader` | 0x80325440 | 384 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `_rwStreamWriteVersionedChunkHeader` | 0x803255C0 | 128 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamFindChunk` | 0x80325640 | 316 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemLittleEndian32` | 0x8032577C | 196 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemLittleEndian16` | 0x80325840 | 200 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemNative32` | 0x80325908 | 196 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwMemNative16` | 0x803259CC | 200 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamWriteReal` | 0x80325A94 | 352 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamWriteInt32` | 0x80325BF4 | 352 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamWriteInt16` | 0x80325D54 | 356 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadInt16` | 0x80325EB8 | 316 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadReal` | 0x80325FF4 | 312 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadInt32` | 0x8032612C | 312 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/babinary` | `RwStreamReadChunkHeaderInfo` | 0x80326264 | 136 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babincam` | `RwCameraRegisterPluginStream` | 0x803262EC | 40 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babincam` | `RwCameraStreamRead` | 0x80326314 | 352 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babinfrm` | `RwFrameRegisterPluginStream` | 0x80326474 | 40 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babinfrm` | `_rwFrameListDeinitialize` | 0x8032649C | 76 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babinfrm` | `_rwFrameListStreamRead` | 0x803264E8 | 908 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureRegisterPluginStream` | 0x80326874 | 40 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureStreamGetSize` | 0x8032689C | 100 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureStreamWrite` | 0x80326900 | 384 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTextureStreamRead` | 0x80326A80 | 584 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babintex` | `destroyTexture` | 0x80326CC8 | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/babintex` | `RwTexDictionaryStreamRead` | 0x80326CF8 | 764 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/bacamera` | `CameraUpdateZShiftScale` | 0x80326FF4 | 132 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/bacamera` | `CameraBuildPerspClipPlanes` | 0x80327078 | 2344 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/bacamera` | `CameraBuildPerspViewMatrix` | 0x803279A0 | 432 | parked, not written |  |
@@ -4163,246 +4163,246 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/RwCore/badevice` | `RwEngineOpen` | 0x803293A0 | 244 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/badevice` | `RwEngineTerm` | 0x80329494 | 76 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/badevice` | `RwEngineInit` | 0x803294E0 | 300 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `_rwErrorOpen` | 0x8032960C | 56 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `_rwErrorClose` | 0x80329644 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `RwErrorSet` | 0x80329658 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `RwErrorGet` | 0x803296B8 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `_rwerror` | 0x803296F8 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameSetFreeListCreateParams` | 0x80329760 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFrameOpen` | 0x8032976C | 164 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFrameClose` | 0x80329810 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `rwSetHierarchyRoot` | 0x80329874 | 84 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `_rwErrorOpen` | 0x8032960C | 56 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `_rwErrorClose` | 0x80329644 | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `RwErrorSet` | 0x80329658 | 96 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `RwErrorGet` | 0x803296B8 | 64 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baerr` | `_rwerror` | 0x803296F8 | 104 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameSetFreeListCreateParams` | 0x80329760 | 12 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFrameOpen` | 0x8032976C | 164 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFrameClose` | 0x80329810 | 100 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `rwSetHierarchyRoot` | 0x80329874 | 84 | parked, 16.8% |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `rwFrameCloneRecurse` | 0x803298C8 | 436 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFrameCloneAndLinkClones` | 0x80329A7C | 76 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFramePurgeClone` | 0x80329AC8 | 76 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameCloneHierarchy` | 0x80329B14 | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameDirty` | 0x80329B58 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `rwFrameInternalInit` | 0x80329B68 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameCreate` | 0x80329C2C | 96 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameDirty` | 0x80329B58 | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `rwFrameInternalInit` | 0x80329B68 | 196 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameCreate` | 0x80329C2C | 96 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `_rwFrameInternalDeInit` | 0x80329C8C | 140 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameDestroy` | 0x80329D18 | 76 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `FrameDestroyRecurseDeInitLeaf` | 0x80329D64 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `rwFrameDestroyRecurseDestroyLeaf` | 0x80329DC0 | 72 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `rwFrameDestroyRecurseDestroyLeaf` | 0x80329DC0 | 72 | parked, 33.3% |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `rwFrameDestroyRecurse` | 0x80329E08 | 92 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameDestroyHierarchy` | 0x80329E64 | 36 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameUpdateObjects` | 0x80329E88 | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameGetLTM` | 0x80329EF4 | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameGetRoot` | 0x80329F38 | 8 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameUpdateObjects` | 0x80329E88 | 108 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameGetLTM` | 0x80329EF4 | 68 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameGetRoot` | 0x80329F38 | 8 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameAddChildNoUpdate` | 0x80329F40 | 104 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameAddChild` | 0x80329FA8 | 160 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameRemoveChild` | 0x8032A048 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameForAllChildren` | 0x8032A0CC | 132 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameForAllChildren` | 0x8032A0CC | 132 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameTranslate` | 0x8032A150 | 60 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameTransform` | 0x8032A18C | 60 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameRotate` | 0x8032A1C8 | 60 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameSetIdentity` | 0x8032A204 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameRegisterPlugin` | 0x8032A27C | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameGetPluginOffset` | 0x8032A2AC | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DTransform` | 0x8032A2BC | 224 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DEnd` | 0x8032A39C | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DRenderIndexedPrimitive` | 0x8032A3EC | 412 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DRenderPrimitive` | 0x8032A588 | 440 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DSetTransformPipeline` | 0x8032A740 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DSetRenderPipeline` | 0x8032A790 | 788 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `_rwIm3DClose` | 0x8032AAA4 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `_rwIm3DOpen` | 0x8032AB08 | 208 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `_rwImageOpen` | 0x8032ABD8 | 660 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `_rwImageClose` | 0x8032AE6C | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageCreate` | 0x8032AFC4 | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageDestroy` | 0x8032B070 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageAllocatePixels` | 0x8032B100 | 260 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageFreePixels` | 0x8032B204 | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageMakeMask` | 0x8032B25C | 216 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageApplyMask` | 0x8032B334 | 1248 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageSetPath` | 0x8032B814 | 240 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameRegisterPlugin` | 0x8032A27C | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baframe` | `RwFrameGetPluginOffset` | 0x8032A2AC | 16 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DTransform` | 0x8032A2BC | 224 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DEnd` | 0x8032A39C | 80 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DRenderIndexedPrimitive` | 0x8032A3EC | 412 | parked, 86.4% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DRenderPrimitive` | 0x8032A588 | 440 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DSetTransformPipeline` | 0x8032A740 | 80 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `RwIm3DSetRenderPipeline` | 0x8032A790 | 788 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `_rwIm3DClose` | 0x8032AAA4 | 100 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d` | `_rwIm3DOpen` | 0x8032AB08 | 208 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `_rwImageOpen` | 0x8032ABD8 | 660 | parked, 99.7% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `_rwImageClose` | 0x8032AE6C | 344 | parked, 95.5% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageCreate` | 0x8032AFC4 | 172 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageDestroy` | 0x8032B070 | 144 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageAllocatePixels` | 0x8032B100 | 260 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageFreePixels` | 0x8032B204 | 88 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageMakeMask` | 0x8032B25C | 216 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageApplyMask` | 0x8032B334 | 1248 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageSetPath` | 0x8032B814 | 240 | parked, 96.1% |  |
 | `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageGetPath` | 0x8032B904 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImagePathForAllFullNames` | 0x8032B918 | 816 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImageAttempRead` | 0x8032BC48 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageRead` | 0x8032BCB0 | 376 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImageDetermineExtender` | 0x8032BE28 | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageFindFileType` | 0x8032BF10 | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageRegisterImageFormat` | 0x8032BF4C | 412 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageReadMaskedImage` | 0x8032C0E8 | 772 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwRGBASetFromPixel` | 0x8032C3EC | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImageConvertDepth` | 0x8032C430 | 828 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageCopy` | 0x8032C76C | 236 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImagePathForAllFullNames` | 0x8032B918 | 816 | parked, 99.8% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImageAttempRead` | 0x8032BC48 | 104 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageRead` | 0x8032BCB0 | 376 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImageDetermineExtender` | 0x8032BE28 | 232 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageFindFileType` | 0x8032BF10 | 60 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageRegisterImageFormat` | 0x8032BF4C | 412 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageReadMaskedImage` | 0x8032C0E8 | 772 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwRGBASetFromPixel` | 0x8032C3EC | 68 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `ImageConvertDepth` | 0x8032C430 | 828 | parked, 61.9% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageCopy` | 0x8032C76C | 236 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageStreamRead` | 0x8032C858 | 396 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageGammaCorrect` | 0x8032C9E4 | 876 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageSetGamma` | 0x8032CD50 | 376 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimras` | `RwImageSetFromRaster` | 0x8032CEC8 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimras` | `RwRasterSetFromImage` | 0x8032CF3C | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baimras` | `RwImageFindRasterFormat` | 0x8032CFB0 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListCreate` | 0x8032D044 | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetNewEntry` | 0x8032D15C | 228 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetNewEntries` | 0x8032D240 | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListDestroyEndEntries` | 0x8032D33C | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListDestroy` | 0x8032D34C | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetNumEntries` | 0x8032D3C4 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetEntry` | 0x8032D3CC | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetBegin` | 0x8032D3E0 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetEnd` | 0x8032D3E8 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixMultiply` | 0x8032D400 | 736 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixOrthoNormalize` | 0x8032D6E0 | 1216 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixInvertGeneric` | 0x8032DBA0 | 560 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageGammaCorrect` | 0x8032C9E4 | 876 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimage` | `RwImageSetGamma` | 0x8032CD50 | 376 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/baimras` | `RwImageSetFromRaster` | 0x8032CEC8 | 116 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baimras` | `RwRasterSetFromImage` | 0x8032CF3C | 116 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baimras` | `RwImageFindRasterFormat` | 0x8032CFB0 | 148 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListCreate` | 0x8032D044 | 280 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetNewEntry` | 0x8032D15C | 228 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetNewEntries` | 0x8032D240 | 252 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListDestroyEndEntries` | 0x8032D33C | 16 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListDestroy` | 0x8032D34C | 120 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetNumEntries` | 0x8032D3C4 | 8 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetEntry` | 0x8032D3CC | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetBegin` | 0x8032D3E0 | 8 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/balist` | `_rwSListGetEnd` | 0x8032D3E8 | 24 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixMultiply` | 0x8032D400 | 736 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixOrthoNormalize` | 0x8032D6E0 | 1216 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixInvertGeneric` | 0x8032DBA0 | 560 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixQueryRotateDegenerateUnitAxis` | 0x8032DDD0 | 372 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixQueryRotate` | 0x8032DF44 | 704 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixDeterminant` | 0x8032E204 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixOrthogonalError` | 0x8032E278 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixNormalError` | 0x8032E304 | 156 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixQueryRotate` | 0x8032DF44 | 704 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixDeterminant` | 0x8032E204 | 116 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixOrthogonalError` | 0x8032E278 | 140 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixNormalError` | 0x8032E304 | 156 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixIdentityError` | 0x8032E3A0 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixClose` | 0x8032E440 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixOpen` | 0x8032E4A4 | 228 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwEngineGetMatrixTolerances` | 0x8032E588 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixOptimize` | 0x8032E5B4 | 628 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixUpdate` | 0x8032E828 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixMultiply` | 0x8032E840 | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixOrthoNormalize` | 0x8032E93C | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixRotateOneMinusCosineSine` | 0x8032E940 | 808 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixRotate` | 0x8032EC68 | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixInvert` | 0x8032ED50 | 460 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixScale` | 0x8032EF1C | 500 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixTranslate` | 0x8032F110 | 412 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixTransform` | 0x8032F2AC | 556 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixQueryRotate` | 0x8032F4D8 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixDestroy` | 0x8032F4DC | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixCreate` | 0x8032F518 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwFreeListEnable` | 0x8032F5A8 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `FreeListCreate` | 0x8032F5B0 | 552 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListCreate` | 0x8032F7D8 | 16 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListCreateAndPreallocateSpace` | 0x8032F7E8 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListDestroy` | 0x8032F7EC | 212 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwFreeListAllocReal` | 0x8032F8C0 | 412 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwFreeListFreeReal` | 0x8032FA5C | 396 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListPurge` | 0x8032FBE8 | 340 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListForAllUsed` | 0x8032FD3C | 300 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListPurgeAllFreeLists` | 0x8032FE68 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `HMalloc` | 0x8032FED0 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `HRealloc` | 0x8032FED4 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `HCalloc` | 0x8032FED8 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwMemoryOpen` | 0x8032FEDC | 284 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwMemoryClose` | 0x8032FFF8 | 420 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwOsGetMemoryInterface` | 0x8033019C | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwRenderPipelineOpen` | 0x803301A8 | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwRenderPipelineClose` | 0x803301EC | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwPipeAttach` | 0x8033021C | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwPipeInitForCamera` | 0x80330224 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterUnlock` | 0x80330228 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterClear` | 0x80330270 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterUnlockPalette` | 0x803302F4 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterDestroy` | 0x80330348 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterPushContext` | 0x803303C0 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterRegisterPlugin` | 0x80330444 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterLockPalette` | 0x80330474 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterPopContext` | 0x803304C4 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterGetNumLevels` | 0x80330548 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterShowRaster` | 0x803305A8 | 128 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterSubRaster` | 0x80330628 | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterCreate` | 0x803306D8 | 248 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterLock` | 0x803307D0 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `_rwRasterClose` | 0x80330824 | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baraster` | `_rwRasterOpen` | 0x80330890 | 332 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baresamp` | `ImageResampleGetSpan` | 0x803309DC | 852 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baresamp` | `ImageResampleGetAvgPixel` | 0x80330D30 | 660 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baresamp` | `RwImageResample` | 0x80330FC4 | 484 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/baresamp` | `RwImageCreateResample` | 0x803311A8 | 368 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `ResourcesInit` | 0x80331318 | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `_rwResourcesOpen` | 0x80331470 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `_rwResourcesClose` | 0x803314D0 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `RwResourcesFreeResEntry` | 0x8033155C | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `_rwResourcesPurge` | 0x8033160C | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `RwResourcesAllocateResEntry` | 0x803316C0 | 668 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `RwResourcesEmptyArena` | 0x8033195C | 500 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `_rwStreamModuleOpen` | 0x80331B50 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `_rwStreamModuleClose` | 0x80331BDC | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `StreamFileNameInitialize` | 0x80331C30 | 260 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `StreamMemoryInitialize` | 0x80331D34 | 188 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `_rwStreamInitialize` | 0x80331DF0 | 264 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamRead` | 0x80331EF8 | 384 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamWrite` | 0x80332078 | 548 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamSkip` | 0x8033229C | 328 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamClose` | 0x803323E4 | 276 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamOpen` | 0x803324F8 | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchyRecurse` | 0x803325A4 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchyRecurseNoLTM` | 0x8033264C | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchy` | 0x803326D8 | 316 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/basync` | `_rwFrameSyncDirty` | 0x80332814 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchyLTMRecurse` | 0x8033287C | 136 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/basync` | `_rwFrameSyncHierarchyLTM` | 0x80332904 | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultMipmapName` | 0x803329D0 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `PalettizeImage` | 0x80332A94 | 240 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `PalettizeMipmaps` | 0x80332B84 | 456 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureImageReadAndSize` | 0x80332D4C | 848 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultNormalRead` | 0x8033309C | 1144 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultMipmapRead` | 0x80333514 | 1904 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultRead` | 0x80333C84 | 32 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureRasterDefaultBuildMipmaps` | 0x80333CA4 | 756 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `StringCompare` | 0x80333F98 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultFind` | 0x80334028 | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetFindCallBack` | 0x80334110 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetFindCallBack` | 0x80334128 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetReadCallBack` | 0x8033413C | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetReadCallBack` | 0x80334154 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetMipmapping` | 0x80334168 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetMipmapping` | 0x80334180 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetAutoMipmapping` | 0x80334194 | 24 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetAutoMipmapping` | 0x803341AC | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetRaster` | 0x803341C0 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryCreate` | 0x80334224 | 216 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryDestroy` | 0x803342FC | 212 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryForAllTextures` | 0x803343D0 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryForAllTexDictionaries` | 0x80334438 | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureCreate` | 0x803344BC | 152 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureDestroy` | 0x80334554 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetName` | 0x80334618 | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetMaskName` | 0x803346C4 | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryAddTexture` | 0x80334770 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryRemoveTexture` | 0x803347C0 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryFindNamedTexture` | 0x803347F0 | 128 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionarySetCurrent` | 0x80334870 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryGetCurrent` | 0x80334884 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureRead` | 0x80334898 | 336 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureRegisterPlugin` | 0x803349E8 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureRasterGenerateMipmaps` | 0x80334A18 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `_rwTextureClose` | 0x80334A58 | 480 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batextur` | `_rwTextureOpen` | 0x80334C38 | 740 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryAddPluginStream` | 0x80334F1C | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryAddPlgnStrmlwysCB` | 0x80334F60 | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryAddPlgnStrmRightsCB` | 0x80334F9C | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryReadDataChunks` | 0x80334FD8 | 440 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryInvokeRights` | 0x80335190 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryGetSize` | 0x8033521C | 132 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryWriteDataChunks` | 0x803352A0 | 332 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistrySkipDataChunks` | 0x803353EC | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryOpen` | 0x803354B0 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `rwDestroyEntry` | 0x8033550C | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryClose` | 0x80335554 | 284 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `PluginDefaultConstructor` | 0x80335670 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `PluginDefaultDestructor` | 0x80335674 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `PluginDefaultCopy` | 0x80335678 | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryGetPluginOffset` | 0x8033567C | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryAddPlugin` | 0x803356AC | 696 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryInitObject` | 0x80335964 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryDeInitObject` | 0x80335A0C | 108 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryCopyObject` | 0x80335A78 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batypehf` | `_rwObjectHasFrameSetFrame` | 0x80335AF4 | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/batypehf` | `_rwObjectHasFrameReleaseFrame` | 0x80335B50 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `SqrtTableCreate` | 0x80335B78 | 308 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `InvSqrtTableCreate` | 0x80335CAC | 344 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultPoints` | 0x80335E04 | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultPoint` | 0x80335EB4 | 148 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultVectors` | 0x80335F48 | 152 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultVector` | 0x80335FE0 | 124 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwV3dNormalize` | 0x8033605C | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dNormalize` | 0x803360FC | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dLength` | 0x803361E4 | 116 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwSqrt` | 0x80336258 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwInvSqrt` | 0x803362AC | 92 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV2dLength` | 0x80336308 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformPoint` | 0x80336370 | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformPoints` | 0x803363BC | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformVector` | 0x8033641C | 68 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwVectorClose` | 0x80336460 | 164 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwVectorOpen` | 0x80336504 | 196 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixClose` | 0x8032E440 | 100 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixOpen` | 0x8032E4A4 | 228 | parked, 62.4% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwEngineGetMatrixTolerances` | 0x8032E588 | 44 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixOptimize` | 0x8032E5B4 | 628 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixUpdate` | 0x8032E828 | 24 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixMultiply` | 0x8032E840 | 252 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixOrthoNormalize` | 0x8032E93C | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixRotateOneMinusCosineSine` | 0x8032E940 | 808 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixRotate` | 0x8032EC68 | 232 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixInvert` | 0x8032ED50 | 460 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixScale` | 0x8032EF1C | 500 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixTranslate` | 0x8032F110 | 412 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixTransform` | 0x8032F2AC | 556 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixQueryRotate` | 0x8032F4D8 | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixDestroy` | 0x8032F4DC | 60 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwMatrixCreate` | 0x8032F518 | 144 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwFreeListEnable` | 0x8032F5A8 | 8 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `FreeListCreate` | 0x8032F5B0 | 552 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListCreate` | 0x8032F7D8 | 16 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListCreateAndPreallocateSpace` | 0x8032F7E8 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListDestroy` | 0x8032F7EC | 212 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwFreeListAllocReal` | 0x8032F8C0 | 412 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwFreeListFreeReal` | 0x8032FA5C | 396 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListPurge` | 0x8032FBE8 | 340 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListForAllUsed` | 0x8032FD3C | 300 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwFreeListPurgeAllFreeLists` | 0x8032FE68 | 104 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `HMalloc` | 0x8032FED0 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `HRealloc` | 0x8032FED4 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `HCalloc` | 0x8032FED8 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwMemoryOpen` | 0x8032FEDC | 284 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `_rwMemoryClose` | 0x8032FFF8 | 420 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamemory` | `RwOsGetMemoryInterface` | 0x8033019C | 12 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwRenderPipelineOpen` | 0x803301A8 | 68 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwRenderPipelineClose` | 0x803301EC | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwPipeAttach` | 0x8033021C | 8 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe` | `_rwPipeInitForCamera` | 0x80330224 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterUnlock` | 0x80330228 | 72 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterClear` | 0x80330270 | 132 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterUnlockPalette` | 0x803302F4 | 84 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterDestroy` | 0x80330348 | 120 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterPushContext` | 0x803303C0 | 132 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterRegisterPlugin` | 0x80330444 | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterLockPalette` | 0x80330474 | 80 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterPopContext` | 0x803304C4 | 132 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterGetNumLevels` | 0x80330548 | 96 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterShowRaster` | 0x803305A8 | 128 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterSubRaster` | 0x80330628 | 176 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterCreate` | 0x803306D8 | 248 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `RwRasterLock` | 0x803307D0 | 84 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `_rwRasterClose` | 0x80330824 | 108 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baraster` | `_rwRasterOpen` | 0x80330890 | 332 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baresamp` | `ImageResampleGetSpan` | 0x803309DC | 852 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baresamp` | `ImageResampleGetAvgPixel` | 0x80330D30 | 660 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baresamp` | `RwImageResample` | 0x80330FC4 | 484 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/baresamp` | `RwImageCreateResample` | 0x803311A8 | 368 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `ResourcesInit` | 0x80331318 | 344 | parked, 82.6% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `_rwResourcesOpen` | 0x80331470 | 96 | parked, 100% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `_rwResourcesClose` | 0x803314D0 | 140 | parked, 100% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `RwResourcesFreeResEntry` | 0x8033155C | 176 | parked, 100% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `_rwResourcesPurge` | 0x8033160C | 180 | parked, 100% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `RwResourcesAllocateResEntry` | 0x803316C0 | 668 | parked, 100% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/baresour` | `RwResourcesEmptyArena` | 0x8033195C | 500 | parked, 100% | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `_rwStreamModuleOpen` | 0x80331B50 | 140 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `_rwStreamModuleClose` | 0x80331BDC | 84 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `StreamFileNameInitialize` | 0x80331C30 | 260 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `StreamMemoryInitialize` | 0x80331D34 | 188 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `_rwStreamInitialize` | 0x80331DF0 | 264 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamRead` | 0x80331EF8 | 384 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamWrite` | 0x80332078 | 548 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamSkip` | 0x8033229C | 328 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamClose` | 0x803323E4 | 276 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bastream` | `RwStreamOpen` | 0x803324F8 | 172 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchyRecurse` | 0x803325A4 | 168 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchyRecurseNoLTM` | 0x8033264C | 140 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchy` | 0x803326D8 | 316 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/basync` | `_rwFrameSyncDirty` | 0x80332814 | 104 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/basync` | `FrameSyncHierarchyLTMRecurse` | 0x8033287C | 136 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/basync` | `_rwFrameSyncHierarchyLTM` | 0x80332904 | 204 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultMipmapName` | 0x803329D0 | 196 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `PalettizeImage` | 0x80332A94 | 240 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `PalettizeMipmaps` | 0x80332B84 | 456 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureImageReadAndSize` | 0x80332D4C | 848 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultNormalRead` | 0x8033309C | 1144 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultMipmapRead` | 0x80333514 | 1904 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultRead` | 0x80333C84 | 32 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureRasterDefaultBuildMipmaps` | 0x80333CA4 | 756 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `StringCompare` | 0x80333F98 | 144 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `TextureDefaultFind` | 0x80334028 | 232 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetFindCallBack` | 0x80334110 | 24 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetFindCallBack` | 0x80334128 | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetReadCallBack` | 0x8033413C | 24 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetReadCallBack` | 0x80334154 | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetMipmapping` | 0x80334168 | 24 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetMipmapping` | 0x80334180 | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetAutoMipmapping` | 0x80334194 | 24 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureGetAutoMipmapping` | 0x803341AC | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetRaster` | 0x803341C0 | 100 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryCreate` | 0x80334224 | 216 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryDestroy` | 0x803342FC | 212 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryForAllTextures` | 0x803343D0 | 104 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryForAllTexDictionaries` | 0x80334438 | 132 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureCreate` | 0x803344BC | 152 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureDestroy` | 0x80334554 | 196 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetName` | 0x80334618 | 172 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureSetMaskName` | 0x803346C4 | 172 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryAddTexture` | 0x80334770 | 80 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryRemoveTexture` | 0x803347C0 | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryFindNamedTexture` | 0x803347F0 | 128 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionarySetCurrent` | 0x80334870 | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTexDictionaryGetCurrent` | 0x80334884 | 20 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureRead` | 0x80334898 | 336 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureRegisterPlugin` | 0x803349E8 | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `RwTextureRasterGenerateMipmaps` | 0x80334A18 | 64 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `_rwTextureClose` | 0x80334A58 | 480 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batextur` | `_rwTextureOpen` | 0x80334C38 | 740 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryAddPluginStream` | 0x80334F1C | 68 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryAddPlgnStrmlwysCB` | 0x80334F60 | 60 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryAddPlgnStrmRightsCB` | 0x80334F9C | 60 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryReadDataChunks` | 0x80334FD8 | 440 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryInvokeRights` | 0x80335190 | 140 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryGetSize` | 0x8033521C | 132 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistryWriteDataChunks` | 0x803352A0 | 332 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkbin` | `_rwPluginRegistrySkipDataChunks` | 0x803353EC | 196 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryOpen` | 0x803354B0 | 92 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `rwDestroyEntry` | 0x8033550C | 72 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryClose` | 0x80335554 | 284 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `PluginDefaultConstructor` | 0x80335670 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `PluginDefaultDestructor` | 0x80335674 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `PluginDefaultCopy` | 0x80335678 | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryGetPluginOffset` | 0x8033567C | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryAddPlugin` | 0x803356AC | 696 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryInitObject` | 0x80335964 | 168 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryDeInitObject` | 0x80335A0C | 108 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/batkreg` | `_rwPluginRegistryCopyObject` | 0x80335A78 | 124 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batypehf` | `_rwObjectHasFrameSetFrame` | 0x80335AF4 | 92 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/batypehf` | `_rwObjectHasFrameReleaseFrame` | 0x80335B50 | 40 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `SqrtTableCreate` | 0x80335B78 | 308 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `InvSqrtTableCreate` | 0x80335CAC | 344 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultPoints` | 0x80335E04 | 176 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultPoint` | 0x80335EB4 | 148 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultVectors` | 0x80335F48 | 152 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `VectorMultVector` | 0x80335FE0 | 124 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwV3dNormalize` | 0x8033605C | 160 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dNormalize` | 0x803360FC | 232 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dLength` | 0x803361E4 | 116 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwSqrt` | 0x80336258 | 84 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwInvSqrt` | 0x803362AC | 92 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV2dLength` | 0x80336308 | 104 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformPoint` | 0x80336370 | 76 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformPoints` | 0x803363BC | 96 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformVector` | 0x8033641C | 68 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwVectorClose` | 0x80336460 | 164 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `_rwVectorOpen` | 0x80336504 | 196 | matched |  |
 | `libs/Spirit/Graphics/src/driver/wii/dl2drend` | `_rw2DRenderPrimitiveInit` | 0x803365C8 | 712 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dl2drend` | `_rw2DRenderPrimativeTerm` | 0x80336890 | 848 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dl2drend` | `_rwDlIm2DRenderTriangle` | 0x80336BE0 | 516 | parked, not written |  |
@@ -4497,9 +4497,9 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/driver/wii/dlsprite` | `_rwDlRasterClearRect` | 0x8033F6A8 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlsprite` | `_rwDlRasterClear` | 0x8033F6B0 | 68 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlsprite` | `_rwDlSetRasterContext` | 0x8033F6F4 | 12 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dltexdic` | `_rwDlNativeTextureGetSize` | 0x8033F700 | 136 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dltexdic` | `_rwDlNativeTextureWrite` | 0x8033F788 | 632 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dltexdic` | `_rwDlNativeTextureRead` | 0x8033FA00 | 660 | parked, not written |  |
+| `libs/Spirit/Graphics/src/driver/wii/dltexdic` | `_rwDlNativeTextureGetSize` | 0x8033F700 | 136 | matched |  |
+| `libs/Spirit/Graphics/src/driver/wii/dltexdic` | `_rwDlNativeTextureWrite` | 0x8033F788 | 632 | matched |  |
+| `libs/Spirit/Graphics/src/driver/wii/dltexdic` | `_rwDlNativeTextureRead` | 0x8033FA00 | 660 | matched |  |
 | `libs/Spirit/Graphics/src/driver/wii/dltextur` | `_rwDlTextureConst` | 0x8033FC94 | 20 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dltextur` | `_rwDlTextureDest` | 0x8033FCA8 | 140 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dltextur` | `_rwDlTextureCacheInit` | 0x8033FD34 | 48 | parked, not written |  |
@@ -4507,25 +4507,25 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/driver/wii/dltextur` | `_rwGameCubeTextureSetLOD` | 0x8033FDA4 | 456 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dltextur` | `_rwDlTextureSet` | 0x8033FF6C | 572 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dltextur` | `RwGameCubeTextureSetLOD` | 0x803401A8 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dltoken` | `_rwDlTokenQueryDone` | 0x803401B0 | 152 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DCreatePlatformTransformPipeline` | 0x80340248 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DDestroyPlatformTransformPipeline` | 0x803402F0 | 72 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DDestroyPlatformRenderPipelines` | 0x80340338 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DCreatePlatformRenderPipelines` | 0x803403C4 | 236 | parked, not written |  |
+| `libs/Spirit/Graphics/src/driver/wii/dltoken` | `_rwDlTokenQueryDone` | 0x803401B0 | 152 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DCreatePlatformTransformPipeline` | 0x80340248 | 168 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DDestroyPlatformTransformPipeline` | 0x803402F0 | 72 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DDestroyPlatformRenderPipelines` | 0x80340338 | 140 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe` | `_rwIm3DCreatePlatformRenderPipelines` | 0x803403C4 | 236 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight` | `_rwDlImmInstanceNode` | 0x803404B0 | 16 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight` | `RxNodeDefinitionGetGameCubeImmInstance` | 0x803404C0 | 12 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight` | `_rw3DRenderPrimitiveInit` | 0x803404CC | 412 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight` | `DlSubmitNode` | 0x80340668 | 2500 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight` | `RxNodeDefinitionGetGameCubeSubmitNoLight` | 0x8034102C | 12 | parked, not written |  |
 | `libs/Spirit/Graphics/src/os/wii/osintf` | `_rwpathisabsolute` | 0x80341038 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2altmdl` | `_rxPacketDestroy` | 0x8034108C | 172 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineClose` | 0x80341138 | 100 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineOpen` | 0x8034119C | 244 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `PipelineNodeDestroy` | 0x80341290 | 784 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxHeapGetGlobalHeap` | 0x803415A0 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxPipelineExecute` | 0x803415A8 | 240 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxPipelineCreate` | 0x80341698 | 152 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineDestroy` | 0x80341730 | 188 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2altmdl` | `_rxPacketDestroy` | 0x8034108C | 172 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineClose` | 0x80341138 | 100 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineOpen` | 0x8034119C | 244 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `PipelineNodeDestroy` | 0x80341290 | 784 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxHeapGetGlobalHeap` | 0x803415A0 | 8 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxPipelineExecute` | 0x803415A8 | 240 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxPipelineCreate` | 0x80341698 | 152 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineDestroy` | 0x80341730 | 188 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `StalacTiteAlloc` | 0x803417EC | 112 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `StalacMiteAlloc` | 0x8034185C | 120 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineCalcNumUniqueClusters` | 0x803418D4 | 140 | parked, not written |  |
@@ -4551,16 +4551,16 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_MyEnumPipelineClustersCallBack` | 0x80343D8C | 88 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ForAllNodesWriteClusterAllocations` | 0x80343DE4 | 780 | parked, not written |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_rxChaseDependencies` | 0x803440F0 | 128 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `HeapFreeBlocksNewEntry` | 0x80344170 | 268 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `HeapSuperBlockReset` | 0x8034427C | 252 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapFree` | 0x80344378 | 472 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `_rxHeapReset` | 0x80344550 | 204 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapDestroy` | 0x8034461C | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapCreate` | 0x803446BC | 316 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `HeapFreeBlocksNewEntry` | 0x80344170 | 268 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `HeapSuperBlockReset` | 0x8034427C | 252 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapFree` | 0x80344378 | 472 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `_rxHeapReset` | 0x80344550 | 204 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapDestroy` | 0x8034461C | 160 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapCreate` | 0x803446BC | 316 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2renderstate` | `RxRenderStateVectorSetDefaultRenderStateVector` | 0x803447F8 | 384 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_repartition` | 0x80344978 | 496 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_insertionsort` | 0x80344B68 | 388 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_rx_rxRadixExchangeSort` | 0x80344CEC | 580 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_repartition` | 0x80344978 | 496 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_insertionsort` | 0x80344B68 | 388 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_rx_rxRadixExchangeSort` | 0x80344CEC | 580 | matched |  |
 | `libs/Spirit/Graphics/src/driver/common/palquant` | `LeafAddPixel` | 0x80344F30 | 336 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/common/palquant` | `LeafCalcStats` | 0x80345080 | 292 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/common/palquant` | `StatsAdd` | 0x803451A4 | 304 | parked, not written |  |
@@ -4581,33 +4581,33 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/driver/common/palquant` | `RwPalQuantInit` | 0x80347328 | 488 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/common/palquant` | `DeleteOctTree` | 0x80347510 | 332 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/common/palquant` | `RwPalQuantTerm` | 0x8034765C | 348 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `splitBlock` | 0x803477B8 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapInit` | 0x80347844 | 80 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapClose` | 0x80347894 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapFree` | 0x8034789C | 184 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapAlloc` | 0x80347954 | 212 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwgrp` | `_rwChunkGroupOpen` | 0x80347A28 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwgrp` | `_rwChunkGroupClose` | 0x80347AB4 | 84 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrICmp` | 0x80347B08 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrUpr` | 0x80347B98 | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrLwr` | 0x80347BD4 | 60 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrChr` | 0x80347C10 | 52 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrRChr` | 0x80347C44 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringOpen` | 0x80347C74 | 296 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringClose` | 0x80347D9C | 4 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringStreamGetSize` | 0x80347DA0 | 64 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringStreamWrite` | 0x80347DE0 | 192 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StringStreamRead` | 0x80347EA0 | 380 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `UnicodeStringStreamRead` | 0x8034801C | 452 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringStreamFindAndRead` | 0x803481E0 | 260 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinGetMeshBoneRemapIndices` | 0x803482E4 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinGetMeshBoneRLECount` | 0x803482EC | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinGetMeshBoneRLE` | 0x803482F4 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataCreate` | 0x803482FC | 232 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataDestroy` | 0x803483E4 | 104 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataStreamWrite` | 0x8034844C | 228 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataStreamRead` | 0x80348530 | 432 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataStreamGetSize` | 0x803486E0 | 52 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `splitBlock` | 0x803477B8 | 140 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapInit` | 0x80347844 | 80 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapClose` | 0x80347894 | 8 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapFree` | 0x8034789C | 184 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/resmem` | `_rwResHeapAlloc` | 0x80347954 | 212 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwgrp` | `_rwChunkGroupOpen` | 0x80347A28 | 140 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwgrp` | `_rwChunkGroupClose` | 0x80347AB4 | 84 | matched | unit name unconfirmed |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrICmp` | 0x80347B08 | 144 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrUpr` | 0x80347B98 | 60 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrLwr` | 0x80347BD4 | 60 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrChr` | 0x80347C10 | 52 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StrRChr` | 0x80347C44 | 48 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringOpen` | 0x80347C74 | 296 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringClose` | 0x80347D9C | 4 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringStreamGetSize` | 0x80347DA0 | 64 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringStreamWrite` | 0x80347DE0 | 192 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `StringStreamRead` | 0x80347EA0 | 380 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `UnicodeStringStreamRead` | 0x8034801C | 452 | matched |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/rwstring` | `_rwStringStreamFindAndRead` | 0x803481E0 | 260 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinGetMeshBoneRemapIndices` | 0x803482E4 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinGetMeshBoneRLECount` | 0x803482EC | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinGetMeshBoneRLE` | 0x803482F4 | 8 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataCreate` | 0x803482FC | 232 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataDestroy` | 0x803483E4 | 104 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataStreamWrite` | 0x8034844C | 228 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataStreamRead` | 0x80348530 | 432 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/bsplit` | `_rpSkinSplitDataStreamGetSize` | 0x803486E0 | 52 | matched |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin` | `ReconditionVertexIndexData` | 0x80348714 | 1512 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin` | `VtxDescInitOptimized` | 0x80348CFC | 568 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin` | `VertexDataSetupOptimized` | 0x80348F34 | 540 | parked, not written |  |
@@ -4619,15 +4619,15 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin` | `IndexDataSetupFast` | 0x80349E80 | 180 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin` | `CreateMatrixIndexList` | 0x80349F34 | 728 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin` | `_rwDlGeometrySkinInstanceFast` | 0x8034A20C | 812 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_FlagUsed` | 0x8034A538 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_UnRegisterSkinRes` | 0x8034A5C4 | 196 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_RepEntryDestroyNotify` | 0x8034A688 | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_OrphanSkinRes` | 0x8034A6B8 | 44 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_GetUsableResource` | 0x8034A6E4 | 728 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_CheckResource` | 0x8034A9BC | 372 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_TokenStampResource` | 0x8034AB30 | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_ReAquireResource` | 0x8034AB7C | 244 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_AtomicDestruct` | 0x8034AC70 | 44 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_FlagUsed` | 0x8034A538 | 140 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_UnRegisterSkinRes` | 0x8034A5C4 | 196 | parked, 83.1% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_RepEntryDestroyNotify` | 0x8034A688 | 48 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_OrphanSkinRes` | 0x8034A6B8 | 44 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_GetUsableResource` | 0x8034A6E4 | 728 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_CheckResource` | 0x8034A9BC | 372 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_TokenStampResource` | 0x8034AB30 | 76 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_ReAquireResource` | 0x8034AB7C | 244 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/rescache` | `_clSkinCache_AtomicDestruct` | 0x8034AC70 | 44 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/skin2/rpskin` | `SkinFindNumUsedBones` | 0x8034AC9C | 204 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/rpskin` | `SkinCreateSkinData` | 0x8034AD68 | 460 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/rpskin` | `SkinOpen` | 0x8034AF34 | 280 | parked, not written |  |
@@ -4656,33 +4656,33 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/skin2/rpskin` | `RpSkinGetVertexBoneIndices` | 0x8034BD20 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/rpskin` | `RpSkinGetSkinToBoneMatrices` | 0x8034BD28 | 8 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/rpskin` | `RpSkinIsSplit` | 0x8034BD30 | 20 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinMainResEntryCB` | 0x8034BD44 | 272 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinResEntryWaitDone` | 0x8034BE54 | 144 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinVertexBuffersUpdate` | 0x8034BEE4 | 1080 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinMatrixBlendUpdate` | 0x8034C31C | 496 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinBlendBodyP` | 0x8034C50C | 388 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinBlendBodyPN` | 0x8034C690 | 552 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinInstanceCallback` | 0x8034C8B8 | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinAtomicReinstanceCallBack` | 0x8034C9D0 | 996 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinLoadMatrix` | 0x8034CDB4 | 208 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinLoadMatrixPalette` | 0x8034CE84 | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinRenderCallback` | 0x8034CF38 | 864 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinCreate` | 0x8034D298 | 680 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinInitialize` | 0x8034D540 | 160 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinDeinitialize` | 0x8034D5E0 | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate2WeightsP` | 0x8034D658 | 280 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate2WeightsPN` | 0x8034D770 | 468 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate3WeightsP` | 0x8034D944 | 368 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate3WeightsPN` | 0x8034DAB4 | 596 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate4WeightsP` | 0x8034DD08 | 432 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate4WeightsPN` | 0x8034DEB8 | 676 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinMainResEntryCB` | 0x8034BD44 | 272 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinResEntryWaitDone` | 0x8034BE54 | 144 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinVertexBuffersUpdate` | 0x8034BEE4 | 1080 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinMatrixBlendUpdate` | 0x8034C31C | 496 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinBlendBodyP` | 0x8034C50C | 388 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinBlendBodyPN` | 0x8034C690 | 552 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinInstanceCallback` | 0x8034C8B8 | 280 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinAtomicReinstanceCallBack` | 0x8034C9D0 | 996 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinLoadMatrix` | 0x8034CDB4 | 208 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinLoadMatrixPalette` | 0x8034CE84 | 180 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinRenderCallback` | 0x8034CF38 | 864 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinCreate` | 0x8034D298 | 680 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinInitialize` | 0x8034D540 | 160 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcn` | `_rpSkinDeinitialize` | 0x8034D5E0 | 120 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate2WeightsP` | 0x8034D658 | 280 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate2WeightsPN` | 0x8034D770 | 468 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate3WeightsP` | 0x8034D944 | 368 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate3WeightsPN` | 0x8034DAB4 | 596 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate4WeightsP` | 0x8034DD08 | 432 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate4WeightsPN` | 0x8034DEB8 | 676 | ORIGINAL-ASM |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/skingcng` | `_rpSkinPipelinesCreate` | 0x8034E15C | 104 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/skingcng` | `_rpSkinPipelinesDestroy` | 0x8034E1C4 | 72 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/skin2/gcn/skingcng` | `_rpSkinPipelinesAttach` | 0x8034E20C | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skinmatrixblend` | `_rpSkinMatrixBlendUpdateASM` | 0x8034E258 | 508 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skinstream` | `_rpSkinGeometryNativeSize` | 0x8034E454 | 200 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skinstream` | `_rpSkinGeometryNativeWrite` | 0x8034E51C | 420 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/skin2/gcn/skinstream` | `_rpSkinGeometryNativeRead` | 0x8034E6C0 | 788 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skinmatrixblend` | `_rpSkinMatrixBlendUpdateASM` | 0x8034E258 | 508 | ORIGINAL-ASM |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skinstream` | `_rpSkinGeometryNativeSize` | 0x8034E454 | 200 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skinstream` | `_rpSkinGeometryNativeWrite` | 0x8034E51C | 420 | matched |  |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skinstream` | `_rpSkinGeometryNativeRead` | 0x8034E6C0 | 788 | matched |  |
 | `libs/Spirit/Graphics/tool/quat/rtquat` | `QuatFromXDiagDomMatrix` | 0x8034E9D4 | 168 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/quat/rtquat` | `QuatFromYDiagDomMatrix` | 0x8034EA7C | 168 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/quat/rtquat` | `QuatFromZDiagDomMatrix` | 0x8034EB24 | 168 | parked, not written |  |
@@ -4696,10 +4696,10 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictFindNamedEntry` | 0x8034F2C8 | 152 | matched |  |
 | `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictDestroy` | 0x8034F360 | 272 | matched |  |
 | `libs/Spirit/Graphics/tool/dict/rtdict` | `RtDictSchemaStreamReadDict` | 0x8034F470 | 792 | matched |  |
-| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitMeshBoneRLEValidate` | 0x8034F788 | 8 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitMeshSetBoneRLE` | 0x8034F790 | 296 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitCreateGeometryMesh` | 0x8034F8B8 | 420 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `RtSkinSplitAtomicSplitGeometry` | 0x8034FA5C | 992 | parked, not written |  |
+| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitMeshBoneRLEValidate` | 0x8034F788 | 8 | matched |  |
+| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitMeshSetBoneRLE` | 0x8034F790 | 296 | matched |  |
+| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `_rtSkinSplitCreateGeometryMesh` | 0x8034F8B8 | 420 | matched |  |
+| `libs/Spirit/Graphics/tool/sknsplit/rtskinsp` | `RtSkinSplitAtomicSplitGeometry` | 0x8034FA5C | 992 | matched |  |
 | `libs/Spirit/Graphics/tool/sknsplit/skinsplit` | `_rtSkinSplitTriClassify` | 0x8034FE3C | 464 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/sknsplit/skinsplit` | `_rtSkinSplitMatTriListPush` | 0x8035000C | 12 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/sknsplit/skinsplit` | `_rtSkinSplitMatTriListPop` | 0x80350018 | 48 | parked, not written |  |
