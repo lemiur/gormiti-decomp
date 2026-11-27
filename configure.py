@@ -1234,7 +1234,7 @@ config.libs = [
         "RpPvs",
         [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/pvs/rppvs.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/pvs/rppvsaux.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/pvs/rppvsaux.c", extra_cflags=["-O4,p", "-func_align 4"]),
         ],
     ),
     RenderWareLib(
