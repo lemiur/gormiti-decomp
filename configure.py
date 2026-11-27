@@ -1911,7 +1911,7 @@ config.libs = [
             Object(Matching, "libs/FMOD/src/fmod_reverb.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_reverbi.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_sample_software.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_sound_sample.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_sound_sample.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_sound_stream.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_soundgroupi.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_soundi.cpp"),
