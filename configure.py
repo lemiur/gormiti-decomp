@@ -1290,7 +1290,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne.c"),
