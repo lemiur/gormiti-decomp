@@ -507,15 +507,15 @@ AVP_TEST(plan_for_cached) {
         return;
     }
     r.index_dir = avp_mkdtemp(a, "up_plan_for", NULL, NULL);
-    UpPlanDoc *d = up_plan_for(a, 0x800067A0, 0x80006C7C, &r, "low", ix, true, false);
+    UpPlanDoc *d = up_plan_for(a, 0x800310D4, 0x80031CC4, &r, "low", ix, true, false);
     REQUIRE(d != NULL);
     REQUIRE(avp_isfile(up_cache_path(a, &r)));
     /* build false: answered from the cache just written, NULL when it is not current */
-    d = up_plan_for(a, 0x800067A0, 0x80006C7C, &r, "low", ix, false, false);
+    d = up_plan_for(a, 0x800310D4, 0x80031CC4, &r, "low", ix, false, false);
     shsm_asmindex_close(ix);
     avp_tempdir_cleanup(r.index_dir);
     REQUIRE(d != NULL && d->units.n > 0);
-    CHECK_EQ_I64(d->units.v[d->units.n - 1].end, 0x80006C7C);
+    CHECK_EQ_I64(d->units.v[d->units.n - 1].end, 0x80031CC4);
     CHECK(strstr(d->header, "boundaries of each kind") != NULL);
 }
 

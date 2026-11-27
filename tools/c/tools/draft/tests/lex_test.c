@@ -215,33 +215,33 @@ AVP_TEST(extern_of) {
 AVP_TEST(class_header) {
     AvpArena *a = avp_arena();
     ShsmRepo *r = shsm_repo_find(NULL);
-    AvpStr src = AVP_S("#include <game/Display.h>\n#include <game/PadRumble.h>\n");
-    CHECK_CZ(draft_class_header(a, r->include_dir, src, "unk_Ramp", "src/game/PadRumble.cpp"), "game/PadRumble.h");
+    if (!avp_isfile(avp_path_join(a, r->include_dir, "libs/FMOD/src/fmod_file_null.h"))) {
+        printf("skipped: no FMOD headers in this tree\n");
+        return;
+    }
+    AvpStr src = AVP_S("#include <libs/FMOD/src/fmod.h>\n#include <libs/FMOD/src/fmod_file_null.h>\n");
+    CHECK_CZ(draft_class_header(a, r->include_dir, src, "NullFile", "src/libs/FMOD/src/fmod_file_null.cpp"),
+             "libs/FMOD/src/fmod_file_null.h");
     /* not named after the source: the first include declaring the class */
-    const char *h = draft_class_header(a, r->include_dir, src, "unk_Ramp", "src/game/Other.cpp");
-    CHECK_CZ(h ? h : "None", "game/PadRumble.h");
-    CHECK(draft_class_header(a, r->include_dir, src, NULL, "src/game/Other.cpp") == NULL);
+    const char *h = draft_class_header(a, r->include_dir, src, "NullFile", "src/libs/FMOD/src/fmod_other.cpp");
+    CHECK_CZ(h ? h : "None", "libs/FMOD/src/fmod_file_null.h");
+    CHECK(draft_class_header(a, r->include_dir, src, NULL, "src/libs/FMOD/src/fmod_other.cpp") == NULL);
 }
 
-AVP_TEST(pad_rumble) {
+AVP_TEST(fmod_file_null) {
     AvpArena *a = avp_arena();
     AvpStr text;
-    REQUIRE(avp_read_text(a, "src/game/PadRumble.cpp", AVP_TM_UTF8, &text));
+    if (!avp_read_text(a, "src/libs/FMOD/src/fmod_file_null.cpp", AVP_TM_UTF8, &text)) {
+        printf("skipped: not in the repository\n");
+        return;
+    }
     DraftDefs defs = draft_scan_source(a, text);
     CHECK_CZ(avp_cz(a, dumps(defs_json(a, &defs))),
-              "[{\"name\": \"unk_Tweaks\", \"cls\": \"unk_Tweaks\", \"start\": 5477, \"end\": 7364, \"banner\": 5247, "
-              "\"address\": null}, {\"name\": \"fn_800067A0\", \"cls\": null, \"start\": 7467, \"end\": 7545, \"banner\": "
-              "7365, \"address\": 2147510176}, {\"name\": \"fn_800067B4\", \"cls\": null, \"start\": 7621, \"end\": 7676, "
-              "\"banner\": 7546, \"address\": 2147510196}, {\"name\": \"fn_800067C0\", \"cls\": null, \"start\": 7752, "
-              "\"end\": 7810, \"banner\": 7677, \"address\": 2147510208}, {\"name\": \"fn_800067CC\", \"cls\": "
-              "\"unk_Ramp\", \"start\": 7970, \"end\": 8371, \"banner\": 7811, \"address\": 2147510220}, {\"name\": "
-              "\"fn_80006860\", \"cls\": \"unk_Ramp\", \"start\": 8531, \"end\": 8955, \"banner\": 8372, \"address\": "
-              "2147510368}, {\"name\": \"fn_80006954\", \"cls\": \"unk_Ramp\", \"start\": 9074, \"end\": 9353, "
-              "\"banner\": 8956, \"address\": 2147510612}, {\"name\": \"fn_800069D8\", \"cls\": \"unk_Ramp\", \"start\": "
-              "9480, \"end\": 9718, \"banner\": 9354, \"address\": 2147510744}, {\"name\": \"fn_80006A18\", \"cls\": "
-              "null, \"start\": 9794, \"end\": 9848, \"banner\": 9719, \"address\": 2147510808}, {\"name\": "
-              "\"fn_80006A20\", \"cls\": null, \"start\": 9924, \"end\": 9971, \"banner\": 9849, \"address\": "
-              "2147510816}]");
+             "[{\"name\": \"reallyOpen\", \"cls\": \"NullFile\", \"start\": 419, \"end\": 566, \"banner\": 309, "
+             "\"address\": 2152330680}, {\"name\": \"reallyClose\", \"cls\": \"NullFile\", \"start\": 673, \"end\": "
+             "732, \"banner\": 581, \"address\": 2152330700}, {\"name\": \"reallyRead\", \"cls\": \"NullFile\", "
+             "\"start\": 943, \"end\": 1252, \"banner\": 747, \"address\": 2152330708}, {\"name\": \"reallySeek\", "
+             "\"cls\": \"NullFile\", \"start\": 1397, \"end\": 1563, \"banner\": 1267, \"address\": 2152330764}]");
 }
 
 /* ---- the whole-tree cross-check hook ---- */

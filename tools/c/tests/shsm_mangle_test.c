@@ -253,8 +253,8 @@ AVP_TEST(mangle_type_cases) {
         {"const const int", "CCi"}, {"A<B<C<int> > >", "12A<8B<4C<i>>>"}, {"A< int >", "4A<i>"},
         {"A<const char*>", "6A<PCc>"}, {"\xc3\xa9", "1\xc3\xa9"}, {"\xc2\xa0int", "i"},
         {"std::pair<int, A::B<c>>&", "RQ23std18pair<i,Q21A5B<1c>>"},
-        /* the Python reads 'A<B>::C' as the two words 'A<B>' and '::C' and joins them with a space: kept */
-        {"A<B>::C", "Q25A<B> 1C"}, {"a::b<c::d>::e", "Q31a8b<c::d> 1e"},
+        /* a name after template arguments stays part of the type */
+        {"A<B>::C", "Q25A<1B>1C"}, {"a::b<c::d>::e", "Q31a9b<Q21c1d>1e"},
     };
     AvpArena *a = avp_arena();
     for (size_t i = 0; i < AVP_ARRAY_LEN(T); i++) {

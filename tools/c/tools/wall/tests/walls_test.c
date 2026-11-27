@@ -173,9 +173,9 @@ AVP_TEST(test_built_matching_function_is_exact) {
     const ShsmRepo *r = real_tree();
     if (!r) return;
     AvpArena *a = avp_arena();
-    const ShsmUnit *u = shsm_get_unit(r, "game/PadRumble");
+    const ShsmUnit *u = shsm_get_unit(r, "libs/ZLib/src/adler32");
     if (!u->base_obj || !avp_exists(u->base_obj)) {
-        printf("skipped: no built PadRumble object\n");
+        printf("skipped: no built adler32 object\n");
         return;
     }
     const char *exe = avp_path_join(a, avp_cz(a, avp_path_dirname(avp_exe_dir())), "wall.exe");
@@ -183,7 +183,7 @@ AVP_TEST(test_built_matching_function_is_exact) {
         printf("skipped: no wall.exe\n");
         return;
     }
-    const char *argv[] = {exe, "game/PadRumble", "fn_800067CC__8unk_RampFf", "--built"};
+    const char *argv[] = {exe, "libs/ZLib/src/adler32", "adler32", "--built"};
     ShsmRun run = shsm_run(a, argv, 4, r->root, 300);
     CHECK_MSG(run.returncode == 0, "%.*s%.*s", AVP_SF(run.out), AVP_SF(run.err));
     CHECK(avp_str_find(run.out, AVP_S("EXACT"), 0, AVP_END) >= 0);
@@ -195,9 +195,9 @@ AVP_TEST(test_retail_against_itself) {
     AvpArena *a = avp_arena();
     CcRepo cr = {r->root, r->version};
     CcError err = {0};
-    AvpMap *retail = cc_load_retail(&cr, AVP_S("main/game/PadRumble"), NULL, false, &err);
+    AvpMap *retail = cc_load_retail(&cr, AVP_S("main/libs/ZLib/src/adler32"), NULL, false, &err);
     if (!retail) {
-        printf("skipped: no retail listing of game/PadRumble\n");
+        printf("skipped: no retail listing of libs/ZLib/src/adler32\n");
         return;
     }
     static const CcTdList none = {0};

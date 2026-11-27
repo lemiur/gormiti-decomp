@@ -38,19 +38,19 @@ static AvpJson *real_q(const char *file, int line, const char *root, const char 
 AVP_TEST(real_fn_and_callers) {
     const char *root = real_root();
     if (!root) return;
-    AvpJson *d = jg(REAL_Q(root, "fn", "fn_800067CC", "--summary"), "function");
-    CHECK_CZ(js(jg(d, "name")), "fn_800067CC__8unk_RampFf");
-    CHECK_CZ(js(jg(d, "unit")), "main/game/PadRumble");
+    AvpJson *d = jg(REAL_Q(root, "fn", "adler32", "--summary"), "function");
+    CHECK_CZ(js(jg(d, "name")), "adler32");
+    CHECK_CZ(js(jg(d, "unit")), "main/libs/ZLib/src/adler32");
     d = REAL_Q(root, "callers", "memset");
     CHECK(avp_json_len(jg(d, "callers")) > 100);
 }
 
-AVP_TEST(real_strings_and_unit) {
+AVP_TEST(real_floats_and_unit) {
     const char *root = real_root();
     if (!root) return;
-    AvpJson *d = REAL_Q(root, "find-string", "MsgStartBigRumble");
-    CHECK(avp_json_len(jg(d, "strings")) > 0);
-    d = REAL_Q(root, "unit", "game/PadRumble");
+    AvpJson *d = REAL_Q(root, "find-float", "1.0"); /* this tree's split asm has no .string literals to find */
+    CHECK(avp_json_len(jg(d, "floats")) > 0);
+    d = REAL_Q(root, "unit", "libs/ZLib/src/adler32");
     CHECK_CZ(js(jg(d, "status")), "Matching");
 }
 

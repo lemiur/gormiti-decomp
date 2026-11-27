@@ -41,6 +41,11 @@ static const char *const BRANCHES[] = {"b",      "bl",    "blr",   "blrl",   "bc
 static const char *const HELPERS[] = {"_savegpr_25", "_restfpr_14", "_savegpr_", "_savegpr_25x",
                                       "__savegpr_25", "_savegprx_1", "_restgpr_031"};
 
+/* The recorded real-tree lines (live_expected.h) and the real-tree results of prove_test.c and side_test.c were printed
+ * from the retail listings of the sibling project (SHSM, R5WEA4); another game ships other code under the same symbol
+ * names (a later SDK drop), so they are compared only against that tree. */
+#define RECORDED_GAME_ID "R5WEA4"
+
 static size_t g_line;
 
 static void expect(const char *line) {
@@ -124,6 +129,10 @@ AVP_TEST(analyse_branch_helper_real) {
         CHECK_EQ_I64(num, want);
     }
     expect(avp_sprintf(a, "STD %07X ALL %07X", EQ_STD_ARGS, EQ_ALL_ARGS));
+    if (strcmp(GAME_ID, RECORDED_GAME_ID) != 0) {
+        printf("real tree: the recorded lines are from " RECORDED_GAME_ID ", this tree is " GAME_ID ", skipped\n");
+        return;
+    }
     if (!avp_isfile("build/index/asm.sqlite")) {
         printf("real tree: build/index/asm.sqlite absent, skipped\n");
         return;

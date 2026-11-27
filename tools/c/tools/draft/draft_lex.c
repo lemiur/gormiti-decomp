@@ -438,9 +438,11 @@ DraftDefs draft_scan_source(AvpArena *a, AvpStr text) {
         i64 addr = DRAFT_NONE;
         ShsmReIter it;
         ShsmReMatch mm;
-        shsm_re_iter_init(&it, addr_re, gap, 0, AVP_END);
-        while (shsm_re_iter_next(&it, &mm)) addr = hex_of(shsm_re_group(&mm, 1));
+        /* the rest of the previous token's line is that token's: `} // 0x8049F5B8` after a function names that function */
         i64 nl = avp_str_find(gap, AVP_S("\n"), 0, AVP_END);
+        i64 from = d->head > 0 ? (nl >= 0 ? nl + 1 : (i64)gap.n) : 0;
+        shsm_re_iter_init(&it, addr_re, gap, from, AVP_END);
+        while (shsm_re_iter_next(&it, &mm)) addr = hex_of(shsm_re_group(&mm, 1));
         i64 b = prev_end + (nl >= 0 ? nl + 1 : 0);
         AvpStr tail = avp_strn(text.p + end, (size_t)(cp_advance(text, end, 40) - end));
         i64 tnl = avp_str_find(tail, AVP_S("\n"), 0, AVP_END);

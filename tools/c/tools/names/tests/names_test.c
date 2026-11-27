@@ -826,15 +826,15 @@ AVP_TEST(placeholder_mentions_in_comments_are_listed_not_rewritten) {
 AVP_TEST(real_tree_find_and_dry_run) {
     const char *root = avp_root();
     if (!avp_isfile(avp_join(avp_arena(), root, "config", GAME_ID, "symbols.txt"))) return;
-    Run r = RUN(root, true, "find", "unk_Ramp");
+    Run r = RUN(root, true, "find", "StateTransition");
     CHECK_EQ_I64(r.rc, 0);
     CHECK(r.j && avp_json_len(avp_json_getz(r.j, "symbols")) > 0);
-    r = RUN(root, true, "rename", "fn_800067CC", "UpdateRamp");
+    r = RUN(root, true, "rename", "lbl_8051BFE6", "sTestName");
     CHECK_EQ_I64(r.rc, 0);
     REQUIRE(r.j);
     CHECK(!avp_json_get_bool(r.j, "applied", true));
     CHECK_STR(avp_json_get_str(avp_json_at(avp_json_getz(r.j, "symbols"), 0), "new", AVP_S("")),
-              "UpdateRamp__8unk_RampFf");
+              "sTestName");
 }
 
 /* ---- helpers ---- */

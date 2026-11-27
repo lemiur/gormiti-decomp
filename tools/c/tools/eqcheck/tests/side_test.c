@@ -173,8 +173,10 @@ static void first_diff(const char *got, const char *want, char *out, size_t cap)
 }
 
 AVP_TEST(run_blocks) {
-    bool have_index = avp_isfile("build/index/asm.sqlite");
-    if (!have_index) printf("real tree: build/index/asm.sqlite absent, liveness cases skipped\n");
+    /* the liveness cases were printed from the sibling project's listings (SHSM, R5WEA4), whose callees live at these
+     * addresses; another game has other code there */
+    bool have_index = avp_isfile("build/index/asm.sqlite") && strcmp(GAME_ID, "R5WEA4") == 0;
+    if (!have_index) printf("real tree: liveness cases skipped (not the recorded tree R5WEA4, or the asm index is absent)\n");
     for (size_t k = 0; k < sizeof SIDE_CASES / sizeof *SIDE_CASES; k++) {
         const SideCase *c = &SIDE_CASES[k];
         if (c->live && !have_index) continue;

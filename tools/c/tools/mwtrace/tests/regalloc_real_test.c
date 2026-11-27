@@ -8,7 +8,13 @@
 #include "shsm_cli.h"
 #include "shsm_repo.h"
 
+/* The cases name units, functions and numbers of the sibling project (SHSM, R5WEA4) and its fixtures; no unit of
+ * another game carries them. */
 static bool skip(void) {
+    if (strcmp(GAME_ID, "R5WEA4") != 0) {
+        printf("skipped: the cases are SHSM's (R5WEA4), this tree is " GAME_ID "\n");
+        return true;
+    }
     AvpArena *a = avp_arena();
     const char *nrt = avp_getenv(a, "SHSM_NO_REAL_TREE");
     if (nrt && *nrt && strcmp(nrt, "0") != 0) {

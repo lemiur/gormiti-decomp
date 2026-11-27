@@ -60,10 +60,10 @@ the scope, so the first error the Python hits is the first one the C raises.
 These are properties of `mangle.py` that the C reproduces, since the ports must agree with the reference; each is
 covered by a test (`mangle_type_cases`, `mangle_special_names`, `symbols_roundtrip_vs_python`).
 
-- `mangle_type("A<B>::C")`: the word split `[^\s<]+(?:<.*>)?|\S+` ends the first word at the template arguments and
-  starts a second at `::C`; the words are joined with a space, so a qualified type with template arguments before the
-  last `::` comes out as `Q25A<B> 1C` (arguments unmangled, a space in the name). Types without a qualifier after
-  the template arguments are right (`nw4hbm::ut::TextWriterBase<char>` -> `Q36nw4hbm2ut17TextWriterBase<c>`).
+- `mangle_type("A<B>::C")`: the Python's word split `[^\s<]+(?:<.*>)?|\S+` ended the first word at the template
+  arguments and joined `::C` to it with a space (`Q25A<B> 1C`). That is a defect, not behaviour to keep (the symbols
+  of this game's MSL containers, `STLList<const char*>::Node`, do not round-trip through it); the C cuts a base type
+  at white space outside `<...>` only, so `A<B>::C` is `Q25A<1B>1C`.
 - `mangle(name, "A<B::C>::D")` splits its scope string with `split("::")`, not `_split_scope`, so `::` inside
   `<...>` also cuts (`f__Q33A<B2C>1DFv`); `mangle_scope("A<B::C>::D")` is right (`Q29A<Q21B1C>1D`). Pass a list
   (`shsm_mangle_parts`) to avoid it.

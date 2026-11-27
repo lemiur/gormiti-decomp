@@ -73,6 +73,9 @@ AVP_TEST(helpers) {
 static bool real_tree(void) {
     const char *e = getenv("SHSM_NO_REAL_TREE");
     if (e && *e && strcmp(e, "0") != 0) return false;
+    /* the expected values were printed from the sibling project's listings (SHSM, R5WEA4): another game ships other
+     * code under the same symbol names (a later SDK drop), so they hold only for that tree */
+    if (strcmp(GAME_ID, "R5WEA4") != 0) return false;
     return avp_isdir("build/" GAME_ID "/asm");
 }
 
@@ -214,7 +217,7 @@ static void prove_one(AvpArena *a, const CcFn *rf, const CcFn *cf, CcContext *ct
 
 AVP_TEST(mutations_on_real_code) {
     if (!real_tree()) {
-        printf("real tree: build/" GAME_ID "/asm absent, skipped\n");
+        printf("real tree: not the recorded tree (R5WEA4), or build/" GAME_ID "/asm absent, skipped\n");
         return;
     }
     AvpArena *a = avp_arena_new(0);
@@ -252,7 +255,7 @@ AVP_TEST(mutations_on_real_code) {
 
 AVP_TEST(identity_sweep) {
     if (!real_tree() || !avp_isfile("build/index/asm.sqlite")) {
-        printf("real tree: build/" GAME_ID "/asm or the asm index absent, skipped\n");
+        printf("real tree: not the recorded tree (R5WEA4), or build/" GAME_ID "/asm or the asm index absent, skipped\n");
         return;
     }
     AvpArena *a = avp_arena_new(0);

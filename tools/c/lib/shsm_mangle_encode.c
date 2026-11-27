@@ -140,7 +140,7 @@ static const char *builtin_code(AvpStr w) {
 
 static bool is_cv(AvpStr w) { return avp_str_eqz(w, "const") || avp_str_eqz(w, "volatile"); }
 
-/* re.findall(r"[^\s<]+(?:<.*>)?|\S+", s): the tokens, in order */
+/* the tokens of a base type, in order */
 static AvpStr *base_tokens(AvpArena *a, AvpStr s, size_t *np) {
     AvpStr *out = AVP_NEWN(a, AvpStr, s.n + 1);
     size_t n = 0, i = 0;
@@ -149,18 +149,13 @@ static AvpStr *base_tokens(AvpArena *a, AvpStr s, size_t *np) {
             i = shsm_skip_ws(s, i);
             continue;
         }
+        /* A token ends at white space outside <...>; a nested name after template arguments
+         * (`A<const char*>::Node`) stays one token. */
         size_t end = i;
-        if (s.p[i] != '<') {
-            while (end < s.n && !shsm_ws_len(s, end) && s.p[end] != '<') end++;
-            if (end < s.n && s.p[end] == '<') { /* (?:<.*>)? : up to the last '>' that follows */
-                for (size_t k = s.n; k > end + 1; k--)
-                    if (s.p[k - 1] == '>') {
-                        end = k;
-                        break;
-                    }
-            }
-        } else {
-            while (end < s.n && !shsm_ws_len(s, end)) end++;
+        int depth = 0;
+        while (end < s.n && (depth > 0 || !shsm_ws_len(s, end))) {
+            depth += (s.p[end] == '<') - (s.p[end] == '>' && depth > 0);
+            end++;
         }
         out[n++] = slice(s, i, end);
         i = end;

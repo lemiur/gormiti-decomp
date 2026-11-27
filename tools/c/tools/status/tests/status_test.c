@@ -418,6 +418,12 @@ AVP_TEST(real_original_asm_agrees_with_ledger) {
     AvpArena *a = avp_arena();
     const ShsmRepo *repo = shsm_repo_find(NULL);
     if (!avp_isfile(repo->report_json)) return;
+    /* the table reads the report's linked units, the ledger the current configure.py: they agree only on a report
+     * built from it */
+    if (pick_stale_note(a, repo, repo->report_json, true)) {
+        printf("skipped: build/" GAME_ID "/report.json is older than configure.py (rebuild with tools/bin/ninja.exe)\n");
+        return;
+    }
     PickWorld *w = pick_world_new(a, NULL, NULL);
     StatusRows rows;
     StatusRow *total;
@@ -435,9 +441,9 @@ AVP_TEST(real_original_asm_agrees_with_ledger) {
 AVP_TEST(real_units_runs) {
     const ShsmRepo *repo = shsm_repo_find(NULL);
     if (!avp_isfile(repo->report_json)) return;
-    AvpProcResult r = run_status((const char *[]){"--root", repo->root, "--units", "--lib", "os"}, 5);
+    AvpProcResult r = run_status((const char *[]){"--root", repo->root, "--units", "--lib", "Zlib"}, 5);
     CHECK_EQ_I64(r.returncode, 0);
-    CHECK(avp_str_contains(r.out, AVP_S("revolution/os/")));
+    CHECK(avp_str_contains(r.out, AVP_S("libs/ZLib/src/inflate")));
 }
 
 AVP_TEST_MAIN("status")
