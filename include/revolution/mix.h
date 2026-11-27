@@ -1,6 +1,7 @@
 // Reference: SHSM include/revolution/mix.h
 // Reference: zeldaret/tp libs/revolution/include/revolution/mix.h (the Wii MIXChannel adds the auxC bus, and the
-// remote-speaker channel table has no public header; its function and type names are invented).
+// remote-speaker channel table has no public header: its function names are the link map's, its type and field
+// names are invented).
 //
 // MIX: the per-voice mixer that sits on top of AX. It converts the dB, pan, surround pan and fader settings of a voice
 // into the AX voice parameter block's volume and ramp-delta registers.
@@ -66,6 +67,7 @@ typedef struct MIXChannel {
 } MIXChannel;
 
 void MIXInit(void);
+void MIXInitSpecifyMem(void* mem);
 void MIXQuit(void);
 void MIXSetSoundMode(u32 mode);
 void MIXInitChannel(AXVPB* axvpb, u32 mode, int input, int auxA, int auxB, int auxC, int pan, int span, int fader);

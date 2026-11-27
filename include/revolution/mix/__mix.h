@@ -1,5 +1,5 @@
 // Reference: SHSM include/revolution/mix/__mix.h
-// MIX-internal declarations shared by mix.c and mix_rmt.c. Each function and global is declared once, here or in mix.h.
+// MIX-internal declarations shared by mix.c and remote.c. Each function and global is declared once, here or in mix.h.
 #ifndef REVOLUTION_MIX_INTERNAL_H
 #define REVOLUTION_MIX_INTERNAL_H
 
@@ -46,11 +46,12 @@ typedef struct MIXRmtChannel {
     /* 0x42 */ u16 vAux3Next;
 } MIXRmtChannel;
 
+extern MIXRmtChannel __s_MIXRmtChannel[MIX_MAX_VOICES];
 extern MIXRmtChannel* __MIXRmtChannel;
 
 u16 __MIXGetVolume(int db);
-void __MIXResetRmtChannel(int index);
-void __MIXUpdateRmtChannel(int index, AXVPB* axvpb);
+void __MIXRmtResetChannel(int index);
+void __MIXRmtUpdateSettings(int index, AXVPB* axvpb);
 
 #ifdef __cplusplus
 }
