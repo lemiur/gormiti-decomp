@@ -1776,7 +1776,7 @@ config.libs = [
     RVLSDKLib(
         "tpl",
         [
-            Object(NonMatching, "revolution/tpl/TPL.c"),
+            Object(Matching, "revolution/tpl/TPL.c"),
         ],
     ),
     RVLSDKLib(
