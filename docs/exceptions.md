@@ -256,6 +256,74 @@ Ports of SHSM's `revolution/ax` (10 units), `revolution/mem` (4), `revolution/ip
   `SCGetSimpleAddressRegionIdHi` (99.58%: `id` and `enabled` take swapped callee-saved registers, r29 and r30; `scapi`
   stays `NonMatching`). `levers.exe` found nothing for either.
 
+## AXFX and NAND rulings (lane 5)
+
+Ports of SHSM's `revolution/axfx` (7 units) and `revolution/nand` (5 units), plus `NANDErrorMessage` from zeldaret/tp
+(no SHSM copy), rebuilt against this game's Dec 2009 bytes (NAND banner `Dec 11 2009 15:59:08`, build `0x4302_145`).
+SHSM's sdk-axfx and sdk-nand-2 rulings carry over unless a paragraph says otherwise.
+
+- **`-fp_contract off` on `AXFXReverbHiExp`, `AXFXReverbHiExpDpl2`, `AXFXReverbStdExp` (SHSM ruling).** Per object; the
+  three thin reverb units and `AXFXHooks` have no float arithmetic.
+- **`powf` in the comb coefficients (SHSM ruling).** MSL's inline `powf` wrapper (`include/math.h`) creates the Exp
+  units' `.sdata2` constants in retail's order; tp's `pow(10.0f, ...)` puts the 10.0 double ahead of -3.0f.
+- **`AXFXReverbStdExpCallback` (SHSM ruling, sdk-axfx-2).** No public source; the HiExp text with two combs and two
+  allpasses written out, delay positions read into locals per sample, six written-out position updates, the comb lines
+  indexed through `reverb->combLine[ch][n]`. Identical here.
+- **`AXFX*GetMemSize` of the Exp units (accepted as authentic, body PROVISIONAL, SHSM ruling).** Their 32000.0f is the
+  first constant of each Exp pool, which Init cannot put first. This game's Final map lists them `UNUSED` at 0x88
+  (`AXFXReverbHiExpGetMemSize`), 0x8C (`...Dpl2`) and 0x60 (`AXFXReverbStdExpGetMemSize`); the bodies compile to 0x8C,
+  0x94 and 0x68, so they are not the original text in every detail. Marked `// no copy in retail (dead-stripped)`;
+  not counted.
+- **Dead-stripped, kept from doldecomp/ogws (marked, not counted):** `AXFXReverbHiGetMemSize`, `AXFXReverbHiSettings`,
+  `AXFXReverbHiGetMemSizeDpl2`, `AXFXReverbHiSettingsDpl2`; they compile to the map's `UNUSED` sizes (0xC, 0x64). Not
+  reconstructed (no reference text, no data of their own): `AXFXReverbHiExpSettings[Dpl2]`,
+  `AXFXReverbHiExpSettingsUpdate[Dpl2]`, `AXFXReverbStdGetMemSize`, `AXFXReverbStdSettings`, `AXFXReverbStdExpSettings`,
+  `AXFXReverbStdExpSettingsUpdate` (declared only where a kept body calls them).
+- **Std names confirmed.** This game's map names the objects `AXFXReverbStd.o` and `AXFXReverbStdExp.o` and every
+  function in them (SHSM's invented `AXFXReverbStd*`/`AXFXReverbStdExp*` names, `GetMemSize` included, are the map's);
+  SHSM's "unit name unconfirmed" item is closed here. Still invented: the types `AXFX_REVERBSTD`, `AXFX_REVERBSTD_EXP`
+  (layout from the asm) and `AXFX_BUS_DPL2`. ogws's Dpl2 offsets stay corrected as in SHSM.
+- **NAND compiler: `Wii/1.1` per object (accepted, PROVISIONAL).** `NANDErrorMessage`'s `__NANDShowErrorMessage`
+  matches only under `Wii/1.1` and later (`flagsweep`: `Wii/1.0`, `1.0a`, `1.0RC1` and `0x4201_127` leave the
+  message lookup's u8 index narrowed after each skip, 8 rows). The other five NAND units match under every `Wii/`
+  version, so the six objects take `mw_version="Wii/1.1"` as one library build; `0x4302_145` in the banner is not
+  the compiler that built this object.
+- **This NAND is tp's later revision.** `nandConvertErrorCode` logs through `nandLoggingCallback` with the error code and
+  calls `__NANDPrintErrorMessage` for the six user-visible errors; `NANDInit` calls `NANDSetAutoErrorMessaging(TRUE)`;
+  `NANDLoggingAddMessageAsync` takes the error code and keeps an unknown one in `s_err`; `nandCreate` and
+  `nandCreateDir` check the name with `nandCheckPathName` (and are therefore no longer inlined); `nandIsRelativePath`
+  is global (nand.c calls it). Statics per the map's local symbols: `nandComposePerm`, `nandSafeOpenAsync`,
+  `nandReadOpenCallback`, `nandSafeCloseAsync`, `nandCheckPathName`, `__NANDShowErrorMessage`, the error-message
+  tables. Comments at the code.
+- **`nandCheckPathName` (tp's text, two types from retail).** `len` is `u32` (retail addresses `absNewPath[len - 1]`
+  from `absNewPath - 1`) and `nandCheckCharacter` takes `const char` (the inlined character is sign-extended at the
+  comparison); with tp's `int len` and `char` the function is 93.5%. The Debug build's out-of-line copies
+  (`nandCheckPathName` 0x164, `nandCheckCharacter` 0x80 bytes) agree: this text at `-O0` gives their compares and
+  their `absNewPath[len - 1]` addressing (not compared byte for byte).
+- **`__NANDSetErrorMessageList`'s skip is `i += 7`** (tp: `i = i + 7`, which under `Wii/1.1` narrows i at once); the
+  table's row type is named `NANDErrorMessageEntry` (tp's struct is unnamed; name invented), tp's `var_r30` is `wasOn`
+  (invented). The Latin-1 and Shift-JIS message texts are tp's UTF-8 spelling, converted by sjiswrap; retail's `.data`
+  is byte-identical.
+- **`nandSafeOpen` keeps tp's redundant tail tests** (`ret = 0` after a successful seek, `if (ret == 0)` around the
+  mark): with them the stripped body compiles to the map's 0x3A8 (SHSM's simplified tail: 0x3A4).
+- **Reconstructed from the bytes (no reference text):** `NANDSimpleSafeCancelAsync` (0x803C4480; an empty
+  `ISFS_ReadDirAsync` of `/` into the function-local `s_dmy` only to get an ISFS completion) and
+  `nandSimpleSafeCancelCallback` (0x803C4510; read files close their descriptor, write files are unwound from their
+  stage; a failed step is reported and the walk continues, as in retail). `NAND_CANCEL_STAGE_KEEP` (0x40) is invented.
+- **Names from this game's map (SHSM had them invented):** `NANDCreateAsync`, `NANDCreateDirAsync`, `NANDCheckAsync`,
+  `NANDSimpleSafeOpenAsync`, `NANDSimpleSafeCloseAsync`; SHSM's invented `NANDGetFreeSpace` is the map's
+  `NANDGetAvailableArea` (`UNUSED`, 0x11C, after `NANDCheck`). Still invented (SHSM's record): `NAND_ISFS_ERROR_BASE`,
+  `NAND_SHUTDOWN_EVENT` (NANDCore), `NAND_STATE_CHECK`, `NAND_STATE_FREE_SPACE`, `NAND_HOME_MAX_*`, `NAND_USER_MAX_*`,
+  `NAND_USAGE_UNKNOWN` (NANDCheck), `NAND_SIMPLE_SAFE_BLOCK_SIZE` (NANDOpenClose).
+- **Dead-stripped, kept (marked, not counted); each listed one compiles to its map `UNUSED` size:** nand.c `NANDCreate`,
+  `NANDPrivateCreateDir` (tp), `NANDCreateDirAsync` (modelled on `NANDPrivateCreateDirAsync`); NANDOpenClose
+  `NANDSimpleSafeOpen`, `nandSafeOpen`, `NANDSimpleSafeClose`, `nandSafeClose` (their strings sit first in the unit's
+  data), `nandCopy` (inlined into `nandSafeOpen`, no map entry); NANDCore `nandReportErrorCode` (global, every call
+  inlined; 4 bytes);
+  NANDCheck `nandCalcUsage`, `NANDCheck` (tp), `NANDGetAvailableArea` (modelled on `nandUserAreaCallback`).
+- **OS header request (SHSM, still open):** NANDCore spells the power-off shutdown event `NAND_SHUTDOWN_EVENT 2`; the OS
+  owner should export tp's `OS_SD_EVENT_*` constants in `revolution/os/OSReset.h`.
+
 ## Permuter uses
 
 None.
@@ -279,6 +347,17 @@ None.
 - **SDK headers of other libraries added for the os units (additions only):** `include/wchar.h`,
   `include/PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h`, `include/TRK/dolphin_trk.h`, `include/TRK/dserror.h`
   (SHSM's files); their owners (MSL, Runtime, MetroTRK lanes) take them over.
+
+- **NAND and AXFX stripped functions not reconstructed (lane 5):** the Final map lists further `UNUSED` members:
+  nand.c `NANDSeek`, `NANDReadDir`/`NANDPrivateReadDir`(`Async`), `NANDCreateDir`, `nandMove`/`NANDMove` family,
+  `NANDFreeBlocks`(`Async`), `NANDGetLength`/`NANDTell`(`Async`), `NANDGetStatus`(`Async`), `nandSetStatus` family,
+  `NANDSetUserData`/`NANDGetUserData`, the `TmpDir`/`HomeDir` usage calls, `NANDCountNumOpenableFiles`; NANDCore
+  `nandIsAbsolutePath`, `nandIsJustBelowShared2`, `nandIsAddressMEM2`, the `NANDChangeDir` family, `NANDGetCurrentDir`,
+  `NANDGetHomeDir`, `NANDGetType`(`Async`), `NANDPrivateGetType`; NANDOpenClose `NANDSafeOpen`, `NANDPrivateSafeOpen`,
+  `NANDPrivateSimpleSafeOpen`, `NANDSafeClose` and their `Async` forms, the `NANDSafeCancel` family; NANDCheck
+  `NANDGetAvailableAreaAsync`, `NANDSecretGetUser*`; NANDLogging `NANDLoggingPrepareFile`, `NANDLoggingAddMessage`,
+  `write`. Those tp has text for (most of nand.c's, `nandIsAbsolutePath`, `NANDGetCurrentDir`, `NANDGetHomeDir`, the
+  safe-open wrappers) could be added as `// no copy in retail` bodies (SDK dead-strip ruling); none owns data here.
 
 - **Unit names from the `rule` tier (55 units):** the SDK, runtime and Mobiclip objects named by rule rather than by
   evidence (`docs/setup.md`, "Unit names"): `revolution/<lib>/<stem>.c`, `Runtime.PPCEABI.H/GCN_mem_alloc.c` and

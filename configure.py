@@ -1603,13 +1603,13 @@ config.libs = [
     RVLSDKLib(
         "axfx",
         [
-            Object(NonMatching, "revolution/axfx/AXFXReverbHi.c"),
-            Object(NonMatching, "revolution/axfx/AXFXReverbHiDpl2.c"),
-            Object(NonMatching, "revolution/axfx/AXFXReverbHiExp.c"),
-            Object(NonMatching, "revolution/axfx/AXFXReverbHiExpDpl2.c"),
-            Object(NonMatching, "revolution/axfx/AXFXReverbStd.c"),
-            Object(NonMatching, "revolution/axfx/AXFXReverbStdExp.c"),
-            Object(NonMatching, "revolution/axfx/AXFXHooks.c"),
+            Object(Matching, "revolution/axfx/AXFXReverbHi.c"),
+            Object(Matching, "revolution/axfx/AXFXReverbHiDpl2.c"),
+            Object(Matching, "revolution/axfx/AXFXReverbHiExp.c", extra_cflags=["-fp_contract off"]),
+            Object(Matching, "revolution/axfx/AXFXReverbHiExpDpl2.c", extra_cflags=["-fp_contract off"]),
+            Object(Matching, "revolution/axfx/AXFXReverbStd.c"),
+            Object(Matching, "revolution/axfx/AXFXReverbStdExp.c", extra_cflags=["-fp_contract off"]),
+            Object(Matching, "revolution/axfx/AXFXHooks.c"),
         ],
     ),
     RVLSDKLib(
@@ -1672,12 +1672,12 @@ config.libs = [
     RVLSDKLib(
         "nand",
         [
-            Object(NonMatching, "revolution/nand/nand.c"),
-            Object(NonMatching, "revolution/nand/NANDOpenClose.c"),
-            Object(NonMatching, "revolution/nand/NANDCore.c"),
-            Object(NonMatching, "revolution/nand/NANDCheck.c"),
-            Object(NonMatching, "revolution/nand/NANDLogging.c"),
-            Object(NonMatching, "revolution/nand/NANDErrorMessage.c"),
+            Object(Matching, "revolution/nand/nand.c", mw_version="Wii/1.1"),
+            Object(Matching, "revolution/nand/NANDOpenClose.c", mw_version="Wii/1.1"),
+            Object(Matching, "revolution/nand/NANDCore.c", mw_version="Wii/1.1"),
+            Object(Matching, "revolution/nand/NANDCheck.c", mw_version="Wii/1.1"),
+            Object(Matching, "revolution/nand/NANDLogging.c", mw_version="Wii/1.1"),
+            Object(Matching, "revolution/nand/NANDErrorMessage.c", mw_version="Wii/1.1"),
         ],
     ),
     RVLSDKLib(
