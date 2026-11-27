@@ -1915,7 +1915,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_sound_stream.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_soundgroupi.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_soundi.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_speakerlevels_pool.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_speakerlevels_pool.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_systemi.cpp"),
             Object(NonMatching, "libs/FMOD/wii/src/fmod_channel_revolution.cpp"),
             Object(NonMatching, "libs/FMOD/wii/src/fmod_codec_dsp.cpp"),
