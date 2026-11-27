@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 1987 / 24222 | 463832 / 5224412 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 1987 / 24222 | 463832 / 5224412 |
-| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 10 | 3568 |
-| linked from source in total (objdiff "complete") | 1997 | 467400 |
-| `Matching` units | 207 / 1232 | |
+| **matched under the rules** (headline) | 2798 / 24152 | 652604 / 5219464 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2798 / 24152 | 652604 / 5219464 |
+| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 80 | 8516 |
+| linked from source in total (objdiff "complete") | 2878 | 661120 |
+| `Matching` units | 299 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -398,18 +398,18 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `MetroTRK/targimpl` | `GetThreadInfo` | 0x802B6020 | 144 | parked, not written |  |
 | `MetroTRK/target_options` | `SetUseSerialIO` | 0x802B60B0 | 8 | parked, not written |  |
 | `MetroTRK/target_options` | `GetUseSerialIO` | 0x802B60B8 | 8 | parked, not written |  |
-| `revolution/os/__start` | `__check_pad3` | 0x80006020 | 40 | parked, not written |  |
-| `revolution/os/__start` | `__set_debug_bba` | 0x80006050 | 12 | parked, not written |  |
-| `revolution/os/__start` | `__get_debug_bba` | 0x80006060 | 8 | parked, not written |  |
-| `revolution/os/__start` | `__start` | 0x80006070 | 360 | parked, not written |  |
-| `revolution/os/__start` | `__my_flush_cache` | 0x800061E0 | 68 | parked, not written |  |
-| `revolution/os/__start` | `__init_registers` | 0x80006230 | 144 | parked, not written |  |
-| `revolution/os/__start` | `__init_data` | 0x800062C0 | 188 | parked, not written |  |
-| `revolution/os/__ppc_eabi_init` | `__init_user` | 0x803A0740 | 32 | parked, not written |  |
-| `revolution/os/__ppc_eabi_init` | `__init_hardware` | 0x80006380 | 36 | parked, not written |  |
-| `revolution/os/__ppc_eabi_init` | `__init_cpp` | 0x803A0760 | 72 | parked, not written |  |
-| `revolution/os/__ppc_eabi_init` | `__flush_cache` | 0x800063B0 | 52 | parked, not written |  |
-| `revolution/os/__ppc_eabi_init` | `exit` | 0x803A07B0 | 76 | parked, not written |  |
+| `revolution/os/__start` | `__check_pad3` | 0x80006020 | 40 | matched |  |
+| `revolution/os/__start` | `__set_debug_bba` | 0x80006050 | 12 | matched |  |
+| `revolution/os/__start` | `__get_debug_bba` | 0x80006060 | 8 | matched |  |
+| `revolution/os/__start` | `__start` | 0x80006070 | 360 | ORIGINAL-ASM |  |
+| `revolution/os/__start` | `__my_flush_cache` | 0x800061E0 | 68 | ORIGINAL-ASM |  |
+| `revolution/os/__start` | `__init_registers` | 0x80006230 | 144 | ORIGINAL-ASM |  |
+| `revolution/os/__start` | `__init_data` | 0x800062C0 | 188 | matched |  |
+| `revolution/os/__ppc_eabi_init` | `__init_user` | 0x803A0740 | 32 | ORIGINAL-ASM |  |
+| `revolution/os/__ppc_eabi_init` | `__init_hardware` | 0x80006380 | 36 | ORIGINAL-ASM |  |
+| `revolution/os/__ppc_eabi_init` | `__init_cpp` | 0x803A0760 | 72 | matched |  |
+| `revolution/os/__ppc_eabi_init` | `__flush_cache` | 0x800063B0 | 52 | ORIGINAL-ASM |  |
+| `revolution/os/__ppc_eabi_init` | `exit` | 0x803A07B0 | 76 | matched |  |
 | `revolution/hbm/HBMFrameController` | `init__Q210homebutton15FrameControllerFifff` | 0x80351550 | 56 | parked, not written |  |
 | `revolution/hbm/HBMFrameController` | `initFrame__Q210homebutton15FrameControllerFv` | 0x80351590 | 32 | parked, not written |  |
 | `revolution/hbm/HBMFrameController` | `calc__Q210homebutton15FrameControllerFv` | 0x803515B0 | 332 | parked, not written |  |
@@ -1168,315 +1168,315 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/wpad/WUDHidHost` | `bta_hh_co_open` | 0x8038BCB0 | 4 | parked, not written |  |
 | `revolution/wpad/WUDHidHost` | `bta_hh_co_close` | 0x8038BCC0 | 4 | parked, not written |  |
 | `revolution/wpad/WUDHidHost` | `bta_dm_co_get_compress_memory` | 0x8038BCD0 | 8 | parked, not written |  |
-| `revolution/exi/EXIBios` | `SetExiInterruptMask` | 0x8038F110 | 232 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIImm` | 0x8038F200 | 636 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIImmEx` | 0x8038F480 | 164 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIDma` | 0x8038F530 | 248 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXISync` | 0x8038F630 | 636 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXISetExiCallback` | 0x8038F8B0 | 132 | parked, not written |  |
-| `revolution/exi/EXIBios` | `__EXIProbe` | 0x8038F940 | 384 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIAttach` | 0x8038FAC0 | 280 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIDetach` | 0x8038FBE0 | 184 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXISelect` | 0x8038FCA0 | 300 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIDeselect` | 0x8038FDD0 | 252 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIIntrruptHandler` | 0x8038FED0 | 184 | parked, not written |  |
-| `revolution/exi/EXIBios` | `TCIntrruptHandler` | 0x8038FF90 | 536 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXTIntrruptHandler` | 0x803901B0 | 208 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIInit` | 0x80390280 | 452 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXILock` | 0x80390450 | 252 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIUnlock` | 0x80390550 | 216 | parked, not written |  |
-| `revolution/exi/EXIBios` | `UnlockedHandler` | 0x80390630 | 40 | parked, not written |  |
-| `revolution/exi/EXIBios` | `EXIGetID` | 0x80390660 | 936 | parked, not written |  |
-| `revolution/exi/EXIUart` | `ProbeBarnacle` | 0x80390A10 | 376 | parked, not written |  |
-| `revolution/exi/EXIUart` | `__OSEnableBarnacle` | 0x80390B90 | 444 | parked, not written |  |
-| `revolution/exi/EXICommon` | `EXIWriteReg` | 0x80390D50 | 392 | parked, not written |  |
-| `revolution/si/SIBios` | `CompleteTransfer` | 0x80390EE0 | 756 | parked, not written |  |
-| `revolution/si/SIBios` | `SIInterruptHandler` | 0x803911E0 | 1004 | parked, not written |  |
-| `revolution/si/SIBios` | `SIInit` | 0x803915D0 | 192 | parked, not written |  |
-| `revolution/si/SIBios` | `__SITransfer` | 0x80391690 | 432 | parked, not written |  |
-| `revolution/si/SIBios` | `SISetXY` | 0x80391840 | 92 | parked, not written |  |
-| `revolution/si/SIBios` | `AlarmHandler` | 0x803918A0 | 140 | parked, not written |  |
-| `revolution/si/SIBios` | `SITransfer` | 0x80391930 | 364 | parked, not written |  |
-| `revolution/si/SIBios` | `GetTypeCallback` | 0x80391AA0 | 692 | parked, not written |  |
-| `revolution/si/SIBios` | `SIGetType` | 0x80391D60 | 436 | parked, not written |  |
-| `revolution/si/SISamplingRate` | `SISetSamplingRate` | 0x80391F20 | 212 | parked, not written |  |
-| `revolution/si/SISamplingRate` | `SIRefreshSamplingRate` | 0x80392000 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMfmsr` | 0x80392010 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtmsr` | 0x80392020 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMfhid0` | 0x80392030 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMthid0` | 0x80392040 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMfl2cr` | 0x80392050 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtl2cr` | 0x80392060 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtdec` | 0x80392070 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCSync` | 0x80392080 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCHalt` | 0x80392090 | 20 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtmmcr0` | 0x803920B0 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtmmcr1` | 0x803920C0 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtpmc1` | 0x803920D0 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtpmc2` | 0x803920E0 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtpmc3` | 0x803920F0 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtpmc4` | 0x80392100 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMffpscr` | 0x80392110 | 32 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtfpscr` | 0x80392130 | 40 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMfhid2` | 0x80392160 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMthid2` | 0x80392170 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMtwpar` | 0x80392180 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCDisableSpeculation` | 0x80392190 | 40 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCSetFpNonIEEEMode` | 0x803921C0 | 8 | parked, not written |  |
-| `revolution/base/PPCArch` | `PPCMthid4` | 0x803921D0 | 80 | parked, not written |  |
-| `revolution/os/OS` | `__OSFPRInit` | 0x80392220 | 296 | parked, not written |  |
-| `revolution/os/OS` | `__OSGetIOSRev` | 0x80392350 | 108 | parked, not written |  |
-| `revolution/os/OS` | `OSGetConsoleType` | 0x803923C0 | 596 | parked, not written |  |
-| `revolution/os/OS` | `ClearArena` | 0x80392620 | 476 | parked, not written |  |
-| `revolution/os/OS` | `ClearMEM2Arena` | 0x80392800 | 484 | parked, not written |  |
-| `revolution/os/OS` | `InquiryCallback` | 0x803929F0 | 60 | parked, not written |  |
-| `revolution/os/OS` | `ReportOSInfo` | 0x80392A30 | 676 | parked, not written |  |
-| `revolution/os/OS` | `OSInit` | 0x80392CE0 | 1368 | parked, not written |  |
-| `revolution/os/OS` | `OSExceptionInit` | 0x80393240 | 532 | parked, not written |  |
-| `revolution/os/OS` | `__OSDBIntegrator` | 0x80393460 | 36 | parked, not written |  |
-| `revolution/os/OS` | `__OSDBJump` | 0x80393490 | 4 | parked, not written |  |
-| `revolution/os/OS` | `__OSSetExceptionHandler` | 0x803934A0 | 20 | parked, not written |  |
-| `revolution/os/OS` | `__OSGetExceptionHandler` | 0x803934C0 | 16 | parked, not written |  |
-| `revolution/os/OS` | `OSExceptionVector` | 0x803934D0 | 156 | parked, not written |  |
-| `revolution/os/OS` | `OSDefaultExceptionHandler` | 0x80393570 | 88 | parked, not written |  |
-| `revolution/os/OS` | `__OSPSInit` | 0x803935D0 | 84 | parked, not written |  |
-| `revolution/os/OS` | `__OSGetDIConfig` | 0x80393630 | 16 | parked, not written |  |
-| `revolution/os/OS` | `OSRegisterVersion` | 0x80393640 | 16 | parked, not written |  |
-| `revolution/os/OS` | `OSGetAppGamename` | 0x80393650 | 132 | parked, not written |  |
-| `revolution/os/OS` | `OSGetAppType` | 0x803936E0 | 32 | parked, not written |  |
-| `revolution/os/OSAlarm` | `__OSInitAlarm` | 0x80393700 | 88 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OSCreateAlarm` | 0x80393760 | 16 | parked, not written |  |
-| `revolution/os/OSAlarm` | `InsertAlarm` | 0x80393770 | 592 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OSSetAlarm` | 0x803939C0 | 112 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OSSetPeriodicAlarm` | 0x80393A30 | 132 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OSCancelAlarm` | 0x80393AC0 | 280 | parked, not written |  |
-| `revolution/os/OSAlarm` | `DecrementerExceptionCallback` | 0x80393BE0 | 556 | parked, not written |  |
-| `revolution/os/OSAlarm` | `DecrementerExceptionHandler` | 0x80393E10 | 80 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OnReset` | 0x80393E60 | 140 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OSSetAlarmUserData` | 0x80393EF0 | 8 | parked, not written |  |
-| `revolution/os/OSAlarm` | `OSGetAlarmUserData` | 0x80393F00 | 8 | parked, not written |  |
-| `revolution/os/OSAlarm` | `__OSSetInternalAlarmUserData` | 0x80393F10 | 16 | parked, not written |  |
-| `revolution/os/OSAlarm` | `__OSCancelInternalAlarms` | 0x80393F20 | 168 | parked, not written |  |
-| `revolution/os/OSAlloc` | `DLInsert` | 0x80393FD0 | 176 | parked, not written |  |
-| `revolution/os/OSAlloc` | `OSAllocFromHeap` | 0x80394080 | 248 | parked, not written |  |
-| `revolution/os/OSAlloc` | `OSFreeToHeap` | 0x80394180 | 120 | parked, not written |  |
-| `revolution/os/OSAlloc` | `OSSetCurrentHeap` | 0x80394200 | 16 | parked, not written |  |
-| `revolution/os/OSAlloc` | `OSInitAlloc` | 0x80394210 | 112 | parked, not written |  |
-| `revolution/os/OSAlloc` | `OSCreateHeap` | 0x80394280 | 112 | parked, not written |  |
-| `revolution/os/OSArena` | `OSGetMEM1ArenaHi` | 0x803942F0 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSGetMEM2ArenaHi` | 0x80394300 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSGetArenaHi` | 0x80394310 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSGetMEM1ArenaLo` | 0x80394320 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSGetMEM2ArenaLo` | 0x80394330 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSGetArenaLo` | 0x80394340 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSSetMEM1ArenaHi` | 0x80394350 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSSetMEM2ArenaHi` | 0x80394360 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSSetArenaHi` | 0x80394370 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSSetMEM1ArenaLo` | 0x80394380 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSSetMEM2ArenaLo` | 0x80394390 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSSetArenaLo` | 0x803943A0 | 8 | parked, not written |  |
-| `revolution/os/OSArena` | `OSAllocFromMEM1ArenaLo` | 0x803943B0 | 52 | parked, not written |  |
-| `revolution/os/OSAudioSystem` | `__AIClockInit` | 0x803943F0 | 544 | parked, not written |  |
-| `revolution/os/OSAudioSystem` | `__OSInitAudioSystem` | 0x80394610 | 464 | parked, not written |  |
-| `revolution/os/OSAudioSystem` | `__OSStopAudioSystem` | 0x803947E0 | 208 | parked, not written |  |
-| `revolution/os/OSCache` | `DCEnable` | 0x803948B0 | 20 | parked, not written |  |
-| `revolution/os/OSCache` | `DCInvalidateRange` | 0x803948D0 | 44 | parked, not written |  |
-| `revolution/os/OSCache` | `DCFlushRange` | 0x80394900 | 48 | parked, not written |  |
-| `revolution/os/OSCache` | `DCStoreRange` | 0x80394930 | 48 | parked, not written |  |
-| `revolution/os/OSCache` | `DCFlushRangeNoSync` | 0x80394960 | 44 | parked, not written |  |
-| `revolution/os/OSCache` | `DCZeroRange` | 0x80394990 | 44 | parked, not written |  |
-| `revolution/os/OSCache` | `ICInvalidateRange` | 0x803949C0 | 52 | parked, not written |  |
-| `revolution/os/OSCache` | `ICFlashInvalidate` | 0x80394A00 | 16 | parked, not written |  |
-| `revolution/os/OSCache` | `ICEnable` | 0x80394A10 | 20 | parked, not written |  |
-| `revolution/os/OSCache` | `LCDisable` | 0x80394A30 | 40 | parked, not written |  |
-| `revolution/os/OSCache` | `DMAErrorHandler` | 0x80394A60 | 328 | parked, not written |  |
-| `revolution/os/OSCache` | `__OSCacheInit` | 0x80394BB0 | 232 | parked, not written |  |
-| `revolution/os/OSContext` | `__OSLoadFPUContext` | 0x80394CA0 | 292 | parked, not written |  |
-| `revolution/os/OSContext` | `__OSSaveFPUContext` | 0x80394DD0 | 296 | parked, not written |  |
-| `revolution/os/OSContext` | `OSSaveFPUContext` | 0x80394F00 | 8 | parked, not written |  |
-| `revolution/os/OSContext` | `OSSetCurrentContext` | 0x80394F10 | 92 | parked, not written |  |
-| `revolution/os/OSContext` | `OSGetCurrentContext` | 0x80394F70 | 12 | parked, not written |  |
-| `revolution/os/OSContext` | `OSSaveContext` | 0x80394F80 | 128 | parked, not written |  |
-| `revolution/os/OSContext` | `OSLoadContext` | 0x80395000 | 216 | parked, not written |  |
-| `revolution/os/OSContext` | `OSGetStackPointer` | 0x803950E0 | 8 | parked, not written |  |
-| `revolution/os/OSContext` | `OSSwitchFiber` | 0x803950F0 | 48 | parked, not written |  |
-| `revolution/os/OSContext` | `OSSwitchFiberEx` | 0x80395120 | 48 | parked, not written |  |
-| `revolution/os/OSContext` | `OSClearContext` | 0x80395150 | 36 | parked, not written |  |
-| `revolution/os/OSContext` | `OSInitContext` | 0x80395180 | 188 | parked, not written |  |
-| `revolution/os/OSContext` | `OSDumpContext` | 0x80395240 | 608 | parked, not written |  |
-| `revolution/os/OSContext` | `OSSwitchFPUContext` | 0x803954A0 | 132 | parked, not written |  |
-| `revolution/os/OSContext` | `__OSContextInit` | 0x80395530 | 56 | parked, not written |  |
-| `revolution/os/OSError` | `OSReport` | 0x80395570 | 128 | parked, not written |  |
-| `revolution/os/OSError` | `OSPanic` | 0x803955F0 | 300 | parked, not written |  |
-| `revolution/os/OSError` | `OSSetErrorHandler` | 0x80395720 | 652 | parked, not written |  |
-| `revolution/os/OSError` | `__OSUnhandledException` | 0x803959B0 | 764 | parked, not written |  |
-| `revolution/os/OSExec` | `PackArgs` | 0x80395CB0 | 384 | parked, not written |  |
-| `revolution/os/OSExec` | `Utf16ToArg` | 0x80395E30 | 344 | parked, not written |  |
-| `revolution/os/OSExec` | `PackInstallerArgs` | 0x80395F90 | 460 | parked, not written |  |
-| `revolution/os/OSExec` | `Run` | 0x80396160 | 60 | parked, not written |  |
-| `revolution/os/OSExec` | `Callback` | 0x803961A0 | 12 | parked, not written |  |
-| `revolution/os/OSExec` | `__OSGetExecParams` | 0x803961B0 | 36 | parked, not written |  |
-| `revolution/os/OSExec` | `callback` | 0x803961E0 | 8 | parked, not written |  |
-| `revolution/os/OSExec` | `__OSLaunchNextFirmware` | 0x803961F0 | 2044 | parked, not written |  |
-| `revolution/os/OSExec` | `__OSLaunchMenu` | 0x803969F0 | 200 | parked, not written |  |
-| `revolution/os/OSExec` | `__OSBootDolSimple` | 0x80396AC0 | 1876 | parked, not written |  |
-| `revolution/os/OSExec` | `__OSBootDol` | 0x80397220 | 480 | parked, not written |  |
-| `revolution/os/OSFatal` | `ScreenReport` | 0x80397400 | 808 | parked, not written |  |
-| `revolution/os/OSFatal` | `ConfigureVideo` | 0x80397730 | 288 | parked, not written |  |
-| `revolution/os/OSFatal` | `OSFatal` | 0x80397850 | 488 | parked, not written |  |
-| `revolution/os/OSFatal` | `Halt` | 0x80397A40 | 1512 | parked, not written |  |
-| `revolution/os/OSFont` | `GetFontCode` | 0x80398030 | 312 | parked, not written |  |
-| `revolution/os/OSFont` | `Decode` | 0x80398170 | 424 | parked, not written |  |
-| `revolution/os/OSFont` | `OSGetFontEncode` | 0x80398320 | 76 | parked, not written |  |
-| `revolution/os/OSFont` | `OSSetFontEncode` | 0x80398370 | 120 | parked, not written |  |
-| `revolution/os/OSFont` | `ReadFont` | 0x803983F0 | 784 | parked, not written |  |
-| `revolution/os/OSFont` | `OSLoadFont` | 0x80398700 | 280 | parked, not written |  |
-| `revolution/os/OSFont` | `ParseStringS` | 0x80398820 | 248 | parked, not written |  |
-| `revolution/os/OSFont` | `ParseStringW` | 0x80398920 | 436 | parked, not written |  |
-| `revolution/os/OSFont` | `OSGetFontTexel` | 0x80398AE0 | 648 | parked, not written |  |
-| `revolution/os/OSFont` | `ExpandFontSheet` | 0x80398D70 | 620 | parked, not written |  |
-| `revolution/os/OSFont` | `OSInitFont` | 0x80398FE0 | 480 | parked, not written |  |
-| `revolution/os/OSFont` | `OSGetFontTexture` | 0x803991C0 | 328 | parked, not written |  |
-| `revolution/os/OSFont` | `OSGetFontWidth` | 0x80399310 | 176 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `OSDisableInterrupts` | 0x803993C0 | 20 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `OSEnableInterrupts` | 0x803993E0 | 20 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `OSRestoreInterrupts` | 0x80399400 | 36 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `__OSSetInterruptHandler` | 0x80399430 | 20 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `__OSGetInterruptHandler` | 0x80399450 | 16 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `__OSInterruptInit` | 0x80399460 | 196 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `SetInterruptMask` | 0x80399530 | 604 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `__OSMaskInterrupts` | 0x80399790 | 128 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `__OSUnmaskInterrupts` | 0x80399810 | 128 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `__OSDispatchInterrupt` | 0x80399890 | 680 | parked, not written |  |
-| `revolution/os/OSInterrupt` | `ExternalInterruptHandler` | 0x80399B40 | 80 | parked, not written |  |
-| `revolution/os/OSLink` | `__OSModuleInit` | 0x80399B90 | 24 | parked, not written |  |
-| `revolution/os/OSMessage` | `OSInitMessageQueue` | 0x80399BB0 | 96 | parked, not written |  |
-| `revolution/os/OSMessage` | `OSSendMessage` | 0x80399C10 | 200 | parked, not written |  |
-| `revolution/os/OSMessage` | `OSReceiveMessage` | 0x80399CE0 | 220 | parked, not written |  |
-| `revolution/os/OSMemory` | `OSGetPhysicalMem2Size` | 0x80399DC0 | 12 | parked, not written |  |
-| `revolution/os/OSMemory` | `OSGetConsoleSimulatedMem1Size` | 0x80399DD0 | 12 | parked, not written |  |
-| `revolution/os/OSMemory` | `OSGetConsoleSimulatedMem2Size` | 0x80399DE0 | 12 | parked, not written |  |
-| `revolution/os/OSMemory` | `OnShutdown` | 0x80399DF0 | 60 | parked, not written |  |
-| `revolution/os/OSMemory` | `MEMIntrruptHandler` | 0x80399E30 | 72 | parked, not written |  |
-| `revolution/os/OSMemory` | `ConfigMEM1_24MB` | 0x80399E80 | 128 | parked, not written |  |
-| `revolution/os/OSMemory` | `ConfigMEM2_52MB` | 0x80399F00 | 212 | parked, not written |  |
-| `revolution/os/OSMemory` | `ConfigMEM2_56MB` | 0x80399FE0 | 212 | parked, not written |  |
-| `revolution/os/OSMemory` | `ConfigMEM2_64MB` | 0x8039A0C0 | 168 | parked, not written |  |
-| `revolution/os/OSMemory` | `ConfigMEM2_112MB` | 0x8039A170 | 212 | parked, not written |  |
-| `revolution/os/OSMemory` | `ConfigMEM2_128MB` | 0x8039A250 | 168 | parked, not written |  |
-| `revolution/os/OSMemory` | `RealMode` | 0x8039A300 | 24 | parked, not written |  |
-| `revolution/os/OSMemory` | `BATConfig` | 0x8039A320 | 288 | parked, not written |  |
-| `revolution/os/OSMemory` | `__OSRestoreCodeExecOnMEM1` | 0x8039A440 | 68 | parked, not written |  |
-| `revolution/os/OSMemory` | `__OSInitMemoryProtection` | 0x8039A490 | 204 | parked, not written |  |
-| `revolution/os/OSMutex` | `OSInitMutex` | 0x8039A560 | 56 | parked, not written |  |
-| `revolution/os/OSMutex` | `OSLockMutex` | 0x8039A5A0 | 220 | parked, not written |  |
-| `revolution/os/OSMutex` | `OSUnlockMutex` | 0x8039A680 | 200 | parked, not written |  |
-| `revolution/os/OSMutex` | `__OSUnlockAllMutex` | 0x8039A750 | 108 | parked, not written |  |
-| `revolution/os/OSMutex` | `__OSCheckMutex` | 0x8039A7C0 | 252 | parked, not written |  |
-| `revolution/os/OSMutex` | `__OSCheckDeadLock` | 0x8039A8C0 | 56 | parked, not written |  |
-| `revolution/os/OSMutex` | `__OSCheckMutexes` | 0x8039A900 | 116 | parked, not written |  |
-| `revolution/os/OSReboot` | `__OSReboot` | 0x8039A980 | 108 | parked, not written |  |
-| `revolution/os/OSReboot` | `OSGetSaveRegion` | 0x8039A9F0 | 20 | parked, not written |  |
-| `revolution/os/OSReset` | `OSRegisterShutdownFunction` | 0x8039AA10 | 136 | parked, not written |  |
-| `revolution/os/OSReset` | `__OSCallShutdownFunctions` | 0x8039AAA0 | 176 | parked, not written |  |
-| `revolution/os/OSReset` | `__OSShutdownDevices` | 0x8039AB50 | 384 | parked, not written |  |
-| `revolution/os/OSReset` | `OSShutdownSystem` | 0x8039ACD0 | 284 | parked, not written |  |
-| `revolution/os/OSReset` | `OSRestart` | 0x8039ADF0 | 212 | parked, not written |  |
-| `revolution/os/OSReset` | `__OSReturnToMenu` | 0x8039AED0 | 648 | parked, not written |  |
-| `revolution/os/OSReset` | `OSReturnToMenu` | 0x8039B160 | 64 | parked, not written |  |
-| `revolution/os/OSReset` | `OSReturnToDataManager` | 0x8039B1A0 | 64 | parked, not written |  |
-| `revolution/os/OSReset` | `__OSReturnToMenuForError` | 0x8039B1E0 | 164 | parked, not written |  |
-| `revolution/os/OSReset` | `__OSHotResetForError` | 0x8039B290 | 88 | parked, not written |  |
-| `revolution/os/OSReset` | `OSGetResetCode` | 0x8039B2F0 | 48 | parked, not written |  |
-| `revolution/os/OSReset` | `OSResetSystem` | 0x8039B320 | 28 | parked, not written |  |
-| `revolution/os/OSRtc` | `WriteSramCallback` | 0x8039B340 | 312 | parked, not written |  |
-| `revolution/os/OSRtc` | `__OSInitSram` | 0x8039B480 | 512 | parked, not written |  |
-| `revolution/os/OSRtc` | `UnlockSram` | 0x8039B680 | 736 | parked, not written |  |
-| `revolution/os/OSRtc` | `__OSSyncSram` | 0x8039B960 | 16 | parked, not written |  |
-| `revolution/os/OSRtc` | `__OSReadROM` | 0x8039B970 | 292 | parked, not written |  |
-| `revolution/os/OSRtc` | `OSGetWirelessID` | 0x8039BAA0 | 120 | parked, not written |  |
-| `revolution/os/OSRtc` | `OSSetWirelessID` | 0x8039BB20 | 156 | parked, not written |  |
-| `revolution/os/OSRtc` | `__OSGetRTCFlags` | 0x8039BBC0 | 284 | parked, not written |  |
-| `revolution/os/OSRtc` | `__OSClearRTCFlags` | 0x8039BCE0 | 272 | parked, not written |  |
-| `revolution/os/OSSemaphore` | `OSInitSemaphore` | 0x8039BDF0 | 88 | parked, not written |  |
-| `revolution/os/OSSemaphore` | `OSWaitSemaphore` | 0x8039BE50 | 112 | parked, not written |  |
-| `revolution/os/OSSemaphore` | `OSSignalSemaphore` | 0x8039BEC0 | 96 | parked, not written |  |
-| `revolution/os/OSSync` | `SystemCallVector` | 0x8039BF20 | 32 | parked, not written |  |
-| `revolution/os/OSSync` | `__OSInitSystemCall` | 0x8039BF40 | 96 | parked, not written |  |
-| `revolution/os/OSThread` | `DefaultSwitchThreadCallback` | 0x8039BFA0 | 4 | parked, not written |  |
-| `revolution/os/OSThread` | `__OSThreadInit` | 0x8039BFB0 | 644 | parked, not written |  |
-| `revolution/os/OSThread` | `OSInitThreadQueue` | 0x8039C240 | 16 | parked, not written |  |
-| `revolution/os/OSThread` | `OSGetCurrentThread` | 0x8039C250 | 12 | parked, not written |  |
-| `revolution/os/OSThread` | `OSDisableScheduler` | 0x8039C260 | 60 | parked, not written |  |
-| `revolution/os/OSThread` | `OSEnableScheduler` | 0x8039C2A0 | 60 | parked, not written |  |
-| `revolution/os/OSThread` | `UnsetRun` | 0x8039C2E0 | 104 | parked, not written |  |
-| `revolution/os/OSThread` | `__OSGetEffectivePriority` | 0x8039C350 | 64 | parked, not written |  |
-| `revolution/os/OSThread` | `SetEffectivePriority` | 0x8039C390 | 424 | parked, not written |  |
-| `revolution/os/OSThread` | `__OSPromoteThread` | 0x8039C540 | 80 | parked, not written |  |
-| `revolution/os/OSThread` | `SelectThread` | 0x8039C590 | 556 | parked, not written |  |
-| `revolution/os/OSThread` | `__OSReschedule` | 0x8039C7C0 | 24 | parked, not written |  |
-| `revolution/os/OSThread` | `OSYieldThread` | 0x8039C7E0 | 60 | parked, not written |  |
-| `revolution/os/OSThread` | `OSCreateThread` | 0x8039C820 | 620 | parked, not written |  |
-| `revolution/os/OSThread` | `OSExitThread` | 0x8039CA90 | 228 | parked, not written |  |
-| `revolution/os/OSThread` | `OSCancelThread` | 0x8039CB80 | 468 | parked, not written |  |
-| `revolution/os/OSThread` | `OSResumeThread` | 0x8039CD60 | 668 | parked, not written |  |
-| `revolution/os/OSThread` | `OSSuspendThread` | 0x8039D000 | 396 | parked, not written |  |
-| `revolution/os/OSThread` | `OSSleepThread` | 0x8039D190 | 240 | parked, not written |  |
-| `revolution/os/OSThread` | `OSWakeupThread` | 0x8039D280 | 248 | parked, not written |  |
-| `revolution/os/OSThread` | `OSSetIdleFunction` | 0x8039D380 | 152 | parked, not written |  |
-| `revolution/os/OSThread` | `CheckThreadQueue` | 0x8039D420 | 156 | parked, not written |  |
-| `revolution/os/OSThread` | `OSCheckActiveThreads` | 0x8039D4C0 | 1876 | parked, not written |  |
-| `revolution/os/OSThread` | `SleepAlarmHandler` | 0x8039DC20 | 128 | parked, not written |  |
-| `revolution/os/OSThread` | `OSSleepTicks` | 0x8039DCA0 | 168 | parked, not written |  |
-| `revolution/os/OSTime` | `OSGetTime` | 0x8039DD50 | 24 | parked, not written |  |
-| `revolution/os/OSTime` | `OSGetTick` | 0x8039DD70 | 8 | parked, not written |  |
-| `revolution/os/OSTime` | `__OSGetSystemTime` | 0x8039DD80 | 100 | parked, not written |  |
-| `revolution/os/OSTime` | `__OSTimeToSystemTime` | 0x8039DDF0 | 88 | parked, not written |  |
-| `revolution/os/OSTime` | `OSTicksToCalendarTime` | 0x8039DE50 | 812 | parked, not written |  |
-| `revolution/os/OSUtf` | `OSUTF8to32` | 0x8039E180 | 276 | parked, not written |  |
-| `revolution/os/OSUtf` | `OSUTF16to32` | 0x8039E2A0 | 112 | parked, not written |  |
-| `revolution/os/OSUtf` | `OSUTF32toANSI` | 0x8039E310 | 124 | parked, not written |  |
-| `revolution/os/OSUtf` | `OSUTF32toSJIS` | 0x8039E390 | 64 | parked, not written |  |
-| `revolution/os/OSIpc` | `__OSGetIPCBufferHi` | 0x8039E3D0 | 8 | parked, not written |  |
-| `revolution/os/OSIpc` | `__OSGetIPCBufferLo` | 0x8039E3E0 | 8 | parked, not written |  |
-| `revolution/os/OSIpc` | `__OSInitIPCBuffer` | 0x8039E3F0 | 24 | parked, not written |  |
-| `revolution/os/OSStateTM` | `OSSetResetCallback` | 0x8039E410 | 236 | parked, not written |  |
-| `revolution/os/OSStateTM` | `OSSetPowerCallback` | 0x8039E500 | 236 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSInitSTM` | 0x8039E5F0 | 280 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSShutdownToSBY` | 0x8039E710 | 124 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSHotReset` | 0x8039E790 | 116 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSSetVIForceDimming` | 0x8039E810 | 248 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSUnRegisterStateEvent` | 0x8039E910 | 120 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSVIDimReplyHandler` | 0x8039E990 | 16 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSDefaultResetCallback` | 0x8039E9A0 | 4 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSDefaultPowerCallback` | 0x8039E9B0 | 4 | parked, not written |  |
-| `revolution/os/OSStateTM` | `__OSStateEventHandler` | 0x8039E9C0 | 340 | parked, not written |  |
-| `revolution/os/OSPlayRecord` | `PlayRecordAlarmCallback` | 0x8039EB20 | 12 | parked, not written |  |
-| `revolution/os/OSPlayRecord` | `PlayRecordCallback` | 0x8039EB30 | 1204 | parked, not written |  |
-| `revolution/os/OSPlayRecord` | `__OSStartPlayRecord` | 0x8039EFF0 | 84 | parked, not written |  |
-| `revolution/os/OSPlayRecord` | `__OSStopPlayRecord` | 0x8039F050 | 492 | parked, not written |  |
-| `revolution/os/OSStateFlags` | `__OSWriteStateFlags` | 0x8039F240 | 228 | parked, not written |  |
-| `revolution/os/OSStateFlags` | `__OSReadStateFlags` | 0x8039F330 | 296 | parked, not written |  |
-| `revolution/os/OSNet` | `__OSInitNet` | 0x8039F460 | 180 | parked, not written |  |
-| `revolution/os/OSNet` | `NWC24iPrepareShutdown` | 0x8039F520 | 184 | parked, not written |  |
-| `revolution/os/OSNet` | `NWC24iSynchronizeRtcCounter` | 0x8039F5E0 | 148 | parked, not written |  |
-| `revolution/os/OSNet` | `NWC24SuspendScheduler` | 0x8039F680 | 256 | parked, not written |  |
-| `revolution/os/OSNet` | `NWC24iRequestShutdown` | 0x8039F780 | 108 | parked, not written |  |
-| `revolution/os/OSNet` | `NWC24Shutdown_` | 0x8039F7F0 | 184 | parked, not written |  |
-| `revolution/os/OSNet` | `NWC24iSetRtcCounter_` | 0x8039F8B0 | 292 | parked, not written |  |
-| `revolution/os/OSNet` | `CallbackAsyncIpc` | 0x8039F9E0 | 28 | parked, not written |  |
-| `revolution/os/OSNandbootInfo` | `__OSCreateNandbootInfo` | 0x8039FA00 | 176 | parked, not written |  |
-| `revolution/os/OSNandbootInfo` | `__OSWriteNandbootInfo` | 0x8039FAB0 | 344 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `OSPlayTimeIsLimited` | 0x8039FC10 | 24 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSPlayTimeFadeLastAIDCallback` | 0x8039FC30 | 444 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSWriteExpiredFlag` | 0x8039FDF0 | 276 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSWriteExpiredFlagIfSet` | 0x8039FF10 | 24 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSPlayTimeRebootThread` | 0x8039FF30 | 236 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSPlayTimeAlarmExpired` | 0x803A0020 | 160 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSGetPlayTime` | 0x803A00C0 | 460 | parked, not written |  |
-| `revolution/os/OSPlayTime` | `__OSInitPlayTime` | 0x803A0290 | 344 | parked, not written |  |
-| `revolution/os/OSCrc` | `OSCalcCRC32` | 0x803A03F0 | 308 | parked, not written |  |
-| `revolution/os/OSLaunch` | `__OSRelaunchTitle` | 0x803A0530 | 516 | parked, not written |  |
+| `revolution/exi/EXIBios` | `SetExiInterruptMask` | 0x8038F110 | 232 | matched |  |
+| `revolution/exi/EXIBios` | `EXIImm` | 0x8038F200 | 636 | matched |  |
+| `revolution/exi/EXIBios` | `EXIImmEx` | 0x8038F480 | 164 | matched |  |
+| `revolution/exi/EXIBios` | `EXIDma` | 0x8038F530 | 248 | matched |  |
+| `revolution/exi/EXIBios` | `EXISync` | 0x8038F630 | 636 | matched |  |
+| `revolution/exi/EXIBios` | `EXISetExiCallback` | 0x8038F8B0 | 132 | matched |  |
+| `revolution/exi/EXIBios` | `__EXIProbe` | 0x8038F940 | 384 | matched |  |
+| `revolution/exi/EXIBios` | `EXIAttach` | 0x8038FAC0 | 280 | matched |  |
+| `revolution/exi/EXIBios` | `EXIDetach` | 0x8038FBE0 | 184 | matched |  |
+| `revolution/exi/EXIBios` | `EXISelect` | 0x8038FCA0 | 300 | matched |  |
+| `revolution/exi/EXIBios` | `EXIDeselect` | 0x8038FDD0 | 252 | matched |  |
+| `revolution/exi/EXIBios` | `EXIIntrruptHandler` | 0x8038FED0 | 184 | matched |  |
+| `revolution/exi/EXIBios` | `TCIntrruptHandler` | 0x8038FF90 | 536 | matched |  |
+| `revolution/exi/EXIBios` | `EXTIntrruptHandler` | 0x803901B0 | 208 | matched |  |
+| `revolution/exi/EXIBios` | `EXIInit` | 0x80390280 | 452 | matched |  |
+| `revolution/exi/EXIBios` | `EXILock` | 0x80390450 | 252 | matched |  |
+| `revolution/exi/EXIBios` | `EXIUnlock` | 0x80390550 | 216 | matched |  |
+| `revolution/exi/EXIBios` | `UnlockedHandler` | 0x80390630 | 40 | matched |  |
+| `revolution/exi/EXIBios` | `EXIGetID` | 0x80390660 | 936 | matched |  |
+| `revolution/exi/EXIUart` | `ProbeBarnacle` | 0x80390A10 | 376 | matched |  |
+| `revolution/exi/EXIUart` | `__OSEnableBarnacle` | 0x80390B90 | 444 | matched |  |
+| `revolution/exi/EXICommon` | `EXIWriteReg` | 0x80390D50 | 392 | matched |  |
+| `revolution/si/SIBios` | `CompleteTransfer` | 0x80390EE0 | 756 | matched |  |
+| `revolution/si/SIBios` | `SIInterruptHandler` | 0x803911E0 | 1004 | matched |  |
+| `revolution/si/SIBios` | `SIInit` | 0x803915D0 | 192 | matched |  |
+| `revolution/si/SIBios` | `__SITransfer` | 0x80391690 | 432 | matched |  |
+| `revolution/si/SIBios` | `SISetXY` | 0x80391840 | 92 | matched |  |
+| `revolution/si/SIBios` | `AlarmHandler` | 0x803918A0 | 140 | matched |  |
+| `revolution/si/SIBios` | `SITransfer` | 0x80391930 | 364 | matched |  |
+| `revolution/si/SIBios` | `GetTypeCallback` | 0x80391AA0 | 692 | matched |  |
+| `revolution/si/SIBios` | `SIGetType` | 0x80391D60 | 436 | matched |  |
+| `revolution/si/SISamplingRate` | `SISetSamplingRate` | 0x80391F20 | 212 | matched |  |
+| `revolution/si/SISamplingRate` | `SIRefreshSamplingRate` | 0x80392000 | 8 | matched |  |
+| `revolution/base/PPCArch` | `PPCMfmsr` | 0x80392010 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtmsr` | 0x80392020 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMfhid0` | 0x80392030 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMthid0` | 0x80392040 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMfl2cr` | 0x80392050 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtl2cr` | 0x80392060 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtdec` | 0x80392070 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCSync` | 0x80392080 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCHalt` | 0x80392090 | 20 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtmmcr0` | 0x803920B0 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtmmcr1` | 0x803920C0 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtpmc1` | 0x803920D0 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtpmc2` | 0x803920E0 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtpmc3` | 0x803920F0 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtpmc4` | 0x80392100 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMffpscr` | 0x80392110 | 32 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtfpscr` | 0x80392130 | 40 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMfhid2` | 0x80392160 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMthid2` | 0x80392170 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMtwpar` | 0x80392180 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCDisableSpeculation` | 0x80392190 | 40 | matched |  |
+| `revolution/base/PPCArch` | `PPCSetFpNonIEEEMode` | 0x803921C0 | 8 | ORIGINAL-ASM |  |
+| `revolution/base/PPCArch` | `PPCMthid4` | 0x803921D0 | 80 | matched |  |
+| `revolution/os/OS` | `__OSFPRInit` | 0x80392220 | 296 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `__OSGetIOSRev` | 0x80392350 | 108 | matched |  |
+| `revolution/os/OS` | `OSGetConsoleType` | 0x803923C0 | 596 | matched |  |
+| `revolution/os/OS` | `ClearArena` | 0x80392620 | 476 | matched |  |
+| `revolution/os/OS` | `ClearMEM2Arena` | 0x80392800 | 484 | matched |  |
+| `revolution/os/OS` | `InquiryCallback` | 0x803929F0 | 60 | matched |  |
+| `revolution/os/OS` | `ReportOSInfo` | 0x80392A30 | 676 | matched |  |
+| `revolution/os/OS` | `OSInit` | 0x80392CE0 | 1368 | matched |  |
+| `revolution/os/OS` | `OSExceptionInit` | 0x80393240 | 532 | matched |  |
+| `revolution/os/OS` | `__OSDBIntegrator` | 0x80393460 | 36 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `__OSDBJump` | 0x80393490 | 4 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `__OSSetExceptionHandler` | 0x803934A0 | 20 | matched |  |
+| `revolution/os/OS` | `__OSGetExceptionHandler` | 0x803934C0 | 16 | matched |  |
+| `revolution/os/OS` | `OSExceptionVector` | 0x803934D0 | 156 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `OSDefaultExceptionHandler` | 0x80393570 | 88 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `__OSPSInit` | 0x803935D0 | 84 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `__OSGetDIConfig` | 0x80393630 | 16 | matched |  |
+| `revolution/os/OS` | `OSRegisterVersion` | 0x80393640 | 16 | matched |  |
+| `revolution/os/OS` | `OSGetAppGamename` | 0x80393650 | 132 | matched |  |
+| `revolution/os/OS` | `OSGetAppType` | 0x803936E0 | 32 | matched |  |
+| `revolution/os/OSAlarm` | `__OSInitAlarm` | 0x80393700 | 88 | matched |  |
+| `revolution/os/OSAlarm` | `OSCreateAlarm` | 0x80393760 | 16 | matched |  |
+| `revolution/os/OSAlarm` | `InsertAlarm` | 0x80393770 | 592 | matched |  |
+| `revolution/os/OSAlarm` | `OSSetAlarm` | 0x803939C0 | 112 | matched |  |
+| `revolution/os/OSAlarm` | `OSSetPeriodicAlarm` | 0x80393A30 | 132 | matched |  |
+| `revolution/os/OSAlarm` | `OSCancelAlarm` | 0x80393AC0 | 280 | matched |  |
+| `revolution/os/OSAlarm` | `DecrementerExceptionCallback` | 0x80393BE0 | 556 | matched |  |
+| `revolution/os/OSAlarm` | `DecrementerExceptionHandler` | 0x80393E10 | 80 | ORIGINAL-ASM |  |
+| `revolution/os/OSAlarm` | `OnReset` | 0x80393E60 | 140 | matched |  |
+| `revolution/os/OSAlarm` | `OSSetAlarmUserData` | 0x80393EF0 | 8 | matched |  |
+| `revolution/os/OSAlarm` | `OSGetAlarmUserData` | 0x80393F00 | 8 | matched |  |
+| `revolution/os/OSAlarm` | `__OSSetInternalAlarmUserData` | 0x80393F10 | 16 | matched |  |
+| `revolution/os/OSAlarm` | `__OSCancelInternalAlarms` | 0x80393F20 | 168 | matched |  |
+| `revolution/os/OSAlloc` | `DLInsert` | 0x80393FD0 | 176 | matched |  |
+| `revolution/os/OSAlloc` | `OSAllocFromHeap` | 0x80394080 | 248 | matched |  |
+| `revolution/os/OSAlloc` | `OSFreeToHeap` | 0x80394180 | 120 | matched |  |
+| `revolution/os/OSAlloc` | `OSSetCurrentHeap` | 0x80394200 | 16 | matched |  |
+| `revolution/os/OSAlloc` | `OSInitAlloc` | 0x80394210 | 112 | matched |  |
+| `revolution/os/OSAlloc` | `OSCreateHeap` | 0x80394280 | 112 | matched |  |
+| `revolution/os/OSArena` | `OSGetMEM1ArenaHi` | 0x803942F0 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSGetMEM2ArenaHi` | 0x80394300 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSGetArenaHi` | 0x80394310 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSGetMEM1ArenaLo` | 0x80394320 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSGetMEM2ArenaLo` | 0x80394330 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSGetArenaLo` | 0x80394340 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSSetMEM1ArenaHi` | 0x80394350 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSSetMEM2ArenaHi` | 0x80394360 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSSetArenaHi` | 0x80394370 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSSetMEM1ArenaLo` | 0x80394380 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSSetMEM2ArenaLo` | 0x80394390 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSSetArenaLo` | 0x803943A0 | 8 | matched |  |
+| `revolution/os/OSArena` | `OSAllocFromMEM1ArenaLo` | 0x803943B0 | 52 | matched |  |
+| `revolution/os/OSAudioSystem` | `__AIClockInit` | 0x803943F0 | 544 | matched |  |
+| `revolution/os/OSAudioSystem` | `__OSInitAudioSystem` | 0x80394610 | 464 | matched |  |
+| `revolution/os/OSAudioSystem` | `__OSStopAudioSystem` | 0x803947E0 | 208 | matched |  |
+| `revolution/os/OSCache` | `DCEnable` | 0x803948B0 | 20 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `DCInvalidateRange` | 0x803948D0 | 44 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `DCFlushRange` | 0x80394900 | 48 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `DCStoreRange` | 0x80394930 | 48 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `DCFlushRangeNoSync` | 0x80394960 | 44 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `DCZeroRange` | 0x80394990 | 44 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `ICInvalidateRange` | 0x803949C0 | 52 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `ICFlashInvalidate` | 0x80394A00 | 16 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `ICEnable` | 0x80394A10 | 20 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `LCDisable` | 0x80394A30 | 40 | ORIGINAL-ASM |  |
+| `revolution/os/OSCache` | `DMAErrorHandler` | 0x80394A60 | 328 | matched |  |
+| `revolution/os/OSCache` | `__OSCacheInit` | 0x80394BB0 | 232 | matched |  |
+| `revolution/os/OSContext` | `__OSLoadFPUContext` | 0x80394CA0 | 292 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `__OSSaveFPUContext` | 0x80394DD0 | 296 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSSaveFPUContext` | 0x80394F00 | 8 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSSetCurrentContext` | 0x80394F10 | 92 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSGetCurrentContext` | 0x80394F70 | 12 | matched |  |
+| `revolution/os/OSContext` | `OSSaveContext` | 0x80394F80 | 128 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSLoadContext` | 0x80395000 | 216 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSGetStackPointer` | 0x803950E0 | 8 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSSwitchFiber` | 0x803950F0 | 48 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSSwitchFiberEx` | 0x80395120 | 48 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSClearContext` | 0x80395150 | 36 | matched |  |
+| `revolution/os/OSContext` | `OSInitContext` | 0x80395180 | 188 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `OSDumpContext` | 0x80395240 | 608 | matched |  |
+| `revolution/os/OSContext` | `OSSwitchFPUContext` | 0x803954A0 | 132 | ORIGINAL-ASM |  |
+| `revolution/os/OSContext` | `__OSContextInit` | 0x80395530 | 56 | matched |  |
+| `revolution/os/OSError` | `OSReport` | 0x80395570 | 128 | matched |  |
+| `revolution/os/OSError` | `OSPanic` | 0x803955F0 | 300 | matched |  |
+| `revolution/os/OSError` | `OSSetErrorHandler` | 0x80395720 | 652 | matched |  |
+| `revolution/os/OSError` | `__OSUnhandledException` | 0x803959B0 | 764 | matched |  |
+| `revolution/os/OSExec` | `PackArgs` | 0x80395CB0 | 384 | parked, 100% |  |
+| `revolution/os/OSExec` | `Utf16ToArg` | 0x80395E30 | 344 | parked, 100% |  |
+| `revolution/os/OSExec` | `PackInstallerArgs` | 0x80395F90 | 460 | parked, 100% |  |
+| `revolution/os/OSExec` | `Run` | 0x80396160 | 60 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `revolution/os/OSExec` | `Callback` | 0x803961A0 | 12 | parked, 100% |  |
+| `revolution/os/OSExec` | `__OSGetExecParams` | 0x803961B0 | 36 | parked, 100% |  |
+| `revolution/os/OSExec` | `callback` | 0x803961E0 | 8 | parked, 100% |  |
+| `revolution/os/OSExec` | `__OSLaunchNextFirmware` | 0x803961F0 | 2044 | parked, 100% |  |
+| `revolution/os/OSExec` | `__OSLaunchMenu` | 0x803969F0 | 200 | parked, 100% |  |
+| `revolution/os/OSExec` | `__OSBootDolSimple` | 0x80396AC0 | 1876 | parked, 100% |  |
+| `revolution/os/OSExec` | `__OSBootDol` | 0x80397220 | 480 | parked, 100% |  |
+| `revolution/os/OSFatal` | `ScreenReport` | 0x80397400 | 808 | matched |  |
+| `revolution/os/OSFatal` | `ConfigureVideo` | 0x80397730 | 288 | matched |  |
+| `revolution/os/OSFatal` | `OSFatal` | 0x80397850 | 488 | matched |  |
+| `revolution/os/OSFatal` | `Halt` | 0x80397A40 | 1512 | matched |  |
+| `revolution/os/OSFont` | `GetFontCode` | 0x80398030 | 312 | matched |  |
+| `revolution/os/OSFont` | `Decode` | 0x80398170 | 424 | matched |  |
+| `revolution/os/OSFont` | `OSGetFontEncode` | 0x80398320 | 76 | matched |  |
+| `revolution/os/OSFont` | `OSSetFontEncode` | 0x80398370 | 120 | matched |  |
+| `revolution/os/OSFont` | `ReadFont` | 0x803983F0 | 784 | matched |  |
+| `revolution/os/OSFont` | `OSLoadFont` | 0x80398700 | 280 | matched |  |
+| `revolution/os/OSFont` | `ParseStringS` | 0x80398820 | 248 | matched |  |
+| `revolution/os/OSFont` | `ParseStringW` | 0x80398920 | 436 | matched |  |
+| `revolution/os/OSFont` | `OSGetFontTexel` | 0x80398AE0 | 648 | matched |  |
+| `revolution/os/OSFont` | `ExpandFontSheet` | 0x80398D70 | 620 | matched |  |
+| `revolution/os/OSFont` | `OSInitFont` | 0x80398FE0 | 480 | matched |  |
+| `revolution/os/OSFont` | `OSGetFontTexture` | 0x803991C0 | 328 | matched |  |
+| `revolution/os/OSFont` | `OSGetFontWidth` | 0x80399310 | 176 | matched |  |
+| `revolution/os/OSInterrupt` | `OSDisableInterrupts` | 0x803993C0 | 20 | ORIGINAL-ASM |  |
+| `revolution/os/OSInterrupt` | `OSEnableInterrupts` | 0x803993E0 | 20 | ORIGINAL-ASM |  |
+| `revolution/os/OSInterrupt` | `OSRestoreInterrupts` | 0x80399400 | 36 | ORIGINAL-ASM |  |
+| `revolution/os/OSInterrupt` | `__OSSetInterruptHandler` | 0x80399430 | 20 | matched |  |
+| `revolution/os/OSInterrupt` | `__OSGetInterruptHandler` | 0x80399450 | 16 | matched |  |
+| `revolution/os/OSInterrupt` | `__OSInterruptInit` | 0x80399460 | 196 | matched |  |
+| `revolution/os/OSInterrupt` | `SetInterruptMask` | 0x80399530 | 604 | matched |  |
+| `revolution/os/OSInterrupt` | `__OSMaskInterrupts` | 0x80399790 | 128 | matched |  |
+| `revolution/os/OSInterrupt` | `__OSUnmaskInterrupts` | 0x80399810 | 128 | matched |  |
+| `revolution/os/OSInterrupt` | `__OSDispatchInterrupt` | 0x80399890 | 680 | matched |  |
+| `revolution/os/OSInterrupt` | `ExternalInterruptHandler` | 0x80399B40 | 80 | ORIGINAL-ASM |  |
+| `revolution/os/OSLink` | `__OSModuleInit` | 0x80399B90 | 24 | matched |  |
+| `revolution/os/OSMessage` | `OSInitMessageQueue` | 0x80399BB0 | 96 | matched |  |
+| `revolution/os/OSMessage` | `OSSendMessage` | 0x80399C10 | 200 | matched |  |
+| `revolution/os/OSMessage` | `OSReceiveMessage` | 0x80399CE0 | 220 | matched |  |
+| `revolution/os/OSMemory` | `OSGetPhysicalMem2Size` | 0x80399DC0 | 12 | matched |  |
+| `revolution/os/OSMemory` | `OSGetConsoleSimulatedMem1Size` | 0x80399DD0 | 12 | matched |  |
+| `revolution/os/OSMemory` | `OSGetConsoleSimulatedMem2Size` | 0x80399DE0 | 12 | matched |  |
+| `revolution/os/OSMemory` | `OnShutdown` | 0x80399DF0 | 60 | matched |  |
+| `revolution/os/OSMemory` | `MEMIntrruptHandler` | 0x80399E30 | 72 | matched |  |
+| `revolution/os/OSMemory` | `ConfigMEM1_24MB` | 0x80399E80 | 128 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `ConfigMEM2_52MB` | 0x80399F00 | 212 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `ConfigMEM2_56MB` | 0x80399FE0 | 212 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `ConfigMEM2_64MB` | 0x8039A0C0 | 168 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `ConfigMEM2_112MB` | 0x8039A170 | 212 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `ConfigMEM2_128MB` | 0x8039A250 | 168 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `RealMode` | 0x8039A300 | 24 | ORIGINAL-ASM |  |
+| `revolution/os/OSMemory` | `BATConfig` | 0x8039A320 | 288 | matched |  |
+| `revolution/os/OSMemory` | `__OSRestoreCodeExecOnMEM1` | 0x8039A440 | 68 | matched |  |
+| `revolution/os/OSMemory` | `__OSInitMemoryProtection` | 0x8039A490 | 204 | matched |  |
+| `revolution/os/OSMutex` | `OSInitMutex` | 0x8039A560 | 56 | matched |  |
+| `revolution/os/OSMutex` | `OSLockMutex` | 0x8039A5A0 | 220 | matched |  |
+| `revolution/os/OSMutex` | `OSUnlockMutex` | 0x8039A680 | 200 | matched |  |
+| `revolution/os/OSMutex` | `__OSUnlockAllMutex` | 0x8039A750 | 108 | matched |  |
+| `revolution/os/OSMutex` | `__OSCheckMutex` | 0x8039A7C0 | 252 | matched |  |
+| `revolution/os/OSMutex` | `__OSCheckDeadLock` | 0x8039A8C0 | 56 | matched |  |
+| `revolution/os/OSMutex` | `__OSCheckMutexes` | 0x8039A900 | 116 | matched |  |
+| `revolution/os/OSReboot` | `__OSReboot` | 0x8039A980 | 108 | matched |  |
+| `revolution/os/OSReboot` | `OSGetSaveRegion` | 0x8039A9F0 | 20 | matched |  |
+| `revolution/os/OSReset` | `OSRegisterShutdownFunction` | 0x8039AA10 | 136 | matched |  |
+| `revolution/os/OSReset` | `__OSCallShutdownFunctions` | 0x8039AAA0 | 176 | matched |  |
+| `revolution/os/OSReset` | `__OSShutdownDevices` | 0x8039AB50 | 384 | matched |  |
+| `revolution/os/OSReset` | `OSShutdownSystem` | 0x8039ACD0 | 284 | matched |  |
+| `revolution/os/OSReset` | `OSRestart` | 0x8039ADF0 | 212 | matched |  |
+| `revolution/os/OSReset` | `__OSReturnToMenu` | 0x8039AED0 | 648 | matched |  |
+| `revolution/os/OSReset` | `OSReturnToMenu` | 0x8039B160 | 64 | matched |  |
+| `revolution/os/OSReset` | `OSReturnToDataManager` | 0x8039B1A0 | 64 | matched |  |
+| `revolution/os/OSReset` | `__OSReturnToMenuForError` | 0x8039B1E0 | 164 | matched |  |
+| `revolution/os/OSReset` | `__OSHotResetForError` | 0x8039B290 | 88 | matched |  |
+| `revolution/os/OSReset` | `OSGetResetCode` | 0x8039B2F0 | 48 | matched |  |
+| `revolution/os/OSReset` | `OSResetSystem` | 0x8039B320 | 28 | matched |  |
+| `revolution/os/OSRtc` | `WriteSramCallback` | 0x8039B340 | 312 | matched |  |
+| `revolution/os/OSRtc` | `__OSInitSram` | 0x8039B480 | 512 | matched |  |
+| `revolution/os/OSRtc` | `UnlockSram` | 0x8039B680 | 736 | matched |  |
+| `revolution/os/OSRtc` | `__OSSyncSram` | 0x8039B960 | 16 | matched |  |
+| `revolution/os/OSRtc` | `__OSReadROM` | 0x8039B970 | 292 | matched |  |
+| `revolution/os/OSRtc` | `OSGetWirelessID` | 0x8039BAA0 | 120 | matched |  |
+| `revolution/os/OSRtc` | `OSSetWirelessID` | 0x8039BB20 | 156 | matched |  |
+| `revolution/os/OSRtc` | `__OSGetRTCFlags` | 0x8039BBC0 | 284 | matched |  |
+| `revolution/os/OSRtc` | `__OSClearRTCFlags` | 0x8039BCE0 | 272 | matched |  |
+| `revolution/os/OSSemaphore` | `OSInitSemaphore` | 0x8039BDF0 | 88 | matched |  |
+| `revolution/os/OSSemaphore` | `OSWaitSemaphore` | 0x8039BE50 | 112 | matched |  |
+| `revolution/os/OSSemaphore` | `OSSignalSemaphore` | 0x8039BEC0 | 96 | matched |  |
+| `revolution/os/OSSync` | `SystemCallVector` | 0x8039BF20 | 32 | ORIGINAL-ASM |  |
+| `revolution/os/OSSync` | `__OSInitSystemCall` | 0x8039BF40 | 96 | matched |  |
+| `revolution/os/OSThread` | `DefaultSwitchThreadCallback` | 0x8039BFA0 | 4 | matched |  |
+| `revolution/os/OSThread` | `__OSThreadInit` | 0x8039BFB0 | 644 | matched |  |
+| `revolution/os/OSThread` | `OSInitThreadQueue` | 0x8039C240 | 16 | matched |  |
+| `revolution/os/OSThread` | `OSGetCurrentThread` | 0x8039C250 | 12 | matched |  |
+| `revolution/os/OSThread` | `OSDisableScheduler` | 0x8039C260 | 60 | matched |  |
+| `revolution/os/OSThread` | `OSEnableScheduler` | 0x8039C2A0 | 60 | matched |  |
+| `revolution/os/OSThread` | `UnsetRun` | 0x8039C2E0 | 104 | matched |  |
+| `revolution/os/OSThread` | `__OSGetEffectivePriority` | 0x8039C350 | 64 | matched |  |
+| `revolution/os/OSThread` | `SetEffectivePriority` | 0x8039C390 | 424 | matched |  |
+| `revolution/os/OSThread` | `__OSPromoteThread` | 0x8039C540 | 80 | matched |  |
+| `revolution/os/OSThread` | `SelectThread` | 0x8039C590 | 556 | matched |  |
+| `revolution/os/OSThread` | `__OSReschedule` | 0x8039C7C0 | 24 | matched |  |
+| `revolution/os/OSThread` | `OSYieldThread` | 0x8039C7E0 | 60 | matched |  |
+| `revolution/os/OSThread` | `OSCreateThread` | 0x8039C820 | 620 | matched |  |
+| `revolution/os/OSThread` | `OSExitThread` | 0x8039CA90 | 228 | matched |  |
+| `revolution/os/OSThread` | `OSCancelThread` | 0x8039CB80 | 468 | matched |  |
+| `revolution/os/OSThread` | `OSResumeThread` | 0x8039CD60 | 668 | matched |  |
+| `revolution/os/OSThread` | `OSSuspendThread` | 0x8039D000 | 396 | matched |  |
+| `revolution/os/OSThread` | `OSSleepThread` | 0x8039D190 | 240 | matched |  |
+| `revolution/os/OSThread` | `OSWakeupThread` | 0x8039D280 | 248 | matched |  |
+| `revolution/os/OSThread` | `OSSetIdleFunction` | 0x8039D380 | 152 | matched |  |
+| `revolution/os/OSThread` | `CheckThreadQueue` | 0x8039D420 | 156 | matched |  |
+| `revolution/os/OSThread` | `OSCheckActiveThreads` | 0x8039D4C0 | 1876 | matched |  |
+| `revolution/os/OSThread` | `SleepAlarmHandler` | 0x8039DC20 | 128 | matched |  |
+| `revolution/os/OSThread` | `OSSleepTicks` | 0x8039DCA0 | 168 | matched |  |
+| `revolution/os/OSTime` | `OSGetTime` | 0x8039DD50 | 24 | ORIGINAL-ASM |  |
+| `revolution/os/OSTime` | `OSGetTick` | 0x8039DD70 | 8 | ORIGINAL-ASM |  |
+| `revolution/os/OSTime` | `__OSGetSystemTime` | 0x8039DD80 | 100 | matched |  |
+| `revolution/os/OSTime` | `__OSTimeToSystemTime` | 0x8039DDF0 | 88 | matched |  |
+| `revolution/os/OSTime` | `OSTicksToCalendarTime` | 0x8039DE50 | 812 | matched |  |
+| `revolution/os/OSUtf` | `OSUTF8to32` | 0x8039E180 | 276 | matched |  |
+| `revolution/os/OSUtf` | `OSUTF16to32` | 0x8039E2A0 | 112 | matched |  |
+| `revolution/os/OSUtf` | `OSUTF32toANSI` | 0x8039E310 | 124 | matched |  |
+| `revolution/os/OSUtf` | `OSUTF32toSJIS` | 0x8039E390 | 64 | matched |  |
+| `revolution/os/OSIpc` | `__OSGetIPCBufferHi` | 0x8039E3D0 | 8 | matched |  |
+| `revolution/os/OSIpc` | `__OSGetIPCBufferLo` | 0x8039E3E0 | 8 | matched |  |
+| `revolution/os/OSIpc` | `__OSInitIPCBuffer` | 0x8039E3F0 | 24 | matched |  |
+| `revolution/os/OSStateTM` | `OSSetResetCallback` | 0x8039E410 | 236 | matched |  |
+| `revolution/os/OSStateTM` | `OSSetPowerCallback` | 0x8039E500 | 236 | matched |  |
+| `revolution/os/OSStateTM` | `__OSInitSTM` | 0x8039E5F0 | 280 | matched |  |
+| `revolution/os/OSStateTM` | `__OSShutdownToSBY` | 0x8039E710 | 124 | matched |  |
+| `revolution/os/OSStateTM` | `__OSHotReset` | 0x8039E790 | 116 | matched |  |
+| `revolution/os/OSStateTM` | `__OSSetVIForceDimming` | 0x8039E810 | 248 | matched |  |
+| `revolution/os/OSStateTM` | `__OSUnRegisterStateEvent` | 0x8039E910 | 120 | matched |  |
+| `revolution/os/OSStateTM` | `__OSVIDimReplyHandler` | 0x8039E990 | 16 | matched |  |
+| `revolution/os/OSStateTM` | `__OSDefaultResetCallback` | 0x8039E9A0 | 4 | matched |  |
+| `revolution/os/OSStateTM` | `__OSDefaultPowerCallback` | 0x8039E9B0 | 4 | matched |  |
+| `revolution/os/OSStateTM` | `__OSStateEventHandler` | 0x8039E9C0 | 340 | matched |  |
+| `revolution/os/OSPlayRecord` | `PlayRecordAlarmCallback` | 0x8039EB20 | 12 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `revolution/os/OSPlayRecord` | `PlayRecordCallback` | 0x8039EB30 | 1204 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `revolution/os/OSPlayRecord` | `__OSStartPlayRecord` | 0x8039EFF0 | 84 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `revolution/os/OSPlayRecord` | `__OSStopPlayRecord` | 0x8039F050 | 492 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `revolution/os/OSStateFlags` | `__OSWriteStateFlags` | 0x8039F240 | 228 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `revolution/os/OSStateFlags` | `__OSReadStateFlags` | 0x8039F330 | 296 | parked, 100% |  |
+| `revolution/os/OSNet` | `__OSInitNet` | 0x8039F460 | 180 | parked, 100% |  |
+| `revolution/os/OSNet` | `NWC24iPrepareShutdown` | 0x8039F520 | 184 | parked, 100% |  |
+| `revolution/os/OSNet` | `NWC24iSynchronizeRtcCounter` | 0x8039F5E0 | 148 | parked, 100% |  |
+| `revolution/os/OSNet` | `NWC24SuspendScheduler` | 0x8039F680 | 256 | parked, 100% |  |
+| `revolution/os/OSNet` | `NWC24iRequestShutdown` | 0x8039F780 | 108 | parked, 100% |  |
+| `revolution/os/OSNet` | `NWC24Shutdown_` | 0x8039F7F0 | 184 | parked, 100% |  |
+| `revolution/os/OSNet` | `NWC24iSetRtcCounter_` | 0x8039F8B0 | 292 | parked, 100% |  |
+| `revolution/os/OSNet` | `CallbackAsyncIpc` | 0x8039F9E0 | 28 | parked, 100% |  |
+| `revolution/os/OSNandbootInfo` | `__OSCreateNandbootInfo` | 0x8039FA00 | 176 | matched |  |
+| `revolution/os/OSNandbootInfo` | `__OSWriteNandbootInfo` | 0x8039FAB0 | 344 | matched |  |
+| `revolution/os/OSPlayTime` | `OSPlayTimeIsLimited` | 0x8039FC10 | 24 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSPlayTimeFadeLastAIDCallback` | 0x8039FC30 | 444 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSWriteExpiredFlag` | 0x8039FDF0 | 276 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSWriteExpiredFlagIfSet` | 0x8039FF10 | 24 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSPlayTimeRebootThread` | 0x8039FF30 | 236 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSPlayTimeAlarmExpired` | 0x803A0020 | 160 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSGetPlayTime` | 0x803A00C0 | 460 | matched |  |
+| `revolution/os/OSPlayTime` | `__OSInitPlayTime` | 0x803A0290 | 344 | matched |  |
+| `revolution/os/OSCrc` | `OSCalcCRC32` | 0x803A03F0 | 308 | matched |  |
+| `revolution/os/OSLaunch` | `__OSRelaunchTitle` | 0x803A0530 | 516 | matched |  |
 | `revolution/mtx/mtx` | `PSMTXIdentity` | 0x803A0800 | 44 | parked, not written |  |
 | `revolution/mtx/mtx` | `PSMTXCopy` | 0x803A0830 | 52 | parked, not written |  |
 | `revolution/mtx/mtx` | `PSMTXConcat` | 0x803A0870 | 204 | parked, not written |  |
@@ -1488,277 +1488,277 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/mtx/mtx` | `PSMTXScale` | 0x803A0C00 | 40 | parked, not written |  |
 | `revolution/mtx/mtxvec` | `PSMTXMultVec` | 0x803A0C30 | 84 | parked, not written |  |
 | `revolution/mtx/mtx44` | `C_MTXOrtho` | 0x803A0C90 | 152 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `__DVDFSInit` | 0x803A0D30 | 48 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `DVDConvertPathToEntrynum` | 0x803A0D60 | 776 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `DVDFastOpen` | 0x803A1070 | 104 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `DVDOpen` | 0x803A10E0 | 288 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `DVDClose` | 0x803A1200 | 36 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `entryToPath` | 0x803A1230 | 276 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `DVDReadAsyncPrio` | 0x803A1350 | 208 | parked, not written |  |
-| `revolution/dvd/dvdfs` | `cbForReadAsync` | 0x803A1420 | 24 | parked, not written |  |
-| `revolution/dvd/dvd` | `StampCommand` | 0x803A1440 | 180 | parked, not written |  |
-| `revolution/dvd/dvd` | `defaultOptionalCommandChecker` | 0x803A1500 | 4 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDInit` | 0x803A1510 | 340 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateReadingFST` | 0x803A1670 | 376 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateReadingFST` | 0x803A17F0 | 388 | parked, not written |  |
-| `revolution/dvd/dvd` | `FatalAlarmHandler` | 0x803A1980 | 4 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateError` | 0x803A1990 | 272 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStoreErrorCode1` | 0x803A1AA0 | 20 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStoreErrorCode2` | 0x803A1AC0 | 60 | parked, not written |  |
-| `revolution/dvd/dvd` | `CategorizeError` | 0x803A1B00 | 244 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStoreErrorCode3` | 0x803A1C00 | 196 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateGettingError` | 0x803A1CD0 | 1284 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForUnrecoveredError` | 0x803A21E0 | 480 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForUnrecoveredErrorRetry` | 0x803A23C0 | 212 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateGoToRetry` | 0x803A24A0 | 576 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateCheckID` | 0x803A26E0 | 824 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateReadingTOC` | 0x803A2A20 | 416 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateReadingPartitionInfo` | 0x803A2BC0 | 1148 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateOpenPartition` | 0x803A3040 | 392 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateOpenPartition2` | 0x803A31D0 | 356 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateCheckID1` | 0x803A3340 | 456 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateCheckID2` | 0x803A3510 | 404 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateCoverClosed` | 0x803A36B0 | 196 | parked, not written |  |
-| `revolution/dvd/dvd` | `ResetAlarmHandler` | 0x803A3780 | 592 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateReset` | 0x803A39D0 | 228 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateDownRotation` | 0x803A3AC0 | 200 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateDownRotation` | 0x803A3B90 | 576 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateCoverClosed_CMD` | 0x803A3DD0 | 376 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateCoverClosed` | 0x803A3F50 | 216 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForPrepareCoverRegister` | 0x803A4030 | 392 | parked, not written |  |
-| `revolution/dvd/dvd` | `CoverAlarmHandler` | 0x803A41C0 | 36 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateReady` | 0x803A41F0 | 796 | parked, not written |  |
-| `revolution/dvd/dvd` | `stateBusy` | 0x803A4510 | 1456 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForStateBusy` | 0x803A4AC0 | 2528 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDReadAbsAsyncPrio` | 0x803A54A0 | 228 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDInquiryAsync` | 0x803A5590 | 216 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDGetCommandBlockStatus` | 0x803A5670 | 200 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDGetDriveStatus` | 0x803A5740 | 156 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDSetAutoInvalidation` | 0x803A57E0 | 16 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDResume` | 0x803A57F0 | 80 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDCancelAsync` | 0x803A5840 | 868 | parked, not written |  |
-| `revolution/dvd/dvd` | `DVDCancel` | 0x803A5BB0 | 192 | parked, not written |  |
-| `revolution/dvd/dvd` | `cbForCancelSync` | 0x803A5C70 | 8 | parked, not written |  |
-| `revolution/dvd/dvd` | `__BS2DVDLowCallback` | 0x803A5C80 | 8 | parked, not written |  |
-| `revolution/dvd/dvd` | `__DVDGetCoverStatus` | 0x803A5C90 | 204 | parked, not written |  |
-| `revolution/dvd/dvd` | `__DVDPrepareResetAsync` | 0x803A5D60 | 284 | parked, not written |  |
-| `revolution/dvd/dvd` | `Callback` | 0x803A5E80 | 12 | parked, not written |  |
-| `revolution/dvd/dvd` | `__DVDPrepareReset` | 0x803A5E90 | 312 | parked, not written |  |
-| `revolution/dvd/dvd` | `__DVDTestAlarm` | 0x803A5FD0 | 32 | parked, not written |  |
-| `revolution/dvd/dvd` | `__DVDStopMotorAsync` | 0x803A5FF0 | 8 | parked, not written |  |
-| `revolution/dvd/dvd` | `__DVDRestartMotor` | 0x803A6000 | 4 | parked, not written |  |
-| `revolution/dvd/dvdqueue` | `__DVDClearWaitingQueue` | 0x803A6010 | 56 | parked, not written |  |
-| `revolution/dvd/dvdqueue` | `__DVDPushWaitingQueue` | 0x803A6050 | 104 | parked, not written |  |
-| `revolution/dvd/dvdqueue` | `__DVDPopWaitingQueue` | 0x803A60C0 | 160 | parked, not written |  |
-| `revolution/dvd/dvdqueue` | `__DVDCheckWaitingQueue` | 0x803A6160 | 88 | parked, not written |  |
-| `revolution/dvd/dvdqueue` | `__DVDGetNextWaitingQueue` | 0x803A61C0 | 100 | parked, not written |  |
-| `revolution/dvd/dvdqueue` | `__DVDDequeueWaitingQueue` | 0x803A6230 | 96 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandClose` | 0x803A6290 | 44 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandWrite` | 0x803A62C0 | 92 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandSeek` | 0x803A6320 | 252 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandWrite0` | 0x803A6420 | 340 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandSeek2` | 0x803A6580 | 188 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandRead` | 0x803A6640 | 232 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandSeek0` | 0x803A6730 | 160 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandSeek1` | 0x803A67D0 | 256 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandOpen` | 0x803A68D0 | 284 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandCreate` | 0x803A69F0 | 160 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForNandCreateDir` | 0x803A6A90 | 148 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForPrepareControlRegister` | 0x803A6B30 | 144 | parked, not written |  |
-| `revolution/dvd/dvderror` | `cbForPrepareStatusRegister` | 0x803A6BC0 | 120 | parked, not written |  |
-| `revolution/dvd/dvderror` | `__DVDStoreErrorCode` | 0x803A6C40 | 104 | parked, not written |  |
-| `revolution/dvd/dvdidutils` | `DVDCompareDiskID` | 0x803A6CB0 | 240 | parked, not written |  |
-| `revolution/dvd/dvdFatal` | `__DVDShowFatalMessage` | 0x803A6DA0 | 204 | parked, not written |  |
-| `revolution/dvd/dvdFatal` | `DVDSetAutoFatalMessaging` | 0x803A6E70 | 92 | parked, not written |  |
-| `revolution/dvd/dvdFatal` | `__DVDGetAutoFatalMessaging` | 0x803A6ED0 | 20 | parked, not written |  |
-| `revolution/dvd/dvdFatal` | `__DVDPrintFatalMessage` | 0x803A6EF0 | 24 | parked, not written |  |
-| `revolution/dvd/dvdDeviceError` | `lowCallback` | 0x803A6F10 | 16 | parked, not written |  |
-| `revolution/dvd/dvdDeviceError` | `__DVDCheckDevice` | 0x803A6F20 | 636 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `doTransactionCallback` | 0x803A71A0 | 184 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `doPrepareCoverRegisterCallback` | 0x803A7260 | 188 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowFinalize` | 0x803A7320 | 80 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowInit` | 0x803A7370 | 612 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowReadDiskID` | 0x803A75E0 | 396 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowOpenPartition` | 0x803A7770 | 620 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowOpenPartitionWithTmdAndTicketView` | 0x803A79E0 | 612 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowGetNoDiscBufferSizes` | 0x803A7C50 | 528 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowGetNoDiscOpenPartitionParams` | 0x803A7E60 | 664 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowClosePartition` | 0x803A8100 | 360 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowUnencryptedRead` | 0x803A8270 | 408 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowStopMotor` | 0x803A8410 | 408 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowInquiry` | 0x803A85B0 | 364 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowRequestError` | 0x803A8720 | 360 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowSetSpinupFlag` | 0x803A8890 | 12 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowReset` | 0x803A88A0 | 380 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowAudioBufferConfig` | 0x803A8A20 | 408 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowReportKey` | 0x803A8BC0 | 408 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowSetMaximumRotation` | 0x803A8D60 | 388 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowRead` | 0x803A8EF0 | 432 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowSeek` | 0x803A90A0 | 384 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowGetCoverRegister` | 0x803A9220 | 16 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowGetStatusRegister` | 0x803A9230 | 12 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowGetControlRegister` | 0x803A9240 | 12 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowPrepareCoverRegister` | 0x803A9250 | 364 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowPrepareStatusRegister` | 0x803A93C0 | 364 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowPrepareControlRegister` | 0x803A9530 | 364 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowGetImmBufferReg` | 0x803A96A0 | 12 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowUnmaskStatusInterrupts` | 0x803A96B0 | 8 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowMaskCoverInterrupt` | 0x803A96C0 | 8 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `DVDLowClearCoverInterrupt` | 0x803A96D0 | 360 | parked, not written |  |
-| `revolution/dvd/dvd_broadway` | `__DVDLowTestAlarm` | 0x803A9840 | 8 | parked, not written |  |
-| `revolution/vi/vi` | `OnShutdown` | 0x803A9850 | 408 | parked, not written |  |
-| `revolution/vi/vi` | `__VIRetraceHandler` | 0x803A99F0 | 2060 | parked, not written |  |
-| `revolution/vi/vi` | `VISetPreRetraceCallback` | 0x803AA200 | 68 | parked, not written |  |
-| `revolution/vi/vi` | `VISetPostRetraceCallback` | 0x803AA250 | 68 | parked, not written |  |
-| `revolution/vi/vi` | `getTiming` | 0x803AA2A0 | 280 | parked, not written |  |
-| `revolution/vi/vi` | `__VIInit` | 0x803AA3C0 | 512 | parked, not written |  |
-| `revolution/vi/vi` | `VIInit` | 0x803AA5C0 | 1352 | parked, not written |  |
-| `revolution/vi/vi` | `VIWaitForRetrace` | 0x803AAB10 | 84 | parked, not written |  |
-| `revolution/vi/vi` | `setFbbRegs` | 0x803AAB70 | 680 | parked, not written |  |
-| `revolution/vi/vi` | `setHorizontalRegs` | 0x803AAE20 | 224 | parked, not written |  |
-| `revolution/vi/vi` | `setVerticalRegs` | 0x803AAF00 | 404 | parked, not written |  |
-| `revolution/vi/vi` | `VIConfigure` | 0x803AB0A0 | 1740 | parked, not written |  |
-| `revolution/vi/vi` | `VIConfigurePan` | 0x803AB770 | 852 | parked, not written |  |
-| `revolution/vi/vi` | `VIFlush` | 0x803ABAD0 | 276 | parked, not written |  |
-| `revolution/vi/vi` | `VISetNextFrameBuffer` | 0x803ABBF0 | 108 | parked, not written |  |
-| `revolution/vi/vi` | `VISetBlack` | 0x803ABC60 | 120 | parked, not written |  |
-| `revolution/vi/vi` | `VIGetRetraceCount` | 0x803ABCE0 | 8 | parked, not written |  |
-| `revolution/vi/vi` | `VIGetNextField` | 0x803ABCF0 | 156 | parked, not written |  |
-| `revolution/vi/vi` | `VIGetCurrentLine` | 0x803ABD90 | 144 | parked, not written |  |
-| `revolution/vi/vi` | `VIGetTvFormat` | 0x803ABE20 | 96 | parked, not written |  |
-| `revolution/vi/vi` | `VIGetDTVStatus` | 0x803ABE80 | 60 | parked, not written |  |
-| `revolution/vi/vi` | `__VIDisplayPositionToXY` | 0x803ABEC0 | 564 | parked, not written |  |
-| `revolution/vi/vi` | `VISetTimeToDimming` | 0x803AC100 | 248 | parked, not written |  |
-| `revolution/vi/vi` | `VIResetDimmingCount` | 0x803AC200 | 20 | parked, not written |  |
-| `revolution/vi/vi` | `__VIResetRFIdle` | 0x803AC220 | 16 | parked, not written |  |
-| `revolution/vi/i2c` | `WaitMicroTime` | 0x803AC230 | 136 | parked, not written |  |
-| `revolution/vi/i2c` | `sendSlaveAddr` | 0x803AC2C0 | 840 | parked, not written |  |
-| `revolution/vi/i2c` | `__VISendI2CData` | 0x803AC610 | 1332 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetYUVSEL` | 0x803ACB50 | 160 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetFilter4EURGB60` | 0x803ACBF0 | 64 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetCGMS` | 0x803ACC30 | 88 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetWSS` | 0x803ACC90 | 100 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetClosedCaption` | 0x803ACD00 | 108 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetMacrovision` | 0x803ACD70 | 3448 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetGammaImm` | 0x803ADAF0 | 352 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetGamma1_0` | 0x803ADC50 | 16 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetGamma` | 0x803ADC60 | 24 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetTrapFilter` | 0x803ADC80 | 92 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetRGBOverDrive` | 0x803ADCE0 | 132 | parked, not written |  |
-| `revolution/vi/vi3in1` | `VISetRGBModeImm` | 0x803ADD70 | 16 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetRGBModeImm` | 0x803ADD80 | 72 | parked, not written |  |
-| `revolution/vi/vi3in1` | `__VISetRevolutionModeSimple` | 0x803ADDD0 | 1196 | parked, not written |  |
+| `revolution/dvd/dvdfs` | `__DVDFSInit` | 0x803A0D30 | 48 | matched |  |
+| `revolution/dvd/dvdfs` | `DVDConvertPathToEntrynum` | 0x803A0D60 | 776 | matched |  |
+| `revolution/dvd/dvdfs` | `DVDFastOpen` | 0x803A1070 | 104 | matched |  |
+| `revolution/dvd/dvdfs` | `DVDOpen` | 0x803A10E0 | 288 | matched |  |
+| `revolution/dvd/dvdfs` | `DVDClose` | 0x803A1200 | 36 | matched |  |
+| `revolution/dvd/dvdfs` | `entryToPath` | 0x803A1230 | 276 | matched |  |
+| `revolution/dvd/dvdfs` | `DVDReadAsyncPrio` | 0x803A1350 | 208 | matched |  |
+| `revolution/dvd/dvdfs` | `cbForReadAsync` | 0x803A1420 | 24 | matched |  |
+| `revolution/dvd/dvd` | `StampCommand` | 0x803A1440 | 180 | matched |  |
+| `revolution/dvd/dvd` | `defaultOptionalCommandChecker` | 0x803A1500 | 4 | matched |  |
+| `revolution/dvd/dvd` | `DVDInit` | 0x803A1510 | 340 | matched |  |
+| `revolution/dvd/dvd` | `stateReadingFST` | 0x803A1670 | 376 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateReadingFST` | 0x803A17F0 | 388 | matched |  |
+| `revolution/dvd/dvd` | `FatalAlarmHandler` | 0x803A1980 | 4 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateError` | 0x803A1990 | 272 | matched |  |
+| `revolution/dvd/dvd` | `cbForStoreErrorCode1` | 0x803A1AA0 | 20 | matched |  |
+| `revolution/dvd/dvd` | `cbForStoreErrorCode2` | 0x803A1AC0 | 60 | matched |  |
+| `revolution/dvd/dvd` | `CategorizeError` | 0x803A1B00 | 244 | matched |  |
+| `revolution/dvd/dvd` | `cbForStoreErrorCode3` | 0x803A1C00 | 196 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateGettingError` | 0x803A1CD0 | 1284 | matched |  |
+| `revolution/dvd/dvd` | `cbForUnrecoveredError` | 0x803A21E0 | 480 | matched |  |
+| `revolution/dvd/dvd` | `cbForUnrecoveredErrorRetry` | 0x803A23C0 | 212 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateGoToRetry` | 0x803A24A0 | 576 | matched |  |
+| `revolution/dvd/dvd` | `stateCheckID` | 0x803A26E0 | 824 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateReadingTOC` | 0x803A2A20 | 416 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateReadingPartitionInfo` | 0x803A2BC0 | 1148 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateOpenPartition` | 0x803A3040 | 392 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateOpenPartition2` | 0x803A31D0 | 356 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateCheckID1` | 0x803A3340 | 456 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateCheckID2` | 0x803A3510 | 404 | matched |  |
+| `revolution/dvd/dvd` | `stateCoverClosed` | 0x803A36B0 | 196 | matched |  |
+| `revolution/dvd/dvd` | `ResetAlarmHandler` | 0x803A3780 | 592 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateReset` | 0x803A39D0 | 228 | matched |  |
+| `revolution/dvd/dvd` | `stateDownRotation` | 0x803A3AC0 | 200 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateDownRotation` | 0x803A3B90 | 576 | matched |  |
+| `revolution/dvd/dvd` | `stateCoverClosed_CMD` | 0x803A3DD0 | 376 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateCoverClosed` | 0x803A3F50 | 216 | matched |  |
+| `revolution/dvd/dvd` | `cbForPrepareCoverRegister` | 0x803A4030 | 392 | matched |  |
+| `revolution/dvd/dvd` | `CoverAlarmHandler` | 0x803A41C0 | 36 | matched |  |
+| `revolution/dvd/dvd` | `stateReady` | 0x803A41F0 | 796 | matched |  |
+| `revolution/dvd/dvd` | `stateBusy` | 0x803A4510 | 1456 | matched |  |
+| `revolution/dvd/dvd` | `cbForStateBusy` | 0x803A4AC0 | 2528 | matched |  |
+| `revolution/dvd/dvd` | `DVDReadAbsAsyncPrio` | 0x803A54A0 | 228 | matched |  |
+| `revolution/dvd/dvd` | `DVDInquiryAsync` | 0x803A5590 | 216 | matched |  |
+| `revolution/dvd/dvd` | `DVDGetCommandBlockStatus` | 0x803A5670 | 200 | matched |  |
+| `revolution/dvd/dvd` | `DVDGetDriveStatus` | 0x803A5740 | 156 | matched |  |
+| `revolution/dvd/dvd` | `DVDSetAutoInvalidation` | 0x803A57E0 | 16 | matched |  |
+| `revolution/dvd/dvd` | `DVDResume` | 0x803A57F0 | 80 | matched |  |
+| `revolution/dvd/dvd` | `DVDCancelAsync` | 0x803A5840 | 868 | matched |  |
+| `revolution/dvd/dvd` | `DVDCancel` | 0x803A5BB0 | 192 | matched |  |
+| `revolution/dvd/dvd` | `cbForCancelSync` | 0x803A5C70 | 8 | matched |  |
+| `revolution/dvd/dvd` | `__BS2DVDLowCallback` | 0x803A5C80 | 8 | matched |  |
+| `revolution/dvd/dvd` | `__DVDGetCoverStatus` | 0x803A5C90 | 204 | matched |  |
+| `revolution/dvd/dvd` | `__DVDPrepareResetAsync` | 0x803A5D60 | 284 | matched |  |
+| `revolution/dvd/dvd` | `Callback` | 0x803A5E80 | 12 | matched |  |
+| `revolution/dvd/dvd` | `__DVDPrepareReset` | 0x803A5E90 | 312 | matched |  |
+| `revolution/dvd/dvd` | `__DVDTestAlarm` | 0x803A5FD0 | 32 | matched |  |
+| `revolution/dvd/dvd` | `__DVDStopMotorAsync` | 0x803A5FF0 | 8 | matched |  |
+| `revolution/dvd/dvd` | `__DVDRestartMotor` | 0x803A6000 | 4 | matched |  |
+| `revolution/dvd/dvdqueue` | `__DVDClearWaitingQueue` | 0x803A6010 | 56 | matched |  |
+| `revolution/dvd/dvdqueue` | `__DVDPushWaitingQueue` | 0x803A6050 | 104 | matched |  |
+| `revolution/dvd/dvdqueue` | `__DVDPopWaitingQueue` | 0x803A60C0 | 160 | matched |  |
+| `revolution/dvd/dvdqueue` | `__DVDCheckWaitingQueue` | 0x803A6160 | 88 | matched |  |
+| `revolution/dvd/dvdqueue` | `__DVDGetNextWaitingQueue` | 0x803A61C0 | 100 | matched |  |
+| `revolution/dvd/dvdqueue` | `__DVDDequeueWaitingQueue` | 0x803A6230 | 96 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandClose` | 0x803A6290 | 44 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandWrite` | 0x803A62C0 | 92 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandSeek` | 0x803A6320 | 252 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandWrite0` | 0x803A6420 | 340 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandSeek2` | 0x803A6580 | 188 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandRead` | 0x803A6640 | 232 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandSeek0` | 0x803A6730 | 160 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandSeek1` | 0x803A67D0 | 256 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandOpen` | 0x803A68D0 | 284 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandCreate` | 0x803A69F0 | 160 | matched |  |
+| `revolution/dvd/dvderror` | `cbForNandCreateDir` | 0x803A6A90 | 148 | matched |  |
+| `revolution/dvd/dvderror` | `cbForPrepareControlRegister` | 0x803A6B30 | 144 | matched |  |
+| `revolution/dvd/dvderror` | `cbForPrepareStatusRegister` | 0x803A6BC0 | 120 | matched |  |
+| `revolution/dvd/dvderror` | `__DVDStoreErrorCode` | 0x803A6C40 | 104 | matched |  |
+| `revolution/dvd/dvdidutils` | `DVDCompareDiskID` | 0x803A6CB0 | 240 | matched |  |
+| `revolution/dvd/dvdFatal` | `__DVDShowFatalMessage` | 0x803A6DA0 | 204 | matched |  |
+| `revolution/dvd/dvdFatal` | `DVDSetAutoFatalMessaging` | 0x803A6E70 | 92 | matched |  |
+| `revolution/dvd/dvdFatal` | `__DVDGetAutoFatalMessaging` | 0x803A6ED0 | 20 | matched |  |
+| `revolution/dvd/dvdFatal` | `__DVDPrintFatalMessage` | 0x803A6EF0 | 24 | matched |  |
+| `revolution/dvd/dvdDeviceError` | `lowCallback` | 0x803A6F10 | 16 | matched |  |
+| `revolution/dvd/dvdDeviceError` | `__DVDCheckDevice` | 0x803A6F20 | 636 | matched |  |
+| `revolution/dvd/dvd_broadway` | `doTransactionCallback` | 0x803A71A0 | 184 | matched |  |
+| `revolution/dvd/dvd_broadway` | `doPrepareCoverRegisterCallback` | 0x803A7260 | 188 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowFinalize` | 0x803A7320 | 80 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowInit` | 0x803A7370 | 612 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowReadDiskID` | 0x803A75E0 | 396 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowOpenPartition` | 0x803A7770 | 620 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowOpenPartitionWithTmdAndTicketView` | 0x803A79E0 | 612 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowGetNoDiscBufferSizes` | 0x803A7C50 | 528 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowGetNoDiscOpenPartitionParams` | 0x803A7E60 | 664 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowClosePartition` | 0x803A8100 | 360 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowUnencryptedRead` | 0x803A8270 | 408 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowStopMotor` | 0x803A8410 | 408 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowInquiry` | 0x803A85B0 | 364 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowRequestError` | 0x803A8720 | 360 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowSetSpinupFlag` | 0x803A8890 | 12 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowReset` | 0x803A88A0 | 380 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowAudioBufferConfig` | 0x803A8A20 | 408 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowReportKey` | 0x803A8BC0 | 408 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowSetMaximumRotation` | 0x803A8D60 | 388 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowRead` | 0x803A8EF0 | 432 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowSeek` | 0x803A90A0 | 384 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowGetCoverRegister` | 0x803A9220 | 16 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowGetStatusRegister` | 0x803A9230 | 12 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowGetControlRegister` | 0x803A9240 | 12 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowPrepareCoverRegister` | 0x803A9250 | 364 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowPrepareStatusRegister` | 0x803A93C0 | 364 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowPrepareControlRegister` | 0x803A9530 | 364 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowGetImmBufferReg` | 0x803A96A0 | 12 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowUnmaskStatusInterrupts` | 0x803A96B0 | 8 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowMaskCoverInterrupt` | 0x803A96C0 | 8 | matched |  |
+| `revolution/dvd/dvd_broadway` | `DVDLowClearCoverInterrupt` | 0x803A96D0 | 360 | matched |  |
+| `revolution/dvd/dvd_broadway` | `__DVDLowTestAlarm` | 0x803A9840 | 8 | matched |  |
+| `revolution/vi/vi` | `OnShutdown` | 0x803A9850 | 408 | matched |  |
+| `revolution/vi/vi` | `__VIRetraceHandler` | 0x803A99F0 | 2060 | matched |  |
+| `revolution/vi/vi` | `VISetPreRetraceCallback` | 0x803AA200 | 68 | matched |  |
+| `revolution/vi/vi` | `VISetPostRetraceCallback` | 0x803AA250 | 68 | matched |  |
+| `revolution/vi/vi` | `getTiming` | 0x803AA2A0 | 280 | matched |  |
+| `revolution/vi/vi` | `__VIInit` | 0x803AA3C0 | 512 | matched |  |
+| `revolution/vi/vi` | `VIInit` | 0x803AA5C0 | 1352 | matched |  |
+| `revolution/vi/vi` | `VIWaitForRetrace` | 0x803AAB10 | 84 | matched |  |
+| `revolution/vi/vi` | `setFbbRegs` | 0x803AAB70 | 680 | matched |  |
+| `revolution/vi/vi` | `setHorizontalRegs` | 0x803AAE20 | 224 | matched |  |
+| `revolution/vi/vi` | `setVerticalRegs` | 0x803AAF00 | 404 | matched |  |
+| `revolution/vi/vi` | `VIConfigure` | 0x803AB0A0 | 1740 | matched |  |
+| `revolution/vi/vi` | `VIConfigurePan` | 0x803AB770 | 852 | matched |  |
+| `revolution/vi/vi` | `VIFlush` | 0x803ABAD0 | 276 | matched |  |
+| `revolution/vi/vi` | `VISetNextFrameBuffer` | 0x803ABBF0 | 108 | matched |  |
+| `revolution/vi/vi` | `VISetBlack` | 0x803ABC60 | 120 | matched |  |
+| `revolution/vi/vi` | `VIGetRetraceCount` | 0x803ABCE0 | 8 | matched |  |
+| `revolution/vi/vi` | `VIGetNextField` | 0x803ABCF0 | 156 | matched |  |
+| `revolution/vi/vi` | `VIGetCurrentLine` | 0x803ABD90 | 144 | matched |  |
+| `revolution/vi/vi` | `VIGetTvFormat` | 0x803ABE20 | 96 | matched |  |
+| `revolution/vi/vi` | `VIGetDTVStatus` | 0x803ABE80 | 60 | matched |  |
+| `revolution/vi/vi` | `__VIDisplayPositionToXY` | 0x803ABEC0 | 564 | matched |  |
+| `revolution/vi/vi` | `VISetTimeToDimming` | 0x803AC100 | 248 | matched |  |
+| `revolution/vi/vi` | `VIResetDimmingCount` | 0x803AC200 | 20 | matched |  |
+| `revolution/vi/vi` | `__VIResetRFIdle` | 0x803AC220 | 16 | matched |  |
+| `revolution/vi/i2c` | `WaitMicroTime` | 0x803AC230 | 136 | matched |  |
+| `revolution/vi/i2c` | `sendSlaveAddr` | 0x803AC2C0 | 840 | matched |  |
+| `revolution/vi/i2c` | `__VISendI2CData` | 0x803AC610 | 1332 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetYUVSEL` | 0x803ACB50 | 160 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetFilter4EURGB60` | 0x803ACBF0 | 64 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetCGMS` | 0x803ACC30 | 88 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetWSS` | 0x803ACC90 | 100 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetClosedCaption` | 0x803ACD00 | 108 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetMacrovision` | 0x803ACD70 | 3448 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetGammaImm` | 0x803ADAF0 | 352 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetGamma1_0` | 0x803ADC50 | 16 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetGamma` | 0x803ADC60 | 24 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetTrapFilter` | 0x803ADC80 | 92 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetRGBOverDrive` | 0x803ADCE0 | 132 | matched |  |
+| `revolution/vi/vi3in1` | `VISetRGBModeImm` | 0x803ADD70 | 16 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetRGBModeImm` | 0x803ADD80 | 72 | matched |  |
+| `revolution/vi/vi3in1` | `__VISetRevolutionModeSimple` | 0x803ADDD0 | 1196 | matched |  |
 | `revolution/sp/sp` | `SPGetSoundEntry` | 0x803AE280 | 36 | parked, not written |  |
 | `revolution/sp/sp` | `SPPrepareSound` | 0x803AE2B0 | 1588 | parked, not written |  |
-| `revolution/pad/Pad` | `__PADDisableRecalibration` | 0x803AE8F0 | 92 | parked, not written |  |
-| `revolution/ai/ai` | `AIRegisterDMACallback` | 0x803AE950 | 68 | parked, not written |  |
-| `revolution/ai/ai` | `AIInitDMA` | 0x803AE9A0 | 124 | parked, not written |  |
-| `revolution/ai/ai` | `AIStartDMA` | 0x803AEA20 | 20 | parked, not written |  |
-| `revolution/ai/ai` | `AIStopDMA` | 0x803AEA40 | 20 | parked, not written |  |
-| `revolution/ai/ai` | `AIGetDMABytesLeft` | 0x803AEA60 | 16 | parked, not written |  |
-| `revolution/ai/ai` | `AIGetDMAStartAddr` | 0x803AEA70 | 24 | parked, not written |  |
-| `revolution/ai/ai` | `AIGetDMALength` | 0x803AEA90 | 16 | parked, not written |  |
-| `revolution/ai/ai` | `AICheckInit` | 0x803AEAA0 | 8 | parked, not written |  |
-| `revolution/ai/ai` | `AIGetDSPSampleRate` | 0x803AEAB0 | 20 | parked, not written |  |
-| `revolution/ai/ai` | `AIInit` | 0x803AEAD0 | 384 | parked, not written |  |
-| `revolution/ai/ai` | `__AIDHandler` | 0x803AEC50 | 168 | parked, not written |  |
-| `revolution/ai/ai` | `__AICallbackStackSwitch` | 0x803AED00 | 100 | parked, not written |  |
-| `revolution/ai/ai` | `__AI_SRC_INIT` | 0x803AED70 | 460 | parked, not written |  |
-| `revolution/ax/AX` | `AXInit` | 0x803AEF40 | 84 | parked, not written |  |
-| `revolution/ax/AX` | `AXInitSpecifyMem` | 0x803AEFA0 | 116 | parked, not written |  |
-| `revolution/ax/AX` | `AXQuit` | 0x803AF020 | 72 | parked, not written |  |
-| `revolution/ax/AX` | `AXIsInit` | 0x803AF070 | 8 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXGetStackHead` | 0x803AF080 | 20 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXServiceCallbackStack` | 0x803AF0A0 | 172 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXAllocInit` | 0x803AF150 | 176 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXAllocQuit` | 0x803AF200 | 176 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXPushFreeStack` | 0x803AF2B0 | 28 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXPushCallbackStack` | 0x803AF2D0 | 16 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `__AXRemoveFromStack` | 0x803AF2E0 | 132 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `AXFreeVoice` | 0x803AF370 | 124 | parked, not written |  |
-| `revolution/ax/AXAlloc` | `AXAcquireVoice` | 0x803AF3F0 | 388 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXAuxInit` | 0x803AF580 | 276 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXAuxQuit` | 0x803AF6A0 | 20 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxAInput` | 0x803AF6C0 | 52 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxAOutput` | 0x803AF700 | 28 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxAInputDpl2` | 0x803AF720 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxAOutputDpl2R` | 0x803AF740 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxAOutputDpl2Ls` | 0x803AF760 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxAOutputDpl2Rs` | 0x803AF780 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxBInput` | 0x803AF7A0 | 52 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxBOutput` | 0x803AF7E0 | 28 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxBInputDpl2` | 0x803AF800 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxBOutputDpl2R` | 0x803AF820 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxBOutputDpl2Ls` | 0x803AF840 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxBOutputDpl2Rs` | 0x803AF860 | 32 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxCInput` | 0x803AF880 | 52 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXGetAuxCOutput` | 0x803AF8C0 | 28 | parked, not written |  |
-| `revolution/ax/AXAux` | `__AXProcessAux` | 0x803AF8E0 | 940 | parked, not written |  |
-| `revolution/ax/AXAux` | `AXRegisterAuxACallback` | 0x803AFC90 | 100 | parked, not written |  |
-| `revolution/ax/AXAux` | `AXRegisterAuxBCallback` | 0x803AFD00 | 100 | parked, not written |  |
-| `revolution/ax/AXAux` | `AXRegisterAuxCCallback` | 0x803AFD70 | 100 | parked, not written |  |
-| `revolution/ax/AXAux` | `AXGetAuxACallback` | 0x803AFDE0 | 20 | parked, not written |  |
-| `revolution/ax/AXCL` | `__AXGetCommandListCycles` | 0x803AFE00 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `__AXGetCommandListAddress` | 0x803AFE10 | 48 | parked, not written |  |
-| `revolution/ax/AXCL` | `__AXNextFrame` | 0x803AFE40 | 2492 | parked, not written |  |
-| `revolution/ax/AXCL` | `__AXClInit` | 0x803B0800 | 80 | parked, not written |  |
-| `revolution/ax/AXCL` | `__AXClQuit` | 0x803B0850 | 4 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXSetMode` | 0x803B0860 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXGetMode` | 0x803B0870 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXSetCompressor` | 0x803B0880 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXGetMasterVolume` | 0x803B0890 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXGetAuxAReturnVolume` | 0x803B08A0 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXGetAuxBReturnVolume` | 0x803B08B0 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXGetAuxCReturnVolume` | 0x803B08C0 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXSetMasterVolume` | 0x803B08D0 | 24 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXSetAuxAReturnVolume` | 0x803B08F0 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXSetAuxBReturnVolume` | 0x803B0900 | 8 | parked, not written |  |
-| `revolution/ax/AXCL` | `AXSetAuxCReturnVolume` | 0x803B0910 | 8 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXOutNewFrame` | 0x803B0920 | 608 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXOutAiCallback` | 0x803B0B80 | 176 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXDSPInitCallback` | 0x803B0C30 | 12 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXDSPResumeCallback` | 0x803B0C40 | 84 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXDSPDoneCallback` | 0x803B0CA0 | 16 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXDSPRequestCallback` | 0x803B0CB0 | 4 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXOutInitDSP` | 0x803B0CC0 | 236 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXOutInit` | 0x803B0DB0 | 504 | parked, not written |  |
-| `revolution/ax/AXOut` | `__AXOutQuit` | 0x803B0FB0 | 104 | parked, not written |  |
-| `revolution/ax/AXOut` | `AXRegisterCallback` | 0x803B1020 | 68 | parked, not written |  |
-| `revolution/ax/AXOut` | `AXRmtGetSamples` | 0x803B1070 | 196 | parked, not written |  |
-| `revolution/ax/AXOut` | `AXRmtAdvancePtr` | 0x803B1140 | 88 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXGetStudio` | 0x803B11A0 | 12 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXDepopFadeMain` | 0x803B11B0 | 108 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXDepopFadeRmt` | 0x803B1220 | 108 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXPrintStudio` | 0x803B1290 | 376 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXSPBInit` | 0x803B1410 | 88 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXSPBQuit` | 0x803B1470 | 4 | parked, not written |  |
-| `revolution/ax/AXSPB` | `__AXDepopVoice` | 0x803B1480 | 348 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXGetNumVoices` | 0x803B15E0 | 8 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXServiceVPB` | 0x803B15F0 | 1360 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXSyncPBs` | 0x803B1B40 | 784 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXGetPBs` | 0x803B1E50 | 8 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXSetPBDefault` | 0x803B1E60 | 64 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXVPBInit` | 0x803B1EA0 | 48 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXVPBInitSpecifyMem` | 0x803B1ED0 | 68 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXVPBInitCommon` | 0x803B1F20 | 652 | parked, not written |  |
-| `revolution/ax/AXVPB` | `__AXVPBQuit` | 0x803B21B0 | 24 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceSrcType` | 0x803B21D0 | 192 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceState` | 0x803B2290 | 112 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceType` | 0x803B2300 | 76 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceAddr` | 0x803B2350 | 232 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceCurrentAddr` | 0x803B2440 | 84 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceAdpcm` | 0x803B24A0 | 152 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceSrc` | 0x803B2540 | 132 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceSrcRatio` | 0x803B25D0 | 120 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceAdpcmLoop` | 0x803B2650 | 96 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceLpf` | 0x803B26B0 | 104 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceLpfCoefs` | 0x803B2720 | 92 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXGetLpfCoefs` | 0x803B2780 | 188 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceBiquad` | 0x803B2840 | 152 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceBiquadCoefs` | 0x803B28E0 | 108 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceRmtOn` | 0x803B2950 | 76 | parked, not written |  |
-| `revolution/ax/AXVPB` | `AXGetMaxVoices` | 0x803B29A0 | 8 | parked, not written |  |
-| `revolution/ax/AXProf` | `__AXGetCurrentProfile` | 0x803B29B0 | 64 | parked, not written |  |
+| `revolution/pad/Pad` | `__PADDisableRecalibration` | 0x803AE8F0 | 92 | matched |  |
+| `revolution/ai/ai` | `AIRegisterDMACallback` | 0x803AE950 | 68 | matched |  |
+| `revolution/ai/ai` | `AIInitDMA` | 0x803AE9A0 | 124 | matched |  |
+| `revolution/ai/ai` | `AIStartDMA` | 0x803AEA20 | 20 | matched |  |
+| `revolution/ai/ai` | `AIStopDMA` | 0x803AEA40 | 20 | matched |  |
+| `revolution/ai/ai` | `AIGetDMABytesLeft` | 0x803AEA60 | 16 | matched |  |
+| `revolution/ai/ai` | `AIGetDMAStartAddr` | 0x803AEA70 | 24 | matched |  |
+| `revolution/ai/ai` | `AIGetDMALength` | 0x803AEA90 | 16 | matched |  |
+| `revolution/ai/ai` | `AICheckInit` | 0x803AEAA0 | 8 | matched |  |
+| `revolution/ai/ai` | `AIGetDSPSampleRate` | 0x803AEAB0 | 20 | matched |  |
+| `revolution/ai/ai` | `AIInit` | 0x803AEAD0 | 384 | matched |  |
+| `revolution/ai/ai` | `__AIDHandler` | 0x803AEC50 | 168 | matched |  |
+| `revolution/ai/ai` | `__AICallbackStackSwitch` | 0x803AED00 | 100 | ORIGINAL-ASM |  |
+| `revolution/ai/ai` | `__AI_SRC_INIT` | 0x803AED70 | 460 | matched |  |
+| `revolution/ax/AX` | `AXInit` | 0x803AEF40 | 84 | matched |  |
+| `revolution/ax/AX` | `AXInitSpecifyMem` | 0x803AEFA0 | 116 | matched |  |
+| `revolution/ax/AX` | `AXQuit` | 0x803AF020 | 72 | matched |  |
+| `revolution/ax/AX` | `AXIsInit` | 0x803AF070 | 8 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXGetStackHead` | 0x803AF080 | 20 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXServiceCallbackStack` | 0x803AF0A0 | 172 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXAllocInit` | 0x803AF150 | 176 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXAllocQuit` | 0x803AF200 | 176 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXPushFreeStack` | 0x803AF2B0 | 28 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXPushCallbackStack` | 0x803AF2D0 | 16 | matched |  |
+| `revolution/ax/AXAlloc` | `__AXRemoveFromStack` | 0x803AF2E0 | 132 | matched |  |
+| `revolution/ax/AXAlloc` | `AXFreeVoice` | 0x803AF370 | 124 | matched |  |
+| `revolution/ax/AXAlloc` | `AXAcquireVoice` | 0x803AF3F0 | 388 | matched |  |
+| `revolution/ax/AXAux` | `__AXAuxInit` | 0x803AF580 | 276 | matched |  |
+| `revolution/ax/AXAux` | `__AXAuxQuit` | 0x803AF6A0 | 20 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxAInput` | 0x803AF6C0 | 52 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxAOutput` | 0x803AF700 | 28 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxAInputDpl2` | 0x803AF720 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxAOutputDpl2R` | 0x803AF740 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxAOutputDpl2Ls` | 0x803AF760 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxAOutputDpl2Rs` | 0x803AF780 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxBInput` | 0x803AF7A0 | 52 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxBOutput` | 0x803AF7E0 | 28 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxBInputDpl2` | 0x803AF800 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxBOutputDpl2R` | 0x803AF820 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxBOutputDpl2Ls` | 0x803AF840 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxBOutputDpl2Rs` | 0x803AF860 | 32 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxCInput` | 0x803AF880 | 52 | matched |  |
+| `revolution/ax/AXAux` | `__AXGetAuxCOutput` | 0x803AF8C0 | 28 | matched |  |
+| `revolution/ax/AXAux` | `__AXProcessAux` | 0x803AF8E0 | 940 | matched |  |
+| `revolution/ax/AXAux` | `AXRegisterAuxACallback` | 0x803AFC90 | 100 | matched |  |
+| `revolution/ax/AXAux` | `AXRegisterAuxBCallback` | 0x803AFD00 | 100 | matched |  |
+| `revolution/ax/AXAux` | `AXRegisterAuxCCallback` | 0x803AFD70 | 100 | matched |  |
+| `revolution/ax/AXAux` | `AXGetAuxACallback` | 0x803AFDE0 | 20 | matched |  |
+| `revolution/ax/AXCL` | `__AXGetCommandListCycles` | 0x803AFE00 | 8 | matched |  |
+| `revolution/ax/AXCL` | `__AXGetCommandListAddress` | 0x803AFE10 | 48 | matched |  |
+| `revolution/ax/AXCL` | `__AXNextFrame` | 0x803AFE40 | 2492 | matched |  |
+| `revolution/ax/AXCL` | `__AXClInit` | 0x803B0800 | 80 | matched |  |
+| `revolution/ax/AXCL` | `__AXClQuit` | 0x803B0850 | 4 | matched |  |
+| `revolution/ax/AXCL` | `AXSetMode` | 0x803B0860 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXGetMode` | 0x803B0870 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXSetCompressor` | 0x803B0880 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXGetMasterVolume` | 0x803B0890 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXGetAuxAReturnVolume` | 0x803B08A0 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXGetAuxBReturnVolume` | 0x803B08B0 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXGetAuxCReturnVolume` | 0x803B08C0 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXSetMasterVolume` | 0x803B08D0 | 24 | matched |  |
+| `revolution/ax/AXCL` | `AXSetAuxAReturnVolume` | 0x803B08F0 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXSetAuxBReturnVolume` | 0x803B0900 | 8 | matched |  |
+| `revolution/ax/AXCL` | `AXSetAuxCReturnVolume` | 0x803B0910 | 8 | matched |  |
+| `revolution/ax/AXOut` | `__AXOutNewFrame` | 0x803B0920 | 608 | matched |  |
+| `revolution/ax/AXOut` | `__AXOutAiCallback` | 0x803B0B80 | 176 | matched |  |
+| `revolution/ax/AXOut` | `__AXDSPInitCallback` | 0x803B0C30 | 12 | matched |  |
+| `revolution/ax/AXOut` | `__AXDSPResumeCallback` | 0x803B0C40 | 84 | matched |  |
+| `revolution/ax/AXOut` | `__AXDSPDoneCallback` | 0x803B0CA0 | 16 | matched |  |
+| `revolution/ax/AXOut` | `__AXDSPRequestCallback` | 0x803B0CB0 | 4 | matched |  |
+| `revolution/ax/AXOut` | `__AXOutInitDSP` | 0x803B0CC0 | 236 | matched |  |
+| `revolution/ax/AXOut` | `__AXOutInit` | 0x803B0DB0 | 504 | matched |  |
+| `revolution/ax/AXOut` | `__AXOutQuit` | 0x803B0FB0 | 104 | matched |  |
+| `revolution/ax/AXOut` | `AXRegisterCallback` | 0x803B1020 | 68 | matched |  |
+| `revolution/ax/AXOut` | `AXRmtGetSamples` | 0x803B1070 | 196 | matched |  |
+| `revolution/ax/AXOut` | `AXRmtAdvancePtr` | 0x803B1140 | 88 | matched |  |
+| `revolution/ax/AXSPB` | `__AXGetStudio` | 0x803B11A0 | 12 | matched |  |
+| `revolution/ax/AXSPB` | `__AXDepopFadeMain` | 0x803B11B0 | 108 | matched |  |
+| `revolution/ax/AXSPB` | `__AXDepopFadeRmt` | 0x803B1220 | 108 | matched |  |
+| `revolution/ax/AXSPB` | `__AXPrintStudio` | 0x803B1290 | 376 | matched |  |
+| `revolution/ax/AXSPB` | `__AXSPBInit` | 0x803B1410 | 88 | matched |  |
+| `revolution/ax/AXSPB` | `__AXSPBQuit` | 0x803B1470 | 4 | matched |  |
+| `revolution/ax/AXSPB` | `__AXDepopVoice` | 0x803B1480 | 348 | matched |  |
+| `revolution/ax/AXVPB` | `__AXGetNumVoices` | 0x803B15E0 | 8 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXServiceVPB` | 0x803B15F0 | 1360 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXSyncPBs` | 0x803B1B40 | 784 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXGetPBs` | 0x803B1E50 | 8 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXSetPBDefault` | 0x803B1E60 | 64 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXVPBInit` | 0x803B1EA0 | 48 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXVPBInitSpecifyMem` | 0x803B1ED0 | 68 | parked, 99.4% |  |
+| `revolution/ax/AXVPB` | `__AXVPBInitCommon` | 0x803B1F20 | 652 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXVPBQuit` | 0x803B21B0 | 24 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceSrcType` | 0x803B21D0 | 192 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceState` | 0x803B2290 | 112 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceType` | 0x803B2300 | 76 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceAddr` | 0x803B2350 | 232 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceCurrentAddr` | 0x803B2440 | 84 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceAdpcm` | 0x803B24A0 | 152 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceSrc` | 0x803B2540 | 132 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceSrcRatio` | 0x803B25D0 | 120 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceAdpcmLoop` | 0x803B2650 | 96 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceLpf` | 0x803B26B0 | 104 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceLpfCoefs` | 0x803B2720 | 92 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXGetLpfCoefs` | 0x803B2780 | 188 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceBiquad` | 0x803B2840 | 152 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceBiquadCoefs` | 0x803B28E0 | 108 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceRmtOn` | 0x803B2950 | 76 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `AXGetMaxVoices` | 0x803B29A0 | 8 | parked, 100% |  |
+| `revolution/ax/AXProf` | `__AXGetCurrentProfile` | 0x803B29B0 | 64 | matched |  |
 | `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiInit` | 0x803B29F0 | 100 | parked, not written |  |
 | `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiShutdown` | 0x803B2A60 | 36 | parked, not written |  |
 | `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiCallback` | 0x803B2A90 | 4 | parked, not written |  |
@@ -1793,286 +1793,286 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/axfx/AXFXHooks` | `__AXFXFreeFunction` | 0x803B54A0 | 12 | parked, not written |  |
 | `revolution/axfx/AXFXHooks` | `AXFXSetHooks` | 0x803B54B0 | 12 | parked, not written |  |
 | `revolution/axfx/AXFXHooks` | `AXFXGetHooks` | 0x803B54C0 | 20 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPCheckMailToDSP` | 0x803B54E0 | 16 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPCheckMailFromDSP` | 0x803B54F0 | 16 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPReadMailFromDSP` | 0x803B5500 | 20 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPSendMailToDSP` | 0x803B5520 | 20 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPInit` | 0x803B5540 | 192 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPCheckInit` | 0x803B5600 | 8 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPAddTask` | 0x803B5610 | 112 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPCancelTask` | 0x803B5680 | 64 | parked, not written |  |
-| `revolution/dsp/dsp` | `DSPAssertTask` | 0x803B56C0 | 188 | parked, not written |  |
-| `revolution/dsp/dsp_debug` | `__DSP_debug_printf` | 0x803B5780 | 80 | parked, not written |  |
-| `revolution/dsp/dsp_task` | `__DSPHandler` | 0x803B57D0 | 1068 | parked, not written |  |
-| `revolution/dsp/dsp_task` | `__DSP_exec_task` | 0x803B5C00 | 420 | parked, not written |  |
-| `revolution/dsp/dsp_task` | `__DSP_boot_task` | 0x803B5DB0 | 396 | parked, not written |  |
-| `revolution/dsp/dsp_task` | `__DSP_insert_task` | 0x803B5F40 | 160 | parked, not written |  |
-| `revolution/dsp/dsp_task` | `__DSP_remove_task` | 0x803B5FE0 | 136 | parked, not written |  |
-| `revolution/gx/GXInit` | `__GXDefaultTexRegionCallback` | 0x803B6070 | 228 | parked, not written |  |
-| `revolution/gx/GXInit` | `__GXDefaultTlutRegionCallback` | 0x803B6160 | 36 | parked, not written |  |
-| `revolution/gx/GXInit` | `__GXShutdown` | 0x803B6190 | 368 | parked, not written |  |
-| `revolution/gx/GXInit` | `__GXInitRevisionBits` | 0x803B6300 | 304 | parked, not written |  |
-| `revolution/gx/GXInit` | `GXInit` | 0x803B6430 | 1284 | parked, not written |  |
-| `revolution/gx/GXInit` | `__GXInitGX` | 0x803B6940 | 2240 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXCPInterruptHandler` | 0x803B7200 | 352 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXInitFifoBase` | 0x803B7360 | 140 | parked, not written |  |
-| `revolution/gx/GXFifo` | `CPGPLinkCheck` | 0x803B73F0 | 248 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXSetCPUFifo` | 0x803B74F0 | 480 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXSetGPFifo` | 0x803B76D0 | 656 | parked, not written |  |
-| `revolution/gx/GXFifo` | `__GXSaveFifo` | 0x803B7960 | 256 | parked, not written |  |
-| `revolution/gx/GXFifo` | `__GXIsGPFifoReady` | 0x803B7A60 | 8 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXGetCPUFifo` | 0x803B7A70 | 144 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXGetFifoPtrs` | 0x803B7B00 | 20 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXSetBreakPtCallback` | 0x803B7B20 | 68 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXEnableBreakPt` | 0x803B7B70 | 160 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXDisableBreakPt` | 0x803B7C10 | 72 | parked, not written |  |
-| `revolution/gx/GXFifo` | `__GXFifoInit` | 0x803B7C60 | 124 | parked, not written |  |
-| `revolution/gx/GXFifo` | `__GXCleanGPFifo` | 0x803B7CE0 | 416 | parked, not written |  |
-| `revolution/gx/GXFifo` | `GXSetCurrentGXThread` | 0x803B7E80 | 76 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXSetVtxDesc` | 0x803B7ED0 | 612 | parked, not written |  |
-| `revolution/gx/GXAttr` | `__GXSetVCD` | 0x803B8140 | 176 | parked, not written |  |
-| `revolution/gx/GXAttr` | `__GXCalculateVLim` | 0x803B81F0 | 300 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXClearVtxDesc` | 0x803B8320 | 52 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXSetVtxAttrFmt` | 0x803B8360 | 416 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXSetVtxAttrFmtv` | 0x803B8500 | 456 | parked, not written |  |
-| `revolution/gx/GXAttr` | `__GXSetVAT` | 0x803B86D0 | 128 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXSetArray` | 0x803B8750 | 64 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXInvalidateVtxCache` | 0x803B8790 | 16 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXSetTexCoordGen2` | 0x803B87A0 | 580 | parked, not written |  |
-| `revolution/gx/GXAttr` | `GXSetNumTexGens` | 0x803B89F0 | 36 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXSetMisc` | 0x803B8A20 | 128 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXFlush` | 0x803B8AA0 | 92 | parked, not written |  |
-| `revolution/gx/GXMisc` | `__GXAbort` | 0x803B8B00 | 356 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXAbortFrame` | 0x803B8C70 | 436 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXSetDrawSync` | 0x803B8E30 | 180 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXReadDrawSync` | 0x803B8EF0 | 12 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXDrawDone` | 0x803B8F00 | 204 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPixModeSync` | 0x803B8FD0 | 36 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeAlphaMode` | 0x803B9000 | 16 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeAlphaRead` | 0x803B9010 | 24 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeAlphaUpdate` | 0x803B9030 | 20 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeBlendMode` | 0x803B9050 | 92 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeColorUpdate` | 0x803B90B0 | 20 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeDstAlpha` | 0x803B90D0 | 24 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeDither` | 0x803B90F0 | 20 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXPokeZMode` | 0x803B9110 | 28 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXSetDrawSyncCallback` | 0x803B9130 | 68 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXTokenInterruptHandler` | 0x803B9180 | 132 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXSetDrawDoneCallback` | 0x803B9210 | 68 | parked, not written |  |
-| `revolution/gx/GXMisc` | `GXFinishInterruptHandler` | 0x803B9260 | 128 | parked, not written |  |
-| `revolution/gx/GXMisc` | `__GXPEInit` | 0x803B92E0 | 100 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `__GXSetDirtyState` | 0x803B9350 | 640 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `GXBegin` | 0x803B95D0 | 332 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `__GXSendFlushPrim` | 0x803B9720 | 216 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `GXSetLineWidth` | 0x803B9800 | 52 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `GXSetPointSize` | 0x803B9840 | 52 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `GXEnableTexOffsets` | 0x803B9880 | 60 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `GXSetCullMode` | 0x803B98C0 | 40 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `GXSetCoPlanar` | 0x803B98F0 | 60 | parked, not written |  |
-| `revolution/gx/GXGeometry` | `__GXSetGenMode` | 0x803B9930 | 36 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetDispCopySrc` | 0x803B9960 | 64 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetTexCopySrc` | 0x803B99A0 | 64 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetDispCopyDst` | 0x803B99E0 | 36 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetTexCopyDst` | 0x803B9A10 | 268 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetDispCopyFrame2Field` | 0x803B9B20 | 32 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetCopyClamp` | 0x803B9B40 | 40 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetDispCopyYScale` | 0x803B9B70 | 204 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetCopyClear` | 0x803B9C40 | 120 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetCopyFilter` | 0x803B9CC0 | 484 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXSetDispCopyGamma` | 0x803B9EB0 | 20 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXCopyDisp` | 0x803B9ED0 | 316 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXCopyTex` | 0x803BA010 | 344 | parked, not written |  |
-| `revolution/gx/GXFrameBuf` | `GXClearBoundingBox` | 0x803BA170 | 56 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightAttn` | 0x803BA1B0 | 28 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightAttnA` | 0x803BA1D0 | 16 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightSpot` | 0x803BA1E0 | 412 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightDistAttn` | 0x803BA380 | 196 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightPos` | 0x803BA450 | 16 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightDir` | 0x803BA460 | 28 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXInitLightColor` | 0x803BA480 | 12 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXLoadLightObjImm` | 0x803BA490 | 128 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXSetChanAmbColor` | 0x803BA510 | 216 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXSetChanMatColor` | 0x803BA5F0 | 216 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXSetNumChans` | 0x803BA6D0 | 36 | parked, not written |  |
-| `revolution/gx/GXLight` | `GXSetChanCtrl` | 0x803BA700 | 164 | parked, not written |  |
-| `revolution/gx/GXTexture` | `__GetImageTileCount` | 0x803BA7B0 | 192 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexObj` | 0x803BA870 | 524 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexObjCI` | 0x803BAA80 | 72 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexObjLOD` | 0x803BAAD0 | 260 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexObjWrapMode` | 0x803BABE0 | 20 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexObjTlut` | 0x803BAC00 | 8 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexObjUserData` | 0x803BAC10 | 8 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjUserData` | 0x803BAC20 | 8 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjWidth` | 0x803BAC30 | 20 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjHeight` | 0x803BAC50 | 20 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjFmt` | 0x803BAC70 | 8 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjWrapS` | 0x803BAC80 | 12 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjWrapT` | 0x803BAC90 | 12 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjMipMap` | 0x803BACA0 | 12 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjLODBias` | 0x803BACB0 | 64 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjBiasClamp` | 0x803BACF0 | 12 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjEdgeLOD` | 0x803BAD00 | 20 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjMaxAniso` | 0x803BAD20 | 12 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXGetTexObjTlut` | 0x803BAD30 | 8 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXLoadTexObjPreLoaded` | 0x803BAD40 | 356 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXLoadTexObj` | 0x803BAEB0 | 84 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTlutObj` | 0x803BAF10 | 40 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXLoadTlut` | 0x803BAF40 | 148 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTexCacheRegion` | 0x803BAFE0 | 168 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInitTlutRegion` | 0x803BB090 | 32 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInvalidateTexRegion` | 0x803BB0B0 | 284 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXInvalidateTexAll` | 0x803BB1D0 | 72 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXSetTexRegionCallback` | 0x803BB220 | 20 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXSetTlutRegionCallback` | 0x803BB240 | 20 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXSetTexCoordScaleManually` | 0x803BB260 | 124 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXSetTexCoordCylWrap` | 0x803BB2E0 | 100 | parked, not written |  |
-| `revolution/gx/GXTexture` | `GXSetTexCoordBias` | 0x803BB350 | 100 | parked, not written |  |
-| `revolution/gx/GXTexture` | `__SetSURegs` | 0x803BB3C0 | 144 | parked, not written |  |
-| `revolution/gx/GXTexture` | `__GXSetSUTexRegs` | 0x803BB450 | 356 | parked, not written |  |
-| `revolution/gx/GXTexture` | `__GXSetTmemConfig` | 0x803BB5C0 | 848 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetTevIndirect` | 0x803BB910 | 104 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetIndTexMtx` | 0x803BB980 | 320 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetIndTexCoordScale` | 0x803BBAC0 | 256 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetIndTexOrder` | 0x803BBBC0 | 200 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetNumIndStages` | 0x803BBC90 | 32 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetTevDirect` | 0x803BBCB0 | 72 | parked, not written |  |
-| `revolution/gx/GXBump` | `GXSetTevIndWarp` | 0x803BBD00 | 84 | parked, not written |  |
-| `revolution/gx/GXBump` | `__GXUpdateBPMask` | 0x803BBD60 | 4 | parked, not written |  |
-| `revolution/gx/GXBump` | `__GXSetIndirectMask` | 0x803BBD70 | 48 | parked, not written |  |
-| `revolution/gx/GXBump` | `__GXFlushTextureState` | 0x803BBDA0 | 36 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevOp` | 0x803BBDD0 | 148 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevColorIn` | 0x803BBE70 | 64 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevAlphaIn` | 0x803BBEB0 | 64 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevColorOp` | 0x803BBEF0 | 88 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevAlphaOp` | 0x803BBF50 | 88 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevColor` | 0x803BBFB0 | 96 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevColorS10` | 0x803BC010 | 100 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevKColor` | 0x803BC080 | 92 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevKColorSel` | 0x803BC0E0 | 80 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevKAlphaSel` | 0x803BC130 | 80 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevSwapMode` | 0x803BC180 | 60 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevSwapModeTable` | 0x803BC1C0 | 124 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetAlphaCompare` | 0x803BC240 | 56 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetZTexture` | 0x803BC280 | 132 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetTevOrder` | 0x803BC310 | 348 | parked, not written |  |
-| `revolution/gx/GXTev` | `GXSetNumTevStages` | 0x803BC470 | 36 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetFog` | 0x803BC4A0 | 556 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetFogRangeAdj` | 0x803BC6D0 | 272 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetBlendMode` | 0x803BC7E0 | 80 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetColorUpdate` | 0x803BC830 | 44 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetAlphaUpdate` | 0x803BC860 | 44 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetZMode` | 0x803BC890 | 52 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetZCompLoc` | 0x803BC8D0 | 48 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetPixelFmt` | 0x803BC900 | 168 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetDither` | 0x803BC9B0 | 44 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetDstAlpha` | 0x803BC9E0 | 48 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetFieldMask` | 0x803BCA10 | 52 | parked, not written |  |
-| `revolution/gx/GXPixel` | `GXSetFieldMode` | 0x803BCA50 | 112 | parked, not written |  |
-| `revolution/gx/GXDisplayList` | `GXCallDisplayList` | 0x803BCAC0 | 116 | parked, not written |  |
-| `revolution/gx/GXTransform` | `__GXSetProjection` | 0x803BCB40 | 68 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetProjection` | 0x803BCB90 | 100 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetProjectionv` | 0x803BCC00 | 76 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXGetProjectionv` | 0x803BCC50 | 64 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXLoadPosMtxImm` | 0x803BCC90 | 80 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXLoadNrmMtxImm` | 0x803BCCE0 | 88 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetCurrentMtx` | 0x803BCD40 | 32 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXLoadTexMtxImm` | 0x803BCD60 | 180 | parked, not written |  |
-| `revolution/gx/GXTransform` | `__GXSetViewport` | 0x803BCE20 | 144 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetViewportJitter` | 0x803BCEB0 | 60 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetViewport` | 0x803BCEF0 | 44 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetScissor` | 0x803BCF20 | 104 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetScissorBoxOffset` | 0x803BCF90 | 60 | parked, not written |  |
-| `revolution/gx/GXTransform` | `GXSetClipMode` | 0x803BCFD0 | 40 | parked, not written |  |
-| `revolution/gx/GXTransform` | `__GXSetMatrixIndex` | 0x803BD000 | 136 | parked, not written |  |
-| `revolution/gx/GXPerf` | `GXSetGPMetric` | 0x803BD090 | 2076 | parked, not written |  |
-| `revolution/gx/GXPerf` | `GXClearGPMetric` | 0x803BD8B0 | 16 | parked, not written |  |
-| `revolution/mem/mem_heapCommon` | `FindContainHeap_` | 0x803BD8C0 | 320 | parked, not written |  |
-| `revolution/mem/mem_heapCommon` | `MEMiInitHeapHead` | 0x803BDA00 | 448 | parked, not written |  |
-| `revolution/mem/mem_heapCommon` | `MEMFindContainHeap` | 0x803BDBC0 | 320 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `AllocUsedBlockFromFreeBlock_` | 0x803BDD00 | 556 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `AllocFromHead_` | 0x803BDF30 | 220 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `AllocFromTail_` | 0x803BE010 | 200 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `RecycleRegion_` | 0x803BE0E0 | 360 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMCreateExpHeapEx` | 0x803BE250 | 176 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMAllocFromExpHeapEx` | 0x803BE300 | 176 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMResizeForMBlockExpHeap` | 0x803BE3B0 | 508 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMFreeToExpHeap` | 0x803BE5B0 | 196 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMGetTotalFreeSizeForExpHeap` | 0x803BE680 | 124 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMGetAllocatableSizeForExpHeapEx` | 0x803BE700 | 216 | parked, not written |  |
-| `revolution/mem/mem_expHeap` | `MEMGetSizeForMBlockExpHeap` | 0x803BE7E0 | 8 | parked, not written |  |
-| `revolution/mem/mem_allocator` | `AllocatorAllocForExpHeap_` | 0x803BE7F0 | 16 | parked, not written |  |
-| `revolution/mem/mem_allocator` | `AllocatorFreeForExpHeap_` | 0x803BE800 | 8 | parked, not written |  |
-| `revolution/mem/mem_allocator` | `MEMAllocFromAllocator` | 0x803BE810 | 16 | parked, not written |  |
-| `revolution/mem/mem_allocator` | `MEMFreeToAllocator` | 0x803BE820 | 16 | parked, not written |  |
-| `revolution/mem/mem_allocator` | `MEMInitAllocatorForExpHeap` | 0x803BE830 | 28 | parked, not written |  |
-| `revolution/mem/mem_list` | `MEMInitList` | 0x803BE850 | 24 | parked, not written |  |
-| `revolution/mem/mem_list` | `MEMAppendListObject` | 0x803BE870 | 112 | parked, not written |  |
-| `revolution/mem/mem_list` | `MEMGetNextListObject` | 0x803BE8E0 | 32 | parked, not written |  |
-| `revolution/euart/euart` | `EUARTInit` | 0x803BE900 | 252 | parked, not written |  |
-| `revolution/euart/euart` | `InitializeUART` | 0x803BEA00 | 72 | parked, not written |  |
-| `revolution/euart/euart` | `WriteUARTN` | 0x803BEA50 | 560 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_OpenLib` | 0x803BEC80 | 296 | parked, not written |  |
-| `revolution/fs/fs` | `_isfsFuncCb` | 0x803BEDB0 | 384 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_CreateDir` | 0x803BEF30 | 244 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_CreateDirAsync` | 0x803BF030 | 244 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_ReadDir` | 0x803BF130 | 340 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_ReadDirAsync` | 0x803BF290 | 328 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_GetAttr` | 0x803BF3E0 | 344 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_GetAttrAsync` | 0x803BF540 | 308 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_Delete` | 0x803BF680 | 216 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_DeleteAsync` | 0x803BF760 | 208 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_RenameAsync` | 0x803BF830 | 260 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_GetUsageAsync` | 0x803BF940 | 292 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_CreateFile` | 0x803BFA70 | 244 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_CreateFileAsync` | 0x803BFB70 | 244 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_Open` | 0x803BFC70 | 200 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_OpenAsync` | 0x803BFD40 | 184 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_SeekAsync` | 0x803BFE00 | 140 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_Read` | 0x803BFE90 | 32 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_ReadAsync` | 0x803BFEB0 | 164 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_Write` | 0x803BFF60 | 32 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_WriteAsync` | 0x803BFF80 | 164 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_Close` | 0x803C0030 | 4 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_CloseAsync` | 0x803C0040 | 132 | parked, not written |  |
-| `revolution/fs/fs` | `ISFS_ShutdownAsync` | 0x803C00D0 | 144 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCInit` | 0x803C0160 | 76 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCReInit` | 0x803C01B0 | 72 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCReadReg` | 0x803C0200 | 16 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCWriteReg` | 0x803C0210 | 16 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCGetBufferHi` | 0x803C0220 | 8 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCGetBufferLo` | 0x803C0230 | 8 | parked, not written |  |
-| `revolution/ipc/ipcMain` | `IPCSetBufferLo` | 0x803C0240 | 8 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `strnlen` | 0x803C0250 | 44 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IpcReplyHandler` | 0x803C0280 | 600 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IPCInterruptHandler` | 0x803C04E0 | 448 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IPCCltInit` | 0x803C06A0 | 192 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IPCCltReInit` | 0x803C0760 | 116 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `__ios_Ipc2` | 0x803C07E0 | 616 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_OpenAsync` | 0x803C0A50 | 284 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_Open` | 0x803C0B70 | 292 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_CloseAsync` | 0x803C0CA0 | 192 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_Close` | 0x803C0D60 | 168 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_ReadAsync` | 0x803C0E10 | 256 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_Read` | 0x803C0F10 | 264 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_WriteAsync` | 0x803C1020 | 256 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_Write` | 0x803C1120 | 264 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_SeekAsync` | 0x803C1230 | 224 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_IoctlAsync` | 0x803C1310 | 312 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_Ioctl` | 0x803C1450 | 304 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `__ios_Ioctlv` | 0x803C1580 | 316 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_IoctlvAsync` | 0x803C16C0 | 228 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_Ioctlv` | 0x803C17B0 | 220 | parked, not written |  |
-| `revolution/ipc/ipcclt` | `IOS_IoctlvReboot` | 0x803C1890 | 804 | parked, not written |  |
-| `revolution/ipc/memory` | `iosCreateHeap` | 0x803C1BC0 | 304 | parked, not written |  |
-| `revolution/ipc/memory` | `__iosAlloc` | 0x803C1CF0 | 508 | parked, not written |  |
-| `revolution/ipc/memory` | `iosAllocAligned` | 0x803C1EF0 | 4 | parked, not written |  |
-| `revolution/ipc/memory` | `iosFree` | 0x803C1F00 | 488 | parked, not written |  |
-| `revolution/ipc/ipcProfile` | `IPCiProfInit` | 0x803C20F0 | 324 | parked, not written |  |
-| `revolution/ipc/ipcProfile` | `IPCiProfQueueReq` | 0x803C2240 | 28 | parked, not written |  |
-| `revolution/ipc/ipcProfile` | `IPCiProfAck` | 0x803C2260 | 16 | parked, not written |  |
-| `revolution/ipc/ipcProfile` | `IPCiProfReply` | 0x803C2270 | 16 | parked, not written |  |
-| `revolution/ipc/ipcProfile` | `AddReqInfo` | 0x803C2280 | 288 | parked, not written |  |
-| `revolution/ipc/ipcProfile` | `DelReqInfo` | 0x803C23A0 | 348 | parked, not written |  |
+| `revolution/dsp/dsp` | `DSPCheckMailToDSP` | 0x803B54E0 | 16 | matched |  |
+| `revolution/dsp/dsp` | `DSPCheckMailFromDSP` | 0x803B54F0 | 16 | matched |  |
+| `revolution/dsp/dsp` | `DSPReadMailFromDSP` | 0x803B5500 | 20 | matched |  |
+| `revolution/dsp/dsp` | `DSPSendMailToDSP` | 0x803B5520 | 20 | matched |  |
+| `revolution/dsp/dsp` | `DSPInit` | 0x803B5540 | 192 | matched |  |
+| `revolution/dsp/dsp` | `DSPCheckInit` | 0x803B5600 | 8 | matched |  |
+| `revolution/dsp/dsp` | `DSPAddTask` | 0x803B5610 | 112 | matched |  |
+| `revolution/dsp/dsp` | `DSPCancelTask` | 0x803B5680 | 64 | matched |  |
+| `revolution/dsp/dsp` | `DSPAssertTask` | 0x803B56C0 | 188 | matched |  |
+| `revolution/dsp/dsp_debug` | `__DSP_debug_printf` | 0x803B5780 | 80 | matched |  |
+| `revolution/dsp/dsp_task` | `__DSPHandler` | 0x803B57D0 | 1068 | matched |  |
+| `revolution/dsp/dsp_task` | `__DSP_exec_task` | 0x803B5C00 | 420 | matched |  |
+| `revolution/dsp/dsp_task` | `__DSP_boot_task` | 0x803B5DB0 | 396 | matched |  |
+| `revolution/dsp/dsp_task` | `__DSP_insert_task` | 0x803B5F40 | 160 | matched |  |
+| `revolution/dsp/dsp_task` | `__DSP_remove_task` | 0x803B5FE0 | 136 | matched |  |
+| `revolution/gx/GXInit` | `__GXDefaultTexRegionCallback` | 0x803B6070 | 228 | matched |  |
+| `revolution/gx/GXInit` | `__GXDefaultTlutRegionCallback` | 0x803B6160 | 36 | matched |  |
+| `revolution/gx/GXInit` | `__GXShutdown` | 0x803B6190 | 368 | matched |  |
+| `revolution/gx/GXInit` | `__GXInitRevisionBits` | 0x803B6300 | 304 | matched |  |
+| `revolution/gx/GXInit` | `GXInit` | 0x803B6430 | 1284 | matched |  |
+| `revolution/gx/GXInit` | `__GXInitGX` | 0x803B6940 | 2240 | matched |  |
+| `revolution/gx/GXFifo` | `GXCPInterruptHandler` | 0x803B7200 | 352 | matched |  |
+| `revolution/gx/GXFifo` | `GXInitFifoBase` | 0x803B7360 | 140 | matched |  |
+| `revolution/gx/GXFifo` | `CPGPLinkCheck` | 0x803B73F0 | 248 | matched |  |
+| `revolution/gx/GXFifo` | `GXSetCPUFifo` | 0x803B74F0 | 480 | matched |  |
+| `revolution/gx/GXFifo` | `GXSetGPFifo` | 0x803B76D0 | 656 | matched |  |
+| `revolution/gx/GXFifo` | `__GXSaveFifo` | 0x803B7960 | 256 | matched |  |
+| `revolution/gx/GXFifo` | `__GXIsGPFifoReady` | 0x803B7A60 | 8 | matched |  |
+| `revolution/gx/GXFifo` | `GXGetCPUFifo` | 0x803B7A70 | 144 | matched |  |
+| `revolution/gx/GXFifo` | `GXGetFifoPtrs` | 0x803B7B00 | 20 | matched |  |
+| `revolution/gx/GXFifo` | `GXSetBreakPtCallback` | 0x803B7B20 | 68 | matched |  |
+| `revolution/gx/GXFifo` | `GXEnableBreakPt` | 0x803B7B70 | 160 | matched |  |
+| `revolution/gx/GXFifo` | `GXDisableBreakPt` | 0x803B7C10 | 72 | matched |  |
+| `revolution/gx/GXFifo` | `__GXFifoInit` | 0x803B7C60 | 124 | matched |  |
+| `revolution/gx/GXFifo` | `__GXCleanGPFifo` | 0x803B7CE0 | 416 | matched |  |
+| `revolution/gx/GXFifo` | `GXSetCurrentGXThread` | 0x803B7E80 | 76 | matched |  |
+| `revolution/gx/GXAttr` | `GXSetVtxDesc` | 0x803B7ED0 | 612 | matched |  |
+| `revolution/gx/GXAttr` | `__GXSetVCD` | 0x803B8140 | 176 | matched |  |
+| `revolution/gx/GXAttr` | `__GXCalculateVLim` | 0x803B81F0 | 300 | matched |  |
+| `revolution/gx/GXAttr` | `GXClearVtxDesc` | 0x803B8320 | 52 | matched |  |
+| `revolution/gx/GXAttr` | `GXSetVtxAttrFmt` | 0x803B8360 | 416 | matched |  |
+| `revolution/gx/GXAttr` | `GXSetVtxAttrFmtv` | 0x803B8500 | 456 | matched |  |
+| `revolution/gx/GXAttr` | `__GXSetVAT` | 0x803B86D0 | 128 | matched |  |
+| `revolution/gx/GXAttr` | `GXSetArray` | 0x803B8750 | 64 | matched |  |
+| `revolution/gx/GXAttr` | `GXInvalidateVtxCache` | 0x803B8790 | 16 | matched |  |
+| `revolution/gx/GXAttr` | `GXSetTexCoordGen2` | 0x803B87A0 | 580 | matched |  |
+| `revolution/gx/GXAttr` | `GXSetNumTexGens` | 0x803B89F0 | 36 | matched |  |
+| `revolution/gx/GXMisc` | `GXSetMisc` | 0x803B8A20 | 128 | matched |  |
+| `revolution/gx/GXMisc` | `GXFlush` | 0x803B8AA0 | 92 | matched |  |
+| `revolution/gx/GXMisc` | `__GXAbort` | 0x803B8B00 | 356 | matched |  |
+| `revolution/gx/GXMisc` | `GXAbortFrame` | 0x803B8C70 | 436 | matched |  |
+| `revolution/gx/GXMisc` | `GXSetDrawSync` | 0x803B8E30 | 180 | matched |  |
+| `revolution/gx/GXMisc` | `GXReadDrawSync` | 0x803B8EF0 | 12 | matched |  |
+| `revolution/gx/GXMisc` | `GXDrawDone` | 0x803B8F00 | 204 | matched |  |
+| `revolution/gx/GXMisc` | `GXPixModeSync` | 0x803B8FD0 | 36 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeAlphaMode` | 0x803B9000 | 16 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeAlphaRead` | 0x803B9010 | 24 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeAlphaUpdate` | 0x803B9030 | 20 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeBlendMode` | 0x803B9050 | 92 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeColorUpdate` | 0x803B90B0 | 20 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeDstAlpha` | 0x803B90D0 | 24 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeDither` | 0x803B90F0 | 20 | matched |  |
+| `revolution/gx/GXMisc` | `GXPokeZMode` | 0x803B9110 | 28 | matched |  |
+| `revolution/gx/GXMisc` | `GXSetDrawSyncCallback` | 0x803B9130 | 68 | matched |  |
+| `revolution/gx/GXMisc` | `GXTokenInterruptHandler` | 0x803B9180 | 132 | matched |  |
+| `revolution/gx/GXMisc` | `GXSetDrawDoneCallback` | 0x803B9210 | 68 | matched |  |
+| `revolution/gx/GXMisc` | `GXFinishInterruptHandler` | 0x803B9260 | 128 | matched |  |
+| `revolution/gx/GXMisc` | `__GXPEInit` | 0x803B92E0 | 100 | matched |  |
+| `revolution/gx/GXGeometry` | `__GXSetDirtyState` | 0x803B9350 | 640 | matched |  |
+| `revolution/gx/GXGeometry` | `GXBegin` | 0x803B95D0 | 332 | matched |  |
+| `revolution/gx/GXGeometry` | `__GXSendFlushPrim` | 0x803B9720 | 216 | matched |  |
+| `revolution/gx/GXGeometry` | `GXSetLineWidth` | 0x803B9800 | 52 | matched |  |
+| `revolution/gx/GXGeometry` | `GXSetPointSize` | 0x803B9840 | 52 | matched |  |
+| `revolution/gx/GXGeometry` | `GXEnableTexOffsets` | 0x803B9880 | 60 | matched |  |
+| `revolution/gx/GXGeometry` | `GXSetCullMode` | 0x803B98C0 | 40 | matched |  |
+| `revolution/gx/GXGeometry` | `GXSetCoPlanar` | 0x803B98F0 | 60 | matched |  |
+| `revolution/gx/GXGeometry` | `__GXSetGenMode` | 0x803B9930 | 36 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetDispCopySrc` | 0x803B9960 | 64 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetTexCopySrc` | 0x803B99A0 | 64 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetDispCopyDst` | 0x803B99E0 | 36 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetTexCopyDst` | 0x803B9A10 | 268 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetDispCopyFrame2Field` | 0x803B9B20 | 32 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetCopyClamp` | 0x803B9B40 | 40 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetDispCopyYScale` | 0x803B9B70 | 204 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetCopyClear` | 0x803B9C40 | 120 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetCopyFilter` | 0x803B9CC0 | 484 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXSetDispCopyGamma` | 0x803B9EB0 | 20 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXCopyDisp` | 0x803B9ED0 | 316 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXCopyTex` | 0x803BA010 | 344 | matched |  |
+| `revolution/gx/GXFrameBuf` | `GXClearBoundingBox` | 0x803BA170 | 56 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightAttn` | 0x803BA1B0 | 28 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightAttnA` | 0x803BA1D0 | 16 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightSpot` | 0x803BA1E0 | 412 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightDistAttn` | 0x803BA380 | 196 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightPos` | 0x803BA450 | 16 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightDir` | 0x803BA460 | 28 | matched |  |
+| `revolution/gx/GXLight` | `GXInitLightColor` | 0x803BA480 | 12 | matched |  |
+| `revolution/gx/GXLight` | `GXLoadLightObjImm` | 0x803BA490 | 128 | matched |  |
+| `revolution/gx/GXLight` | `GXSetChanAmbColor` | 0x803BA510 | 216 | matched |  |
+| `revolution/gx/GXLight` | `GXSetChanMatColor` | 0x803BA5F0 | 216 | matched |  |
+| `revolution/gx/GXLight` | `GXSetNumChans` | 0x803BA6D0 | 36 | matched |  |
+| `revolution/gx/GXLight` | `GXSetChanCtrl` | 0x803BA700 | 164 | matched |  |
+| `revolution/gx/GXTexture` | `__GetImageTileCount` | 0x803BA7B0 | 192 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexObj` | 0x803BA870 | 524 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexObjCI` | 0x803BAA80 | 72 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexObjLOD` | 0x803BAAD0 | 260 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexObjWrapMode` | 0x803BABE0 | 20 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexObjTlut` | 0x803BAC00 | 8 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexObjUserData` | 0x803BAC10 | 8 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjUserData` | 0x803BAC20 | 8 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjWidth` | 0x803BAC30 | 20 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjHeight` | 0x803BAC50 | 20 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjFmt` | 0x803BAC70 | 8 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjWrapS` | 0x803BAC80 | 12 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjWrapT` | 0x803BAC90 | 12 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjMipMap` | 0x803BACA0 | 12 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjLODBias` | 0x803BACB0 | 64 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjBiasClamp` | 0x803BACF0 | 12 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjEdgeLOD` | 0x803BAD00 | 20 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjMaxAniso` | 0x803BAD20 | 12 | matched |  |
+| `revolution/gx/GXTexture` | `GXGetTexObjTlut` | 0x803BAD30 | 8 | matched |  |
+| `revolution/gx/GXTexture` | `GXLoadTexObjPreLoaded` | 0x803BAD40 | 356 | matched |  |
+| `revolution/gx/GXTexture` | `GXLoadTexObj` | 0x803BAEB0 | 84 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTlutObj` | 0x803BAF10 | 40 | matched |  |
+| `revolution/gx/GXTexture` | `GXLoadTlut` | 0x803BAF40 | 148 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTexCacheRegion` | 0x803BAFE0 | 168 | matched |  |
+| `revolution/gx/GXTexture` | `GXInitTlutRegion` | 0x803BB090 | 32 | matched |  |
+| `revolution/gx/GXTexture` | `GXInvalidateTexRegion` | 0x803BB0B0 | 284 | matched |  |
+| `revolution/gx/GXTexture` | `GXInvalidateTexAll` | 0x803BB1D0 | 72 | matched |  |
+| `revolution/gx/GXTexture` | `GXSetTexRegionCallback` | 0x803BB220 | 20 | matched |  |
+| `revolution/gx/GXTexture` | `GXSetTlutRegionCallback` | 0x803BB240 | 20 | matched |  |
+| `revolution/gx/GXTexture` | `GXSetTexCoordScaleManually` | 0x803BB260 | 124 | matched |  |
+| `revolution/gx/GXTexture` | `GXSetTexCoordCylWrap` | 0x803BB2E0 | 100 | matched |  |
+| `revolution/gx/GXTexture` | `GXSetTexCoordBias` | 0x803BB350 | 100 | matched |  |
+| `revolution/gx/GXTexture` | `__SetSURegs` | 0x803BB3C0 | 144 | matched |  |
+| `revolution/gx/GXTexture` | `__GXSetSUTexRegs` | 0x803BB450 | 356 | matched |  |
+| `revolution/gx/GXTexture` | `__GXSetTmemConfig` | 0x803BB5C0 | 848 | matched |  |
+| `revolution/gx/GXBump` | `GXSetTevIndirect` | 0x803BB910 | 104 | matched |  |
+| `revolution/gx/GXBump` | `GXSetIndTexMtx` | 0x803BB980 | 320 | matched |  |
+| `revolution/gx/GXBump` | `GXSetIndTexCoordScale` | 0x803BBAC0 | 256 | matched |  |
+| `revolution/gx/GXBump` | `GXSetIndTexOrder` | 0x803BBBC0 | 200 | matched |  |
+| `revolution/gx/GXBump` | `GXSetNumIndStages` | 0x803BBC90 | 32 | matched |  |
+| `revolution/gx/GXBump` | `GXSetTevDirect` | 0x803BBCB0 | 72 | matched |  |
+| `revolution/gx/GXBump` | `GXSetTevIndWarp` | 0x803BBD00 | 84 | matched |  |
+| `revolution/gx/GXBump` | `__GXUpdateBPMask` | 0x803BBD60 | 4 | matched |  |
+| `revolution/gx/GXBump` | `__GXSetIndirectMask` | 0x803BBD70 | 48 | matched |  |
+| `revolution/gx/GXBump` | `__GXFlushTextureState` | 0x803BBDA0 | 36 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevOp` | 0x803BBDD0 | 148 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevColorIn` | 0x803BBE70 | 64 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevAlphaIn` | 0x803BBEB0 | 64 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevColorOp` | 0x803BBEF0 | 88 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevAlphaOp` | 0x803BBF50 | 88 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevColor` | 0x803BBFB0 | 96 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevColorS10` | 0x803BC010 | 100 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevKColor` | 0x803BC080 | 92 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevKColorSel` | 0x803BC0E0 | 80 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevKAlphaSel` | 0x803BC130 | 80 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevSwapMode` | 0x803BC180 | 60 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevSwapModeTable` | 0x803BC1C0 | 124 | matched |  |
+| `revolution/gx/GXTev` | `GXSetAlphaCompare` | 0x803BC240 | 56 | matched |  |
+| `revolution/gx/GXTev` | `GXSetZTexture` | 0x803BC280 | 132 | matched |  |
+| `revolution/gx/GXTev` | `GXSetTevOrder` | 0x803BC310 | 348 | matched |  |
+| `revolution/gx/GXTev` | `GXSetNumTevStages` | 0x803BC470 | 36 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetFog` | 0x803BC4A0 | 556 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetFogRangeAdj` | 0x803BC6D0 | 272 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetBlendMode` | 0x803BC7E0 | 80 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetColorUpdate` | 0x803BC830 | 44 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetAlphaUpdate` | 0x803BC860 | 44 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetZMode` | 0x803BC890 | 52 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetZCompLoc` | 0x803BC8D0 | 48 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetPixelFmt` | 0x803BC900 | 168 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetDither` | 0x803BC9B0 | 44 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetDstAlpha` | 0x803BC9E0 | 48 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetFieldMask` | 0x803BCA10 | 52 | matched |  |
+| `revolution/gx/GXPixel` | `GXSetFieldMode` | 0x803BCA50 | 112 | matched |  |
+| `revolution/gx/GXDisplayList` | `GXCallDisplayList` | 0x803BCAC0 | 116 | matched |  |
+| `revolution/gx/GXTransform` | `__GXSetProjection` | 0x803BCB40 | 68 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetProjection` | 0x803BCB90 | 100 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetProjectionv` | 0x803BCC00 | 76 | matched |  |
+| `revolution/gx/GXTransform` | `GXGetProjectionv` | 0x803BCC50 | 64 | matched |  |
+| `revolution/gx/GXTransform` | `GXLoadPosMtxImm` | 0x803BCC90 | 80 | matched |  |
+| `revolution/gx/GXTransform` | `GXLoadNrmMtxImm` | 0x803BCCE0 | 88 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetCurrentMtx` | 0x803BCD40 | 32 | matched |  |
+| `revolution/gx/GXTransform` | `GXLoadTexMtxImm` | 0x803BCD60 | 180 | matched |  |
+| `revolution/gx/GXTransform` | `__GXSetViewport` | 0x803BCE20 | 144 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetViewportJitter` | 0x803BCEB0 | 60 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetViewport` | 0x803BCEF0 | 44 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetScissor` | 0x803BCF20 | 104 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetScissorBoxOffset` | 0x803BCF90 | 60 | matched |  |
+| `revolution/gx/GXTransform` | `GXSetClipMode` | 0x803BCFD0 | 40 | matched |  |
+| `revolution/gx/GXTransform` | `__GXSetMatrixIndex` | 0x803BD000 | 136 | matched |  |
+| `revolution/gx/GXPerf` | `GXSetGPMetric` | 0x803BD090 | 2076 | matched |  |
+| `revolution/gx/GXPerf` | `GXClearGPMetric` | 0x803BD8B0 | 16 | matched |  |
+| `revolution/mem/mem_heapCommon` | `FindContainHeap_` | 0x803BD8C0 | 320 | matched |  |
+| `revolution/mem/mem_heapCommon` | `MEMiInitHeapHead` | 0x803BDA00 | 448 | matched |  |
+| `revolution/mem/mem_heapCommon` | `MEMFindContainHeap` | 0x803BDBC0 | 320 | matched |  |
+| `revolution/mem/mem_expHeap` | `AllocUsedBlockFromFreeBlock_` | 0x803BDD00 | 556 | matched |  |
+| `revolution/mem/mem_expHeap` | `AllocFromHead_` | 0x803BDF30 | 220 | matched |  |
+| `revolution/mem/mem_expHeap` | `AllocFromTail_` | 0x803BE010 | 200 | matched |  |
+| `revolution/mem/mem_expHeap` | `RecycleRegion_` | 0x803BE0E0 | 360 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMCreateExpHeapEx` | 0x803BE250 | 176 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMAllocFromExpHeapEx` | 0x803BE300 | 176 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMResizeForMBlockExpHeap` | 0x803BE3B0 | 508 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMFreeToExpHeap` | 0x803BE5B0 | 196 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMGetTotalFreeSizeForExpHeap` | 0x803BE680 | 124 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMGetAllocatableSizeForExpHeapEx` | 0x803BE700 | 216 | matched |  |
+| `revolution/mem/mem_expHeap` | `MEMGetSizeForMBlockExpHeap` | 0x803BE7E0 | 8 | matched |  |
+| `revolution/mem/mem_allocator` | `AllocatorAllocForExpHeap_` | 0x803BE7F0 | 16 | matched |  |
+| `revolution/mem/mem_allocator` | `AllocatorFreeForExpHeap_` | 0x803BE800 | 8 | matched |  |
+| `revolution/mem/mem_allocator` | `MEMAllocFromAllocator` | 0x803BE810 | 16 | matched |  |
+| `revolution/mem/mem_allocator` | `MEMFreeToAllocator` | 0x803BE820 | 16 | matched |  |
+| `revolution/mem/mem_allocator` | `MEMInitAllocatorForExpHeap` | 0x803BE830 | 28 | matched |  |
+| `revolution/mem/mem_list` | `MEMInitList` | 0x803BE850 | 24 | matched |  |
+| `revolution/mem/mem_list` | `MEMAppendListObject` | 0x803BE870 | 112 | matched |  |
+| `revolution/mem/mem_list` | `MEMGetNextListObject` | 0x803BE8E0 | 32 | matched |  |
+| `revolution/euart/euart` | `EUARTInit` | 0x803BE900 | 252 | matched |  |
+| `revolution/euart/euart` | `InitializeUART` | 0x803BEA00 | 72 | matched |  |
+| `revolution/euart/euart` | `WriteUARTN` | 0x803BEA50 | 560 | matched |  |
+| `revolution/fs/fs` | `ISFS_OpenLib` | 0x803BEC80 | 296 | matched |  |
+| `revolution/fs/fs` | `_isfsFuncCb` | 0x803BEDB0 | 384 | matched |  |
+| `revolution/fs/fs` | `ISFS_CreateDir` | 0x803BEF30 | 244 | matched |  |
+| `revolution/fs/fs` | `ISFS_CreateDirAsync` | 0x803BF030 | 244 | matched |  |
+| `revolution/fs/fs` | `ISFS_ReadDir` | 0x803BF130 | 340 | matched |  |
+| `revolution/fs/fs` | `ISFS_ReadDirAsync` | 0x803BF290 | 328 | matched |  |
+| `revolution/fs/fs` | `ISFS_GetAttr` | 0x803BF3E0 | 344 | matched |  |
+| `revolution/fs/fs` | `ISFS_GetAttrAsync` | 0x803BF540 | 308 | matched |  |
+| `revolution/fs/fs` | `ISFS_Delete` | 0x803BF680 | 216 | matched |  |
+| `revolution/fs/fs` | `ISFS_DeleteAsync` | 0x803BF760 | 208 | matched |  |
+| `revolution/fs/fs` | `ISFS_RenameAsync` | 0x803BF830 | 260 | matched |  |
+| `revolution/fs/fs` | `ISFS_GetUsageAsync` | 0x803BF940 | 292 | matched |  |
+| `revolution/fs/fs` | `ISFS_CreateFile` | 0x803BFA70 | 244 | matched |  |
+| `revolution/fs/fs` | `ISFS_CreateFileAsync` | 0x803BFB70 | 244 | matched |  |
+| `revolution/fs/fs` | `ISFS_Open` | 0x803BFC70 | 200 | matched |  |
+| `revolution/fs/fs` | `ISFS_OpenAsync` | 0x803BFD40 | 184 | matched |  |
+| `revolution/fs/fs` | `ISFS_SeekAsync` | 0x803BFE00 | 140 | matched |  |
+| `revolution/fs/fs` | `ISFS_Read` | 0x803BFE90 | 32 | matched |  |
+| `revolution/fs/fs` | `ISFS_ReadAsync` | 0x803BFEB0 | 164 | matched |  |
+| `revolution/fs/fs` | `ISFS_Write` | 0x803BFF60 | 32 | matched |  |
+| `revolution/fs/fs` | `ISFS_WriteAsync` | 0x803BFF80 | 164 | matched |  |
+| `revolution/fs/fs` | `ISFS_Close` | 0x803C0030 | 4 | matched |  |
+| `revolution/fs/fs` | `ISFS_CloseAsync` | 0x803C0040 | 132 | matched |  |
+| `revolution/fs/fs` | `ISFS_ShutdownAsync` | 0x803C00D0 | 144 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCInit` | 0x803C0160 | 76 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCReInit` | 0x803C01B0 | 72 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCReadReg` | 0x803C0200 | 16 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCWriteReg` | 0x803C0210 | 16 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCGetBufferHi` | 0x803C0220 | 8 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCGetBufferLo` | 0x803C0230 | 8 | matched |  |
+| `revolution/ipc/ipcMain` | `IPCSetBufferLo` | 0x803C0240 | 8 | matched |  |
+| `revolution/ipc/ipcclt` | `strnlen` | 0x803C0250 | 44 | matched |  |
+| `revolution/ipc/ipcclt` | `IpcReplyHandler` | 0x803C0280 | 600 | matched |  |
+| `revolution/ipc/ipcclt` | `IPCInterruptHandler` | 0x803C04E0 | 448 | matched |  |
+| `revolution/ipc/ipcclt` | `IPCCltInit` | 0x803C06A0 | 192 | matched |  |
+| `revolution/ipc/ipcclt` | `IPCCltReInit` | 0x803C0760 | 116 | matched |  |
+| `revolution/ipc/ipcclt` | `__ios_Ipc2` | 0x803C07E0 | 616 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_OpenAsync` | 0x803C0A50 | 284 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_Open` | 0x803C0B70 | 292 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_CloseAsync` | 0x803C0CA0 | 192 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_Close` | 0x803C0D60 | 168 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_ReadAsync` | 0x803C0E10 | 256 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_Read` | 0x803C0F10 | 264 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_WriteAsync` | 0x803C1020 | 256 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_Write` | 0x803C1120 | 264 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_SeekAsync` | 0x803C1230 | 224 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_IoctlAsync` | 0x803C1310 | 312 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_Ioctl` | 0x803C1450 | 304 | matched |  |
+| `revolution/ipc/ipcclt` | `__ios_Ioctlv` | 0x803C1580 | 316 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_IoctlvAsync` | 0x803C16C0 | 228 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_Ioctlv` | 0x803C17B0 | 220 | matched |  |
+| `revolution/ipc/ipcclt` | `IOS_IoctlvReboot` | 0x803C1890 | 804 | matched |  |
+| `revolution/ipc/memory` | `iosCreateHeap` | 0x803C1BC0 | 304 | matched |  |
+| `revolution/ipc/memory` | `__iosAlloc` | 0x803C1CF0 | 508 | matched |  |
+| `revolution/ipc/memory` | `iosAllocAligned` | 0x803C1EF0 | 4 | matched |  |
+| `revolution/ipc/memory` | `iosFree` | 0x803C1F00 | 488 | matched |  |
+| `revolution/ipc/ipcProfile` | `IPCiProfInit` | 0x803C20F0 | 324 | matched |  |
+| `revolution/ipc/ipcProfile` | `IPCiProfQueueReq` | 0x803C2240 | 28 | matched |  |
+| `revolution/ipc/ipcProfile` | `IPCiProfAck` | 0x803C2260 | 16 | matched |  |
+| `revolution/ipc/ipcProfile` | `IPCiProfReply` | 0x803C2270 | 16 | matched |  |
+| `revolution/ipc/ipcProfile` | `AddReqInfo` | 0x803C2280 | 288 | matched |  |
+| `revolution/ipc/ipcProfile` | `DelReqInfo` | 0x803C23A0 | 348 | matched |  |
 | `revolution/nand/nand` | `nandCreate` | 0x803C2500 | 320 | parked, not written |  |
 | `revolution/nand/nand` | `NANDPrivateCreate` | 0x803C2640 | 116 | parked, not written |  |
 | `revolution/nand/nand` | `NANDCreateAsync` | 0x803C26C0 | 120 | parked, not written |  |
@@ -2143,72 +2143,72 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/nand/NANDErrorMessage` | `__NANDShowErrorMessage` | 0x803C5FB0 | 632 | parked, not written |  |
 | `revolution/nand/NANDErrorMessage` | `NANDSetAutoErrorMessaging` | 0x803C6230 | 92 | parked, not written |  |
 | `revolution/nand/NANDErrorMessage` | `__NANDPrintErrorMessage` | 0x803C6290 | 24 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCInit` | 0x803C62B0 | 160 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCCheckStatus` | 0x803C6350 | 284 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCReloadConfFileAsync` | 0x803C6470 | 276 | parked, not written |  |
-| `revolution/sc/scsystem` | `OpenCallbackFromReload` | 0x803C6590 | 208 | parked, not written |  |
-| `revolution/sc/scsystem` | `ReadCallbackFromReload` | 0x803C6660 | 232 | parked, not written |  |
-| `revolution/sc/scsystem` | `CloseCallbackFromReload` | 0x803C6750 | 140 | parked, not written |  |
-| `revolution/sc/scsystem` | `FinishFromReload` | 0x803C67E0 | 292 | parked, not written |  |
-| `revolution/sc/scsystem` | `CloseCallbackFromReloadError` | 0x803C6910 | 4 | parked, not written |  |
-| `revolution/sc/scsystem` | `ParseConfBuf` | 0x803C6920 | 584 | parked, not written |  |
-| `revolution/sc/scsystem` | `UnpackItem` | 0x803C6B70 | 384 | parked, not written |  |
-| `revolution/sc/scsystem` | `DeleteItemByID` | 0x803C6CF0 | 404 | parked, not written |  |
-| `revolution/sc/scsystem` | `CreateItemByID` | 0x803C6E90 | 632 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCFindByteArrayItem` | 0x803C7110 | 224 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCReplaceByteArrayItem` | 0x803C71F0 | 292 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCFindU8Item` | 0x803C7320 | 212 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCFindS8Item` | 0x803C7400 | 212 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCFindU32Item` | 0x803C74E0 | 212 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCReplaceU8Item` | 0x803C75C0 | 260 | parked, not written |  |
-| `revolution/sc/scsystem` | `__SCFlushSyncCallback` | 0x803C76D0 | 12 | parked, not written |  |
-| `revolution/sc/scsystem` | `SCFlushAsync` | 0x803C76E0 | 540 | parked, not written |  |
-| `revolution/sc/scsystem` | `MyNandCallback` | 0x803C7900 | 824 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetAspectRatio` | 0x803C7C40 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetDisplayOffsetH` | 0x803C7CA0 | 116 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetEuRgb60Mode` | 0x803C7D20 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetIdleMode` | 0x803C7D80 | 12 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetLanguage` | 0x803C7D90 | 108 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetProgressiveMode` | 0x803C7E00 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetScreenSaverMode` | 0x803C7E60 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetSoundMode` | 0x803C7EC0 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetCounterBias` | 0x803C7F20 | 64 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetBtDeviceInfoArray` | 0x803C7F60 | 12 | parked, not written |  |
-| `revolution/sc/scapi` | `SCSetBtDeviceInfoArray` | 0x803C7F70 | 12 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetBtCmpDevInfoArray` | 0x803C7F80 | 12 | parked, not written |  |
-| `revolution/sc/scapi` | `SCSetBtCmpDevInfoArray` | 0x803C7F90 | 12 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetBtDpdSensibility` | 0x803C7FA0 | 104 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetWpadMotorMode` | 0x803C8010 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCSetWpadMotorMode` | 0x803C8070 | 8 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetWpadSensorBarPosition` | 0x803C8080 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetWpadSpeakerVolume` | 0x803C80E0 | 84 | parked, not written |  |
-| `revolution/sc/scapi` | `SCSetWpadSpeakerVolume` | 0x803C8140 | 8 | parked, not written |  |
-| `revolution/sc/scapi` | `SCGetSimpleAddressRegionIdHi` | 0x803C8150 | 240 | parked, not written |  |
-| `revolution/sc/scapi_prdinfo` | `__SCF1` | 0x803C8240 | 368 | parked, not written |  |
-| `revolution/sc/scapi_prdinfo` | `SCGetProductArea` | 0x803C83B0 | 132 | parked, not written |  |
-| `revolution/sc/scapi_prdinfo` | `SCGetProductGameRegion` | 0x803C8440 | 132 | parked, not written |  |
+| `revolution/sc/scsystem` | `SCInit` | 0x803C62B0 | 160 | matched |  |
+| `revolution/sc/scsystem` | `SCCheckStatus` | 0x803C6350 | 284 | matched |  |
+| `revolution/sc/scsystem` | `SCReloadConfFileAsync` | 0x803C6470 | 276 | matched |  |
+| `revolution/sc/scsystem` | `OpenCallbackFromReload` | 0x803C6590 | 208 | matched |  |
+| `revolution/sc/scsystem` | `ReadCallbackFromReload` | 0x803C6660 | 232 | matched |  |
+| `revolution/sc/scsystem` | `CloseCallbackFromReload` | 0x803C6750 | 140 | matched |  |
+| `revolution/sc/scsystem` | `FinishFromReload` | 0x803C67E0 | 292 | matched |  |
+| `revolution/sc/scsystem` | `CloseCallbackFromReloadError` | 0x803C6910 | 4 | matched |  |
+| `revolution/sc/scsystem` | `ParseConfBuf` | 0x803C6920 | 584 | matched |  |
+| `revolution/sc/scsystem` | `UnpackItem` | 0x803C6B70 | 384 | matched |  |
+| `revolution/sc/scsystem` | `DeleteItemByID` | 0x803C6CF0 | 404 | matched |  |
+| `revolution/sc/scsystem` | `CreateItemByID` | 0x803C6E90 | 632 | matched |  |
+| `revolution/sc/scsystem` | `SCFindByteArrayItem` | 0x803C7110 | 224 | matched |  |
+| `revolution/sc/scsystem` | `SCReplaceByteArrayItem` | 0x803C71F0 | 292 | matched |  |
+| `revolution/sc/scsystem` | `SCFindU8Item` | 0x803C7320 | 212 | matched |  |
+| `revolution/sc/scsystem` | `SCFindS8Item` | 0x803C7400 | 212 | matched |  |
+| `revolution/sc/scsystem` | `SCFindU32Item` | 0x803C74E0 | 212 | matched |  |
+| `revolution/sc/scsystem` | `SCReplaceU8Item` | 0x803C75C0 | 260 | matched |  |
+| `revolution/sc/scsystem` | `__SCFlushSyncCallback` | 0x803C76D0 | 12 | matched |  |
+| `revolution/sc/scsystem` | `SCFlushAsync` | 0x803C76E0 | 540 | matched |  |
+| `revolution/sc/scsystem` | `MyNandCallback` | 0x803C7900 | 824 | matched |  |
+| `revolution/sc/scapi` | `SCGetAspectRatio` | 0x803C7C40 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetDisplayOffsetH` | 0x803C7CA0 | 116 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetEuRgb60Mode` | 0x803C7D20 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetIdleMode` | 0x803C7D80 | 12 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetLanguage` | 0x803C7D90 | 108 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetProgressiveMode` | 0x803C7E00 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetScreenSaverMode` | 0x803C7E60 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetSoundMode` | 0x803C7EC0 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetCounterBias` | 0x803C7F20 | 64 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetBtDeviceInfoArray` | 0x803C7F60 | 12 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCSetBtDeviceInfoArray` | 0x803C7F70 | 12 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetBtCmpDevInfoArray` | 0x803C7F80 | 12 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCSetBtCmpDevInfoArray` | 0x803C7F90 | 12 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetBtDpdSensibility` | 0x803C7FA0 | 104 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetWpadMotorMode` | 0x803C8010 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCSetWpadMotorMode` | 0x803C8070 | 8 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetWpadSensorBarPosition` | 0x803C8080 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetWpadSpeakerVolume` | 0x803C80E0 | 84 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCSetWpadSpeakerVolume` | 0x803C8140 | 8 | parked, 100% |  |
+| `revolution/sc/scapi` | `SCGetSimpleAddressRegionIdHi` | 0x803C8150 | 240 | parked, 99.6% |  |
+| `revolution/sc/scapi_prdinfo` | `__SCF1` | 0x803C8240 | 368 | matched |  |
+| `revolution/sc/scapi_prdinfo` | `SCGetProductArea` | 0x803C83B0 | 132 | matched |  |
+| `revolution/sc/scapi_prdinfo` | `SCGetProductGameRegion` | 0x803C8440 | 132 | matched |  |
 | `revolution/wenc/wenc` | `WENCGetEncodeData` | 0x803C84C4 | 728 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_InitLib` | 0x803C87A0 | 84 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_CloseLib` | 0x803C8800 | 72 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_LaunchTitle` | 0x803C8850 | 148 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_GetTicketViews` | 0x803C88F0 | 276 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_DiGetTicketView` | 0x803C8A10 | 164 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_DiGetTmd` | 0x803C8AC0 | 236 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_GetDataDir` | 0x803C8BB0 | 152 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_GetTitleId` | 0x803C8C50 | 152 | parked, not written |  |
-| `revolution/esp/esp` | `ESP_GetConsumption` | 0x803C8CF0 | 208 | parked, not written |  |
-| `revolution/arc/arc` | `ARCInitHandle` | 0x803C8DC0 | 160 | parked, not written |  |
-| `revolution/arc/arc` | `ARCOpen` | 0x803C8E60 | 684 | parked, not written |  |
-| `revolution/arc/arc` | `ARCFastOpen` | 0x803C9110 | 80 | parked, not written |  |
-| `revolution/arc/arc` | `ARCConvertPathToEntrynum` | 0x803C9160 | 636 | parked, not written |  |
-| `revolution/arc/arc` | `entryToPath` | 0x803C93E0 | 464 | parked, not written |  |
-| `revolution/arc/arc` | `ARCGetStartAddrInMem` | 0x803C95B0 | 20 | parked, not written |  |
-| `revolution/arc/arc` | `ARCGetLength` | 0x803C95D0 | 8 | parked, not written |  |
-| `revolution/arc/arc` | `ARCClose` | 0x803C95E0 | 8 | parked, not written |  |
-| `revolution/arc/arc` | `ARCChangeDir` | 0x803C95F0 | 88 | parked, not written |  |
-| `revolution/arc/arc` | `ARCOpenDir` | 0x803C9650 | 124 | parked, not written |  |
-| `revolution/arc/arc` | `ARCReadDir` | 0x803C96D0 | 188 | parked, not written |  |
-| `revolution/arc/arc` | `ARCCloseDir` | 0x803C9790 | 8 | parked, not written |  |
+| `revolution/esp/esp` | `ESP_InitLib` | 0x803C87A0 | 84 | matched |  |
+| `revolution/esp/esp` | `ESP_CloseLib` | 0x803C8800 | 72 | matched |  |
+| `revolution/esp/esp` | `ESP_LaunchTitle` | 0x803C8850 | 148 | matched |  |
+| `revolution/esp/esp` | `ESP_GetTicketViews` | 0x803C88F0 | 276 | matched |  |
+| `revolution/esp/esp` | `ESP_DiGetTicketView` | 0x803C8A10 | 164 | matched |  |
+| `revolution/esp/esp` | `ESP_DiGetTmd` | 0x803C8AC0 | 236 | matched |  |
+| `revolution/esp/esp` | `ESP_GetDataDir` | 0x803C8BB0 | 152 | matched |  |
+| `revolution/esp/esp` | `ESP_GetTitleId` | 0x803C8C50 | 152 | matched |  |
+| `revolution/esp/esp` | `ESP_GetConsumption` | 0x803C8CF0 | 208 | matched |  |
+| `revolution/arc/arc` | `ARCInitHandle` | 0x803C8DC0 | 160 | matched |  |
+| `revolution/arc/arc` | `ARCOpen` | 0x803C8E60 | 684 | matched |  |
+| `revolution/arc/arc` | `ARCFastOpen` | 0x803C9110 | 80 | matched |  |
+| `revolution/arc/arc` | `ARCConvertPathToEntrynum` | 0x803C9160 | 636 | matched |  |
+| `revolution/arc/arc` | `entryToPath` | 0x803C93E0 | 464 | matched |  |
+| `revolution/arc/arc` | `ARCGetStartAddrInMem` | 0x803C95B0 | 20 | matched |  |
+| `revolution/arc/arc` | `ARCGetLength` | 0x803C95D0 | 8 | matched |  |
+| `revolution/arc/arc` | `ARCClose` | 0x803C95E0 | 8 | matched |  |
+| `revolution/arc/arc` | `ARCChangeDir` | 0x803C95F0 | 88 | matched |  |
+| `revolution/arc/arc` | `ARCOpenDir` | 0x803C9650 | 124 | matched |  |
+| `revolution/arc/arc` | `ARCReadDir` | 0x803C96D0 | 188 | matched |  |
+| `revolution/arc/arc` | `ARCCloseDir` | 0x803C9790 | 8 | matched |  |
 | `revolution/bte/gki_buffer` | `gki_init_free_queue` | 0x803C97A0 | 544 | matched |  |
 | `revolution/bte/gki_buffer` | `gki_buffer_init` | 0x803C99C0 | 684 | matched |  |
 | `revolution/bte/gki_buffer` | `GKI_init_q` | 0x803C9C70 | 20 | matched |  |
@@ -2940,8 +2940,8 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/bte/sdp_utils` | `sdpu_compare_uuid_arrays` | 0x803F6C10 | 628 | matched |  |
 | `revolution/bte/sdp_utils` | `sdpu_compare_uuid_with_attr` | 0x803F6E84 | 144 | matched |  |
 | `revolution/bte/sdp_utils` | `sdpu_sort_attr_list` | 0x803F6F14 | 80 | matched |  |
-| `revolution/tpl/TPL` | `TPLBind` | 0x803F6F70 | 280 | parked, not written |  |
-| `revolution/tpl/TPL` | `TPLGet` | 0x803F7090 | 32 | parked, not written |  |
+| `revolution/tpl/TPL` | `TPLBind` | 0x803F6F70 | 280 | matched |  |
+| `revolution/tpl/TPL` | `TPLGet` | 0x803F7090 | 32 | matched |  |
 | `revolution/kpad/KPAD` | `KPADSetPosParam` | 0x803F70B0 | 28 | parked, not written |  |
 | `revolution/kpad/KPAD` | `reset_kpad` | 0x803F70D0 | 436 | parked, not written |  |
 | `revolution/kpad/KPAD` | `KPADEnableAimingMode` | 0x803F7290 | 32 | parked, not written |  |
@@ -3019,20 +3019,20 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/mix/remote` | `MIXRmtSetVolumes` | 0x80401ED0 | 76 | parked, not written |  |
 | `revolution/mix/remote` | `__MIXRmtUpdateSettings` | 0x80401F20 | 1084 | parked, not written |  |
 | `revolution/mix/remote` | `__MIXRmtResetChannel` | 0x80402360 | 88 | parked, not written |  |
-| `revolution/usb/usb` | `USB_LOG` | 0x80503F00 | 168 | parked, not written |  |
-| `revolution/usb/usb` | `USB_ERR` | 0x80503FB0 | 172 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_OpenLib` | 0x80504060 | 248 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_CloseLib` | 0x80504160 | 8 | parked, not written |  |
-| `revolution/usb/usb` | `_intrBlkCtrlIsoCb` | 0x80504170 | 412 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_OpenDeviceIds` | 0x80504310 | 324 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_CloseDeviceAsync` | 0x80504460 | 292 | parked, not written |  |
-| `revolution/usb/usb` | `__LongBlkMsgInt` | 0x80504590 | 852 | parked, not written |  |
-| `revolution/usb/usb` | `__IntrBlkMsgInt` | 0x805048F0 | 856 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_ReadIntrMsgAsync` | 0x80504C50 | 116 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_ReadBlkMsgAsync` | 0x80504CD0 | 160 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_WriteBlkMsgAsync` | 0x80504D70 | 160 | parked, not written |  |
-| `revolution/usb/usb` | `__CtrlMsgInt` | 0x80504E10 | 1444 | parked, not written |  |
-| `revolution/usb/usb` | `IUSB_WriteCtrlMsgAsync` | 0x805053C0 | 140 | parked, not written |  |
+| `revolution/usb/usb` | `USB_LOG` | 0x80503F00 | 168 | matched |  |
+| `revolution/usb/usb` | `USB_ERR` | 0x80503FB0 | 172 | matched |  |
+| `revolution/usb/usb` | `IUSB_OpenLib` | 0x80504060 | 248 | matched |  |
+| `revolution/usb/usb` | `IUSB_CloseLib` | 0x80504160 | 8 | matched |  |
+| `revolution/usb/usb` | `_intrBlkCtrlIsoCb` | 0x80504170 | 412 | matched |  |
+| `revolution/usb/usb` | `IUSB_OpenDeviceIds` | 0x80504310 | 324 | matched |  |
+| `revolution/usb/usb` | `IUSB_CloseDeviceAsync` | 0x80504460 | 292 | matched |  |
+| `revolution/usb/usb` | `__LongBlkMsgInt` | 0x80504590 | 852 | matched |  |
+| `revolution/usb/usb` | `__IntrBlkMsgInt` | 0x805048F0 | 856 | matched |  |
+| `revolution/usb/usb` | `IUSB_ReadIntrMsgAsync` | 0x80504C50 | 116 | matched |  |
+| `revolution/usb/usb` | `IUSB_ReadBlkMsgAsync` | 0x80504CD0 | 160 | matched |  |
+| `revolution/usb/usb` | `IUSB_WriteBlkMsgAsync` | 0x80504D70 | 160 | matched |  |
+| `revolution/usb/usb` | `__CtrlMsgInt` | 0x80504E10 | 1444 | matched |  |
+| `revolution/usb/usb` | `IUSB_WriteCtrlMsgAsync` | 0x805053C0 | 140 | matched |  |
 | `MSL_C++/MSL_Common/Src/ios` | `throw_failure__Q23std8ios_baseFPCc` | 0x802C6DE8 | 224 | parked, not written |  |
 | `MSL_C++/MSL_Common/Src/ios` | `__dt__Q23std8ios_baseFv` | 0x802C6EC8 | 256 | parked, not written |  |
 | `MSL_C++/MSL_Common/Src/ios` | `setbuf__Q23std41basic_streambuf<w,Q23std14char_traits<w>>FPwl` | 0x802C6FC8 | 4 | parked, not written |  |
