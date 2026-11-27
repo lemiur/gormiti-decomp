@@ -46,6 +46,7 @@ void __OSInitIPCBuffer(void);
 #include <revolution/os/OSArena.h>
 #include <revolution/os/OSCache.h>
 #include <revolution/os/OSContext.h>
+#include <revolution/os/OSCrc.h>
 #include <revolution/os/OSError.h>
 #include <revolution/os/OSException.h>
 #include <revolution/os/OSExec.h>
