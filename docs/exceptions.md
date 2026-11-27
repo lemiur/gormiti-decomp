@@ -9,6 +9,8 @@ list from this file, and `build/tools/ledger.exe exceptions-check` checks it aga
 
 | unit | function | rule | deviation |
 |---|---|---|---|
+| `revolution/os/OSPlayRecord` | `PlayRecordAlarmCallback`, `PlayRecordCallback`, `__OSStartPlayRecord`, `__OSStopPlayRecord` (4 functions, 1792 bytes; unit parked) | R17 (steering) | SHSM's ruling carried over: `RecordCheckSum` is public and parameterless (`u32 RecordCheckSum(void)`) where zeldaret/tp and doldecomp/ogws keep it `static u32 RecordCheckSum(OSPlayRecord* record)`; the public form is what places `PlayRecord` first in `.bss`. The Final map lists two dead-stripped functions before `PlayRecordAlarmCallback` (`__OSCreatePlayRecord`, `__OSReadPlayRecord`, no reference text) that may be the real first users of `PlayRecord`; unproven. Byte-exact as ported. |
+| `revolution/os/OSStateFlags` | `__OSWriteStateFlags` (unit parked) | R17 (steering) | SHSM's ruling carried over: `#pragma global_optimizer off` around the function, inferred from the bytes only (retail keeps the final file-close test as a compare and branch). `__OSReadStateFlags` is exact without it. The Final map lists a dead-stripped `__OSCreateStateFlags` (no reference text) before it. |
 
 ## RULE-EXCEPTION
 
@@ -30,6 +32,17 @@ MetroTRK's `__exception.s`). Listed apart and left out of both counts and totals
 | `libs/Spirit/Graphics/src/RwCore/plcore/bavector` | `RwV3dTransformPoint`, `RwV3dTransformPoints`, `RwV3dTransformVector` (3 functions, 240 bytes) | the Wii driver's paired-single point and vector transforms: `psq_l` row pairs with `ps_madds0`/`ps_madds1` (`ps_muls0` for the vector), the array form a `psq_lu`/`psq_stu` loop counted in ctr with no zero test; no C body compiles to them. The array transform is `RwV3dTransformPoints` (tgsm/pbg defines it at this place, before `_rwVectorClose`, and its bacamera.c calls it at the same site); the other two names are unknown (game code calls them directly; the module's own C transforms go through the vector globals). bavector is parked (ORIGINAL-ASM when it links).; ported from SHSM `src/rwsdk/src/plcore/bavector.c`. |
 | `revolution/base/PPCArch` | `PPCMfmsr`, `PPCMtmsr`, `PPCMfhid0`, `PPCMthid0`, `PPCMfl2cr`, `PPCMtl2cr`, `PPCMtdec`, `PPCSync`, `PPCHalt`, `PPCMtmmcr0`, `PPCMtmmcr1`, `PPCMtpmc1`, `PPCMtpmc2`, `PPCMtpmc3`, `PPCMtpmc4`, `PPCMffpscr`, `PPCMtfpscr`, `PPCMfhid2`, `PPCMthid2`, `PPCMtwpar`, `PPCSetFpNonIEEEMode` (21 functions, 236 bytes) | MSR/SPR/FPSCR accessors that C cannot express (`mfmsr`, `mtspr`, `mffs`/`mtfsf` through a hand-built frame, `mtfsb1`, `sc`, the `PPCHalt` spin loop); `asm` functions with `nofralloc` in the RVL SDK `PPCArch.c`. `PPCMthid4` is not here: it is C (listed helper below). |
 | `revolution/ai/ai` | `__AICallbackStackSwitch` | runs the AI DMA callback on `__CallbackStack`: saves r1 into `__OldStack`, loads r1 from `__CallbackStack` (minus 8), calls the callback through `mtlr`/`blrl` and restores r1, inside `fralloc`/`frfree`. C cannot switch the stack pointer. `static asm` in zeldaret/tp `ai.c` (the same body, `fralloc` form) and in doldecomp/ogws `AI/ai.c` (`mr r31` form); the retail body is tp's. |
+| `revolution/os/OSAlarm` | `DecrementerExceptionHandler` (80 bytes) | first-level exception stub: saves registers into the context and branches to the C callback; an `asm` function with `nofralloc` in the RVL SDK `OSAlarm.c`. |
+| `revolution/os/OSTime` | `OSGetTime`, `OSGetTick` (2 functions, 32 bytes) | the `mftbu`/`mftb` retry loop and a single `mftb`; `asm` functions in the RVL SDK `OSTime.c`. |
+| `revolution/os/__ppc_eabi_init` | `__init_hardware`, `__flush_cache`, `__init_user` (3 functions, 120 bytes) | `asm` functions in the SDK `__ppc_eabi_init.c` (the public ogws reconstruction has the same bodies). `__init_hardware` and `__flush_cache` sit in `.init`, run before the stack is usable and use `nofralloc`; `__init_user` is `fralloc`/`bl __init_cpp`/`frfree`, which keeps the frame and the `bl` that a C body turns into a tail branch. |
+| `revolution/os/OSCache` | `DCEnable`, `DCInvalidateRange`, `DCFlushRange`, `DCStoreRange`, `DCFlushRangeNoSync`, `DCZeroRange`, `ICInvalidateRange`, `ICFlashInvalidate`, `ICEnable`, `LCDisable` (10 functions, 376 bytes) | the asm bodies __LCEnable, LCStoreBlocks and LCQueueWait have no copy in this link. Cache-block loops (`dcbi`/`dcbf`/`dcbst`/`dcbz`/`icbi` over `ctr`, `blelr` on an empty range), HID0/HID2 bit sets, DBAT3 and `dcbz_l` for the locked cache, `DMA_U`/`DMA_L` writes; `asm` functions with `nofralloc` in the RVL SDK `OSCache.c`. |
+| `revolution/os/OSContext` | `__OSLoadFPUContext`, `__OSSaveFPUContext`, `OSSaveFPUContext`, `OSSetCurrentContext`, `OSSaveContext`, `OSLoadContext`, `OSGetStackPointer`, `OSSwitchFiber`, `OSSwitchFiberEx`, `OSInitContext`, `OSSwitchFPUContext` (11 functions, 1456 bytes) | register save/restore (`stmw`/`lmw`, FPRs, PS1 halves, GQRs), `rfi` exits, stack switches through `blrl`, a tail branch to `OSClearContext`; `asm` functions with `nofralloc` in the RVL SDK `OSContext.c`. |
+| `revolution/os/OSInterrupt` | `OSDisableInterrupts`, `OSEnableInterrupts`, `OSRestoreInterrupts`, `ExternalInterruptHandler` (4 functions, 156 bytes) | `mfmsr`/`mtmsr` on MSR[EE], which C cannot express; `OSDisableInterrupts` also carries the `entry __RAS_OSDisableInterrupts_begin`/`_end` labels that `OSLoadContext` compares SRR0 against. `ExternalInterruptHandler` is a first-level exception stub like `DecrementerExceptionHandler` (stores r0-r2, `stmw r6` and GQR1-GQR7, tail-branches to `__OSDispatchInterrupt`). `asm` functions with `nofralloc` in the RVL SDK `OSInterrupt.c`. |
+| `revolution/os/OSMemory` | `ConfigMEM1_24MB`, `ConfigMEM2_52MB`, `ConfigMEM2_56MB`, `ConfigMEM2_64MB`, `ConfigMEM2_112MB`, `ConfigMEM2_128MB`, `RealMode` (7 functions, 1124 bytes) | IBAT/DBAT writes (`mtspr` to the BAT SPRs, `isync`) run in real mode and left through `mtsrr0`/`mtsrr1`/`rfi`; `RealMode` enters real mode through `rfi`. `asm` functions with `nofralloc` in the RVL SDK `OSMemory.c`. |
+| `revolution/os/OSSync` | `SystemCallVector` (32 bytes) | exception-vector body that `__OSInitSystemCall` copies to 0x0C00 from between its `entry __OSSystemCallVectorStart`/`End` labels: HID0[ABE] toggle, `isync`/`sync`, `rfi`; an `asm` function with `nofralloc` in the RVL SDK `OSSync.c`. |
+| `revolution/os/OS` (unit parked) | `__OSFPRInit`, `__OSDBIntegrator`, `__OSDBJump`, `OSExceptionVector`, `OSDefaultExceptionHandler` (5 functions, 580 bytes) | the GQR-clearing asm block of __OSPSInit is inline asm in C (listed helper when the unit links).  `mtmsr`/`mfspr HID2` and the FPR and paired-single clears, the debugger integrator and jump stubs, the first-level exception vector and default handler that run with no C frame; `asm` functions in the public RVL SDK `OS.c` (source marker at each). |
+| `revolution/os/OSExec` (unit parked) | `Run` (60 bytes) | `ICFlashInvalidate`, `sync`/`isync`, then `mtctr`/`bctr` to the entry point; an `asm` function in the public RVL SDK `OSExec.c`. |
+| `revolution/os/__start` (unit parked) | `__start`, `__init_registers`, `__my_flush_cache` (3 functions, 572 bytes, in .init) | the entry point runs before there is a stack or small-data registers: `__init_registers` clears the GPRs and loads r1/r2/r13 from `_stack_addr`, `_SDA2_BASE_`, `_SDA_BASE_`; `__start` builds the first frame by hand and keeps argc/argv in r14/r15 (xbret/xenoblade's and zeldaret/tp's `asm` text, with this SDK's call order). `__my_flush_cache` (no public reference; rebuilt from the bytes) is a `nofralloc` leaf: a `dcbf` loop over `ctr` and an HID0[ICFI] pulse through `mfspr`/`mtspr`. |
 
 ### Header-level asm inlines (ORIGINAL-ASM)
 
@@ -58,6 +71,48 @@ open, and their callers are not R18 findings.
 | `__SITransfer` | `SIComCSR` bitfield union written field by field | authentic SDK register form; the reserved fields carry `// pad:` notes. |
 | `SITransfer`, `AlarmHandler` | tp's text; `chan = alarm - Alarm` | authentic. |
 | `make_crc_table` | R17 | zlib 1.2.3 `crc32.c`: `static volatile int first` is upstream's guard against concurrent table builds, in the `DYNAMIC_CRC_TABLE` branch this build does not compile (the function is not in the binary; `crc_table` comes from `crc32.h`); evidence note at the declaration. As SHSM ruled for the same text. |
+| `__OSStopAudioSystem`, `__OSUnhandledException` | R17 | `__DSPRegs`, `__DIRegs` and `__ACRRegs` are hardware register blocks (`vu16`/`vu32`); evidence notes at the declarations in `revolution/hardware.h`. As SHSM ruled. |
+| `OSWaitSemaphore` (OSSemaphore) | R17 | `OSSemaphore.count` is `volatile s32`, the declaration of the OpenRVL header in doldecomp/brawl (`include/OpenRVL/include/revolution/OS/OSSemaphore.h`); retail reloads the count after the wait loop. As SHSM ruled (sdk-walls2). |
+| `__OSCurrHeap`, `__OSLastInterruptTime`, `__OSLastInterrupt`, `__OSLastInterruptSrr0`, `RunQueueBits`, `Prepared`, `DVDLowIntType` (OSAlloc, OSInterrupt, OSThread, OSExec) | R17 | file-scope `volatile` objects written from interrupt or callback context (AGENTS.md `volatile` ruling (a)); each declaration carries its `// volatile:` evidence. |
+| `ScreenReport` (OSFatal) | R14 [checked] | `goto new_line` back to the row set-up: tp has the same `goto`, ogws `goto new_line`; the bytes need the backward branch. As SHSM ruled. |
+| `__OSInitPlayTime`, `__OSPlayTimeGetConsumption`, `__OSGetPlayTimeCurrent` (OSPlayTime) | `ASSERTMSG1(FALSE, "Failed: %d\n", rv);` | the SDK's release-disabled assertion in the ES-failure branches (tp's text); load-bearing, as SHSM ruled. |
+
+## OS rulings (lane 5)
+
+- **Per-object flags.** `OSFatal.c` is built with `-fp_contract off` (SHSM's ruling: `RGB2YUV`, inlined into `Halt`,
+  has no fused multiply-adds in retail; both public references build the SDK with it). `OSNet.c` carries
+  `-inline noauto` and stays `NonMatching`: with it all eight functions are exact, without it two are not, and the
+  flag on that unit alone is a lever until evidence appears (SHSM, user's ruling of 2026-11-16).
+- **Dec 2009 deltas against SHSM's Feb 2009 source, rebuilt from the bytes with zeldaret/tp (Aug 2010) where it has
+  the text:** `OSExceptionInit`, `__OSCacheInit`, `L2GlobalInvalidate` and `__OSContextInit` call no `DBPrintf`
+  (tp's non-`SDK_SEP2006` text; their strings are absent from retail `.data`); `OSExceptionInit` skips every vector
+  when the debugger is present, without `__DBIsExceptionMarked`. `OSInit` takes the arena base from
+  `OSRoundUp32B(_db_stack_addr)` and MEM1's default top from a constant (0x81700000) in tp's local form: the Final
+  map lists `_db_stack_addr` among the linker-generated symbols and no `__ArenaLo`/`__ArenaHi` (the generated
+  `ldscript.lcf` defines both; source naming `__ArenaLo` would link to 0x80771080, not retail's 0x80771078). OS.c's
+  `.sbss` order (`OSExceptionTable`, `AreWeInitialized`, `ZeroPS`, `ZeroF`) is tp's declaration order.
+  `__OSLaunchNextFirmware` checks each DVDLow wait through tp's `CheckDVDLowIntType` switch (static and inlined:
+  the Final map does not list it) and passes this SDK's ES line numbers (1037, 1046, 1055, 1071). `__start` calls
+  `__init_data` before `__init_hardware`, calls no `DBInit`, and flushes each cleared `.bss` section through the new
+  `__my_flush_cache`. `OSReboot` has the public `OSSetSaveRegion`/`OSGetSaveRegion`/`OSGetSavedRegion` (tp's names
+  and bodies; the Final map lists the three, two of them `UNUSED`). OSFont's `Zenkaku2Code` has 1221 entries (the
+  ELF symbol size 0x98A, tp's table), three fewer than SHSM's.
+- **Embedded line numbers.** OS.c's `CheckTargets`/`CheckFirmare` `OSPanic` calls (1160, 1178, 1243) and OSExec's
+  ES reports use `#line N` before the statement with `__LINE__`, N from the target constant (the SDK has no DWARF to
+  confirm it).
+- **`OSCalcCRC32` (OSCrc; not in the public references, rebuilt from the bytes).** A nibble-table CRC-32 over a
+  `while (length--)` loop. The parameter types come from the mangled owner of the function-local table
+  (`@LOCAL@OSCalcCRC32__FPCvUl@crc32_table`); the dead-stripped `OSCalcCRC16` and its table are not written (no
+  reference text, no surviving data).
+- **Parked units and why.** `OS` (`OSInit`), `OSThread` (`__OSThreadInit`) and `__start` (`__init_registers`): code
+  byte-identical, but retail's split asm has bare immediates where the source relocates against the linker symbols
+  `_db_stack_addr` and `_stack_addr` (dtk knows no symbol at 0x80771078/0x8076F078), and in `OSInit` dtk labelled
+  the shared 0x80000000 high half and 0x80004000 as `gTRKInterruptVectorTable`; objdiff counts these rows, so the
+  units stay `NonMatching` until the split is fixed. `OSExec`: code exact, but retail `.data` holds the strings of
+  nine dead-stripped functions (`__OSLaunchDisk`, `OSLaunchDiskl`, `ExecCommon`/`OSExecl`, `__OSLaunchPartition`
+  and others; the map lists them `UNUSED`), for which no reference has text, and the live `"2004/02/01"` sits after
+  them. `OSPlayTime`: code and data exact; `splits.txt` ends its `.bss` at 0x806E0640, 0x30 past its only object
+  (the gap is dvd.o's alignment), so the unit cannot link from source until that split ends at 0x806E0610.
 
 ## EXIBios `-schedule off` (ruling)
 
@@ -74,6 +129,18 @@ extra_cflags=["-schedule off"])`), the only per-file flag among its EXI/SI units
 None.
 
 ## Open items that do not block a match
+
+- **Dead-stripped in this link, kept from the reference (os):** `OSCache` `__LCEnable`, `LCEnable`, `LCStoreBlocks`,
+  `LCStore`, `LCQueueWait` (with addresses in SHSM's link); `OSMessage` `OSJamMessage`; `OSSemaphore`
+  `OSGetSemaphoreCount`; `OSThread` `OSJoinThread`; `OSReboot` `OSSetSaveRegion`, `OSGetSavedRegion`; `OSNet`
+  `NWC24ResumeScheduler`; plus SHSM's kept bodies (OSThread's `OSSetIdleFunction` group, OSReset's `OSSetBootDol` and
+  invented `OSGetSettingPagePath`, OSFont's `ExpandFontSheet` group). Marked `// no copy in retail`; not counted.
+- **Invented names (os, R7):** `defaultArenaHi` (OSInit's local; tp's `sp10`), `ALARM_TAG_INTERNAL` (OSAlarm),
+  `OS_SYSTEM_TIME_ADJUST` (OSTime), the OSAudioSystem register macros and `__ACRRegs`, OSThread's queue macros
+  (`AddTail`, `AddPrio`, `RemoveItem`, `RemoveHead`), `DVDLOW_WAIT`/`ES_CHECK` (OSExec), as recorded in SHSM.
+- **SDK headers of other libraries added for the os units (additions only):** `include/wchar.h`,
+  `include/PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h`, `include/TRK/dolphin_trk.h`, `include/TRK/dserror.h`
+  (SHSM's files); their owners (MSL, Runtime, MetroTRK lanes) take them over.
 
 - **Unit names from the `rule` tier (55 units):** the SDK, runtime and Mobiclip objects named by rule rather than by
   evidence (`docs/setup.md`, "Unit names"): `revolution/<lib>/<stem>.c`, `Runtime.PPCEABI.H/GCN_mem_alloc.c` and
