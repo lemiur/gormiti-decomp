@@ -1833,7 +1833,7 @@ config.libs = [
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btAxisSweep3.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm.cpp"),
-            Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector.cpp"),  # exact; parked: gatecheck layout counts a dead-stripped .sdata2 local const (the DOL hash matches)
+            Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape.cpp"),  # parked: local-class unique-ID names (needs the real MSL headers)
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape.cpp"),
@@ -1849,7 +1849,7 @@ config.libs = [
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btConvexCast.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm.cpp"),  # parked: local-class unique-ID names (needs the real MSL headers)
-            Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.cpp"),
+            Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm.cpp"),
@@ -1857,7 +1857,7 @@ config.libs = [
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionShapes/btConvexTriangleMeshShape.cpp"),  # empty: every function UNUSED in the map, no .text; no source
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape.cpp"),
-            Object(NonMatching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt.cpp"),
+            Object(NonMatching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt.cpp"),  # parked: optimizeIncremental CSE wall (n->parent reuse)
             Object(Matching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvtBroadphase.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btDispatcher.cpp"),
@@ -1871,16 +1871,16 @@ config.libs = [
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector.cpp"),
-            Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility.cpp"),
+            Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionShapes/btMultiSphereShape.cpp"),  # empty: every function UNUSED in the map, no .text; no source
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh.cpp"),  # parked: local-class unique-ID names (needs the real MSL headers)
             Object(NonMatching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache.cpp"),  # parked: local-class unique-ID names (needs the real MSL headers)
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape.cpp"),
-            Object(NonMatching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh.cpp"),  # exact; parked: gatecheck layout counts a dead-stripped .sdata2 local const (the DOL hash matches)
+            Object(Matching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback.cpp"),
-            Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager.cpp"),
+            Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager.cpp"),  # parked: quickSortInternal register wall
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm.cpp"),
@@ -1900,10 +1900,10 @@ config.libs = [
     BulletLib(
         "libbulletdynamics",
         [
-            Object(NonMatching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint.cpp"),
+            Object(NonMatching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint.cpp"),  # parked: GetPointForAngle needs MSL C++ std::fabs(float) (cmath)
             Object(Matching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btContactConstraint.cpp"),
             Object(Matching, "libs/bullet/src/BulletDynamics/Dynamics/btContinuousDynamicsWorld.cpp"),
-            Object(NonMatching, "libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld.cpp"),
+            Object(NonMatching, "libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld.cpp"),  # parked: quickSortInternal register wall; local-class unique-ID names
             Object(Matching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.cpp"),
             Object(Matching, "libs/bullet/src/BulletDynamics/Dynamics/btRigidBody.cpp"),
             Object(Matching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp"),
@@ -1918,7 +1918,7 @@ config.libs = [
     BulletLib(
         "libBulletBinConverter",
         [
-            Object(NonMatching, "libs/bullet/Extras/BulletBinaryConverter/BinaryConverter.cpp"),
+            Object(Matching, "libs/bullet/Extras/BulletBinaryConverter/BinaryConverter.cpp"),
         ],
     ),
     FMODLib(
