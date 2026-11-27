@@ -16,6 +16,7 @@ list from this file, and `build/tools/ledger.exe exceptions-check` checks it aga
 |---|---|---|
 | `src/libs/Spirit/Graphics/tool/dict/rtdict.c` (`RtDictFindNamedEntry`) | R30 | `entry` is declared at function scope before `getNameCB`; the Debug build's DWARF declares the entry (`ptrDictEntry`) in the loop body after `getNameCB`, and the Final DWARF records it nowhere. Declared there it gets the target's register numbering; a pure declaration move (user's ruling, 2026-11-15, "Locals against the DWARF"). Counted. |
 | `src/libs/FMOD/src/fmod_stringw.cpp` (`FMOD_strncpyW`) | R35 | `while ( count-- && ( *dest++ = *src++ ) )`: the C string-copy idiom, with the assignment in the loop condition; the bytes test the copied character there. Ported unchanged from SHSM. Counted. |
+| `src/libs/Spirit/Graphics/plugin/skin2/gcn/skinstream.c` (`_rpSkinGeometryNativeWrite`) | R30 | `maxWeights` is declared before `numVertices` and `size`; Gormiti's DWARF lists it last. Declared first, the target's register numbering of `maxWeights` and `numVertices` follows; a pure declaration move (user's ruling, 2026-11-15, "Locals against the DWARF"). Counted. |
 
 ## ORIGINAL-ASM
 
@@ -24,6 +25,8 @@ MetroTRK's `__exception.s`). Listed apart and left out of both counts and totals
 
 | unit | function | evidence |
 |---|---|---|
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skinmatrixblend` | `_rpSkinMatrixBlendUpdateASM` (1 function, 508 bytes) | RpSkin2's matrix palette blend, `dstMat[b] = matA[b] * matB[b] * matC` over the used-bone list: a hand-written frame (`stwu -0x98` and 18 `stfd` for f14-f31, no `mflr`, no calls), `matC` held in f0-f7, then `psq_l`/`ps_muls0`/`ps_madds0`/`ps_madds1` scheduled by hand around an `mtctr`/`bdnz` loop of 64-byte matrices; the Gormiti DWARF line table (`skinmatrixblend.c`, RpSkin2.a `skinmatrixblend.obj`) has one source line per instruction (127 lines for 127 instructions) and the same name and 0x1FC size. Written as an `asm` function with `nofralloc` in `skinmatrixblend.c`, Gormiti's C compile unit; ported from SHSM `src/rwsdk/plugin/skin2/skinmatrixblend.c` (user's ruling, 2026-11-15). |
+| `libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm` | `_rwDlSkinUpdate2WeightsP`, `_rwDlSkinUpdate2WeightsPN`, `_rwDlSkinUpdate3WeightsP`, `_rwDlSkinUpdate3WeightsPN`, `_rwDlSkinUpdate4WeightsP`, `_rwDlSkinUpdate4WeightsPN` (6 functions, 2820 bytes) | RpSkin2's GameCube vertex skinning loops, one per count of weights per vertex (2, 3, 4) and per arrays skinned (positions "P", positions and normals "PN"): `dst = sum(w[i] * (M[bone[i]] * src))` over the vertices of a `SkinAsmData` job, matrices from the palette at 64 bytes apiece. Each has a hand-written frame (a bare `stwu`, then `stw r27..r31` and/or `stfd f24..f31` upward from offset 8, no `mflr`, no calls), `psq_lux`/`psq_stux` walks through GQR6/GQR7, `psq_l`/`ps_madds*` bodies software-pipelined by hand around an `mtctr`/`bdnz` loop; the Gormiti DWARF line table (`skingcnasm.c`, RpSkin2.a `skingcnasm.obj`) has one source line per instruction (70, 117, 92, 149, 108 and 169 lines for the same counts of instructions) and the same names and sizes. Written as `asm` functions with `nofralloc` in `skingcnasm.c`, Gormiti's C compile unit; ported from SHSM `src/rwsdk/plugin/skin2/skingcnasm.c` (user's ruling, 2026-11-15). |
 
 ### Header-level asm inlines (ORIGINAL-ASM)
 

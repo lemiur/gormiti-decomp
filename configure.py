@@ -1376,7 +1376,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcng.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skinmatrixblend.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skinstream.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skinstream.c"),
         ],
     ),
     RenderWareLib(
