@@ -58,6 +58,15 @@ open, and their callers are not R18 findings.
 | unit | function | helper | evidence |
 |---|---|---|---|
 | `revolution/base/PPCArch` | `PPCMthid4` | two `asm { mtspr SPR_HID4, newhid4 }` statements | The RVL SDK `PPCArch.c` writes `PPCMthid4` as a C function (the H4A test, the `OSReport` errata message and the bit set are C) with the HID4 write as an `asm` statement in each branch; C cannot name HID4. Counted as C (user's ruling, 2026-11-16, special-purpose register moves). Source marker `// ASM-HELPER` at the function. |
+| `revolution/gx/GXTransform` | `__GXSetProjection` | `static void WriteProjPS(const register f32 proj[6], register volatile void* dest)` | zeldaret/tp `GXTransform.c` has the helper with the same name, parameters and six paired-single moves (`psq_l` x3 from the matrix, `psq_st` x3 to the write-gather port); ogws has it too (`inline`, swapped parameters). C cannot name paired-single moves. The `asm` blocks are plain `asm` and the unit carries `#pragma optimizewithasm off` (SHSM ruling "GX rulings (lane 5)"). Counted. |
+| `revolution/gx/GXTransform` | `GXSetProjectionv`, `GXGetViewportv` | `static void Copy6Floats(const register f32 src[6], register volatile f32* dest)` | tp's and ogws's helper: three paired-single copies. Same notes as `WriteProjPS`. |
+| `revolution/gx/GXTransform` | `GXGetProjectionv` | `static void LoadProjPS(register f32* dest)` | PROVISIONAL. Only ogws has it, marked there "Fake inline": tp's `GXGetProjectionv` copies the six floats in C. Retail's release `GXGetProjectionv` does the copy with three `psq_l`/`psq_st` pairs off `__GXData`, which C does not compile to, so the paired-single code is the SDK's; the helper's name and shape are ogws's guess (open item below). |
+| `revolution/gx/GXTransform` | `GXLoadPosMtxImm`, `GXLoadTexMtxImm` | `static void WriteMTXPS4x3(const register f32 mtx[3][4], register volatile f32* dest)` | tp's and ogws's helper (six `psq_l`, six `psq_st` to the port); two call sites. |
+| `revolution/gx/GXTransform` | `GXLoadNrmMtxImm` | `static void WriteMTXPS3x3from3x4(const register f32 mtx[3][4], register volatile f32* dest)` | tp's helper (ogws lacks it): the 3x3 part of a 3x4 matrix as `psq_l`/`lfs` then `psq_st`/`stfs`. tp has no `const` on `mtx` and casts at the call; the `const` here is byte-neutral. |
+| `revolution/gx/GXTransform` | `GXLoadNrmMtxImm3x3` | `static void WriteMTXPS3x3(const register f32 mtx[3][3], register volatile f32* dest)` | tp's and ogws's helper. |
+| `revolution/gx/GXTransform` | `GXLoadTexMtxImm` | `static void WriteMTXPS4x2(const register f32 mtx[2][4], register volatile f32* dest)` | tp's and ogws's helper. |
+| `revolution/gx/GXLight` | `GXLoadLightObjImm` | `static inline void PushLight(const register GXLightObj* lt_obj, register volatile void* dest)` | tp's text (`static inline`, register locals, three zero words, the colour, six paired singles) written as plain `asm`. ogws's equivalent `WriteLightObj` hard-codes r6 and is marked a fake match there; this version names every register. |
+| `revolution/gx/GXInit` | `IsWriteGatherBufferEmpty` | `asm BOOL IsWriteGatherBufferEmpty(void)` | tp's whole `asm` function verbatim (`sync`, `mfspr r3, WPAR`, `andi.`); WPAR has no C spelling. Dead-stripped in retail: no address, counted nowhere (it would be ORIGINAL-ASM if a copy existed). Source marker `// ASM-HELPER` at the function. |
 
 ## Review rulings (counted)
 
@@ -124,12 +133,79 @@ including the one-statement `UnlockedHandler` (`EXIGetID(chan, 0, &id)`): retail
 doldecomp/ogws builds the same file the same way (`Object(Matching, "revolution/EXI/EXIBios.c",
 extra_cflags=["-schedule off"])`), the only per-file flag among its EXI/SI units.
 
+## GX, VI and DVD rulings (lane 5)
+
+Ports of SHSM's `revolution/gx` (14 units, 178 functions), `revolution/vi` (3 units, 42) and `revolution/dvd` (8 units,
+118), rebuilt against this game's Dec 2009 bytes (banners `GX 15:58:19`, `VI 15:58:44`, `DVD 15:55:57`, build
+`0x4302_145`). Every function present in retail is exact under `match.exe`. SHSM's rulings carry over unchanged unless
+a paragraph says otherwise.
+
+- **Per-object flags.** The 14 GX units are built with `cflags_gx` = `-fp_contract off` (SHSM's ruling: no fused
+  multiply-adds in the GX float code; tp and ogws build the SDK with it). vi and dvd use the plain SDK profile.
+- **GX: `GX_XF_LOAD_REGS(size, addr)`.** ogws's macro (`cmd = 0; cmd |= addr; cmd |= size << 16;`) in `gx/__gx.h`:
+  retail computes the slot address after the opcode byte store, which tp's single expression does not give.
+- **GX: const object parameters (2009 SDK).** `GXSetCPUFifo`, `GXSetGPFifo`, `GXLoadTexObjPreLoaded`, `GXLoadTlut`
+  and `GXInvalidateTexRegion` take const pointers (mscharged R4QK01 and Petari); MWCC gives a pointer-to-const
+  parameter its own alias object, which moves loads past stores. Exact here with them (SHSM's ruling).
+- **GX: asm helpers and `#pragma optimizewithasm off`.** The inline-asm helpers are listed above. They are written as
+  plain `asm` blocks; `GXTransform.c` carries `#pragma optimizewithasm off` (SMGCommunity/Petari and
+  koopthekoopa/wii-ipl `GXTransform.c`), so a function that expands one is not IR-optimised and `GXLoadTexMtxImm` keeps
+  its two-armed selections (SHSM, "SDK wall rulings"). `__GXSetProjection` has no `wgpipe` temporary.
+- **GX: `GXSetTexCoordCylWrap` (0x803BB2E0, 0x64 bytes) is live here.** SHSM's link dropped it; this game keeps it, so
+  its body (zeldaret/tp `GXTexture.c`, the `GXSetTexCoordBias` shape with bit 17) carries this game's address.
+- **GX: line arguments of no-op asserts.** `SET_REG_FIELD`, `ASSERTMSGLINE` and `CHECK_*` discard their line number in
+  release, so every spelling is byte-neutral. The ported text still has `__LINE__` in many of them (free-tier open
+  item below); the convention is tp's literal line number.
+- **`math.h`.** New minimal `include/math.h` (`sqrtf`, `sinf`, `cosf`, ...): GXLight and GXPixel call `sqrtf`/`cosf`.
+  Retail `GXInitLightSpot` calls `cos` and rounds with `frsp`, which is what MSL's inline `cosf` compiles to. MSL owns
+  the header; extend it from MSL's real text when MSL math is reconstructed.
+- **GX: reader-test sample (counted).** `GXInit`, `__GXInitGX`, `GXSetVtxDesc`, `GXSetVtxAttrFmt`, `__GXSetDirtyState`,
+  `GXSetCullMode`, `GXSetTevColorIn`, `GXSetBlendMode`, `GXCopyDisp`, `GXPixModeSync` and `GXCallDisplayList` read as
+  tp's text with named registers and macros (SHSM's review); `GXCallDisplayList`'s `*(u32*)&__GXData->vNumNot` is a
+  pun on a named member, tp's text.
+- **DVD: line numbers in the release panics.** The `DVD_ASSERTMSGLINE` checks stay in release; this build's lines are
+  1093 (`DVDChangeDisk`, SHSM's 1090), and in `dvdfs.c` 452 (`DVDConvertPathToEntrynum`'s 8.3 report, tp's 443) and
+  845/851 (`DVDReadAsyncPrio`, tp's 823/829). The dead-stripped `DVDRead` and `DVDSeek` checks carry the same +22 shift
+  as `DVDReadAsyncPrio`; their lines reach no retail byte.
+- **DVD: `entryToPath` (0x803A1230, 0x114 bytes) and `DVDOpen` (0x803A10E0, 0x120).** SHSM's `entryToPath` read the
+  parent from the entry (464 bytes, inlined into `DVDOpen`: 692 bytes). Retail searches backwards for the parent of a
+  file entry (the nearest directory before it whose end lies past it) and reads it from the entry only for a
+  directory: zeldaret/tp's `entryToPath`, which compiles to retail's 0x114 bytes with `myStrncpy` inlined. `DVDOpen`
+  then calls it out of line, with `DVDGetCurrentDir` and `DVDConvertEntrynumToPath` inlined (exact).
+- **DVD: `static volatile BOOL ResetRequired`, `BB2` and `CurrDiskID` 32-byte aligned, `__DVDLayoutFormat` `vu32`,
+  `StampIntType` inline.** SHSM's rulings (volatile with the evidence note; the aligned DMA targets turn the IR
+  optimiser off for the functions that touch them); the bytes here agree.
+- **dvd_broadway.c: dead-stripped bodies.** 20 functions the link dropped keep their bodies from xbret/xenoblade and
+  PrimeDecomp/sdk because retail `.data` still holds their strings; marked `// no copy in retail (dead-stripped)`.
+  The built `.data` layout matches.
+- **dvdFatal.c, dvdDeviceError.c: Shift-JIS text.** The Japanese messages are UTF-8 in the source and converted by
+  `sjiswrap` (rule `mwcc_sjis` in build.ninja). `match.exe` looks for `build/tools/sjiswrap.exe`, which the build does
+  not create (the binary is `tools/bin/sjiswrap.exe`): without a copy there the units show a `.data` size mismatch.
+- **VI.** `__VIInit`'s `volatile u32 a` delay-loop counter carries its `// volatile:` note (AGENTS.md profile row).
+  `VISetCGMS` (dead-stripped; only its report string and `__FILE__` survive in `.data`) has an unknown placeholder
+  line. vi3in1's `gammaSet[10]` holds the halfwords 0x8000 and 0xA000 at `gammaSet+0x170` (0x805A4760); dtk took that
+  word for a pointer into `.text` (`UpdateControllerHighlighting+0x198`), so `gatecheck layout` reports a relocation
+  difference there; the built bytes are identical. SHSM's equivalent is a `block_relocations` entry in its dtk config.
+- **Invented names (R7).** `VISetTimeToDimming`, `VIDisplayState` (tp `SomeVIStruct`), vi.c's `VI_DIM_*`,
+  `VI_DVD_STOP_*`, `VI_DI_*`, `VI_VERT_COUNT`/`VI_HORIZ_COUNT`, `U32_MAX`, `VI_FBB_*`; `__OSDiscLayers` (0x8000319C),
+  dvdDeviceError's `DVD_DEVERR_*` and `DVD_REPORTKEY_RPC_STATE`; marked at the code.
+- **Dead-stripped in this link, kept from the reference (`// no copy in retail`, not counted).** Every `EXTRA not in
+  retail` function of these units, including `GXGetGPStatus`, `GXGetFifoBase`, `GXInitXfRasMetric`,
+  `GXReadXfRasMetric`, `VIGetScanMode`, `VISetGamma` and `DVDCheckDiskAsync`, which SHSM's link kept and this one
+  dropped.
+
 ## Permuter uses
 
 None.
 
 ## Open items that do not block a match
 
+- **GX, VI, DVD open items (lane 5, [free]/[checked]):** about 290 `__LINE__` line arguments in the GX/VI/DVD
+  no-op register and assert macros (restore tp's literal lines); `LoadProjPS` is a provisional helper shape (ogws marks
+  its inline a fake; tp copies in C, which does not give retail's bytes); the R25 `()` parameter lists in `dvd.c` (tp's
+  spelling of the state functions) and `GXGeometry.h`; the bare boot magics in `DVDInit` (R11); the `field_0x`
+  placeholder names in `dvd.h`; `static inline tolower`/`isspace` in `include/ctype.h` (to be replaced by MSL's text);
+  `__OSLaunchPartitionType` and `__OSLockedFlag` are declared in `dvd/__dvd.h` but owned by OS.
 - **Dead-stripped in this link, kept from the reference (os):** `OSCache` `__LCEnable`, `LCEnable`, `LCStoreBlocks`,
   `LCStore`, `LCQueueWait` (with addresses in SHSM's link); `OSMessage` `OSJamMessage`; `OSSemaphore`
   `OSGetSemaphoreCount`; `OSThread` `OSJoinThread`; `OSReboot` `OSSetSaveRegion`, `OSGetSavedRegion`; `OSNet`
