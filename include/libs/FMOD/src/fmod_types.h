@@ -9,6 +9,17 @@
 #define FMOD_SWAPENDIAN_DWORD( _x ) \
     ( ( ( ( _x ) & 0x000000FF ) << 24 ) | ( ( ( _x ) & 0x0000FF00 ) << 8 ) | ( ( ( _x ) & 0x00FF0000 ) >> 8 ) | ( ( ( _x ) & 0xFF000000 ) >> 24 ) )
 
+// Returns from the enclosing function when a call fails. The DWARF records the macro's block local
+// `_result` (fmod_os_output.cpp, the event units); macro name and header invented (SHSM's units each
+// defined their own copy).
+#define CHECK_RESULT( _call )              \
+    {                                      \
+        FMOD_RESULT _result = ( _call );   \
+        if ( _result != FMOD_OK ) {        \
+            return _result;                \
+        }                                  \
+    }
+
 // ---- moved here from fmod_channeli.h for fmod_eventimpl_simple (FMOD::Global holds one) ----
 // A 64-bit value the DSP clock keeps as two words; the pair is read as one number.
 struct FMOD_UINT64P {

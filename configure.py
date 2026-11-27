@@ -1947,7 +1947,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_output_polled.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_output_software.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_file.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_file_disk.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_file_disk.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_file_memory.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_file_null.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_file_user.cpp"),
