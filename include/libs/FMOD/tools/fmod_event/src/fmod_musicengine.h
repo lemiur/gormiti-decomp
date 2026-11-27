@@ -9,8 +9,10 @@
 #define _FMOD_MUSICENGINE_H
 
 #include <libs/FMOD/src/fmod.h>
+#include <libs/FMOD/tools/fmod_event/src/fmod_compositioncore.h>
 #include <libs/FMOD/tools/fmod_event/src/fmod_compositionentities.h>
 #include <libs/FMOD/tools/fmod_event/src/fmod_event.h>
+#include <libs/FMOD/tools/fmod_event/src/fmod_segmentplayer.h>
 #include <libs/FMOD/src/fmod_linkedlist.h>
 
 namespace FMOD {
@@ -36,6 +38,16 @@ public:
         unsigned int theme_id;                      // 0x04
     }; // size 0x8
 
+    ThemeStack();
+    ThemeStack( int max_length );                   // no copy in retail (dead-stripped)
+
+    FMOD_RESULT init( int max_length );
+    FMOD_RESULT release();
+    unsigned int addItem( unsigned int theme_id );
+    FMOD_RESULT removeItem( unsigned int stack_id );
+    void clear();
+    void getTop( StackItem *item ) const;
+
     unsigned int m_max_length;                      // 0x00
     unsigned int m_length;                          // 0x04
     unsigned int m_next_stack_id;                   // 0x08
@@ -54,19 +66,28 @@ public:
 // The cues a music state has active.
 class CueStateTable {
 public:
+    FMOD_RESULT init();
+    FMOD_RESULT release();
+    FMOD_RESULT clear();
+    FMOD_RESULT activateCue( unsigned int cue );
+    FMOD_RESULT deactivateCue( unsigned int cue );
+    unsigned int getActivationCount( unsigned int cue ) const;
+    CueState *findCue( unsigned int cue ) const;
+
     LinkedListNode m_cuestates;                     // 0x00
 }; // size 0xC
 
 // The state of the primary player.
 class MusicStatePrimary : public MusicState {
 public:
-    MusicStatePrimary() : m_cuestates() {
-        m_themestack.m_max_length = 0;
-        m_themestack.m_length = 0;
-        m_themestack.m_next_stack_id = 0;
-        m_themestack.m_stack = NULL;
-    }
+    MusicStatePrimary();
+    ~MusicStatePrimary();                           // no copy in retail (dead-stripped)
+
     FMOD_RESULT init( unsigned int maxthemes );
+    FMOD_RESULT release();
+    FMOD_RESULT clear();
+    FMOD_RESULT activateCue( unsigned int cue );
+    FMOD_RESULT deactivateCue( unsigned int cue );
 
     // Slots of the retail MusicStatePrimary vtable, overriding MusicState's.
     virtual FMOD_RESULT addTheme( unsigned int theme, unsigned int *handle );
@@ -82,6 +103,8 @@ public:
 // The state of a secondary player: the top of its own theme stack and the primary state it follows.
 class MusicStateSecondary : public MusicState {
 public:
+    MusicStateSecondary( const MusicState *primary );
+
     // Slots of the retail MusicStateSecondary vtable, overriding MusicState's.
     virtual FMOD_RESULT addTheme( unsigned int theme, unsigned int *handle );
     virtual FMOD_RESULT removeTheme( unsigned int handle );
@@ -90,18 +113,21 @@ public:
     virtual unsigned int getSceneStackTop() const;
 
     unsigned int m_themestacktop;                   // 0x04
-    MusicState *m_primary;                          // 0x08
+    const MusicState *m_primary;                    // 0x08
 }; // size 0xC
 
 // The time signature and tempo of the music, and where it started.
 class MusicSync {
 public:
-    struct TimeSignature {
-        unsigned char upper;                        // 0x00
-        unsigned char lower;                        // 0x01
-    };
+    MusicSync();
+    ~MusicSync();                                   // no copy in retail (dead-stripped)
 
-    TimeSignature m_time_signature;                 // 0x00
+    void clear();
+    void getCurrentBeat( unsigned long long time, int *bar, int *beat ) const;
+    void setFadeLength( unsigned int length );
+    unsigned long long getNextSyncTime( unsigned long long time, Theme::SyncStyle style ) const;
+
+    Segment::TimeSignature m_time_signature;        // 0x00
     float m_beatsperminute;                         // 0x04
     unsigned long long m_start_time;                // 0x08
     unsigned long long m_fadestart;                 // 0x10
@@ -121,7 +147,20 @@ public:
 
 class MusicEngine : public MusicObserver {
 public:
-    class PlayerEntry;
+    // A segment player and the music state it plays in: the primary state for the primary player, its
+    // own secondary state for the others. Layout: Gormiti DWARF (sibling.exe types PlayerEntry); slot:
+    // retail __vt__Q34FMOD11MusicEngine11PlayerEntry.
+    class PlayerEntry : public MusicQuery {
+    public:
+        PlayerEntry( SegmentPlayer *player, const MusicState *primary );
+
+        virtual FMOD_RESULT getNextSegment( unsigned int segment, const LinkFilter &filter,
+                                            unsigned int *next ) const;    // slot 0x08, override
+
+        SegmentPlayer *m_player;                    // 0x04
+        MusicState *m_state;                        // 0x08
+        MusicStateSecondary m_secondarystate;       // 0x0C
+    }; // size 0x18
 
     MusicEngine();
 
@@ -140,9 +179,14 @@ public:
     FMOD_RESULT setCallback( FMOD_MUSIC_CALLBACK callback, void *userdata );
     FMOD_RESULT update();
     FMOD_RESULT beginTheme( unsigned int theme, ThemeStackEntry *entry );
-    FMOD_RESULT endTheme( const ThemeStackEntry &entry );
+    FMOD_RESULT endTheme( const ThemeStackEntry &stack_entry );
     FMOD_RESULT beginCue( unsigned int cue );
     FMOD_RESULT endCue( unsigned int cue );
+    FMOD_RESULT startTransitionTimer( unsigned long long timeout );
+    FMOD_RESULT beginDefaultTransition( unsigned int theme );
+    FMOD_RESULT switchMasterPlayer( PlayerEntry *player );
+    PlayerEntry *findSecondaryPlayer( bool empty );
+    PlayerEntry *findSecondaryPlayerWithTheme( unsigned int theme );
 
     // Slots of the retail MusicEngine vtable, overriding MusicObserver's.
     virtual FMOD_RESULT updatePosition( unsigned int, unsigned int );

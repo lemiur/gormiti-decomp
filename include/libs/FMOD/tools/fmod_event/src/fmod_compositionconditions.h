@@ -10,6 +10,8 @@
 #ifndef _FMOD_COMPOSITIONCONDITIONS_H
 #define _FMOD_COMPOSITIONCONDITIONS_H
 
+#include <stddef.h>
+
 #include <libs/FMOD/src/fmod.h>
 
 namespace FMOD {
@@ -87,6 +89,30 @@ public:
     virtual int type() const { return 3; }          // slot 0x0C, override
     virtual FMOD_RESULT evaluate( const MusicState &state, bool &result ) const; // slot 0x10, override
 };
+
+// A condition held by value: it owns one reference to its AbstractCondition, and an empty one is always
+// true. Layout: Gormiti DWARF (sibling.exe types Condition, layout 2). The destructor and evaluate are
+// inline: fmod_musicengine.cpp inlines both (the compositionentities copy of the destructor is
+// dead-stripped, Gormiti map: UNUSED).
+class Condition {
+public:
+    Condition() : m_condition( NULL ) {}
+    ~Condition() {
+        if ( m_condition != NULL ) {
+            m_condition->destroy();
+        }
+    }
+
+    FMOD_RESULT evaluate( const MusicState &state, bool &result ) const {
+        if ( m_condition != NULL ) {
+            return m_condition->evaluate( state, result );
+        }
+        result = true;
+        return FMOD_OK;
+    }
+
+    AbstractCondition *m_condition;                 // 0x00
+}; // size 0x4
 
 } // namespace FMOD
 
