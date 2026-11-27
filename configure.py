@@ -1968,7 +1968,7 @@ config.libs = [
         "fmod_event",
         [
             Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_buckethash.cpp"),
-            Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_compositionconditions.cpp"),
+            Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_compositionconditions.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_compositioncore.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_compositionentities.cpp"),
             Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_event.cpp"),
