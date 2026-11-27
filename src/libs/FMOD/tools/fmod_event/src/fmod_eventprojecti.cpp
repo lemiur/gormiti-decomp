@@ -1,5 +1,5 @@
 // Reference: SHSM src/fmod/fmod_eventprojecti.cpp
-// Parked (NonMatching): 21/23 exact; loadSampleData 92.17% (another revision), stopAllEvents 98.81% (register numbering). Comments from SHSM below are not yet checked against this game.
+// Parked (NonMatching): 22/23 exact; stopAllEvents differs in register numbering (wall in its header).
 /*
  * fmod_eventprojecti.cpp: FMOD::EventProjectI, a loaded event project: its event groups and events,
  * lookups by name and index, the event table and instance pool, loading and releasing. Also Bundle,
@@ -814,53 +814,19 @@ FMOD_RESULT EventProjectI::addLSDGroup( EventGroupI **eventgrouparray, int &num_
     return FMOD_OK;
 } // 0x804CB544
 
-// loadSampleData leaves through these when a call fails: they free the temporary arrays it has made so
-// far (and the bundle, once there is one). Names invented.
-#define LSD_CHECK_GROUPS( _call )                       \
-    {                                                   \
-        FMOD_RESULT _result = ( _call );                \
-        if ( _result != FMOD_OK ) {                     \
-            FMOD_Memory_FreeNotNull( eventgrouparray ); \
-            return _result;                             \
-        }                                               \
-    }
-
-#define LSD_CHECK_BUNDLE( _call )                       \
-    {                                                   \
-        FMOD_RESULT _result = ( _call );                \
-        if ( _result != FMOD_OK ) {                     \
-            if ( bundle ) {                             \
-                bundle->release();                      \
-            }                                           \
-            FMOD_Memory_FreeNotNull( eventarray );      \
-            FMOD_Memory_FreeNotNull( eventgrouparray ); \
-            return _result;                             \
-        }                                               \
-    }
-
 /*
 ====================
 EventProjectI::loadSampleData
 
 Loads the sample data of the events and event groups named in the two arrays: gathers the groups
 and the events whose sample banks are not loaded yet into a Bundle, then queues the loads and creates
-the instances. Every failure frees the temporary arrays and releases the bundle.
-
-Open (92%; wall: referent/call set, 4 inlined frees). Retail keeps the null-checked free of the event
-array after Bundle::init (cmpwi r28 and a free call with a literal 0 argument, at the four exits after
-the init), and sets r28 to 0 between the argument setup and the call; written as "eventarray = NULL"
-after init (also through a temporary, and through a by-reference helper) the compiler folds those four
-frees away. The bundle owns the array after init, so the honest body stops there.
+the instances. The temporary arrays and the bundle are owned by locals that free and release them at
+every return; the event array passes to the bundle at init.
 ====================
 */
 FMOD_RESULT EventProjectI::loadSampleData( int *eventid_array, int sizeof_eventid_array, char **groupname_array,
                                            int sizeof_groupname_array, unsigned int eventmode ) {
-    int           i, j;
-    int           actualnumevents = 0;
-    EventGroupI **eventgrouparray;
-    int           num_added_groups;
-    EventI      **eventarray;
-    Bundle       *bundle;
+    int i, j, actualnumevents = 0;
 
     if ( ( sizeof_eventid_array && !eventid_array ) || ( sizeof_groupname_array && !groupname_array ) ||
          ( !sizeof_eventid_array && !sizeof_groupname_array ) ) {
@@ -884,28 +850,29 @@ FMOD_RESULT EventProjectI::loadSampleData( int *eventid_array, int sizeof_eventi
     }
 
 #line 1139
-    eventgrouparray = (EventGroupI **)FMOD_Memory_Calloc( m_numeventgroups * sizeof( EventGroupI * ) );
+    EventGroupI **eventgrouparray = (EventGroupI **)FMOD_Memory_Calloc( m_numeventgroups * sizeof( EventGroupI * ) );
     if ( !eventgrouparray ) {
         return FMOD_ERR_MEMORY;
     }
+    AutoFreePtr eventgrouparray_free( eventgrouparray );
 
-    num_added_groups = 0;
+    int num_added_groups = 0;
 
     for ( i = 0; i < sizeof_groupname_array; i++ ) {
         EventGroupI *eg;
 
-        LSD_CHECK_GROUPS( getGroup( groupname_array[i], false, (EventGroup **)&eg ) );
+        CHECK_RESULT( getGroup( groupname_array[i], false, (EventGroup **)&eg ) );
         // The system's scratch buffer (declared int*) holds the events collected here.
-        LSD_CHECK_GROUPS( addLSDGroup( eventgrouparray, num_added_groups, eg, (EventI **)m_eventsystem->m_grouptempbuffer,
-                                       m_eventsystem->m_grouptempbuffersize, actualnumevents ) );
+        CHECK_RESULT( addLSDGroup( eventgrouparray, num_added_groups, eg, (EventI **)m_eventsystem->m_grouptempbuffer,
+                                   m_eventsystem->m_grouptempbuffersize, actualnumevents ) );
     }
 
 #line 1159
-    eventarray = (EventI **)FMOD_Memory_Calloc( ( actualnumevents + sizeof_eventid_array ) * sizeof( EventI * ) );
+    EventI **eventarray = (EventI **)FMOD_Memory_Calloc( ( actualnumevents + sizeof_eventid_array ) * sizeof( EventI * ) );
     if ( !eventarray ) {
-        FMOD_Memory_FreeNotNull( eventgrouparray );
         return FMOD_ERR_MEMORY;
     }
+    AutoFreePtr eventarray_free( eventarray );
 
     memcpy( eventarray, m_eventsystem->m_grouptempbuffer, actualnumevents * sizeof( EventI * ) );
 
@@ -937,38 +904,18 @@ FMOD_RESULT EventProjectI::loadSampleData( int *eventid_array, int sizeof_eventi
     }
 
     if ( actualnumevents == 0 ) {
-        FMOD_Memory_FreeNotNull( eventarray );
-        FMOD_Memory_FreeNotNull( eventgrouparray );
-
         return FMOD_OK;
     }
 
 #line 1221
-    bundle = new ( FMOD_Memory_Alloc( sizeof( Bundle ) ) ) Bundle;
+    Bundle *bundle = new ( FMOD_Memory_Alloc( sizeof( Bundle ) ) ) Bundle;
     if ( !bundle ) {
-        FMOD_Memory_FreeNotNull( eventarray );
-        FMOD_Memory_FreeNotNull( eventgrouparray );
         return FMOD_ERR_MEMORY;
     }
+    AutoPtr<Bundle> bundle_release( bundle );
 
     // The bundle owns the event array from here on.
-    {
-        FMOD_RESULT _result = bundle->init( eventarray, actualnumevents );
-        eventarray          = NULL;
-
-        if ( _result != FMOD_OK ) {
-            if ( bundle ) {
-                bundle->release();
-            }
-            if ( eventarray ) {
-                FMOD_Memory_FreeNotNull( eventarray );
-            }
-            if ( eventgrouparray ) {
-                FMOD_Memory_FreeNotNull( eventgrouparray );
-            }
-            return _result;
-        }
-    }
+    CHECK_RESULT( bundle->init( (EventI **)eventarray_free.release(), actualnumevents ) );
 
     for ( i = 0; i < bundle->m_numevents; i++ ) {
         EventI *event = bundle->m_event[i];
@@ -988,14 +935,14 @@ FMOD_RESULT EventProjectI::loadSampleData( int *eventid_array, int sizeof_eventi
 
     for ( i = 0; i < bundle->m_numsoundbanks; i++ ) {
         if ( bundle->m_soundbank[i]->isSample() ) {
-            LSD_CHECK_BUNDLE( bundle->m_soundbank[i]->createSampleInstance( eventmode, NULL, NULL, bundle ) );
+            CHECK_RESULT( bundle->m_soundbank[i]->createSampleInstance( eventmode, NULL, NULL, bundle ) );
         }
     }
 
     for ( i = 0; i < bundle->m_numevents; i++ ) {
         EventI *event = bundle->m_event[i];
 
-        LSD_CHECK_BUNDLE( event->m_data_base.m_eventgroupi->createInstances( event ) );
+        CHECK_RESULT( event->m_data_base.m_eventgroupi->createInstances( event ) );
     }
 
     for ( i = 0; i < bundle->m_numevents; i++ ) {
@@ -1009,12 +956,6 @@ FMOD_RESULT EventProjectI::loadSampleData( int *eventid_array, int sizeof_eventi
             }
         }
     }
-
-    if ( bundle ) {
-        bundle->release();
-    }
-    FMOD_Memory_FreeNotNull( eventarray );
-    FMOD_Memory_FreeNotNull( eventgrouparray );
 
     return FMOD_OK;
 } // 0x804CB678
@@ -1055,7 +996,10 @@ Open (98.8%, 8 rows; wall: register/schedule). Retail holds the count in r31, th
 r30 and the instance array in r29 (i in r28, j in r27); with the array and count as locals the
 scaled index takes r31, the array r30 and the count r29. Tried: no locals, parent only, parent with
 the array and count locals in both orders, a const count, the locals at block scope in both orders,
-the count in the for-j header, the index outside the loop (those fall to 97.9-98.3%).
+the count in the for-j header, the index outside the loop (those fall to 97.9-98.3%). Gormiti's
+DWARF lists no local for the array or the count, and reading the count through an inline function
+of EventI (a diagnostic, no name evidence) gives exact: the count is the result of a call the
+compiler inlined, not a named local.
 ====================
 */
 FMOD_RESULT EventProjectI::stopAllEvents( bool immediate ) {

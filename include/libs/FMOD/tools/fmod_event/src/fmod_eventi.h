@@ -56,6 +56,13 @@ class SoundBank;
 #define EVENTI_FLAG_SPEAKERLEVELS    0x00000004  // a 2D event whose speaker levels differ from the default
 #define EVENTI_EXFLAG_INSTANCEPOOL   0x0020      // the event's instances come from its project's EventInstancePool
 // ---- end fmod_eventgroupi ----
+// ---- added for fmod_eventparameteri (names invented) ----
+#define EVENTI_FLAG_PARAMETERSTOP    0x01000000  // a oneshot velocity parameter reached its end: the event stops
+#define EVENTI_FLAG_3DCHANGED        0x04000000  // the event's 3D attributes changed since its distance parameter was updated
+// ---- end fmod_eventparameteri ----
+
+// The speaker levels of a 2D event that sets none: front left and right at full level.
+static const float DEFAULT_SPEAKERLEVELS[8] = { 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 
 // What every event has, parent or instance. size 0x88
 struct EventData_Base {
@@ -172,6 +179,7 @@ public:
 
     // ---- added for fmod_eventimpl_simple (signatures from the retail names; parameter names invented) ----
     FMOD_RESULT update();
+    bool isPaused() const;                   // added for fmod_eventparameteri
     bool isSampleAccurate() const;
     FMOD_RESULT setSampleAccurate( bool accurate );
     FMOD_RESULT callEventCallback( FMOD_EVENT_CALLBACKTYPE type, void *param1, void *param2 );

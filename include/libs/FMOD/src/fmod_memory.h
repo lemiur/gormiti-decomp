@@ -118,13 +118,44 @@ void  Memory_DefaultFree( void *ptr, FMOD_MEMORY_TYPE type );
 #define FMOD_Memory_Free( _ptr )    FMOD::gGlobal->mMemPool->free( _ptr, __FILE__, __LINE__, 0 )
 #define FMOD_Memory_ReallocType( _ptr, _len, _type ) FMOD::gGlobal->mMemPool->realloc( _ptr, _len, __FILE__, __LINE__, _type )
 
-// Frees an allocation of the global pool when there is one. Name invented; retail inlines it at every
-// cleanup of EventProjectI::loadSampleData with the tag "fmod_memory.h", line 245 (the #line below).
-inline void FMOD_Memory_FreeNotNull( void *ptr ) {
-    if ( ptr ) {
+// Owns an allocation of the global pool and frees it when it goes out of scope, unless release has
+// handed it on. Name from the target (the string of ~AutoFreePtr, "fmod_memory.h"); its free carries
+// line 245 (the #line below). Member names invented.
+class AutoFreePtr {
+public:
+    AutoFreePtr( void *ptr ) { mPtr = ptr; }
+    ~AutoFreePtr() {
+        if ( mPtr ) {
 #line 245
-        FMOD_Memory_Free( ptr );
+            FMOD_Memory_Free( mPtr );
+        }
     }
-}
+
+    // Gives up ownership and returns the allocation: it is no longer freed here.
+    void *release() {
+        void *ptr = mPtr;
+        mPtr      = NULL;
+        return ptr;
+    }
+
+private:
+    void *mPtr;
+};
+
+// Owns an object with a release method and releases it when it goes out of scope. Name from the
+// target (the map's ~AutoPtr<FMOD::Bundle> in fmod_eventprojecti.obj); header unconfirmed, member names
+// invented.
+template <class T> class AutoPtr {
+public:
+    AutoPtr( T *ptr ) { mPtr = ptr; }
+    ~AutoPtr() {
+        if ( mPtr ) {
+            mPtr->release();
+        }
+    }
+
+private:
+    T *mPtr;
+};
 
 #endif /* _FMOD_MEMORY_H */

@@ -1,5 +1,5 @@
 // Reference: SHSM src/fmod/fmod_eventgroupi.cpp
-// Parked (NonMatching): 30/35 exact; adjustLoadCount narrows count to short (extsh) in retail, load/stealEventInstance are another revision. Comments from SHSM below are not yet checked against this game.
+// Parked (NonMatching): 31/35 exact; buildSoundBankList, getEventInstance, load and stealEventInstance differ in register allocation (walls in their headers).
 /*
  * fmod_eventgroupi.cpp: FMOD::EventGroupI, a group of events in an event project: lookup by name and
  * index, loading and freeing event data, event instances and instance stealing. Allocation tags
@@ -9,8 +9,8 @@
 // Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventgroupi.obj)
 
 /*
- * Parked (NonMatching): 32 of 36 functions exact. Open (walls in each function's header):
- *   buildSoundBankList 99.3%, stealEventInstance 95.8%, getEventInstance 99.3%, load 98.5%.
+ * Open (walls in each function's header): buildSoundBankList 99.3%, stealEventInstance 96.1%,
+ * getEventInstance 99.3%, load 98.5%. addGroup has no copy in retail: load inlines it.
  * The range after the unit, 0x80389F18-0x8038A228, is calculateSpeakerMix of fmod_eventi (Gormiti
  * map), not this unit.
  * Written members return the Gormiti DWARF's types and use LinkedListNode::count and
@@ -35,10 +35,6 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
-
-// The speaker levels of a 2D event that pans nothing: front left and right at full, the rest
-// silent (load compares an event's levels with them). Unnamed in retail.
-static const float lbl_803DE490[8] = { 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 
 namespace FMOD {
 
@@ -410,10 +406,12 @@ Adds count to the loading count of this group and of every group above it.
 ====================
 */
 FMOD_RESULT EventGroupI::adjustLoadCount( int count ) {
-    m_loading += count;
+    EventGroupI *eventgroupparent = m_parentgroup;
 
-    for ( EventGroupI *parent = m_parentgroup; parent; parent = parent->m_parentgroup ) {
-        parent->m_loading += count;
+    m_loading += (short)count;
+    while ( eventgroupparent ) {
+        eventgroupparent->m_loading += (short)count;
+        eventgroupparent = eventgroupparent->m_parentgroup;
     }
 
     return FMOD_OK;
@@ -1053,11 +1051,13 @@ new play takes over, by the event's max playbacks behaviour: the newest, the qui
 oldest when all are equally loud), none unless the new one is louder, or the oldest. A pooled
 instance is only taken from an event of no higher steal priority.
 
-Open (95.8%; wall: struct temporary and register order). Retail copies m_initialdspclock to one
+Open (96.1%; wall: struct temporary and register order). Retail copies m_initialdspclock to one
 stack temporary per read; getStartClock (by value) gives two, and only a same-type functional
-cast FMOD_UINT64P( ... ).mHi gives one (rejected as a carrier, 97.9%). The instance pointer
-is coloured like a compiler temporary (r7 after the r3 offset), which the named local
-`instance` changes; Gormiti's DWARF lists neither `instance` nor `pool`.
+cast FMOD_UINT64P( ... ).mHi gives one (rejected as a carrier, 98.3%; getStartClock non-const,
+const-qualified, by reference or through a local copy do not help and the last two break
+EventCategoryI::stealEvent). The result store is an if/else, as the line table shows. The
+instance pointer is coloured like a compiler temporary (r7 after the r3 offset), which the named
+local `instance` changes; Gormiti's DWARF lists neither `instance` nor `pool`.
 ====================
 */
 FMOD_RESULT EventGroupI::stealEventInstance( EventI *srcevent, EventI **event, bool pooled ) {
@@ -1171,7 +1171,11 @@ FMOD_RESULT EventGroupI::stealEventInstance( EventI *srcevent, EventI **event, b
         return FMOD_ERR_EVENT_FAILED;
     }
 
-    *event = pooled ? pool->m_instance[index] : srcevent->m_data_parent->m_instance[index];
+    if ( pooled ) {
+        *event = pool->m_instance[index];
+    } else {
+        *event = srcevent->m_data_parent->m_instance[index];
+    }
 
     return FMOD_OK;
 } // 0x804B252C
@@ -1305,7 +1309,8 @@ retail; new ( eventgroupmemory_ptr++ ), a separate placement new and an indexed 
 tried); getName's chain loads the event into another register; the three category-list
 insertions compute the list head before reading its prev link (retail reads it at
 categoryi + 0x34); the speaker-level address adds in the other order; the error epilogue
-schedules its constants differently. Gormiti's copy is another revision (0x148 bytes longer).
+schedules its constants differently (addEvent's result lives in r0 in retail, so the failure path
+materialises FMOD_ERR_INVALID_PARAM in r3).
 event's properties are read field by field; fileversion gates the fields later file versions added.
 ====================
 */
@@ -1480,7 +1485,7 @@ FMOD_RESULT EventGroupI::load( File *file, unsigned int fileversion, FMOD_EVENT_
                 CHECK_RESULT( file->read( &eventi->m_data_2d.m_speakerlevels[speaker], 4, 1, NULL ) );
             }
             if ( eventi->m_data_base.m_mode & FMOD_2D ) {
-                if ( FMOD_memcmp( eventi->m_data_2d.m_speakerlevels, lbl_803DE490, sizeof( lbl_803DE490 ) ) ) {
+                if ( FMOD_memcmp( eventi->m_data_2d.m_speakerlevels, DEFAULT_SPEAKERLEVELS, sizeof( DEFAULT_SPEAKERLEVELS ) ) ) {
                     eventi->m_data_base.m_flags |= EVENTI_FLAG_SPEAKERLEVELS;
                 } else {
                     eventi->m_data_base.m_flags &= ~EVENTI_FLAG_SPEAKERLEVELS;
@@ -1565,7 +1570,7 @@ FMOD_RESULT EventGroupI::load( File *file, unsigned int fileversion, FMOD_EVENT_
                 eventi->m_data_base.m_flags |= EVENTI_FLAG_STEAL_OLDEST;
             }
         } else {
-            memcpy( eventi->m_data_2d.m_speakerlevels, lbl_803DE490, sizeof( lbl_803DE490 ) );
+            memcpy( eventi->m_data_2d.m_speakerlevels, DEFAULT_SPEAKERLEVELS, sizeof( DEFAULT_SPEAKERLEVELS ) );
         }
 
         CHECK_RESULT( eventi->m_impl->load( file, fileversion ) );
