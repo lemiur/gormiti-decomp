@@ -1280,7 +1280,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/world/basector.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baworld.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/baworobj.c", extra_cflags=["-O4,p", "-func_align 4"]),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/climaxcommon.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/climaxcommon.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph.c"),

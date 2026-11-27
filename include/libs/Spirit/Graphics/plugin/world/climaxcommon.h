@@ -15,8 +15,8 @@
 extern "C" {
 #endif
 
-/* Atomics the pass buffer holds. Retail's buffer is smaller than Gormiti's (800). Name invented. */
-#define rwCLIMAXATOMICSBUFFERSIZE 500
+/* Atomics the pass buffer holds (800 here, 500 in SHSM; RwClimaxAtomicsBuffer is 0x1900 bytes). Name invented. */
+#define rwCLIMAXATOMICSBUFFERSIZE 800
 
 /* Render passes an atomic can take part in: one bit each in its pass byte. Name invented. */
 #define rwCLIMAXNUMPASSES 8
