@@ -1482,8 +1482,8 @@ config.libs = [
     RVLSDKLib(
         "si",
         [
-            Object(NonMatching, "revolution/si/SIBios.c"),
-            Object(NonMatching, "revolution/si/SISamplingRate.c"),
+            Object(Matching, "revolution/si/SIBios.c"),
+            Object(Matching, "revolution/si/SISamplingRate.c"),
         ],
     ),
     RVLSDKLib(
