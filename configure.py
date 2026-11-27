@@ -1373,7 +1373,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/rescache.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/rpskin.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcn.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcng.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skinmatrixblend.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skinstream.c"),
