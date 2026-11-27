@@ -1935,7 +1935,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler_linear.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler_multiinput.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler_nointerp.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_dsp_soundcard.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_dsp_soundcard.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_wavetable.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dspi.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_codec.cpp"),
