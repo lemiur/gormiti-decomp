@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSFatal.h
 #ifndef REVOLUTION_OS_OSFATAL_H
 #define REVOLUTION_OS_OSFATAL_H
 

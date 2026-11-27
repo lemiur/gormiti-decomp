@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSReboot.h
 #ifndef REVOLUTION_OS_OSREBOOT_H
 #define REVOLUTION_OS_OSREBOOT_H
 

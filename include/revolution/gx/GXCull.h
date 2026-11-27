@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXCull.h
 #ifndef _REVOLUTION_GX_GXCULL_H_
 #define _REVOLUTION_GX_GXCULL_H_
 

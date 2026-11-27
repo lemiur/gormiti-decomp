@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXGeometry.h
 #ifndef _REVOLUTION_GX_GXGEOMETRY_H_
 #define _REVOLUTION_GX_GXGEOMETRY_H_
 

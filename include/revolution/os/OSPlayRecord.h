@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSPlayRecord.h
 #ifndef REVOLUTION_OS_OSPLAYRECORD_H
 #define REVOLUTION_OS_OSPLAYRECORD_H
 

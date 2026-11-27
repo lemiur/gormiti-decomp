@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSReset.h
 #ifndef REVOLUTION_OS_OSRESET_H
 #define REVOLUTION_OS_OSRESET_H
 

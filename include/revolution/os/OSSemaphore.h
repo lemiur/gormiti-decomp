@@ -1,4 +1,4 @@
-// Reference: SHSM include/revolution/os/OSSemaphore.h (zeldaret/tp form)
+// Reference: SHSM include/revolution/os/OSSemaphore.h
 #ifndef REVOLUTION_OS_OSSEMAPHORE_H
 #define REVOLUTION_OS_OSSEMAPHORE_H
 

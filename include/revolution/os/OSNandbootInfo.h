@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSNandbootInfo.h
 #ifndef REVOLUTION_OS_OSNANDBOOTINFO_H
 #define REVOLUTION_OS_OSNANDBOOTINFO_H
 

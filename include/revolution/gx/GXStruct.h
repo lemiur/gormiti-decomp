@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXStruct.h
 #ifndef _REVOLUTION_GX_GXSTRUCT_H_
 #define _REVOLUTION_GX_GXSTRUCT_H_
 

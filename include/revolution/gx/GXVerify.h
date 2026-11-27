@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXVerify.h
 #ifndef _REVOLUTION_GX_GXVERIFY_H_
 #define _REVOLUTION_GX_GXVERIFY_H_
 

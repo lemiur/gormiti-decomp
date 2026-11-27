@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXVert.h
 #ifndef _REVOLUTION_GX_GXVERT_H_
 #define _REVOLUTION_GX_GXVERT_H_
 

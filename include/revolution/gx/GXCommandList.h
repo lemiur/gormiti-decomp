@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXCommandList.h
 #ifndef _REVOLUTION_GX_GXCOMMANDLIST_H_
 #define _REVOLUTION_GX_GXCOMMANDLIST_H_
 

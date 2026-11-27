@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXEnum.h
 #ifndef _REVOLUTION_GX_GXENUM_H_
 #define _REVOLUTION_GX_GXENUM_H_
 

@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSLink.h
 #ifndef REVOLUTION_OS_OSLINK_H
 #define REVOLUTION_OS_OSLINK_H
 

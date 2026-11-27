@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/esp.h
 // Reference: zeldaret/tp libs/revolution/include/revolution/esp.h (ESTicket, ESTitleMeta and their field types)
 #ifndef REVOLUTION_ESP_H
 #define REVOLUTION_ESP_H

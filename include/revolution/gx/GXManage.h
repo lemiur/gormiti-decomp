@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXManage.h
 #ifndef _REVOLUTION_GX_GXMANAGE_H_
 #define _REVOLUTION_GX_GXMANAGE_H_
 

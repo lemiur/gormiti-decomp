@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSMessage.h
 #ifndef REVOLUTION_OS_OSMESSAGE_H
 #define REVOLUTION_OS_OSMESSAGE_H
 

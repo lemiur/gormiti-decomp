@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXFrameBuffer.h
 #ifndef _REVOLUTION_GX_GXFRAMEBUFFER_H_
 #define _REVOLUTION_GX_GXFRAMEBUFFER_H_
 

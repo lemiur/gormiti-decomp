@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXCpu2Efb.h
 #ifndef _REVOLUTION_GX_GXCPU2EFB_H_
 #define _REVOLUTION_GX_GXCPU2EFB_H_
 

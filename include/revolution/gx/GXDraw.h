@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXDraw.h
 #ifndef _REVOLUTION_GX_GXDRAW_H_
 #define _REVOLUTION_GX_GXDRAW_H_
 

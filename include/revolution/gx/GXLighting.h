@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXLighting.h
 #ifndef _REVOLUTION_GX_GXLIGHTING_H_
 #define _REVOLUTION_GX_GXLIGHTING_H_
 

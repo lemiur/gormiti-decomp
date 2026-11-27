@@ -1,4 +1,4 @@
-// Reference: SHSM include/revolution/os/OSThread.h (zeldaret/tp form)
+// Reference: SHSM include/revolution/os/OSThread.h
 #ifndef REVOLUTION_OS_OSTHREAD_H
 #define REVOLUTION_OS_OSTHREAD_H
 

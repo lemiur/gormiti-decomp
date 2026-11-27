@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXTexture.h
 #ifndef _REVOLUTION_GX_GXTEXTURE_H_
 #define _REVOLUTION_GX_GXTEXTURE_H_
 

@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSRtc.h
 #ifndef REVOLUTION_OS_OSRTC_H
 #define REVOLUTION_OS_OSRTC_H
 

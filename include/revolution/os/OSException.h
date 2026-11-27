@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSException.h
 #ifndef REVOLUTION_OS_OSEXCEPTION_H
 #define REVOLUTION_OS_OSEXCEPTION_H
 

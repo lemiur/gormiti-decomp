@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSStateFlags.h
 #ifndef REVOLUTION_OS_OSSTATEFLAGS_H
 #define REVOLUTION_OS_OSSTATEFLAGS_H
 

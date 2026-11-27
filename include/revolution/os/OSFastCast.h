@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSFastCast.h
 #ifndef REVOLUTION_OS_OSFASTCAST_H
 #define REVOLUTION_OS_OSFASTCAST_H
 

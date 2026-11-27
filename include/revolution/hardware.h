@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/hardware.h
 #ifndef REVOLUTION_HARDWARE_H
 #define REVOLUTION_HARDWARE_H
 

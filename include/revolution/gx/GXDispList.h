@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXDispList.h
 #ifndef _REVOLUTION_GX_GXDISPLIST_H_
 #define _REVOLUTION_GX_GXDISPLIST_H_
 

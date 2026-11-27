@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSStateTM.h
 #ifndef REVOLUTION_OS_OSSTATETM_H
 #define REVOLUTION_OS_OSSTATETM_H
 

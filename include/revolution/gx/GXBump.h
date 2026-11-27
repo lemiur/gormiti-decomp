@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXBump.h
 #ifndef _REVOLUTION_GX_GXBUMP_H_
 #define _REVOLUTION_GX_GXBUMP_H_
 

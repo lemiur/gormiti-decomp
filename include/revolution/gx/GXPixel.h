@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXPixel.h
 #ifndef _REVOLUTION_GX_GXPIXEL_H_
 #define _REVOLUTION_GX_GXPIXEL_H_
 

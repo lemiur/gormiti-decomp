@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXPerf.h
 #ifndef _REVOLUTION_GX_GXPERF_H_
 #define _REVOLUTION_GX_GXPERF_H_
 

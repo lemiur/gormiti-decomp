@@ -1,4 +1,4 @@
-// Reference: SHSM include/revolution/os/OSMutex.h (zeldaret/tp form)
+// Reference: SHSM include/revolution/os/OSMutex.h
 #ifndef REVOLUTION_OS_OSMUTEX_H
 #define REVOLUTION_OS_OSMUTEX_H
 

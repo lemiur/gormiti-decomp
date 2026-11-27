@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/os/OSUtf.h
 #ifndef REVOLUTION_OS_OSUTF_H
 #define REVOLUTION_OS_OSUTF_H
 

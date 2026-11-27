@@ -1,3 +1,4 @@
+// Reference: SHSM include/revolution/gx/GXFifo.h
 #ifndef _REVOLUTION_GX_GXFIFO_H_
 #define _REVOLUTION_GX_GXFIFO_H_
 

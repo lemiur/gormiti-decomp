@@ -1,4 +1,4 @@
-// Reference: SHSM include/revolution/os/OSAlloc.h (zeldaret/tp form)
+// Reference: SHSM include/revolution/os/OSAlloc.h
 #ifndef REVOLUTION_OS_OSALLOC_H
 #define REVOLUTION_OS_OSALLOC_H
 
