@@ -740,12 +740,53 @@ static void nandCloseCallback(ISFSError result, void* ctxt) {
 }
 
 /*
+ * nandCopy
+ *
+ * Copies the original file into the temporary one, buffer by buffer.
+ */
+static ISFSError nandCopy(s32 fd, s32 origFd, void* buf, const u32 length) {
+    while (1) {
+        ISFSError ret;
+        ISFSError ret2;
+
+        ret = ISFS_Read(origFd, buf, length);
+        if (ret == 0) {
+            return 0;
+        }
+
+        if (ret < 0) {
+            return ret;
+        }
+
+        ret2 = ISFS_Write(fd, buf, ret);
+        if (ret2 < 0) {
+            return ret2;
+        }
+    }
+} // no copy in retail (dead-stripped or inlined)
+
+/*
+ * nandGetUniqueNumber
+ *
+ * Number for the temporary directory name; inlined into nandSafeOpenCallback.
+ */
+static u32 nandGetUniqueNumber(void) {
+    static u32 s_counter = 0;
+    u32 ret;
+    BOOL enabled = OSDisableInterrupts();
+    ret = s_counter++;
+    OSRestoreInterrupts(enabled);
+    return ret;
+}
+
+/*
  * NANDSimpleSafeCancelAsync
  *
  * Abandons a simple safe open: undoes, step by step from the stage the file has reached, what the safe open and
  * close did (closes the descriptors, deletes the temporary file). The first step is an empty directory read of the
  * root, only so that nandSimpleSafeCancelCallback runs from the ISFS completion. No reference has this function;
- * the body follows retail.
+ * the body follows retail. The cancel pair comes last in the file: retail's .sbss holds nandGetUniqueNumber's
+ * s_counter before this function's s_dmy.
  */
 // 0x803C4480
 s32 NANDSimpleSafeCancelAsync(NANDFileInfo* info, NANDCallback cb, NANDCommandBlock* block) {
@@ -850,44 +891,4 @@ static void nandSimpleSafeCancelCallback(ISFSError result, void* ctxt) {
             b->callback(NAND_RESULT_OK, b);
         }
     }
-}
-
-/*
- * nandCopy
- *
- * Copies the original file into the temporary one, buffer by buffer.
- */
-static ISFSError nandCopy(s32 fd, s32 origFd, void* buf, const u32 length) {
-    while (1) {
-        ISFSError ret;
-        ISFSError ret2;
-
-        ret = ISFS_Read(origFd, buf, length);
-        if (ret == 0) {
-            return 0;
-        }
-
-        if (ret < 0) {
-            return ret;
-        }
-
-        ret2 = ISFS_Write(fd, buf, ret);
-        if (ret2 < 0) {
-            return ret2;
-        }
-    }
-} // no copy in retail (dead-stripped or inlined)
-
-/*
- * nandGetUniqueNumber
- *
- * Number for the temporary directory name; inlined into nandSafeOpenCallback.
- */
-static u32 nandGetUniqueNumber(void) {
-    static u32 s_counter = 0;
-    u32 ret;
-    BOOL enabled = OSDisableInterrupts();
-    ret = s_counter++;
-    OSRestoreInterrupts(enabled);
-    return ret;
 }
