@@ -1930,7 +1930,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_connectioni.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_dsp_connectionpool.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_convert.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_dsp_filter.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_dsp_filter.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler_linear.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dsp_resampler_multiinput.cpp"),
