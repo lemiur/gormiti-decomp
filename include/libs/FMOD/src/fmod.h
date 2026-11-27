@@ -113,6 +113,9 @@ typedef enum {
     FMOD_ERR_MUSIC_UNINITIALIZED
 } FMOD_RESULT;
 
+// The C API's boolean (public API).
+typedef int FMOD_BOOL;
+
 typedef struct FMOD_SYSTEM    FMOD_SYSTEM;
 typedef struct FMOD_SOUND     FMOD_SOUND;
 typedef struct FMOD_CHANNEL   FMOD_CHANNEL;
@@ -567,6 +570,7 @@ extern "C" {
 FMOD_RESULT F_API FMOD_Memory_Initialize( void *poolmem, int poollen, FMOD_MEMORY_ALLOCCALLBACK useralloc,
                                           FMOD_MEMORY_REALLOCCALLBACK userrealloc, FMOD_MEMORY_FREECALLBACK userfree,
                                           FMOD_MEMORY_TYPE memtypeflags );
+FMOD_RESULT F_API FMOD_Memory_GetStats( int *currentalloced, int *maxalloced, FMOD_BOOL blocking );
 FMOD_RESULT F_API FMOD_System_Create( FMOD_SYSTEM **system );
 
 FMOD_RESULT F_API FMOD_Sound_GetSyncPoint( FMOD_SOUND *sound, int index, FMOD_SYNCPOINT **point );
