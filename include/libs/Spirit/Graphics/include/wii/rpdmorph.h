@@ -131,6 +131,8 @@ RpDMorphAnimation* RpDMorphAnimationCreateFrames(RpDMorphAnimation* anim, RwUInt
                                                  RwUInt32 numFrames);
 RpDMorphAnimation* RpDMorphAnimationStreamRead(RwStream* stream);
 
+RpAtomic* RpDMorphAtomicInitialize(RpAtomic* atomic);
+RpDMorphAnimation* RpDMorphAtomicGetAnimation(RpAtomic* atomic);
 float* RpDMorphAtomicGetDMorphValues(RpAtomic* atomic);
 RpAtomic* RpDMorphAtomicSetAnimation(RpAtomic* atomic, RpDMorphAnimation* animation);
 RpAtomic* RpDMorphAtomicAddTime(RpAtomic* atomic, RwReal deltaTime);
