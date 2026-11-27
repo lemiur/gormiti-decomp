@@ -42,7 +42,9 @@ add_relocations:
     type: l
     target: "@LOCAL@fixedtables__Fe@lenfix"
 
-# zlib crc32 crc_table (CRC words, not pointers).
 block_relocations:
+  # zlib crc32 crc_table (CRC words, not pointers).
   - source: .rodata:0x8050FB38
     end: .rodata:0x80511B38
+  # vi3in1 gammaSet+0x170 (halfwords 0x8000, 0xA000 of the gamma table), not a pointer.
+  - source: .data:0x805A4760
