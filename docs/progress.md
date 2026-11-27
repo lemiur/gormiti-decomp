@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 2931 / 24153 | 707000 / 5219548 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2932 / 24153 | 707084 / 5219548 |
+| **matched under the rules** (headline) | 3157 / 24153 | 786184 / 5219548 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3158 / 24153 | 786268 / 5219548 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 79 | 8432 |
-| linked from source in total (objdiff "complete") | 3011 | 715516 |
-| `Matching` units | 318 / 1232 | |
+| linked from source in total (objdiff "complete") | 3237 | 794700 |
+| `Matching` units | 353 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -4727,70 +4727,70 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/ZLib/src/inftrees` | `inflate_table` | 0x8038E964 | 1904 | matched |  |
 | `libs/ZLib/src/zutil` | `zcalloc` | 0x8038F0D4 | 8 | matched |  |
 | `libs/ZLib/src/zutil` | `zcfree` | 0x8038F0DC | 48 | matched |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm` | `__ct__30btActivatingCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x804023B8 | 60 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm` | `__dt__30btActivatingCollisionAlgorithmFv` | 0x804023F4 | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm` | `__ct__30btActivatingCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x804023B8 | 60 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm` | `__dt__30btActivatingCollisionAlgorithmFv` | 0x804023F4 | 64 | matched |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btAxisSweep3` | `quickSortInternal<29btBroadphasePairSortPredicate>__40btAlignedObjectArray<16btBroadphasePair>F29btBroadphasePairSortPredicateii_v` | 0x80402434 | 1144 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btAxisSweep3` | `__cl__29btBroadphasePairSortPredicateFRC16btBroadphasePairRC16btBroadphasePair` | 0x804028AC | 164 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btAxisSweep3` | `swap__40btAlignedObjectArray<16btBroadphasePair>Fii` | 0x80402950 | 120 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `__ct__26btBoxBoxCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x804029C8 | 204 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `__dt__26btBoxBoxCollisionAlgorithmFv` | 0x80402A94 | 148 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `processCollision__26btBoxBoxCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80402B28 | 472 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `calculateTimeOfImpact__26btBoxBoxCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80402D00 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `getAllContactManifolds__26btBoxBoxCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80402D08 | 312 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__ct__16btBoxBoxDetectorFP10btBoxShapeP10btBoxShape` | 0x80402E40 | 24 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dLineClosestApproach__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3PfPf` | 0x80402E58 | 244 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `intersectRectQuad2__FPfPfPf` | 0x80402F4C | 520 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `cullPoints2__FiPfiiPi` | 0x80403154 | 1052 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dBoxBox2__FRC9btVector3PCfRC9btVector3RC9btVector3PCfRC9btVector3R9btVector3PfPiiP12dContactGeomiRQ236btDiscreteCollisionDetectorInterface6Result` | 0x80403570 | 7068 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `getClosestPoints__16btBoxBoxDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8040510C | 692 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__dt__16btBoxBoxDetectorFv` | 0x804053C0 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getAabb__10btBoxShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80405400 | 600 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `calculateLocalInertia__10btBoxShapeCFfR9btVector3` | 0x80405658 | 344 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPreferredPenetrationDirection__10btBoxShapeCFiR9btVector3` | 0x804057B0 | 268 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumPreferredPenetrationDirections__10btBoxShapeCFv` | 0x804058BC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getName__10btBoxShapeCFv` | 0x804058C4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `isInside__10btBoxShapeCFRC9btVector3f` | 0x804058CC | 188 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getEdge__10btBoxShapeCFiR9btVector3R9btVector3` | 0x80405988 | 292 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getVertex__10btBoxShapeCFiR9btVector3` | 0x80405AAC | 288 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPlaneEquation__10btBoxShapeCFR9btVector4i` | 0x80405BCC | 332 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumEdges__10btBoxShapeCFv` | 0x80405D18 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumVertices__10btBoxShapeCFv` | 0x80405D20 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumPlanes__10btBoxShapeCFv` | 0x80405D28 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPlane__10btBoxShapeCFR9btVector3R9btVector3i` | 0x80405D30 | 252 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `localGetSupportingVertex__10btBoxShapeCFRC9btVector3` | 0x80405E2C | 384 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `setLocalScaling__10btBoxShapeFRC9btVector3` | 0x80405FAC | 400 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `setMargin__10btBoxShapeFf` | 0x8040613C | 404 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__10btBoxShapeCFPC9btVector3P9btVector3i` | 0x804062D0 | 144 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `localGetSupportingVertexWithoutMargin__10btBoxShapeCFRC9btVector3` | 0x80406360 | 132 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `__dt__10btBoxShapeFv` | 0x804063E4 | 96 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__ct__22btBvhTriangleMeshShapeFP23btStridingMeshInterfacebb` | 0x80406444 | 260 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `hasPremadeAabb__23btStridingMeshInterfaceCFv` | 0x80406548 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `getPremadeAabb__23btStridingMeshInterfaceCFP9btVector3P9btVector3` | 0x80406550 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__dt__22btBvhTriangleMeshShapeFv` | 0x80406554 | 148 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `performRaycast__22btBvhTriangleMeshShapeFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x804065E8 | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `__ct__26btBoxBoxCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x804029C8 | 204 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `__dt__26btBoxBoxCollisionAlgorithmFv` | 0x80402A94 | 148 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `processCollision__26btBoxBoxCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80402B28 | 472 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `calculateTimeOfImpact__26btBoxBoxCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80402D00 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `getAllContactManifolds__26btBoxBoxCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80402D08 | 312 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__ct__16btBoxBoxDetectorFP10btBoxShapeP10btBoxShape` | 0x80402E40 | 24 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dLineClosestApproach__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3PfPf` | 0x80402E58 | 244 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `intersectRectQuad2__FPfPfPf` | 0x80402F4C | 520 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `cullPoints2__FiPfiiPi` | 0x80403154 | 1052 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dBoxBox2__FRC9btVector3PCfRC9btVector3RC9btVector3PCfRC9btVector3R9btVector3PfPiiP12dContactGeomiRQ236btDiscreteCollisionDetectorInterface6Result` | 0x80403570 | 7068 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `getClosestPoints__16btBoxBoxDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8040510C | 692 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__dt__16btBoxBoxDetectorFv` | 0x804053C0 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getAabb__10btBoxShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80405400 | 600 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `calculateLocalInertia__10btBoxShapeCFfR9btVector3` | 0x80405658 | 344 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPreferredPenetrationDirection__10btBoxShapeCFiR9btVector3` | 0x804057B0 | 268 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumPreferredPenetrationDirections__10btBoxShapeCFv` | 0x804058BC | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getName__10btBoxShapeCFv` | 0x804058C4 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `isInside__10btBoxShapeCFRC9btVector3f` | 0x804058CC | 188 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getEdge__10btBoxShapeCFiR9btVector3R9btVector3` | 0x80405988 | 292 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getVertex__10btBoxShapeCFiR9btVector3` | 0x80405AAC | 288 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPlaneEquation__10btBoxShapeCFR9btVector4i` | 0x80405BCC | 332 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumEdges__10btBoxShapeCFv` | 0x80405D18 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumVertices__10btBoxShapeCFv` | 0x80405D20 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getNumPlanes__10btBoxShapeCFv` | 0x80405D28 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPlane__10btBoxShapeCFR9btVector3R9btVector3i` | 0x80405D30 | 252 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `localGetSupportingVertex__10btBoxShapeCFRC9btVector3` | 0x80405E2C | 384 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `setLocalScaling__10btBoxShapeFRC9btVector3` | 0x80405FAC | 400 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `setMargin__10btBoxShapeFf` | 0x8040613C | 404 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__10btBoxShapeCFPC9btVector3P9btVector3i` | 0x804062D0 | 144 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `localGetSupportingVertexWithoutMargin__10btBoxShapeCFRC9btVector3` | 0x80406360 | 132 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `__dt__10btBoxShapeFv` | 0x804063E4 | 96 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__ct__22btBvhTriangleMeshShapeFP23btStridingMeshInterfacebb` | 0x80406444 | 260 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `hasPremadeAabb__23btStridingMeshInterfaceCFv` | 0x80406548 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `getPremadeAabb__23btStridingMeshInterfaceCFP9btVector3P9btVector3` | 0x80406550 | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__dt__22btBvhTriangleMeshShapeFv` | 0x80406554 | 148 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `performRaycast__22btBvhTriangleMeshShapeFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x804065E8 | 64 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__dt__Q222btBvhTriangleMeshShape52MyNodeOverlapCallback$4984btBvhTriangleMeshShape_cppFv` | 0x80406628 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `performConvexcast__22btBvhTriangleMeshShapeFP18btTriangleCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x80406668 | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `performConvexcast__22btBvhTriangleMeshShapeFP18btTriangleCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x80406668 | 64 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__dt__Q222btBvhTriangleMeshShape52MyNodeOverlapCallback$5061btBvhTriangleMeshShape_cppFv` | 0x804066A8 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `processAllTriangles__22btBvhTriangleMeshShapeCFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x804066E8 | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `processAllTriangles__22btBvhTriangleMeshShapeCFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x804066E8 | 64 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `__dt__Q222btBvhTriangleMeshShape52MyNodeOverlapCallback$5135btBvhTriangleMeshShape_cppFv` | 0x80406728 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `setLocalScaling__22btBvhTriangleMeshShapeFRC9btVector3` | 0x80406768 | 268 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `setLocalScaling__22btBvhTriangleMeshShapeFRC9btVector3` | 0x80406768 | 268 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `processNode__Q222btBvhTriangleMeshShape52MyNodeOverlapCallback$5135btBvhTriangleMeshShape_cppFii` | 0x80406874 | 476 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `processNode__Q222btBvhTriangleMeshShape52MyNodeOverlapCallback$5061btBvhTriangleMeshShape_cppFii` | 0x80406A50 | 476 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `processNode__Q222btBvhTriangleMeshShape52MyNodeOverlapCallback$4984btBvhTriangleMeshShape_cppFii` | 0x80406C2C | 476 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `setMargin__14btConcaveShapeFf` | 0x80406E08 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `getMargin__14btConcaveShapeCFv` | 0x80406E10 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `localGetSupportingVertexWithoutMargin__19btTriangleMeshShapeCFRC9btVector3` | 0x80406E18 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `getName__22btBvhTriangleMeshShapeCFv` | 0x80406E28 | 12 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `__ct__14btCapsuleShapeFff` | 0x80406E34 | 144 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `localGetSupportingVertexWithoutMargin__14btCapsuleShapeCFRC9btVector3` | 0x80406EC4 | 1152 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__14btCapsuleShapeCFPC9btVector3P9btVector3i` | 0x80407344 | 936 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `calculateLocalInertia__14btCapsuleShapeCFfR9btVector3` | 0x804076EC | 384 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `__dt__14btCapsuleShapeFv` | 0x8040786C | 92 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getPreferredPenetrationDirection__21btConvexInternalShapeCFiR9btVector3` | 0x804078C8 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getNumPreferredPenetrationDirections__21btConvexInternalShapeCFv` | 0x804078CC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getAabb__14btCapsuleShapeCFRC11btTransformR9btVector3R9btVector3` | 0x804078D4 | 792 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getName__14btCapsuleShapeCFv` | 0x80407BEC | 12 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btCollisionAlgorithm` | `__ct__20btCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfo` | 0x80407BF8 | 24 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `setMargin__14btConcaveShapeFf` | 0x80406E08 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `getMargin__14btConcaveShapeCFv` | 0x80406E10 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `localGetSupportingVertexWithoutMargin__19btTriangleMeshShapeCFRC9btVector3` | 0x80406E18 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape` | `getName__22btBvhTriangleMeshShapeCFv` | 0x80406E28 | 12 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `__ct__14btCapsuleShapeFff` | 0x80406E34 | 144 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `localGetSupportingVertexWithoutMargin__14btCapsuleShapeCFRC9btVector3` | 0x80406EC4 | 1152 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__14btCapsuleShapeCFPC9btVector3P9btVector3i` | 0x80407344 | 936 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `calculateLocalInertia__14btCapsuleShapeCFfR9btVector3` | 0x804076EC | 384 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `__dt__14btCapsuleShapeFv` | 0x8040786C | 92 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getPreferredPenetrationDirection__21btConvexInternalShapeCFiR9btVector3` | 0x804078C8 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getNumPreferredPenetrationDirections__21btConvexInternalShapeCFv` | 0x804078CC | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getAabb__14btCapsuleShapeCFRC11btTransformR9btVector3R9btVector3` | 0x804078D4 | 792 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape` | `getName__14btCapsuleShapeCFv` | 0x80407BEC | 12 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btCollisionAlgorithm` | `__ct__20btCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfo` | 0x80407BF8 | 24 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionDispatcher` | `__ct__21btCollisionDispatcherFP24btCollisionConfiguration` | 0x80407C10 | 260 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionDispatcher` | `__dt__21btCollisionDispatcherFv` | 0x80407D14 | 164 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionDispatcher` | `getNewManifold__21btCollisionDispatcherFPvPv` | 0x80407DB8 | 664 | parked, not written |  |
@@ -4809,15 +4809,15 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionDispatcher` | `getManifoldByIndexInternal__21btCollisionDispatcherFi` | 0x804085C8 | 16 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionDispatcher` | `getInternalManifoldPointer__21btCollisionDispatcherFv` | 0x804085D8 | 8 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionDispatcher` | `getNumManifolds__21btCollisionDispatcherCFv` | 0x804085E0 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `__ct__17btCollisionObjectFv` | 0x804085E8 | 144 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `__dt__17btCollisionObjectFv` | 0x80408678 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `setActivationState__17btCollisionObjectFi` | 0x804086B8 | 28 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `forceActivationState__17btCollisionObjectFi` | 0x804086D4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `activate__17btCollisionObjectFb` | 0x804086DC | 60 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `getBoundingSphere__16btCollisionShapeCFR9btVector3Rf` | 0x80408718 | 464 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `getContactBreakingThreshold__16btCollisionShapeCFv` | 0x804088E8 | 52 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `getAngularMotionDisc__16btCollisionShapeCFv` | 0x8040891C | 156 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `calculateTemporalAabb__16btCollisionShapeCFRC11btTransformRC9btVector3RC9btVector3fR9btVector3R9btVector3` | 0x804089B8 | 676 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `__ct__17btCollisionObjectFv` | 0x804085E8 | 144 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `__dt__17btCollisionObjectFv` | 0x80408678 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `setActivationState__17btCollisionObjectFi` | 0x804086B8 | 28 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `forceActivationState__17btCollisionObjectFi` | 0x804086D4 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionObject` | `activate__17btCollisionObjectFb` | 0x804086DC | 60 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `getBoundingSphere__16btCollisionShapeCFR9btVector3Rf` | 0x80408718 | 464 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `getContactBreakingThreshold__16btCollisionShapeCFv` | 0x804088E8 | 52 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `getAngularMotionDisc__16btCollisionShapeCFv` | 0x8040891C | 156 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCollisionShape` | `calculateTemporalAabb__16btCollisionShapeCFRC11btTransformRC9btVector3RC9btVector3fR9btVector3R9btVector3` | 0x804089B8 | 676 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld` | `__ct__16btCollisionWorldFP12btDispatcherP21btBroadphaseInterfaceP24btCollisionConfiguration` | 0x80408C5C | 184 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld` | `__dt__16btCollisionWorldFv` | 0x80408D14 | 284 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld` | `addCollisionObject__16btCollisionWorldFP17btCollisionObjectss` | 0x80408E30 | 492 | parked, not written |  |
@@ -4875,134 +4875,134 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld` | `reportHit__Q216btCollisionWorld54BridgeTriangleRaycastCallback$8289btCollisionWorld_cppFRC9btVector3fii` | 0x8040BA8C | 116 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld` | `drawCoordSystem__Q212btConvexCast10CastResultFRC11btTransform` | 0x8040BB00 | 4 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld` | `DebugDraw__Q212btConvexCast10CastResultFf` | 0x8040BB04 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__ct__28btCompoundCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectb` | 0x8040BB08 | 164 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getUpdateRevision__15btCompoundShapeCFv` | 0x8040BBAC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `size__45btAlignedObjectArray<P20btCollisionAlgorithm>CFv` | 0x8040BBB4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `preallocateChildAlgorithms__28btCompoundCollisionAlgorithmFP17btCollisionObjectP17btCollisionObject` | 0x8040BBBC | 440 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getDynamicAabbTree__15btCompoundShapeFv` | 0x8040BD74 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__vc__45btAlignedObjectArray<P20btCollisionAlgorithm>Fi` | 0x8040BD7C | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getChildShape__15btCompoundShapeFi` | 0x8040BD8C | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `removeChildAlgorithms__28btCompoundCollisionAlgorithmFv` | 0x8040BDA0 | 160 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__dt__28btCompoundCollisionAlgorithmFv` | 0x8040BE40 | 260 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `processCollision__28btCompoundCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8040BF44 | 1056 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__ct__22btCompoundLeafCallbackFP17btCollisionObjectP17btCollisionObjectP12btDispatcherRC16btDispatcherInfoP16btManifoldResultPP20btCollisionAlgorithmP20btPersistentManifold` | 0x8040C364 | 44 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `setPersistentManifold__16btManifoldResultFP20btPersistentManifold` | 0x8040C390 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `refreshContactPoints__16btManifoldResultFv` | 0x8040C398 | 72 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `FromMM__12btDbvtAabbMmFRC9btVector3RC9btVector3` | 0x8040C3E0 | 68 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `collideTV__6btDbvtFPC10btDbvtNodeRC12btDbvtAabbMmRQ26btDbvt8ICollide` | 0x8040C424 | 1404 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `ProcessChildShape__22btCompoundLeafCallbackFP16btCollisionShapei` | 0x8040C9A0 | 3372 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getInterpolationWorldTransform__17btCollisionObjectFv` | 0x8040D6CC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getChildTransform__15btCompoundShapeFi` | 0x8040D6D4 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `TestAabbAgainstAabb2__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x8040D6E4 | 156 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `drawAabb__12btIDebugDrawFRC9btVector3RC9btVector3RC9btVector3` | 0x8040D780 | 816 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__dt__22btCompoundLeafCallbackFv` | 0x8040DAB0 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `calculateTimeOfImpact__28btCompoundCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8040DAF0 | 1396 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `AllLeaves__Q26btDbvt8ICollideFPC10btDbvtNode` | 0x8040E064 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Descent__Q26btDbvt8ICollideFPC10btDbvtNode` | 0x8040E06C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Process__Q26btDbvt8ICollideFPC10btDbvtNodePC10btDbvtNode` | 0x8040E074 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Process__Q26btDbvt8ICollideFPC10btDbvtNodef` | 0x8040E078 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Process__22btCompoundLeafCallbackFPC10btDbvtNode` | 0x8040E088 | 256 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `btTransformAabb__FRC9btVector3RC9btVector3fRC11btTransformR9btVector3R9btVector3` | 0x8040E188 | 852 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Mins__12btDbvtAabbMmCFv` | 0x8040E4DC | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Maxs__12btDbvtAabbMmCFv` | 0x8040E4E0 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getAllContactManifolds__28btCompoundCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8040E4E8 | 136 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `__ct__15btCompoundShapeFb` | 0x8040E570 | 236 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `__dt__15btCompoundShapeFv` | 0x8040E65C | 192 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `addChildShape__15btCompoundShapeFRC11btTransformP16btCollisionShape` | 0x8040E71C | 1004 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `removeChildShape__15btCompoundShapeFP16btCollisionShape` | 0x8040EB08 | 556 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `recalculateLocalAabb__15btCompoundShapeFv` | 0x8040ED34 | 368 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getAabb__15btCompoundShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8040EEA4 | 1164 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getMargin__15btCompoundShapeCFv` | 0x8040F330 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `calculateLocalInertia__15btCompoundShapeCFfR9btVector3` | 0x8040F338 | 364 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getName__15btCompoundShapeCFv` | 0x8040F4A4 | 12 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `setMargin__15btCompoundShapeFf` | 0x8040F4B0 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getLocalScaling__15btCompoundShapeCFv` | 0x8040F4B8 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `setLocalScaling__15btCompoundShapeFRC9btVector3` | 0x8040F4C0 | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConcaveShape` | `__ct__14btConcaveShapeFv` | 0x8040F4E4 | 40 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConcaveShape` | `__dt__14btConcaveShapeFv` | 0x8040F50C | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConeShape` | `getAabb__21btConvexInternalShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8040F54C | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__ct__27btContinuousConvexCollisionFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x8040F55C | 32 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `calcTimeOfImpact__27btContinuousConvexCollisionFRC11btTransformRC11btTransformRC11btTransformRC11btTransformRQ212btConvexCast10CastResult` | 0x8040F57C | 1352 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__ct__16btPointCollectorFv` | 0x8040FAC4 | 32 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__ct__Q236btDiscreteCollisionDetectorInterface17ClosestPointInputFv` | 0x8040FAE4 | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `integrateTransform__15btTransformUtilFRC11btTransformRC9btVector3RC9btVector3fR11btTransform` | 0x8040FAF8 | 1640 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `inverseTimes__11btTransformCFRC11btTransform` | 0x80410160 | 932 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__dt__16btPointCollectorFv` | 0x80410504 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `addContactPoint__16btPointCollectorFRC9btVector3RC9btVector3f` | 0x80410544 | 92 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `setShapeIdentifiers__16btPointCollectorFiiii` | 0x804105A0 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btConvexCast` | `__dt__12btConvexCastFv` | 0x804105A4 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__ct__33btConvexConcaveCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectb` | 0x804105E4 | 208 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__dt__33btConvexConcaveCollisionAlgorithmFv` | 0x804106B4 | 180 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `getAllContactManifolds__33btConvexConcaveCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80410768 | 300 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__dt__24btConvexTriangleCallbackFv` | 0x80410894 | 152 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `processTriangle__24btConvexTriangleCallbackFP9btVector3ii` | 0x8041092C | 1512 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `setShapeIdentifiers__16btManifoldResultFiiii` | 0x80410F14 | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `processCollision__33btConvexConcaveCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80410F28 | 1656 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `calculateTimeOfImpact__33btConvexConcaveCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x804115A0 | 2832 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__ct__28btCompoundCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectb` | 0x8040BB08 | 164 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getUpdateRevision__15btCompoundShapeCFv` | 0x8040BBAC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `size__45btAlignedObjectArray<P20btCollisionAlgorithm>CFv` | 0x8040BBB4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `preallocateChildAlgorithms__28btCompoundCollisionAlgorithmFP17btCollisionObjectP17btCollisionObject` | 0x8040BBBC | 440 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getDynamicAabbTree__15btCompoundShapeFv` | 0x8040BD74 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__vc__45btAlignedObjectArray<P20btCollisionAlgorithm>Fi` | 0x8040BD7C | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getChildShape__15btCompoundShapeFi` | 0x8040BD8C | 20 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `removeChildAlgorithms__28btCompoundCollisionAlgorithmFv` | 0x8040BDA0 | 160 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__dt__28btCompoundCollisionAlgorithmFv` | 0x8040BE40 | 260 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `processCollision__28btCompoundCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8040BF44 | 1056 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__ct__22btCompoundLeafCallbackFP17btCollisionObjectP17btCollisionObjectP12btDispatcherRC16btDispatcherInfoP16btManifoldResultPP20btCollisionAlgorithmP20btPersistentManifold` | 0x8040C364 | 44 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `setPersistentManifold__16btManifoldResultFP20btPersistentManifold` | 0x8040C390 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `refreshContactPoints__16btManifoldResultFv` | 0x8040C398 | 72 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `FromMM__12btDbvtAabbMmFRC9btVector3RC9btVector3` | 0x8040C3E0 | 68 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `collideTV__6btDbvtFPC10btDbvtNodeRC12btDbvtAabbMmRQ26btDbvt8ICollide` | 0x8040C424 | 1404 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `ProcessChildShape__22btCompoundLeafCallbackFP16btCollisionShapei` | 0x8040C9A0 | 3372 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getInterpolationWorldTransform__17btCollisionObjectFv` | 0x8040D6CC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getChildTransform__15btCompoundShapeFi` | 0x8040D6D4 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `TestAabbAgainstAabb2__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x8040D6E4 | 156 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `drawAabb__12btIDebugDrawFRC9btVector3RC9btVector3RC9btVector3` | 0x8040D780 | 816 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `__dt__22btCompoundLeafCallbackFv` | 0x8040DAB0 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `calculateTimeOfImpact__28btCompoundCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8040DAF0 | 1396 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `AllLeaves__Q26btDbvt8ICollideFPC10btDbvtNode` | 0x8040E064 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Descent__Q26btDbvt8ICollideFPC10btDbvtNode` | 0x8040E06C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Process__Q26btDbvt8ICollideFPC10btDbvtNodePC10btDbvtNode` | 0x8040E074 | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Process__Q26btDbvt8ICollideFPC10btDbvtNodef` | 0x8040E078 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Process__22btCompoundLeafCallbackFPC10btDbvtNode` | 0x8040E088 | 256 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `btTransformAabb__FRC9btVector3RC9btVector3fRC11btTransformR9btVector3R9btVector3` | 0x8040E188 | 852 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Mins__12btDbvtAabbMmCFv` | 0x8040E4DC | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `Maxs__12btDbvtAabbMmCFv` | 0x8040E4E0 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btCompoundCollisionAlgorithm` | `getAllContactManifolds__28btCompoundCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8040E4E8 | 136 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `__ct__15btCompoundShapeFb` | 0x8040E570 | 236 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `__dt__15btCompoundShapeFv` | 0x8040E65C | 192 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `addChildShape__15btCompoundShapeFRC11btTransformP16btCollisionShape` | 0x8040E71C | 1004 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `removeChildShape__15btCompoundShapeFP16btCollisionShape` | 0x8040EB08 | 556 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `recalculateLocalAabb__15btCompoundShapeFv` | 0x8040ED34 | 368 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getAabb__15btCompoundShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8040EEA4 | 1164 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getMargin__15btCompoundShapeCFv` | 0x8040F330 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `calculateLocalInertia__15btCompoundShapeCFfR9btVector3` | 0x8040F338 | 364 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getName__15btCompoundShapeCFv` | 0x8040F4A4 | 12 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `setMargin__15btCompoundShapeFf` | 0x8040F4B0 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `getLocalScaling__15btCompoundShapeCFv` | 0x8040F4B8 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCompoundShape` | `setLocalScaling__15btCompoundShapeFRC9btVector3` | 0x8040F4C0 | 36 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConcaveShape` | `__ct__14btConcaveShapeFv` | 0x8040F4E4 | 40 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConcaveShape` | `__dt__14btConcaveShapeFv` | 0x8040F50C | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConeShape` | `getAabb__21btConvexInternalShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8040F54C | 16 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__ct__27btContinuousConvexCollisionFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x8040F55C | 32 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `calcTimeOfImpact__27btContinuousConvexCollisionFRC11btTransformRC11btTransformRC11btTransformRC11btTransformRQ212btConvexCast10CastResult` | 0x8040F57C | 1352 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__ct__16btPointCollectorFv` | 0x8040FAC4 | 32 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__ct__Q236btDiscreteCollisionDetectorInterface17ClosestPointInputFv` | 0x8040FAE4 | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `integrateTransform__15btTransformUtilFRC11btTransformRC9btVector3RC9btVector3fR11btTransform` | 0x8040FAF8 | 1640 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `inverseTimes__11btTransformCFRC11btTransform` | 0x80410160 | 932 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `__dt__16btPointCollectorFv` | 0x80410504 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `addContactPoint__16btPointCollectorFRC9btVector3RC9btVector3f` | 0x80410544 | 92 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btContinuousConvexCollision` | `setShapeIdentifiers__16btPointCollectorFiiii` | 0x804105A0 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btConvexCast` | `__dt__12btConvexCastFv` | 0x804105A4 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__ct__33btConvexConcaveCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectb` | 0x804105E4 | 208 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__dt__33btConvexConcaveCollisionAlgorithmFv` | 0x804106B4 | 180 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `getAllContactManifolds__33btConvexConcaveCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80410768 | 300 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__dt__24btConvexTriangleCallbackFv` | 0x80410894 | 152 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `processTriangle__24btConvexTriangleCallbackFP9btVector3ii` | 0x8041092C | 1512 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `setShapeIdentifiers__16btManifoldResultFiiii` | 0x80410F14 | 20 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `processCollision__33btConvexConcaveCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80410F28 | 1656 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `calculateTimeOfImpact__33btConvexConcaveCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x804115A0 | 2832 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__dt__Q233btConvexConcaveCollisionAlgorithm73LocalTriangleSphereCastCallback$7230btConvexConcaveCollisionAlgorithm_cppFv` | 0x804120B0 | 88 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `processTriangle__Q233btConvexConcaveCollisionAlgorithm73LocalTriangleSphereCastCallback$7230btConvexConcaveCollisionAlgorithm_cppFP9btVector3ii` | 0x80412108 | 524 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__Q223btConvexConvexAlgorithm10CreateFuncFP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x80412314 | 44 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__Q223btConvexConvexAlgorithm10CreateFuncFv` | 0x80412340 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__23btConvexConvexAlgorithmFv` | 0x80412380 | 148 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__24btPerturbedContactResultFv` | 0x80412414 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `processCollision__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412454 | 1060 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiA__17btGjkPairDetectorFP13btConvexShape` | 0x80412878 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiB__17btGjkPairDetectorFP13btConvexShape` | 0x80412880 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingDistance__17btGjkPairDetectorCFv` | 0x80412888 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingAxis__17btGjkPairDetectorCFv` | 0x80412890 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `btPlaneSpace1__FRC9btVector3R9btVector3R9btVector3` | 0x80412898 | 372 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__12btQuaternionFRC9btVector3RCf` | 0x80412A0C | 264 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__11btMatrix3x3FRC12btQuaternion` | 0x80412B14 | 208 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ml__FRC12btQuaternionRC12btQuaternion` | 0x80412BE4 | 188 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `inverse__12btQuaternionCFv` | 0x80412CA0 | 48 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__24btPerturbedContactResultFP16btManifoldResultRC11btTransformRC11btTransformRC11btTransformbP12btIDebugDraw` | 0x80412CD0 | 596 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `calculateTimeOfImpact__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412F24 | 772 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__15btGjkConvexCastFv` | 0x80413228 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `addContactPoint__24btPerturbedContactResultFRC9btVector3RC9btVector3f` | 0x80413280 | 3080 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getAllContactManifolds__23btConvexConvexAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80413E88 | 312 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `CreateCollisionAlgorithm__Q223btConvexConvexAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x80413FC0 | 172 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `__ct__17btConvexHullShapeFPCfii` | 0x8041406C | 956 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `setLocalScaling__17btConvexHullShapeFRC9btVector3` | 0x80414428 | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `addPoint__17btConvexHullShapeFRC9btVector3` | 0x8041444C | 348 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `localGetSupportingVertexWithoutMargin__17btConvexHullShapeCFRC9btVector3` | 0x804145A8 | 432 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__17btConvexHullShapeCFPC9btVector3P9btVector3i` | 0x80414758 | 412 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `localGetSupportingVertex__17btConvexHullShapeCFRC9btVector3` | 0x804148F4 | 456 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getNumVertices__17btConvexHullShapeCFv` | 0x80414ABC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getNumEdges__17btConvexHullShapeCFv` | 0x80414AC4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getEdge__17btConvexHullShapeCFiR9btVector3R9btVector3` | 0x80414ACC | 224 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getVertex__17btConvexHullShapeCFiR9btVector3` | 0x80414BAC | 112 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getNumPlanes__17btConvexHullShapeCFv` | 0x80414C1C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getPlane__17btConvexHullShapeCFR9btVector3R9btVector3i` | 0x80414C24 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `isInside__17btConvexHullShapeCFRC9btVector3f` | 0x80414C28 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getName__17btConvexHullShapeCFv` | 0x80414C30 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `__dt__17btConvexHullShapeFv` | 0x80414C38 | 176 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `__ct__21btConvexInternalShapeFv` | 0x80414CE8 | 100 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `setLocalScaling__21btConvexInternalShapeFRC9btVector3` | 0x80414D4C | 100 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `getAabbSlow__21btConvexInternalShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80414DB0 | 932 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `localGetSupportingVertex__21btConvexInternalShapeCFRC9btVector3` | 0x80415154 | 456 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `__ct__31btConvexPlaneCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectbii` | 0x8041531C | 236 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `__dt__31btConvexPlaneCollisionAlgorithmFv` | 0x80415408 | 136 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `collideSingleContact__31btConvexPlaneCollisionAlgorithmFRC12btQuaternionP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80415490 | 588 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `getPlaneNormal__18btStaticPlaneShapeCFv` | 0x804156DC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `getPlaneConstant__18btStaticPlaneShapeCFv` | 0x804156E4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `__amu__11btMatrix3x3FRC11btMatrix3x3` | 0x804156EC | 524 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `processCollision__31btConvexPlaneCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x804158F8 | 1688 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `calculateTimeOfImpact__31btConvexPlaneCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80415F90 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `getAllContactManifolds__31btConvexPlaneCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80415F98 | 312 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `__ct__13btConvexShapeFv` | 0x804160D0 | 32 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `__dt__13btConvexShapeFv` | 0x804160F0 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `convexHullSupport__FRC9btVector3PC9btVector3iRC9btVector3` | 0x80416130 | 472 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `localGetSupportVertexWithoutMarginNonVirtual__13btConvexShapeCFRC9btVector3` | 0x80416308 | 2184 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `getUpAxis__14btCapsuleShapeCFv` | 0x80416B90 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `localGetSupportVertexNonVirtual__13btConvexShapeCFRC9btVector3` | 0x80416B98 | 552 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `__ct__15btCylinderShapeFRC9btVector3` | 0x80416DC0 | 360 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `__dt__15btCylinderShapeFv` | 0x80416F28 | 100 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getAabb__15btCylinderShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80416F8C | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `localGetSupportingVertexWithoutMargin__15btCylinderShapeCFRC9btVector3` | 0x80416F90 | 272 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__15btCylinderShapeCFPC9btVector3P9btVector3i` | 0x804170A0 | 324 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `localGetSupportingVertex__15btCylinderShapeCFRC9btVector3` | 0x804171E4 | 492 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getName__15btCylinderShapeCFv` | 0x804173D0 | 12 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getRadius__15btCylinderShapeCFv` | 0x804173DC | 240 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__Q223btConvexConvexAlgorithm10CreateFuncFP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x80412314 | 44 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__Q223btConvexConvexAlgorithm10CreateFuncFv` | 0x80412340 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__23btConvexConvexAlgorithmFv` | 0x80412380 | 148 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__24btPerturbedContactResultFv` | 0x80412414 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `processCollision__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412454 | 1060 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiA__17btGjkPairDetectorFP13btConvexShape` | 0x80412878 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiB__17btGjkPairDetectorFP13btConvexShape` | 0x80412880 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingDistance__17btGjkPairDetectorCFv` | 0x80412888 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingAxis__17btGjkPairDetectorCFv` | 0x80412890 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `btPlaneSpace1__FRC9btVector3R9btVector3R9btVector3` | 0x80412898 | 372 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__12btQuaternionFRC9btVector3RCf` | 0x80412A0C | 264 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__11btMatrix3x3FRC12btQuaternion` | 0x80412B14 | 208 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ml__FRC12btQuaternionRC12btQuaternion` | 0x80412BE4 | 188 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `inverse__12btQuaternionCFv` | 0x80412CA0 | 48 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__24btPerturbedContactResultFP16btManifoldResultRC11btTransformRC11btTransformRC11btTransformbP12btIDebugDraw` | 0x80412CD0 | 596 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `calculateTimeOfImpact__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412F24 | 772 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__15btGjkConvexCastFv` | 0x80413228 | 88 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `addContactPoint__24btPerturbedContactResultFRC9btVector3RC9btVector3f` | 0x80413280 | 3080 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getAllContactManifolds__23btConvexConvexAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80413E88 | 312 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `CreateCollisionAlgorithm__Q223btConvexConvexAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x80413FC0 | 172 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `__ct__17btConvexHullShapeFPCfii` | 0x8041406C | 956 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `setLocalScaling__17btConvexHullShapeFRC9btVector3` | 0x80414428 | 36 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `addPoint__17btConvexHullShapeFRC9btVector3` | 0x8041444C | 348 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `localGetSupportingVertexWithoutMargin__17btConvexHullShapeCFRC9btVector3` | 0x804145A8 | 432 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__17btConvexHullShapeCFPC9btVector3P9btVector3i` | 0x80414758 | 412 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `localGetSupportingVertex__17btConvexHullShapeCFRC9btVector3` | 0x804148F4 | 456 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getNumVertices__17btConvexHullShapeCFv` | 0x80414ABC | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getNumEdges__17btConvexHullShapeCFv` | 0x80414AC4 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getEdge__17btConvexHullShapeCFiR9btVector3R9btVector3` | 0x80414ACC | 224 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getVertex__17btConvexHullShapeCFiR9btVector3` | 0x80414BAC | 112 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getNumPlanes__17btConvexHullShapeCFv` | 0x80414C1C | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getPlane__17btConvexHullShapeCFR9btVector3R9btVector3i` | 0x80414C24 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `isInside__17btConvexHullShapeCFRC9btVector3f` | 0x80414C28 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `getName__17btConvexHullShapeCFv` | 0x80414C30 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `__dt__17btConvexHullShapeFv` | 0x80414C38 | 176 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `__ct__21btConvexInternalShapeFv` | 0x80414CE8 | 100 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `setLocalScaling__21btConvexInternalShapeFRC9btVector3` | 0x80414D4C | 100 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `getAabbSlow__21btConvexInternalShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80414DB0 | 932 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexInternalShape` | `localGetSupportingVertex__21btConvexInternalShapeCFRC9btVector3` | 0x80415154 | 456 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `__ct__31btConvexPlaneCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectbii` | 0x8041531C | 236 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `__dt__31btConvexPlaneCollisionAlgorithmFv` | 0x80415408 | 136 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `collideSingleContact__31btConvexPlaneCollisionAlgorithmFRC12btQuaternionP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80415490 | 588 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `getPlaneNormal__18btStaticPlaneShapeCFv` | 0x804156DC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `getPlaneConstant__18btStaticPlaneShapeCFv` | 0x804156E4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `__amu__11btMatrix3x3FRC11btMatrix3x3` | 0x804156EC | 524 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `processCollision__31btConvexPlaneCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x804158F8 | 1688 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `calculateTimeOfImpact__31btConvexPlaneCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80415F90 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm` | `getAllContactManifolds__31btConvexPlaneCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80415F98 | 312 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `__ct__13btConvexShapeFv` | 0x804160D0 | 32 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `__dt__13btConvexShapeFv` | 0x804160F0 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `convexHullSupport__FRC9btVector3PC9btVector3iRC9btVector3` | 0x80416130 | 472 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `localGetSupportVertexWithoutMarginNonVirtual__13btConvexShapeCFRC9btVector3` | 0x80416308 | 2184 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `getUpAxis__14btCapsuleShapeCFv` | 0x80416B90 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btConvexShape` | `localGetSupportVertexNonVirtual__13btConvexShapeCFRC9btVector3` | 0x80416B98 | 552 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `__ct__15btCylinderShapeFRC9btVector3` | 0x80416DC0 | 360 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `__dt__15btCylinderShapeFv` | 0x80416F28 | 100 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getAabb__15btCylinderShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80416F8C | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `localGetSupportingVertexWithoutMargin__15btCylinderShapeCFRC9btVector3` | 0x80416F90 | 272 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__15btCylinderShapeCFPC9btVector3P9btVector3i` | 0x804170A0 | 324 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `localGetSupportingVertex__15btCylinderShapeCFRC9btVector3` | 0x804171E4 | 492 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getName__15btCylinderShapeCFv` | 0x804173D0 | 12 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getRadius__15btCylinderShapeCFv` | 0x804173DC | 240 | matched |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `recursedeletenode__FP6btDbvtP10btDbvtNode` | 0x804174CC | 948 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `insertleaf__FP6btDbvtP10btDbvtNodeP10btDbvtNode` | 0x80417880 | 1216 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `btFabs__Ff` | 0x80417D40 | 12 | parked, not written |  |
@@ -5043,36 +5043,36 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvtBroadphase` | `Process__19BroadphaseRayTesterFPC10btDbvtNode` | 0x8041C2A8 | 24 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvtBroadphase` | `Process__18btDbvtTreeColliderFPC10btDbvtNodePC10btDbvtNode` | 0x8041C2C0 | 96 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvtBroadphase` | `Process__18btDbvtTreeColliderFPC10btDbvtNode` | 0x8041C320 | 24 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__ct__31btDefaultCollisionConfigurationFRC34btDefaultCollisionConstructionInfo` | 0x8041C338 | 1156 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__31btDefaultCollisionConfigurationFv` | 0x8041C7BC | 744 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getCollisionAlgorithmCreateFunc__31btDefaultCollisionConfigurationFii` | 0x8041CAA4 | 296 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q234btSphereTriangleCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CBCC | 132 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q232btSphereSphereCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CC50 | 116 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q226btBoxBoxCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CCC4 | 116 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q231btConvexPlaneCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CD38 | 196 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q228btCompoundCollisionAlgorithm17SwappedCreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CDFC | 116 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q228btCompoundCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CE70 | 116 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q233btConvexConcaveCollisionAlgorithm17SwappedCreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CEE4 | 116 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q233btConvexConcaveCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CF58 | 116 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q216btEmptyAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CFCC | 80 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getStackAllocator__31btDefaultCollisionConfigurationFv` | 0x8041D01C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getCollisionAlgorithmPool__31btDefaultCollisionConfigurationFv` | 0x8041D024 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getPersistentManifoldPool__31btDefaultCollisionConfigurationFv` | 0x8041D02C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q216btEmptyAlgorithm10CreateFuncFv` | 0x8041D034 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q233btConvexConcaveCollisionAlgorithm10CreateFuncFv` | 0x8041D074 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q233btConvexConcaveCollisionAlgorithm17SwappedCreateFuncFv` | 0x8041D0B4 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q228btCompoundCollisionAlgorithm10CreateFuncFv` | 0x8041D0F4 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q228btCompoundCollisionAlgorithm17SwappedCreateFuncFv` | 0x8041D134 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q231btConvexPlaneCollisionAlgorithm10CreateFuncFv` | 0x8041D174 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q226btBoxBoxCollisionAlgorithm10CreateFuncFv` | 0x8041D1B4 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q232btSphereSphereCollisionAlgorithm10CreateFuncFv` | 0x8041D1F4 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q234btSphereTriangleCollisionAlgorithm10CreateFuncFv` | 0x8041D234 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btDispatcher` | `__dt__12btDispatcherFv` | 0x8041D274 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `__ct__16btEmptyAlgorithmFRC36btCollisionAlgorithmConstructionInfo` | 0x8041D2B4 | 60 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `processCollision__16btEmptyAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8041D2F0 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `calculateTimeOfImpact__16btEmptyAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8041D2F4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `getAllContactManifolds__16btEmptyAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8041D2FC | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `__dt__16btEmptyAlgorithmFv` | 0x8041D300 | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__ct__31btDefaultCollisionConfigurationFRC34btDefaultCollisionConstructionInfo` | 0x8041C338 | 1156 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__31btDefaultCollisionConfigurationFv` | 0x8041C7BC | 744 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getCollisionAlgorithmCreateFunc__31btDefaultCollisionConfigurationFii` | 0x8041CAA4 | 296 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q234btSphereTriangleCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CBCC | 132 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q232btSphereSphereCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CC50 | 116 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q226btBoxBoxCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CCC4 | 116 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q231btConvexPlaneCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CD38 | 196 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q228btCompoundCollisionAlgorithm17SwappedCreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CDFC | 116 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q228btCompoundCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CE70 | 116 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q233btConvexConcaveCollisionAlgorithm17SwappedCreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CEE4 | 116 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q233btConvexConcaveCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CF58 | 116 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `CreateCollisionAlgorithm__Q216btEmptyAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8041CFCC | 80 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getStackAllocator__31btDefaultCollisionConfigurationFv` | 0x8041D01C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getCollisionAlgorithmPool__31btDefaultCollisionConfigurationFv` | 0x8041D024 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `getPersistentManifoldPool__31btDefaultCollisionConfigurationFv` | 0x8041D02C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q216btEmptyAlgorithm10CreateFuncFv` | 0x8041D034 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q233btConvexConcaveCollisionAlgorithm10CreateFuncFv` | 0x8041D074 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q233btConvexConcaveCollisionAlgorithm17SwappedCreateFuncFv` | 0x8041D0B4 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q228btCompoundCollisionAlgorithm10CreateFuncFv` | 0x8041D0F4 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q228btCompoundCollisionAlgorithm17SwappedCreateFuncFv` | 0x8041D134 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q231btConvexPlaneCollisionAlgorithm10CreateFuncFv` | 0x8041D174 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q226btBoxBoxCollisionAlgorithm10CreateFuncFv` | 0x8041D1B4 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q232btSphereSphereCollisionAlgorithm10CreateFuncFv` | 0x8041D1F4 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration` | `__dt__Q234btSphereTriangleCollisionAlgorithm10CreateFuncFv` | 0x8041D234 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btDispatcher` | `__dt__12btDispatcherFv` | 0x8041D274 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `__ct__16btEmptyAlgorithmFRC36btCollisionAlgorithmConstructionInfo` | 0x8041D2B4 | 60 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `processCollision__16btEmptyAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8041D2F0 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `calculateTimeOfImpact__16btEmptyAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8041D2F4 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `getAllContactManifolds__16btEmptyAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8041D2FC | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm` | `__dt__16btEmptyAlgorithmFv` | 0x8041D300 | 64 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject` | `size__42btAlignedObjectArray<P17btCollisionObject>CFv` | 0x8041D340 | 8 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject` | `__ct__24btPairCachingGhostObjectFv` | 0x8041D348 | 120 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject` | `__dt__24btPairCachingGhostObjectFv` | 0x8041D3C0 | 212 | parked, not written |  |
@@ -5157,43 +5157,43 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/Gimpact/btGImpactShape` | `getChildShape__22btGImpactCompoundShapeCFi` | 0x804268DC | 16 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btGImpactShape` | `getPrimitiveManager__22btGImpactCompoundShapeCFv` | 0x804268EC | 8 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btGImpactShape` | `__dt__22btGImpactCompoundShapeFv` | 0x804268F4 | 332 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkConvexCast` | `__ct__15btGjkConvexCastFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolver` | 0x80426A40 | 28 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkConvexCast` | `calcTimeOfImpact__15btGjkConvexCastFRC11btTransformRC11btTransformRC11btTransformRC11btTransformRQ212btConvexCast10CastResult` | 0x80426A5C | 1828 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Initialize__12gjkepa2_implFPC13btConvexShapeRC11btTransformPC13btConvexShapeRC11btTransformRQ215btGjkEpaSolver28sResultsRQ212gjkepa2_impl13MinkowskiDiffb` | 0x80427180 | 1164 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q212gjkepa2_impl13MinkowskiDiffFv` | 0x8042760C | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q212gjkepa2_impl3GJKFv` | 0x80427610 | 100 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Evaluate__Q212gjkepa2_impl3GJKFRCQ212gjkepa2_impl13MinkowskiDiffRC9btVector3` | 0x80427674 | 1300 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__as__Q212gjkepa2_impl13MinkowskiDiffFRCQ212gjkepa2_impl13MinkowskiDiff` | 0x80427B88 | 332 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `appendvertice__Q212gjkepa2_impl3GJKFRQ312gjkepa2_impl3GJK8sSimplexRC9btVector3` | 0x80427CD4 | 784 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `getsupport__Q212gjkepa2_impl3GJKCFRC9btVector3RQ312gjkepa2_impl3GJK3sSV` | 0x80427FE4 | 716 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `removevertice__Q212gjkepa2_impl3GJKFRQ312gjkepa2_impl3GJK8sSimplex` | 0x804282B0 | 48 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btMax<f>__FRCfRCf_RCf` | 0x804282E0 | 24 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `projectorigin__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3PfRUi` | 0x804282F8 | 396 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `projectorigin__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3RC9btVector3PfRUi` | 0x80428484 | 1608 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btCross__FRC9btVector3RC9btVector3` | 0x80428ACC | 84 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `projectorigin__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3RC9btVector3RC9btVector3PfRUi` | 0x80428B20 | 2836 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `det__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3RC9btVector3` | 0x80429634 | 108 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Support__Q212gjkepa2_impl13MinkowskiDiffCFRC9btVector3Ui` | 0x804296A0 | 384 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Penetration__15btGjkEpaSolver2FPC13btConvexShapeRC11btTransformPC13btConvexShapeRC11btTransformRC9btVector3RQ215btGjkEpaSolver28sResultsb` | 0x80429820 | 484 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q212gjkepa2_impl3EPAFv` | 0x80429A04 | 272 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `append__Q212gjkepa2_impl3EPAFRQ312gjkepa2_impl3EPA5sListPQ312gjkepa2_impl3EPA5sFace` | 0x80429B14 | 52 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Evaluate__Q212gjkepa2_impl3EPAFRQ212gjkepa2_impl3GJKRC9btVector3` | 0x80429B48 | 1392 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `EncloseOrigin__Q212gjkepa2_impl3GJKFv` | 0x8042A0B8 | 872 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `remove__Q212gjkepa2_impl3EPAFRQ312gjkepa2_impl3EPA5sListPQ312gjkepa2_impl3EPA5sFace` | 0x8042A420 | 76 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btSwap<PQ312gjkepa2_impl3GJK3sSV>__FRPQ312gjkepa2_impl3GJK3sSVRPQ312gjkepa2_impl3GJK3sSV_v` | 0x8042A46C | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btSwap<f>__FRfRf_v` | 0x8042A480 | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `newface__Q212gjkepa2_impl3EPAFPQ312gjkepa2_impl3GJK3sSVPQ312gjkepa2_impl3GJK3sSVPQ312gjkepa2_impl3GJK3sSVb` | 0x8042A494 | 1332 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `findbest__Q212gjkepa2_impl3EPAFv` | 0x8042A9C8 | 84 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q312gjkepa2_impl3EPA5sFaceFRCQ312gjkepa2_impl3EPA5sFace` | 0x8042AA1C | 180 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `bind__Q212gjkepa2_impl3EPAFPQ312gjkepa2_impl3EPA5sFaceUiPQ312gjkepa2_impl3EPA5sFaceUi` | 0x8042AAD0 | 44 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q312gjkepa2_impl3EPA8sHorizonFv` | 0x8042AAFC | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `expand__Q212gjkepa2_impl3EPAFUiPQ312gjkepa2_impl3GJK3sSVPQ312gjkepa2_impl3EPA5sFaceUiRQ312gjkepa2_impl3EPA8sHorizon` | 0x8042AB10 | 2680 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__as__Q312gjkepa2_impl3EPA5sFaceFRCQ312gjkepa2_impl3EPA5sFace` | 0x8042B588 | 180 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver` | `calcPenDepth__30btGjkEpaPenetrationDepthSolverFR22btVoronoiSimplexSolverPC13btConvexShapePC13btConvexShapeRC11btTransformRC11btTransformR9btVector3R9btVector3R9btVector3P12btIDebugDrawP12btStackAlloc` | 0x8042B63C | 224 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver` | `__dt__30btGjkEpaPenetrationDepthSolverFv` | 0x8042B71C | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `__ct__17btGjkPairDetectorFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x8042B75C | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `getClosestPoints__17btGjkPairDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8042B7B4 | 3336 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `__dt__17btGjkPairDetectorFv` | 0x8042C4BC | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkConvexCast` | `__ct__15btGjkConvexCastFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolver` | 0x80426A40 | 28 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkConvexCast` | `calcTimeOfImpact__15btGjkConvexCastFRC11btTransformRC11btTransformRC11btTransformRC11btTransformRQ212btConvexCast10CastResult` | 0x80426A5C | 1828 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Initialize__12gjkepa2_implFPC13btConvexShapeRC11btTransformPC13btConvexShapeRC11btTransformRQ215btGjkEpaSolver28sResultsRQ212gjkepa2_impl13MinkowskiDiffb` | 0x80427180 | 1164 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q212gjkepa2_impl13MinkowskiDiffFv` | 0x8042760C | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q212gjkepa2_impl3GJKFv` | 0x80427610 | 100 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Evaluate__Q212gjkepa2_impl3GJKFRCQ212gjkepa2_impl13MinkowskiDiffRC9btVector3` | 0x80427674 | 1300 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__as__Q212gjkepa2_impl13MinkowskiDiffFRCQ212gjkepa2_impl13MinkowskiDiff` | 0x80427B88 | 332 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `appendvertice__Q212gjkepa2_impl3GJKFRQ312gjkepa2_impl3GJK8sSimplexRC9btVector3` | 0x80427CD4 | 784 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `getsupport__Q212gjkepa2_impl3GJKCFRC9btVector3RQ312gjkepa2_impl3GJK3sSV` | 0x80427FE4 | 716 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `removevertice__Q212gjkepa2_impl3GJKFRQ312gjkepa2_impl3GJK8sSimplex` | 0x804282B0 | 48 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btMax<f>__FRCfRCf_RCf` | 0x804282E0 | 24 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `projectorigin__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3PfRUi` | 0x804282F8 | 396 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `projectorigin__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3RC9btVector3PfRUi` | 0x80428484 | 1608 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btCross__FRC9btVector3RC9btVector3` | 0x80428ACC | 84 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `projectorigin__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3RC9btVector3RC9btVector3PfRUi` | 0x80428B20 | 2836 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `det__Q212gjkepa2_impl3GJKFRC9btVector3RC9btVector3RC9btVector3` | 0x80429634 | 108 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Support__Q212gjkepa2_impl13MinkowskiDiffCFRC9btVector3Ui` | 0x804296A0 | 384 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Penetration__15btGjkEpaSolver2FPC13btConvexShapeRC11btTransformPC13btConvexShapeRC11btTransformRC9btVector3RQ215btGjkEpaSolver28sResultsb` | 0x80429820 | 484 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q212gjkepa2_impl3EPAFv` | 0x80429A04 | 272 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `append__Q212gjkepa2_impl3EPAFRQ312gjkepa2_impl3EPA5sListPQ312gjkepa2_impl3EPA5sFace` | 0x80429B14 | 52 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `Evaluate__Q212gjkepa2_impl3EPAFRQ212gjkepa2_impl3GJKRC9btVector3` | 0x80429B48 | 1392 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `EncloseOrigin__Q212gjkepa2_impl3GJKFv` | 0x8042A0B8 | 872 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `remove__Q212gjkepa2_impl3EPAFRQ312gjkepa2_impl3EPA5sListPQ312gjkepa2_impl3EPA5sFace` | 0x8042A420 | 76 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btSwap<PQ312gjkepa2_impl3GJK3sSV>__FRPQ312gjkepa2_impl3GJK3sSVRPQ312gjkepa2_impl3GJK3sSV_v` | 0x8042A46C | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `btSwap<f>__FRfRf_v` | 0x8042A480 | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `newface__Q212gjkepa2_impl3EPAFPQ312gjkepa2_impl3GJK3sSVPQ312gjkepa2_impl3GJK3sSVPQ312gjkepa2_impl3GJK3sSVb` | 0x8042A494 | 1332 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `findbest__Q212gjkepa2_impl3EPAFv` | 0x8042A9C8 | 84 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q312gjkepa2_impl3EPA5sFaceFRCQ312gjkepa2_impl3EPA5sFace` | 0x8042AA1C | 180 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `bind__Q212gjkepa2_impl3EPAFPQ312gjkepa2_impl3EPA5sFaceUiPQ312gjkepa2_impl3EPA5sFaceUi` | 0x8042AAD0 | 44 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__ct__Q312gjkepa2_impl3EPA8sHorizonFv` | 0x8042AAFC | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `expand__Q212gjkepa2_impl3EPAFUiPQ312gjkepa2_impl3GJK3sSVPQ312gjkepa2_impl3EPA5sFaceUiRQ312gjkepa2_impl3EPA8sHorizon` | 0x8042AB10 | 2680 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpa2` | `__as__Q312gjkepa2_impl3EPA5sFaceFRCQ312gjkepa2_impl3EPA5sFace` | 0x8042B588 | 180 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver` | `calcPenDepth__30btGjkEpaPenetrationDepthSolverFR22btVoronoiSimplexSolverPC13btConvexShapePC13btConvexShapeRC11btTransformRC11btTransformR9btVector3R9btVector3R9btVector3P12btIDebugDrawP12btStackAlloc` | 0x8042B63C | 224 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver` | `__dt__30btGjkEpaPenetrationDepthSolverFv` | 0x8042B71C | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `__ct__17btGjkPairDetectorFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x8042B75C | 88 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `getClosestPoints__17btGjkPairDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8042B7B4 | 3336 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `__dt__17btGjkPairDetectorFv` | 0x8042C4BC | 64 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGetHash__Fii` | 0x8042C4FC | 12 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGetAngle__FRC9btVector3RC9btVector3RC9btVector3` | 0x8042C508 | 208 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGenerateInternalEdgeInfo__FP22btBvhTriangleMeshShapeP17btTriangleInfoMap` | 0x8042C5D8 | 1168 | parked, not written |  |
@@ -5213,16 +5213,16 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__14btTriangleInfoFv` | 0x8042E5D8 | 28 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `insert__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashIntRC14btTriangleInfo` | 0x8042E5F4 | 2204 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__15btTriangleShapeFRC9btVector3RC9btVector3RC9btVector3` | 0x8042EE90 | 176 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult` | `__ct__16btManifoldResultFP17btCollisionObjectP17btCollisionObject` | 0x8042EF40 | 288 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult` | `addContactPoint__16btManifoldResultFRC9btVector3RC9btVector3f` | 0x8042F060 | 2180 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__ct__14btOptimizedBvhFv` | 0x8042F8E4 | 60 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__dt__14btOptimizedBvhFv` | 0x8042F920 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `build__14btOptimizedBvhFP23btStridingMeshInterfacebRC9btVector3RC9btVector3` | 0x8042F978 | 1660 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult` | `__ct__16btManifoldResultFP17btCollisionObjectP17btCollisionObject` | 0x8042EF40 | 288 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult` | `addContactPoint__16btManifoldResultFRC9btVector3RC9btVector3f` | 0x8042F060 | 2180 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__ct__14btOptimizedBvhFv` | 0x8042F8E4 | 60 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__dt__14btOptimizedBvhFv` | 0x8042F920 | 88 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `build__14btOptimizedBvhFP23btStridingMeshInterfacebRC9btVector3RC9btVector3` | 0x8042F978 | 1660 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__dt__Q214btOptimizedBvh52QuantizedNodeTriangleCallback$5605btOptimizedBvh_cppFv` | 0x8042FFF4 | 88 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__dt__Q214btOptimizedBvh43NodeTriangleCallback$5599btOptimizedBvh_cppFv` | 0x8043004C | 88 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `internalProcessTriangleIndex__Q214btOptimizedBvh52QuantizedNodeTriangleCallback$5605btOptimizedBvh_cppFP9btVector3ii` | 0x804300A4 | 1392 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `internalProcessTriangleIndex__Q214btOptimizedBvh43NodeTriangleCallback$5599btOptimizedBvh_cppFP9btVector3ii` | 0x80430614 | 1144 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `serialize__14btOptimizedBvhFPvUib` | 0x80430A8C | 4 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `serialize__14btOptimizedBvhFPvUib` | 0x80430A8C | 4 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache` | `__ct__28btHashedOverlappingPairCacheFv` | 0x80430A90 | 304 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache` | `__dt__28btHashedOverlappingPairCacheFv` | 0x80430BC0 | 288 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache` | `cleanOverlappingPair__28btHashedOverlappingPairCacheFR16btBroadphasePairP12btDispatcher` | 0x80430CE0 | 116 | parked, not written |  |
@@ -5243,40 +5243,40 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache` | `setOverlapFilterCallback__28btHashedOverlappingPairCacheFP23btOverlapFilterCallback` | 0x80432324 | 8 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache` | `getOverlappingPairArrayPtr__28btHashedOverlappingPairCacheFv` | 0x8043232C | 8 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache` | `getOverlappingPairArrayPtr__28btHashedOverlappingPairCacheCFv` | 0x80432334 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `clearUserCache__20btPersistentManifoldFR15btManifoldPoint` | 0x8043233C | 84 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `sortCachedPoints__20btPersistentManifoldFRC15btManifoldPoint` | 0x80432390 | 1052 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `getCacheEntry__20btPersistentManifoldCFRC15btManifoldPoint` | 0x804327AC | 152 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `addManifoldPoint__20btPersistentManifoldFRC15btManifoldPoint` | 0x80432844 | 504 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `getContactBreakingThreshold__20btPersistentManifoldCFv` | 0x80432A3C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `refreshContactPoints__20btPersistentManifoldFRC11btTransformRC11btTransform` | 0x80432A44 | 1792 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `__ct__23btPolyhedralConvexShapeFv` | 0x80433144 | 132 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `localGetSupportingVertexWithoutMargin__23btPolyhedralConvexShapeCFRC9btVector3` | 0x804331C8 | 528 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__23btPolyhedralConvexShapeCFPC9btVector3P9btVector3i` | 0x804333D8 | 420 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `calculateLocalInertia__23btPolyhedralConvexShapeCFfR9btVector3` | 0x8043357C | 480 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `getAabb__23btPolyhedralConvexShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043375C | 948 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `setLocalScaling__23btPolyhedralConvexShapeFRC9btVector3` | 0x80433B10 | 52 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `recalcLocalAabb__23btPolyhedralConvexShapeFv` | 0x80433B44 | 608 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__ct__14btQuantizedBvhFv` | 0x80433DA4 | 184 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `setQuantizationValues__14btQuantizedBvhFRC9btVector3RC9btVector3f` | 0x80433E5C | 328 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__dt__14btQuantizedBvhFv` | 0x80433FA4 | 424 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `buildTree__14btQuantizedBvhFii` | 0x8043414C | 2092 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `updateSubtreeHeaders__14btQuantizedBvhFii` | 0x80434978 | 956 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `sortAndCalcSplittingIndex__14btQuantizedBvhFiii` | 0x80434D34 | 1760 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `calcSplittingAxis__14btQuantizedBvhFii` | 0x80435414 | 1456 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportAabbOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804359C4 | 2292 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTree__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804362B8 | 360 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkRecursiveQuantizedTreeAgainstQueryAabb__14btQuantizedBvhCFPC18btQuantizedBvhNodeP21btNodeOverlapCallbackPUsPUs` | 0x80436420 | 1216 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `testQuantizedAabbAgainstQuantizedAabb__FPCUsPCUsPCUsPCUs` | 0x804368E0 | 244 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x804369D4 | 1616 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x80437024 | 2592 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTree__14btQuantizedBvhCFP21btNodeOverlapCallbackPUsPUsii` | 0x80437A44 | 408 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportRayOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x80437BDC | 144 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportBoxCastOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x80437C6C | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `serialize__14btQuantizedBvhFPvUib` | 0x80437C90 | 2712 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `__ct__25btTriangleRaycastCallbackFRC9btVector3RC9btVector3Ui` | 0x80438728 | 108 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `processTriangle__25btTriangleRaycastCallbackFP9btVector3ii` | 0x80438794 | 1608 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `__ct__28btTriangleConvexcastCallbackFPC13btConvexShapeRC11btTransformRC11btTransformRC11btTransformf` | 0x80438DDC | 608 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `processTriangle__28btTriangleConvexcastCallbackFP9btVector3ii` | 0x8043903C | 580 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `clearUserCache__20btPersistentManifoldFR15btManifoldPoint` | 0x8043233C | 84 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `sortCachedPoints__20btPersistentManifoldFRC15btManifoldPoint` | 0x80432390 | 1052 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `getCacheEntry__20btPersistentManifoldCFRC15btManifoldPoint` | 0x804327AC | 152 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `addManifoldPoint__20btPersistentManifoldFRC15btManifoldPoint` | 0x80432844 | 504 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `getContactBreakingThreshold__20btPersistentManifoldCFv` | 0x80432A3C | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold` | `refreshContactPoints__20btPersistentManifoldFRC11btTransformRC11btTransform` | 0x80432A44 | 1792 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `__ct__23btPolyhedralConvexShapeFv` | 0x80433144 | 132 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `localGetSupportingVertexWithoutMargin__23btPolyhedralConvexShapeCFRC9btVector3` | 0x804331C8 | 528 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__23btPolyhedralConvexShapeCFPC9btVector3P9btVector3i` | 0x804333D8 | 420 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `calculateLocalInertia__23btPolyhedralConvexShapeCFfR9btVector3` | 0x8043357C | 480 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `getAabb__23btPolyhedralConvexShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043375C | 948 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `setLocalScaling__23btPolyhedralConvexShapeFRC9btVector3` | 0x80433B10 | 52 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `recalcLocalAabb__23btPolyhedralConvexShapeFv` | 0x80433B44 | 608 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__ct__14btQuantizedBvhFv` | 0x80433DA4 | 184 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `setQuantizationValues__14btQuantizedBvhFRC9btVector3RC9btVector3f` | 0x80433E5C | 328 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__dt__14btQuantizedBvhFv` | 0x80433FA4 | 424 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `buildTree__14btQuantizedBvhFii` | 0x8043414C | 2092 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `updateSubtreeHeaders__14btQuantizedBvhFii` | 0x80434978 | 956 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `sortAndCalcSplittingIndex__14btQuantizedBvhFiii` | 0x80434D34 | 1760 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `calcSplittingAxis__14btQuantizedBvhFii` | 0x80435414 | 1456 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportAabbOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804359C4 | 2292 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTree__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804362B8 | 360 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkRecursiveQuantizedTreeAgainstQueryAabb__14btQuantizedBvhCFPC18btQuantizedBvhNodeP21btNodeOverlapCallbackPUsPUs` | 0x80436420 | 1216 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `testQuantizedAabbAgainstQuantizedAabb__FPCUsPCUsPCUsPCUs` | 0x804368E0 | 244 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x804369D4 | 1616 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x80437024 | 2592 | parked, 100% (MATCH-PENDING: R2, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTree__14btQuantizedBvhCFP21btNodeOverlapCallbackPUsPUsii` | 0x80437A44 | 408 | parked, 100% (MATCH-PENDING: R2, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportRayOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x80437BDC | 144 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportBoxCastOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x80437C6C | 36 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `serialize__14btQuantizedBvhFPvUib` | 0x80437C90 | 2712 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `__ct__25btTriangleRaycastCallbackFRC9btVector3RC9btVector3Ui` | 0x80438728 | 108 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `processTriangle__25btTriangleRaycastCallbackFP9btVector3ii` | 0x80438794 | 1608 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `__ct__28btTriangleConvexcastCallbackFPC13btConvexShapeRC11btTransformRC11btTransformRC11btTransformf` | 0x80438DDC | 608 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `processTriangle__28btTriangleConvexcastCallbackFP9btVector3ii` | 0x8043903C | 580 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager` | `__ct__25btSimulationIslandManagerFv` | 0x80439280 | 104 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager` | `__dt__25btSimulationIslandManagerFv` | 0x804392E8 | 232 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager` | `updateActivationState__25btSimulationIslandManagerFP16btCollisionWorldP12btDispatcher` | 0x804393D0 | 424 | parked, not written |  |
@@ -5284,73 +5284,73 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager` | `buildIslands__25btSimulationIslandManagerFP12btDispatcherP16btCollisionWorld` | 0x804395FC | 1096 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager` | `buildAndProcessIslands__25btSimulationIslandManagerFP12btDispatcherP16btCollisionWorldPQ225btSimulationIslandManager14IslandCallback` | 0x80439A44 | 1808 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager` | `quickSortInternal<33btPersistentManifoldSortPredicate>__45btAlignedObjectArray<P20btPersistentManifold>F33btPersistentManifoldSortPredicateii_v` | 0x8043A154 | 920 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `localGetSupportingVertexWithoutMargin__13btSphereShapeCFRC9btVector3` | 0x8043A4EC | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__13btSphereShapeCFPC9btVector3P9btVector3i` | 0x8043A510 | 392 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `localGetSupportingVertex__13btSphereShapeCFRC9btVector3` | 0x8043A698 | 464 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `getMargin__13btSphereShapeCFv` | 0x8043A868 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `getAabb__13btSphereShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043A878 | 336 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `calculateLocalInertia__13btSphereShapeCFfR9btVector3` | 0x8043A9C8 | 164 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `getName__13btSphereShapeCFv` | 0x8043AA6C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `__ct__32btSphereSphereCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8043AA74 | 168 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `__dt__32btSphereSphereCollisionAlgorithmFv` | 0x8043AB1C | 148 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `processCollision__32btSphereSphereCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043ABB0 | 600 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `calculateTimeOfImpact__32btSphereSphereCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043AE08 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `getAllContactManifolds__32btSphereSphereCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8043AE10 | 312 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `__ct__34btSphereTriangleCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectb` | 0x8043AF48 | 152 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `__dt__34btSphereTriangleCollisionAlgorithmFv` | 0x8043AFE0 | 148 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `processCollision__34btSphereTriangleCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043B074 | 516 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `calculateTimeOfImpact__34btSphereTriangleCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043B278 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `getAllContactManifolds__34btSphereTriangleCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8043B280 | 312 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `__ct__18btStaticPlaneShapeFRC9btVector3f` | 0x8043B3B8 | 312 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `__dt__18btStaticPlaneShapeFv` | 0x8043B4F0 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `getAabb__18btStaticPlaneShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043B548 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `processAllTriangles__18btStaticPlaneShapeCFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x8043B588 | 1712 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `calculateLocalInertia__18btStaticPlaneShapeCFfR9btVector3` | 0x8043BC38 | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `setLocalScaling__18btStaticPlaneShapeFRC9btVector3` | 0x8043BC5C | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `getLocalScaling__18btStaticPlaneShapeCFv` | 0x8043BC80 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `getName__18btStaticPlaneShapeCFv` | 0x8043BC88 | 12 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `__dt__23btStridingMeshInterfaceFv` | 0x8043BC94 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `InternalProcessAllTriangles__23btStridingMeshInterfaceCFP31btInternalTriangleIndexCallbackRC9btVector3RC9btVector3` | 0x8043BCD4 | 800 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `calculateAabbBruteForce__23btStridingMeshInterfaceFR9btVector3R9btVector3` | 0x8043BFF4 | 284 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `localGetSupportingVertexWithoutMargin__13btSphereShapeCFRC9btVector3` | 0x8043A4EC | 36 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `batchedUnitVectorGetSupportingVertexWithoutMargin__13btSphereShapeCFPC9btVector3P9btVector3i` | 0x8043A510 | 392 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `localGetSupportingVertex__13btSphereShapeCFRC9btVector3` | 0x8043A698 | 464 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `getMargin__13btSphereShapeCFv` | 0x8043A868 | 16 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `getAabb__13btSphereShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043A878 | 336 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `calculateLocalInertia__13btSphereShapeCFfR9btVector3` | 0x8043A9C8 | 164 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape` | `getName__13btSphereShapeCFv` | 0x8043AA6C | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `__ct__32btSphereSphereCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x8043AA74 | 168 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `__dt__32btSphereSphereCollisionAlgorithmFv` | 0x8043AB1C | 148 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `processCollision__32btSphereSphereCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043ABB0 | 600 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `calculateTimeOfImpact__32btSphereSphereCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043AE08 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm` | `getAllContactManifolds__32btSphereSphereCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8043AE10 | 312 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `__ct__34btSphereTriangleCollisionAlgorithmFP20btPersistentManifoldRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObjectb` | 0x8043AF48 | 152 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `__dt__34btSphereTriangleCollisionAlgorithmFv` | 0x8043AFE0 | 148 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `processCollision__34btSphereTriangleCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043B074 | 516 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `calculateTimeOfImpact__34btSphereTriangleCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x8043B278 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btSphereTriangleCollisionAlgorithm` | `getAllContactManifolds__34btSphereTriangleCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x8043B280 | 312 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `__ct__18btStaticPlaneShapeFRC9btVector3f` | 0x8043B3B8 | 312 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `__dt__18btStaticPlaneShapeFv` | 0x8043B4F0 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `getAabb__18btStaticPlaneShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043B548 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `processAllTriangles__18btStaticPlaneShapeCFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x8043B588 | 1712 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `calculateLocalInertia__18btStaticPlaneShapeCFfR9btVector3` | 0x8043BC38 | 36 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `setLocalScaling__18btStaticPlaneShapeFRC9btVector3` | 0x8043BC5C | 36 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `getLocalScaling__18btStaticPlaneShapeCFv` | 0x8043BC80 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStaticPlaneShape` | `getName__18btStaticPlaneShapeCFv` | 0x8043BC88 | 12 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `__dt__23btStridingMeshInterfaceFv` | 0x8043BC94 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `InternalProcessAllTriangles__23btStridingMeshInterfaceCFP31btInternalTriangleIndexCallbackRC9btVector3RC9btVector3` | 0x8043BCD4 | 800 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `calculateAabbBruteForce__23btStridingMeshInterfaceFR9btVector3R9btVector3` | 0x8043BFF4 | 284 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `__dt__Q223btStridingMeshInterface55AabbCalculationCallback$4206btStridingMeshInterface_cppFv` | 0x8043C110 | 88 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `internalProcessTriangleIndex__Q223btStridingMeshInterface55AabbCalculationCallback$4206btStridingMeshInterface_cppFP9btVector3ii` | 0x8043C168 | 484 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `setPremadeAabb__23btStridingMeshInterfaceCFRC9btVector3RC9btVector3` | 0x8043C34C | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btSubSimplexConvexCast` | `__ct__22btSubsimplexConvexCastFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolver` | 0x8043C350 | 28 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btSubSimplexConvexCast` | `calcTimeOfImpact__22btSubsimplexConvexCastFRC11btTransformRC11btTransformRC11btTransformRC11btTransformRQ212btConvexCast10CastResult` | 0x8043C36C | 3188 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `__ct__16btBU_Simplex1to4Fv` | 0x8043CFE0 | 76 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getNumVertices__16btBU_Simplex1to4CFv` | 0x8043D02C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getNumEdges__16btBU_Simplex1to4CFv` | 0x8043D034 | 96 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getEdge__16btBU_Simplex1to4CFiR9btVector3R9btVector3` | 0x8043D094 | 792 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getVertex__16btBU_Simplex1to4CFiR9btVector3` | 0x8043D3AC | 44 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getNumPlanes__16btBU_Simplex1to4CFv` | 0x8043D3D8 | 96 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getPlane__16btBU_Simplex1to4CFR9btVector3R9btVector3i` | 0x8043D438 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getIndex__16btBU_Simplex1to4CFi` | 0x8043D43C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `isInside__16btBU_Simplex1to4CFRC9btVector3f` | 0x8043D444 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleCallback` | `__dt__18btTriangleCallbackFv` | 0x8043D44C | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleCallback` | `__dt__31btInternalTriangleIndexCallbackFv` | 0x8043D48C | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `__dt__26btTriangleIndexVertexArrayFv` | 0x8043D4CC | 164 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `getLockedVertexIndexBase__26btTriangleIndexVertexArrayFPPUcRiR14PHY_ScalarTypeRiPPUcRiRiR14PHY_ScalarTypei` | 0x8043D570 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `getLockedReadOnlyVertexIndexBase__26btTriangleIndexVertexArrayCFPPCUcRiR14PHY_ScalarTypeRiPPCUcRiRiR14PHY_ScalarTypei` | 0x8043D5C8 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `hasPremadeAabb__26btTriangleIndexVertexArrayCFv` | 0x8043D620 | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `setPremadeAabb__26btTriangleIndexVertexArrayCFRC9btVector3RC9btVector3` | 0x8043D634 | 76 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `getPremadeAabb__26btTriangleIndexVertexArrayCFP9btVector3P9btVector3` | 0x8043D680 | 68 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `preallocateIndices__26btTriangleIndexVertexArrayFi` | 0x8043D6C4 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `preallocateVertices__26btTriangleIndexVertexArrayFi` | 0x8043D6C8 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `unLockReadOnlyVertexBase__26btTriangleIndexVertexArrayCFi` | 0x8043D6CC | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `unLockVertexBase__26btTriangleIndexVertexArrayFi` | 0x8043D6D0 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__ct__19btTriangleMeshShapeFP23btStridingMeshInterface` | 0x8043D6D4 | 408 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__dt__19btTriangleMeshShapeFv` | 0x8043D86C | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `getAabb__19btTriangleMeshShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043D8C4 | 1120 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `setLocalScaling__19btTriangleMeshShapeFRC9btVector3` | 0x8043DD24 | 340 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `getLocalScaling__19btTriangleMeshShapeCFv` | 0x8043DE78 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `processAllTriangles__19btTriangleMeshShapeCFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x8043DE80 | 144 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btStridingMeshInterface` | `setPremadeAabb__23btStridingMeshInterfaceCFRC9btVector3RC9btVector3` | 0x8043C34C | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btSubSimplexConvexCast` | `__ct__22btSubsimplexConvexCastFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolver` | 0x8043C350 | 28 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btSubSimplexConvexCast` | `calcTimeOfImpact__22btSubsimplexConvexCastFRC11btTransformRC11btTransformRC11btTransformRC11btTransformRQ212btConvexCast10CastResult` | 0x8043C36C | 3188 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `__ct__16btBU_Simplex1to4Fv` | 0x8043CFE0 | 76 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getNumVertices__16btBU_Simplex1to4CFv` | 0x8043D02C | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getNumEdges__16btBU_Simplex1to4CFv` | 0x8043D034 | 96 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getEdge__16btBU_Simplex1to4CFiR9btVector3R9btVector3` | 0x8043D094 | 792 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getVertex__16btBU_Simplex1to4CFiR9btVector3` | 0x8043D3AC | 44 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getNumPlanes__16btBU_Simplex1to4CFv` | 0x8043D3D8 | 96 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getPlane__16btBU_Simplex1to4CFR9btVector3R9btVector3i` | 0x8043D438 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `getIndex__16btBU_Simplex1to4CFi` | 0x8043D43C | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTetrahedronShape` | `isInside__16btBU_Simplex1to4CFRC9btVector3f` | 0x8043D444 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleCallback` | `__dt__18btTriangleCallbackFv` | 0x8043D44C | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleCallback` | `__dt__31btInternalTriangleIndexCallbackFv` | 0x8043D48C | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `__dt__26btTriangleIndexVertexArrayFv` | 0x8043D4CC | 164 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `getLockedVertexIndexBase__26btTriangleIndexVertexArrayFPPUcRiR14PHY_ScalarTypeRiPPUcRiRiR14PHY_ScalarTypei` | 0x8043D570 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `getLockedReadOnlyVertexIndexBase__26btTriangleIndexVertexArrayCFPPCUcRiR14PHY_ScalarTypeRiPPCUcRiRiR14PHY_ScalarTypei` | 0x8043D5C8 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `hasPremadeAabb__26btTriangleIndexVertexArrayCFv` | 0x8043D620 | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `setPremadeAabb__26btTriangleIndexVertexArrayCFRC9btVector3RC9btVector3` | 0x8043D634 | 76 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `getPremadeAabb__26btTriangleIndexVertexArrayCFP9btVector3P9btVector3` | 0x8043D680 | 68 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `preallocateIndices__26btTriangleIndexVertexArrayFi` | 0x8043D6C4 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `preallocateVertices__26btTriangleIndexVertexArrayFi` | 0x8043D6C8 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `unLockReadOnlyVertexBase__26btTriangleIndexVertexArrayCFi` | 0x8043D6CC | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleIndexVertexArray` | `unLockVertexBase__26btTriangleIndexVertexArrayFi` | 0x8043D6D0 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__ct__19btTriangleMeshShapeFP23btStridingMeshInterface` | 0x8043D6D4 | 408 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__dt__19btTriangleMeshShapeFv` | 0x8043D86C | 88 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `getAabb__19btTriangleMeshShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043D8C4 | 1120 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `setLocalScaling__19btTriangleMeshShapeFRC9btVector3` | 0x8043DD24 | 340 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `getLocalScaling__19btTriangleMeshShapeCFv` | 0x8043DE78 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `processAllTriangles__19btTriangleMeshShapeCFP18btTriangleCallbackRC9btVector3RC9btVector3` | 0x8043DE80 | 144 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__dt__Q219btTriangleMeshShape44FilteredCallback$4486btTriangleMeshShape_cppFv` | 0x8043DF10 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `calculateLocalInertia__19btTriangleMeshShapeCFfR9btVector3` | 0x8043DF68 | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `localGetSupportingVertex__19btTriangleMeshShapeCFRC9btVector3` | 0x8043DF8C | 636 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__dt__21SupportVertexCallbackFv` | 0x8043E208 | 88 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `calculateLocalInertia__19btTriangleMeshShapeCFfR9btVector3` | 0x8043DF68 | 36 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `localGetSupportingVertex__19btTriangleMeshShapeCFRC9btVector3` | 0x8043DF8C | 636 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `__dt__21SupportVertexCallbackFv` | 0x8043E208 | 88 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `internalProcessTriangleIndex__Q219btTriangleMeshShape44FilteredCallback$4486btTriangleMeshShape_cppFP9btVector3ii` | 0x8043E260 | 532 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `processTriangle__21SupportVertexCallbackFP9btVector3ii` | 0x8043E474 | 112 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `getName__19btTriangleMeshShapeCFv` | 0x8043E4E4 | 12 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `processTriangle__21SupportVertexCallbackFP9btVector3ii` | 0x8043E474 | 112 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionShapes/btTriangleMeshShape` | `getName__19btTriangleMeshShapeCFv` | 0x8043E4E4 | 12 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btTriangleShapeEx` | `merge_points__20GIM_TRIANGLE_CONTACTFRC9btVector4fPC9btVector3i` | 0x8043E4F0 | 296 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btTriangleShapeEx` | `overlap_test_conservative__19btPrimitiveTriangleFRC19btPrimitiveTriangle` | 0x8043E618 | 364 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btTriangleShapeEx` | `clip_triangle__19btPrimitiveTriangleFR19btPrimitiveTriangleP9btVector3` | 0x8043E784 | 264 | parked, not written |  |
@@ -5359,31 +5359,31 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/Gimpact/btTriangleShapeEx` | `bt_plane_clip_triangle__FRC9btVector4RC9btVector3RC9btVector3RC9btVector3P9btVector3` | 0x8043E9F0 | 992 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btTriangleShapeEx` | `bt_plane_clip_polygon__FRC9btVector4PC9btVector3iP9btVector3` | 0x8043EDD0 | 748 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btTriangleShapeEx` | `find_triangle_collision_clip_method__19btPrimitiveTriangleFR19btPrimitiveTriangleR20GIM_TRIANGLE_CONTACT` | 0x8043F0BC | 604 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `__dt__11btUnionFindFv` | 0x8043F318 | 208 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `__ct__11btUnionFindFv` | 0x8043F3E8 | 28 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `reset__11btUnionFindFi` | 0x8043F404 | 692 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `sortIslands__11btUnionFindFv` | 0x8043F6B8 | 820 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `quickSortInternal<31btUnionFindElementSortPredicate>__32btAlignedObjectArray<9btElement>F31btUnionFindElementSortPredicateii_v` | 0x8043F9EC | 716 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `swap__32btAlignedObjectArray<9btElement>Fii` | 0x8043FCB8 | 76 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `reduceVertices__22btVoronoiSimplexSolverFRC15btUsageBitfield` | 0x8043FD04 | 564 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `numVertices__22btVoronoiSimplexSolverCFv` | 0x8043FF38 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `reset__22btVoronoiSimplexSolverFv` | 0x8043FF40 | 128 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `reset__25btSubSimplexClosestResultFv` | 0x8043FFC0 | 44 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `setBarycentricCoordinates__25btSubSimplexClosestResultFffff` | 0x8043FFEC | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `addVertex__22btVoronoiSimplexSolverFRC9btVector3RC9btVector3RC9btVector3` | 0x80440000 | 204 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `updateClosestVectorAndPoints__22btVoronoiSimplexSolverFv` | 0x804400CC | 1424 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `isValid__25btSubSimplexClosestResultFv` | 0x8044065C | 84 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `closest__22btVoronoiSimplexSolverFR9btVector3` | 0x804406B0 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `inSimplex__22btVoronoiSimplexSolverFRC9btVector3` | 0x80440708 | 208 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `backup_closest__22btVoronoiSimplexSolverFR9btVector3` | 0x804407D8 | 36 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `compute_points__22btVoronoiSimplexSolverFR9btVector3R9btVector3` | 0x804407FC | 132 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `closestPtPointTriangle__22btVoronoiSimplexSolverFRC9btVector3RC9btVector3RC9btVector3RC9btVector3R25btSubSimplexClosestResult` | 0x80440880 | 1676 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `closestPtPointTetrahedron__22btVoronoiSimplexSolverFRC9btVector3RC9btVector3RC9btVector3RC9btVector3RC9btVector3R25btSubSimplexClosestResult` | 0x80440F0C | 2604 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `__ct__22SphereTriangleDetectorFP13btSphereShapeP15btTriangleShapef` | 0x80441938 | 28 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `getClosestPoints__22SphereTriangleDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x80441954 | 1648 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `collide__22SphereTriangleDetectorFRC9btVector3R9btVector3R9btVector3RfRff` | 0x80441FC4 | 1888 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `pointInTriangle__22SphereTriangleDetectorFPC9btVector3RC9btVector3P9btVector3` | 0x80442724 | 776 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `__dt__22SphereTriangleDetectorFv` | 0x80442A2C | 64 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `__dt__11btUnionFindFv` | 0x8043F318 | 208 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `__ct__11btUnionFindFv` | 0x8043F3E8 | 28 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `reset__11btUnionFindFi` | 0x8043F404 | 692 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `sortIslands__11btUnionFindFv` | 0x8043F6B8 | 820 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `quickSortInternal<31btUnionFindElementSortPredicate>__32btAlignedObjectArray<9btElement>F31btUnionFindElementSortPredicateii_v` | 0x8043F9EC | 716 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btUnionFind` | `swap__32btAlignedObjectArray<9btElement>Fii` | 0x8043FCB8 | 76 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `reduceVertices__22btVoronoiSimplexSolverFRC15btUsageBitfield` | 0x8043FD04 | 564 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `numVertices__22btVoronoiSimplexSolverCFv` | 0x8043FF38 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `reset__22btVoronoiSimplexSolverFv` | 0x8043FF40 | 128 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `reset__25btSubSimplexClosestResultFv` | 0x8043FFC0 | 44 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `setBarycentricCoordinates__25btSubSimplexClosestResultFffff` | 0x8043FFEC | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `addVertex__22btVoronoiSimplexSolverFRC9btVector3RC9btVector3RC9btVector3` | 0x80440000 | 204 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `updateClosestVectorAndPoints__22btVoronoiSimplexSolverFv` | 0x804400CC | 1424 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `isValid__25btSubSimplexClosestResultFv` | 0x8044065C | 84 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `closest__22btVoronoiSimplexSolverFR9btVector3` | 0x804406B0 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `inSimplex__22btVoronoiSimplexSolverFRC9btVector3` | 0x80440708 | 208 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `backup_closest__22btVoronoiSimplexSolverFR9btVector3` | 0x804407D8 | 36 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `compute_points__22btVoronoiSimplexSolverFR9btVector3R9btVector3` | 0x804407FC | 132 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `closestPtPointTriangle__22btVoronoiSimplexSolverFRC9btVector3RC9btVector3RC9btVector3RC9btVector3R25btSubSimplexClosestResult` | 0x80440880 | 1676 | matched |  |
+| `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver` | `closestPtPointTetrahedron__22btVoronoiSimplexSolverFRC9btVector3RC9btVector3RC9btVector3RC9btVector3RC9btVector3R25btSubSimplexClosestResult` | 0x80440F0C | 2604 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `__ct__22SphereTriangleDetectorFP13btSphereShapeP15btTriangleShapef` | 0x80441938 | 28 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `getClosestPoints__22SphereTriangleDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x80441954 | 1648 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `collide__22SphereTriangleDetectorFRC9btVector3R9btVector3R9btVector3RfRff` | 0x80441FC4 | 1888 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `pointInTriangle__22SphereTriangleDetectorFPC9btVector3RC9btVector3P9btVector3` | 0x80442724 | 776 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `__dt__22SphereTriangleDetectorFv` | 0x80442A2C | 64 | matched |  |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getCenterOfMassTransform__11btRigidBodyCFv` | 0x80442A6C | 4 | parked, not written |  |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getColumn__11btMatrix3x3CFi` | 0x80442A70 | 44 | parked, not written |  |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getInvMass__11btRigidBodyCFv` | 0x80442A9C | 8 | parked, not written |  |
@@ -5531,11 +5531,11 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver` | `solveGroupCacheFriendlyIterations__35btSequentialImpulseConstraintSolverFPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRC19btContactSolverInfoP12btIDebugDrawP12btStackAlloc` | 0x8045001C | 4036 | parked, not written |  |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver` | `solveGroup__35btSequentialImpulseConstraintSolverFPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRC19btContactSolverInfoP12btIDebugDrawP12btStackAllocP12btDispatcher` | 0x80450FE0 | 3248 | parked, not written |  |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver` | `reset__35btSequentialImpulseConstraintSolverFv` | 0x80451C90 | 12 | parked, not written |  |
-| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAllocDefault__FUl` | 0x80451C9C | 4 | parked, not written |  |
-| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btFreeDefault__FPv` | 0x80451CA0 | 4 | parked, not written |  |
-| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedAllocSetCustom__FPFUl_PvPFPv_v` | 0x80451CA4 | 52 | parked, not written |  |
-| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedAllocInternal__FUli` | 0x80451CD8 | 120 | parked, not written |  |
-| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedFreeInternal__FPv` | 0x80451D50 | 44 | parked, not written |  |
+| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAllocDefault__FUl` | 0x80451C9C | 4 | matched |  |
+| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btFreeDefault__FPv` | 0x80451CA0 | 4 | matched |  |
+| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedAllocSetCustom__FPFUl_PvPFPv_v` | 0x80451CA4 | 52 | matched |  |
+| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedAllocInternal__FUli` | 0x80451CD8 | 120 | matched |  |
+| `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedFreeInternal__FPv` | 0x80451D50 | 44 | matched |  |
 | `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `__ct__21BulletBinaryConverterFP20BulletObjectsHandler` | 0x80451D7C | 32 | parked, not written |  |
 | `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `__dt__21BulletBinaryConverterFv` | 0x80451D9C | 64 | parked, not written |  |
 | `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `loadFromMemory__21BulletBinaryConverterFPCcUl` | 0x80451DDC | 116 | parked, not written |  |
