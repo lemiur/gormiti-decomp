@@ -123,6 +123,56 @@ extern "C" {
 // Size in bytes of one receive buffer slot (WPADRxStatus).
 #define WPAD_RX_DATASIZE 96
 
+// Progress of the extension initialisation (WPADControlBlock::extState).
+enum WPADExtensionState_et {
+    WPAD_STATE_EXT_UNINITIALIZED,
+    WPAD_STATE_EXT_INITIALIZED,
+    WPAD_STATE_EXT_ENCRYPTED,
+    WPAD_STATE_EXT_ENCRYPTED_3RD
+};
+
+// Result of the Motion Plus certificate check (WPADControlBlock::certValidityStatus).
+enum WPADCertValidityStatus_et {
+    WPAD_CERT_INVALID = -1,
+    WPAD_CERT_UNCHECKED = 0,
+    WPAD_CERT_VALID = 1
+};
+
+// Step of the Motion Plus certificate check (WPADControlBlock::certState).
+enum WPADCertState_et {
+    WPAD_STATE_CERT_PROBE_X,
+    WPAD_STATE_CERT_GET_X,
+    WPAD_STATE_CERT_VERIFY_X,
+    WPAD_STATE_CERT_CHALLENGE,
+    WPAD_STATE_CERT_PROBE_Y,
+    WPAD_STATE_CERT_GET_Y,
+    WPAD_STATE_CERT_VERIFY_Y,
+    WPAD_STATE_CERT_CALC_MUL_X,
+    WPAD_STATE_CERT_CALC_MOD_X,
+    WPAD_STATE_CERT_CALC_MUL_Y,
+    WPAD_STATE_CERT_CALC_MOD_Y,
+    WPAD_STATE_CERT_CHECK,
+    WPAD_STATE_CERT_SUCCESS,
+    WPAD_STATE_CERT_ERROR_TIMEOUT = 120,
+    WPAD_STATE_CERT_INVALID_STATE = -1
+};
+
+// Bits of WPADControlBlock::interleaveFlags: which half of an interleaved extended report (0x3E, 0x3F) has arrived.
+enum WPADInterleaveBufferFlags {
+    WPAD_ILBUF_NONE = 0,
+    WPAD_ILBUF_BUF3E = 1 << 0,
+    WPAD_ILBUF_BUF3F = 1 << 1,
+    WPAD_ILBUF_ALL = WPAD_ILBUF_BUF3E | WPAD_ILBUF_BUF3F
+};
+
+// Digit count of a lint number (element 0), see lint.c.
+#define LINTGetSize(x_) ((x_)[0])
+
+// Extension register addresses used while the extension is identified and configured.
+#define WM_REG_EXTENSION_F3          WM_EXT_REG_ADDR(EXTENSION, 0xF3)
+#define WM_REG_EXTENSION_EXT_TYPE_2  WM_EXT_REG_ADDR(EXTENSION, 0xF6)
+#define WM_EXTENSION_CONFIG_SIZE     0x20
+
 // Noise filters of the change detector: one pair of counters (differing / equal samples in a row) each.
 typedef enum WPADNZFilter {
     WPAD_NZFILTER_ACC,
@@ -325,7 +375,7 @@ typedef struct WPADControlBlock {
     /* 0xB1C */ u8 ft[8];
     /* 0xB24 */ u8 sb[8];
     /* 0xB2C */ u8 wmReadDataBuf[64];
-    /* 0xB6C */ void* wmReadDataPtr;
+    /* 0xB6C */ u8* wmReadDataPtr;
     /* 0xB70 */ u32 wmReadAddr;
     /* 0xB74 */ s32 wmReadErr;
     /* 0xB78 */ u16 wmReadLength;
@@ -389,6 +439,12 @@ BOOL WPADIsEnabledVSM(void);
 BOOL WPADIsEnabledTRN(void);
 BOOL WPADIsEnabledGTR(void);
 BOOL WPADIsEnabledDRM(void);
+BOOL WPADIsEnabledTKO(void);
+BOOL WPADIsEnabledTBL(void);
+BOOL WPADIsEnabledBLK(void);
+
+// WPAD.c: whether `num` more commands fit into the queue.
+BOOL WPADiIsAvailableCmdQueue(WPADCmdQueue* queue, s8 num);
 
 // WPADHIDParser.c: the HID input report dispatcher.
 s32 WPADiHIDParser(u8 chan, u8* report);

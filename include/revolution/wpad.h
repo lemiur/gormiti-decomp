@@ -28,6 +28,11 @@ extern "C" {
 #define WPAD_BUTTON_C           (1 << 14)
 #define WPAD_BUTTON_HOME        (1 << 15)
 
+/* Buttons of the Wii Remote itself, of the Nunchuk (Z and C, bits 13 and 14) and of the Classic Controller. */
+#define WPAD_BUTTON_ALL         0x9F1F
+#define WPAD_BUTTON_FS_ALL      0x6000
+#define WPAD_BUTTON_CL_ALL      0xFEFF
+
 #define WPAD_CL_BUTTON_UP       (1 <<  0)
 #define WPAD_CL_BUTTON_LEFT     (1 <<  1)
 #define WPAD_CL_TRIGGER_ZR      (1 <<  2)
@@ -58,6 +63,14 @@ extern "C" {
 #define WPAD_DEV_DRUM               18
 #define WPAD_DEV_TAIKO              19
 #define WPAD_DEV_TURNTABLE          20
+#define WPAD_DEV_BULK_1             21
+#define WPAD_DEV_BULK_2             22
+#define WPAD_DEV_BULK_3             23
+#define WPAD_DEV_BULK_4             24
+#define WPAD_DEV_BULK_5             25
+#define WPAD_DEV_BULK_6             26
+#define WPAD_DEV_BULK_7             27
+#define WPAD_DEV_BULK_8             28
 
 #define WPAD_DEV_MPLS_PT_FUTURE     250
 #define WPAD_DEV_FUTURE             251
@@ -83,6 +96,7 @@ enum WPADResult_et {
 #define WPAD_EBUSY      WPAD_ERR_BUSY
 #define WPAD_ETRANSFER  WPAD_ERR_TRANSFER
 #define WPAD_EINVAL     WPAD_ERR_INVALID
+#define WPAD_EBADE      WPAD_ERR_CORRUPTED
 
 /* Result codes of the command callbacks, spelled "(code + 0)" as in the SDK's own wpad.h. */
 #define WPAD_CESUCCESS  (WPAD_ERR_OK + 0)
@@ -123,6 +137,10 @@ enum WPADResult_et {
 #define WPAD_FMT_VSM                   13
 #define WPAD_FMT_UNK_14                14 /* sized like VSM in the retail format table; no source names it */
 #define WPAD_FMT_DRUM                  15
+#define WPAD_FMT_MOTION_PLUS           16
+#define WPAD_FMT_TAIKO                 17
+#define WPAD_FMT_TURNTABLE             18
+#define WPAD_FMT_BULK                  19
 
 #define WPAD_VSM_STATUS_SIZE 0x4A
 
@@ -145,6 +163,18 @@ enum WPADResult_et {
 #define WPAD_DEV_MODE_CLASSIC_REDUCED   1
 #define WPAD_DEV_MODE_CLASSIC_EXTENDED  2
 #define WPAD_DEV_MODE_CLASSIC_STANDARD  3
+/* Motion Plus passthrough modes: the extension (none, Nunchuk, Classic Controller) the Motion Plus forwards. */
+#define WPAD_DEV_MODE_MPLS_PT_MAIN      4
+#define WPAD_DEV_MODE_MPLS_PT_FS        5
+#define WPAD_DEV_MODE_MPLS_PT_CLASSIC   7
+
+/* WPADMPStatus::stat */
+#define WPAD_MPLS_STATUS_DATA_VALID             (1 << 7)
+#define WPAD_MPLS_STATUS_EXTENSION_DATA_VALID   (1 << 6)
+#define WPAD_MPLS_STATUS_YAW_SLOW_MODE          (1 << 3)
+#define WPAD_MPLS_STATUS_PITCH_SLOW_MODE        (1 << 2)
+#define WPAD_MPLS_STATUS_ROLL_SLOW_MODE         (1 << 1)
+#define WPAD_MPLS_STATUS_EXTENSION_CONNECTED    (1 << 0)
 
 #define WPAD_ACC_GRAVITY_UNIT_CORE 0
 #define WPAD_ACC_GRAVITY_UNIT_FS   1
@@ -264,14 +294,47 @@ typedef struct WPADBLStatus {
 typedef struct WPADVSStatus {
     /* 0x00 */ WPADStatus base;
     /* 0x2A */ u16 unknown2A[5];
-    /* 0x34 */ u8 unknown34[2];
+    /* 0x34 */ u8 unknown34;
     /* 0x36 */ u16 unknown36[5];
     /* 0x40 */ u8 unknown40;
     /* 0x42 */ u16 unknown42;
-    /* 0x44 */ u16 unknown44;
-    /* 0x46 */ u8 unknown46;
-    /* 0x47 */ u8 unknown47[3];
+    /* 0x44 */ u8 unknown44;
 } WPADVSStatus;
+
+/* Motion Plus sample: the gyro rates, the status flags and the extension the Motion Plus passes through. */
+typedef struct WPADMPStatus {
+    /* 0x00 */ WPADStatus base;
+    union {
+        struct {
+            /* 0x2A */ s16 fsAccX;
+            /* 0x2C */ s16 fsAccY;
+            /* 0x2E */ s16 fsAccZ;
+            /* 0x30 */ s8 fsStickX;
+            /* 0x31 */ s8 fsStickY;
+        } fs;
+        struct {
+            /* 0x2A */ u16 clButton;
+            /* 0x2C */ s16 clLStickX;
+            /* 0x2E */ s16 clLStickY;
+            /* 0x30 */ s16 clRStickX;
+            /* 0x32 */ s16 clRStickY;
+            /* 0x34 */ u8 clTriggerL;
+            /* 0x35 */ u8 clTriggerR;
+        } cl;
+    } ext;
+    /* 0x36 */ u8 stat;
+    /* 0x37 */ u8 reserved;
+    /* 0x38 */ s16 pitch;
+    /* 0x3A */ s16 yaw;
+    /* 0x3C */ s16 roll;
+} WPADMPStatus;
+
+/* Sample of a bulk extension: the extension's 21 data bytes unparsed. */
+typedef struct WPADBKStatus {
+    /* 0x00 */ WPADStatus base;
+    /* 0x2A */ u8 bulk[21];
+    /* 0x3F */ u8 field_0x3F;
+} WPADBKStatus;
 
 typedef struct WPADAccGravityUnit {
     /* 0x00 */ s16 x;
