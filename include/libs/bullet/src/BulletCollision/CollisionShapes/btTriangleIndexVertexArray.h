@@ -37,7 +37,7 @@ ATTRIBUTE_ALIGNED16( struct)	btIndexedMesh
 	// The index type is set when adding an indexed mesh to the
 	// btTriangleIndexVertexArray, do not set it manually
 	PHY_ScalarType		m_indexType;
-	int			pad;
+	int			pad; // pad: Bullet's own member name (this game's DWARF: btIndexedMesh::pad at 0x1C)
 }
 ;
 
