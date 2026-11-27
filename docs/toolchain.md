@@ -105,6 +105,14 @@ the compiler: `flagsweep` over `ChannelEmulated::update` gives the same 13-row d
 under every compiler in `tools/compilers/Wii/` (`0x4201_127` to `1.7`), so these units do not tell the versions apart
 and `Wii/1.0` stays. The `-i include/fmod` of `cflags_fmod` is unused: the FMOD headers are included by their DWARF
 paths (`docs/setup.md`, "FMOD header layout").
+RenderWare optimisation level is mixed per object. Most of the functions whose bytes differ from SHSM's (the
+"partial" units of `docs/port_from_shsm.md`) are SHSM's source compiled at `-O4,p` instead of the profile's `-O3`
+(`flagsweep --vary "-O3|-O4,p"`: `baerr`, `rwgrp`, `p2heap`, `bastream`, `bavector`, `baresamp` in the core,
+`baworobj`, `bamesh`, `bapipew`, `wrldpipe`, `gclights`, `ibuffer`, `itools` in RPworld, `rprandom`, `rppvsaux`
+reach 100% only there), while units such as `p2resort`, `babinary`, `batkbin`, `resmem`, `mertwist`, `rtdict` and
+`rtskinsp` match only at `-O3`. Those objects take `extra_cflags=["-O4,p", "-func_align 4"]`: `-O4,p` resets the
+function alignment to 16 bytes, and the target's functions follow each other at 4. Both levels give the same bytes
+for the rest. PROVISIONAL: a per-object level, not a ruling about which build setting the original used.
 
 Which CodeWarrior installation built each compile unit: the MSL include directories in the Final ELF's line-table
 directory lists name the install. `CW for Wii v1.1`: the game (509 units), FBXml, YanAI, zlib, Bullet and the
