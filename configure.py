@@ -1464,7 +1464,7 @@ config.libs = [
             Object(Matching, "libs/ZLib/src/crc32.c"),
             Object(NonMatching, "libs/ZLib/src/deflate.c"),
             Object(NonMatching, "libs/ZLib/src/infback.c"),
-            Object(NonMatching, "libs/ZLib/src/inffast.c"),
+            Object(Matching, "libs/ZLib/src/inffast.c"),
             Object(NonMatching, "libs/ZLib/src/inflate.c"),
             Object(NonMatching, "libs/ZLib/src/inftrees.c"),
             Object(NonMatching, "libs/ZLib/src/trees.c"),
