@@ -1,0 +1,162 @@
+// Reference: SHSM src/fmod/fmod_eventuserproperty.cpp
+/*
+ * fmod_eventuserproperty.cpp: FMOD::UserProperty, a user property of an event. Allocation tags carry
+ * the original file's line numbers (#line, from the target's constants and the Final ELF's line table).
+ */
+// Unit name and boundary: Gormiti link map (fmod_event.a fmod_eventuserproperty.obj)
+
+#include <libs/FMOD/tools/fmod_event/src/fmod_event.h>
+#include <libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty.h>
+#include <libs/FMOD/src/fmod_file.h>
+#include <libs/FMOD/src/fmod_memory.h>
+#include <libs/FMOD/src/fmod_string.h>
+#include <libs/FMOD/src/fmod_types.h>
+
+namespace FMOD {
+
+/*
+====================
+UserProperty::UserProperty
+====================
+*/
+UserProperty::UserProperty() {
+    m_name  = NULL;
+    m_type  = FMOD_EVENTPROPERTY_TYPE_INT;
+    m_value = NULL;
+} // 0x804D40BC
+
+/*
+====================
+UserProperty::init
+
+Becomes a copy of src, with its own copies of the name and of a string value.
+====================
+*/
+FMOD_RESULT UserProperty::init( UserProperty *src ) {
+    m_name = NULL;
+    if ( src->m_name ) {
+        m_name = FMOD_strdup( src->m_name );
+        if ( !m_name ) {
+            return FMOD_ERR_MEMORY;
+        }
+    }
+
+    m_type = src->m_type;
+    if ( m_type == FMOD_EVENTPROPERTY_TYPE_STRING ) {
+        if ( src->m_value ) {
+            m_value = FMOD_strdup( (const char *)src->m_value );
+            if ( !m_value ) {
+                return FMOD_ERR_MEMORY;
+            }
+        }
+    } else {
+        m_value = src->m_value;
+    }
+
+    return FMOD_OK;
+} // 0x804D40DC
+
+/*
+====================
+UserProperty::release
+
+Frees the name, a string value and the property.
+====================
+*/
+FMOD_RESULT UserProperty::release() {
+    if ( m_name ) {
+#line 65
+        FMOD_Memory_Free( m_name );
+    }
+
+    if ( m_type == FMOD_EVENTPROPERTY_TYPE_STRING && m_value ) {
+#line 70
+        FMOD_Memory_Free( m_value );
+    }
+
+#line 73
+    FMOD_Memory_Free( this );
+
+    return FMOD_OK;
+} // 0x804D417C
+
+/*
+====================
+UserProperty::load
+
+Reads the property from an event project file: the name, the type and the value (an int, a float
+or a string). The value local is unsigned int here (Gormiti's DWARF records int): with a signed local
+the compiler turns the byte swap into a byte-reversed store (stwbrx), which retail does not have.
+====================
+*/
+FMOD_RESULT UserProperty::load( File *file, unsigned int version ) {
+    FMOD_RESULT  result;
+    unsigned int name_len;
+
+    result = file->read( &name_len, 4, 1, 0 );
+    if ( result != FMOD_OK ) {
+        return result;
+    }
+
+#line 91
+    m_name = (char *)FMOD_Memory_Calloc( name_len );
+    if ( !m_name ) {
+        return FMOD_ERR_MEMORY;
+    }
+
+    result = file->read( m_name, 1, name_len, 0 );
+    if ( result != FMOD_OK ) {
+        return result;
+    }
+
+    result = file->read( &m_type, 4, 1, 0 );
+    if ( result != FMOD_OK ) {
+        return result;
+    }
+
+    switch ( m_type ) {
+        unsigned int value;
+
+        case FMOD_EVENTPROPERTY_TYPE_INT:
+            result = file->read( &value, 1, 4, 0 );
+            if ( result != FMOD_OK ) {
+                return result;
+            }
+
+            value   = FMOD_SWAPENDIAN_DWORD( value );
+            m_value = (void *)value;
+            break;
+
+        case FMOD_EVENTPROPERTY_TYPE_FLOAT:
+            result = file->read( &value, 1, 4, 0 );
+            if ( result != FMOD_OK ) {
+                return result;
+            }
+
+            value   = FMOD_SWAPENDIAN_DWORD( value );
+            m_value = (void *)value;
+            break;
+
+        case FMOD_EVENTPROPERTY_TYPE_STRING:
+            result = file->read( &name_len, 4, 1, 0 );
+            if ( result != FMOD_OK ) {
+                return result;
+            }
+
+#line 154
+            m_value = FMOD_Memory_Calloc( name_len );
+            if ( !m_value ) {
+                return FMOD_ERR_MEMORY;
+            }
+
+            result = file->read( m_value, 1, name_len, 0 );
+            if ( result != FMOD_OK ) {
+                return result;
+            }
+            break;
+    }
+
+    return FMOD_OK;
+} // 0x804D4228
+
+} // namespace FMOD
