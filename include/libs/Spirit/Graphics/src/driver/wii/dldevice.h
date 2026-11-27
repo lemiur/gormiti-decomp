@@ -19,7 +19,7 @@ extern RwMatrix _RwDlInvCamLTM;
 extern void _rwDlTransformSetup(RwMatrix* ltm, int normals);
 
 /* Calls a GX display list (cxGXCallDisplayList in Gormiti). */
-extern void fn_802AEDC8(void* list, unsigned int nbytes);
+extern void cxGXCallDisplayList(void* list, unsigned int nbytes);
 
 #ifdef __cplusplus
 }

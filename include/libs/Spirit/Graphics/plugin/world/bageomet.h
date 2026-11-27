@@ -142,7 +142,7 @@ RpGeometry* RpGeometryLock(RpGeometry* geometry, RwInt32 lockMode);
 RpGeometry* RpGeometryUnlock(RpGeometry* geometry);
 const RpGeometry* RpGeometryForAllMeshes(const RpGeometry* geometry, RpMeshCallBack fpCallBack, void* pData);
 RpGeometry* RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUInt32 format);
-RpGeometry* _rpGeometryAddRef(RpGeometry* geometry);
+RpGeometry* RpGeometryAddRef(RpGeometry* geometry);
 RwBool RpGeometryDestroy(RpGeometry* geometry);
 RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                  RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);

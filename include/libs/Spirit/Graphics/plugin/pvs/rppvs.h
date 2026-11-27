@@ -112,7 +112,7 @@ typedef struct RpPVSGlobalVars {
     RpPVS* CurrPVS;             /* 0x30 */
 } RpPVSGlobalVars; /* size 0x34 */
 
-extern RpPVSGlobalVars lbl_80517780;
+extern RpPVSGlobalVars rpPVSGlobals;
 
 RpWorldSector* RpPVSSetViewPosition(RpWorld* wpWorld, RwV3d* pos);
 RwBool RpPVSWorldSectorVisible(RpWorldSector* spSect);

@@ -13,7 +13,7 @@ extern "C" {
 #endif
 
 /* Fills an instanced vertex buffer's attribute arrays from a geometry's vertex data (_rwGCNVertexBufferFill in Gormiti). */
-extern void fn_802E8B10(rwVertexDescriptor* vtxDesc, RxGameCubeVertexBuffer* vtxBufHeader,
+extern void _rwGCNVertexBufferFill(rwVertexDescriptor* vtxDesc, RxGameCubeVertexBuffer* vtxBufHeader,
                         rwGCNVertexBufferData* vtxBufData, int cmpNrm, RwV3d* posOrigin);
 
 #ifdef __cplusplus
