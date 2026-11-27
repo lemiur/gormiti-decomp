@@ -1489,7 +1489,7 @@ config.libs = [
     RVLSDKLib(
         "base",
         [
-            Object(NonMatching, "revolution/base/PPCArch.c"),
+            Object(Matching, "revolution/base/PPCArch.c"),
         ],
     ),
     RVLSDKLib(
