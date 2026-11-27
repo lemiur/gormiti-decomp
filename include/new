@@ -1,0 +1,16 @@
+// Reference: zeldaret/tp MSL_C++ <new> (placement forms only)
+/*
+ * new: MSL C++'s placement new and delete. Minimal: only what this project's units use so far.
+ */
+#ifndef MSL_NEW
+#define MSL_NEW
+
+#include <stddef.h>
+
+inline void* operator new(size_t, void* ptr) {
+    return ptr;
+}
+
+inline void operator delete(void*, void*) {}
+
+#endif
