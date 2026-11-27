@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 7 / 24232 | 1360 / 5227980 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 7 / 24232 | 1360 / 5227980 |
+| **matched under the rules** (headline) | 21 / 24232 | 14724 / 5227980 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 21 / 24232 | 14724 / 5227980 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 0 | 0 |
-| linked from source in total (objdiff "complete") | 7 | 1360 |
-| `Matching` units | 1 / 1232 | |
+| linked from source in total (objdiff "complete") | 21 | 14724 |
+| `Matching` units | 7 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -4713,20 +4713,20 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/tool/sknsplit/skinsplit` | `_rtSkinSplitMatTriListRemapBoneIndex` | 0x80350944 | 1288 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/sknsplit/skinsplit` | `_rtSkinSplitGeomGetStat` | 0x80350E4C | 1108 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/sknsplit/skinsplit` | `_rtSkinSplitMeshSplitSimple` | 0x803512A0 | 680 | parked, not written |  |
-| `libs/ZLib/src/adler32` | `adler32` | 0x8038BCD8 | 1056 | parked, not written |  |
-| `libs/ZLib/src/crc32` | `crc32` | 0x8038C0F8 | 76 | parked, not written |  |
-| `libs/ZLib/src/crc32` | `crc32_little` | 0x8038C144 | 936 | parked, not written |  |
-| `libs/ZLib/src/crc32` | `crc32_big` | 0x8038C4EC | 1048 | parked, not written |  |
-| `libs/ZLib/src/inffast` | `inflate_fast` | 0x8038C904 | 1300 | parked, not written |  |
-| `libs/ZLib/src/inflate` | `inflateReset` | 0x8038CE18 | 128 | parked, not written |  |
-| `libs/ZLib/src/inflate` | `inflateInit2_` | 0x8038CE98 | 336 | parked, not written |  |
-| `libs/ZLib/src/inflate` | `inflateInit_` | 0x8038CFE8 | 16 | parked, not written |  |
-| `libs/ZLib/src/inflate` | `updatewindow` | 0x8038CFF8 | 380 | parked, not written |  |
-| `libs/ZLib/src/inflate` | `inflate` | 0x8038D174 | 5992 | parked, not written |  |
-| `libs/ZLib/src/inflate` | `inflateEnd` | 0x8038E8DC | 136 | parked, not written |  |
-| `libs/ZLib/src/inftrees` | `inflate_table` | 0x8038E964 | 1904 | parked, not written |  |
-| `libs/ZLib/src/zutil` | `zcalloc` | 0x8038F0D4 | 8 | parked, not written |  |
-| `libs/ZLib/src/zutil` | `zcfree` | 0x8038F0DC | 48 | parked, not written |  |
+| `libs/ZLib/src/adler32` | `adler32` | 0x8038BCD8 | 1056 | matched |  |
+| `libs/ZLib/src/crc32` | `crc32` | 0x8038C0F8 | 76 | matched |  |
+| `libs/ZLib/src/crc32` | `crc32_little` | 0x8038C144 | 936 | matched |  |
+| `libs/ZLib/src/crc32` | `crc32_big` | 0x8038C4EC | 1048 | matched |  |
+| `libs/ZLib/src/inffast` | `inflate_fast` | 0x8038C904 | 1300 | matched |  |
+| `libs/ZLib/src/inflate` | `inflateReset` | 0x8038CE18 | 128 | matched |  |
+| `libs/ZLib/src/inflate` | `inflateInit2_` | 0x8038CE98 | 336 | matched |  |
+| `libs/ZLib/src/inflate` | `inflateInit_` | 0x8038CFE8 | 16 | matched |  |
+| `libs/ZLib/src/inflate` | `updatewindow` | 0x8038CFF8 | 380 | matched |  |
+| `libs/ZLib/src/inflate` | `inflate` | 0x8038D174 | 5992 | matched |  |
+| `libs/ZLib/src/inflate` | `inflateEnd` | 0x8038E8DC | 136 | matched |  |
+| `libs/ZLib/src/inftrees` | `inflate_table` | 0x8038E964 | 1904 | matched |  |
+| `libs/ZLib/src/zutil` | `zcalloc` | 0x8038F0D4 | 8 | matched |  |
+| `libs/ZLib/src/zutil` | `zcfree` | 0x8038F0DC | 48 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm` | `__ct__30btActivatingCollisionAlgorithmFRC36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x804023B8 | 60 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm` | `__dt__30btActivatingCollisionAlgorithmFv` | 0x804023F4 | 64 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btAxisSweep3` | `quickSortInternal<29btBroadphasePairSortPredicate>__40btAlignedObjectArray<16btBroadphasePair>F29btBroadphasePairSortPredicateii_v` | 0x80402434 | 1144 | parked, not written |  |
@@ -5003,7 +5003,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `localGetSupportingVertex__15btCylinderShapeCFRC9btVector3` | 0x804171E4 | 492 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getName__15btCylinderShapeCFv` | 0x804173D0 | 12 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btCylinderShape` | `getRadius__15btCylinderShapeCFv` | 0x804173DC | 240 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `recursedeletenode__FP6btDbvtP10btDbvtNode_804174CC` | 0x804174CC | 948 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `recursedeletenode__FP6btDbvtP10btDbvtNode` | 0x804174CC | 948 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `insertleaf__FP6btDbvtP10btDbvtNodeP10btDbvtNode` | 0x80417880 | 1216 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `btFabs__Ff` | 0x80417D40 | 12 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/BroadphaseCollision/btDbvt` | `removeleaf__FP6btDbvtP10btDbvtNode` | 0x80417D4C | 612 | parked, not written |  |
