@@ -1358,7 +1358,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2renderstate.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/common/palquant.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/resmem.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/rwgrp.c"),
