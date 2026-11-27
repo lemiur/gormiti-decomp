@@ -290,11 +290,14 @@ static RlSrcClasses *parse_cpp_classes(RlParsed *P) {
             continue;
         }
         if (!TEQ(t, "class") && !TEQ(t, "struct")) continue;
-        AvpStr prev = i ? toks[i - 1].t : AVP_S("");
+        /* `MACRO(class) Name`: the macro call stands for the class-key, the name follows its ')' */
+        bool key_macro = i >= 2 && rl_class_key_macro(toks, (size_t)n, (size_t)i - 2);
+        i32 before = key_macro ? i - 2 : i;
+        AvpStr prev = before ? toks[before - 1].t : AVP_S("");
         if (avp_str_eqz(prev, "<") || avp_str_eqz(prev, ",") || avp_str_eqz(prev, "enum") ||
             avp_str_eqz(prev, "friend") || avp_str_eqz(prev, "typename"))
             continue;
-        i32 j = i + 1;
+        i32 j = key_macro ? i + 2 : i + 1;
         while (j + 1 < n && rl_tin(&toks[j], ATTR_SPECIFIERS) && TEQ(&toks[j + 1], "(")) j = mget(match, j + 1) + 1;
         if (j >= n || toks[j].k != RL_ID) continue;
         i32 k = j + 1, bases_lo = -1;

@@ -158,6 +158,12 @@ bool rl_has_note(const RlParsed *P, i32 line, const ShsmRe *re, bool above);
 i64 rl_func_at(const RlParsed *P, i32 line);
 bool rl_no_copy_in_retail(const RlParsed *P, const RlFunc *fn);
 
+/* A macro call whose one argument is a class-key: T[i] is an identifier followed by `( class )`, `( struct )` or
+ * `( union )`, as in an alignment macro that expands to the class-key and an attribute (Bullet's
+ * `ATTRIBUTE_ALIGNED16(class) btVector3 { ... };`). The call stands for the class-key of a class head, whose name
+ * follows the `)`. n is the token count of T. */
+bool rl_class_key_macro(const RlTok *T, size_t n, size_t i);
+
 /* The check_rules.py regexes the helpers are used with. */
 const ShsmRe *rl_re_volatile_note(void); /* VOLATILE_NOTE */
 const ShsmRe *rl_re_delay_note(void);    /* DELAY_NOTE */

@@ -640,7 +640,8 @@ static void scope(Ps *ps, size_t i, size_t end, int ctx, NsList ns, AvpStr cls) 
             const RlTok *x = &T[j];
             if (x->k == RL_OP) {
                 if (TEQ(x, "(") || TEQ(x, "[")) {
-                    if (TEQ(x, "(") && paren_first < 0 && !assign && !(j > i && rl_tin(&T[j - 1], ATTR_PREV)))
+                    if (TEQ(x, "(") && paren_first < 0 && !assign && !(j > i && rl_tin(&T[j - 1], ATTR_PREV)) &&
+                        !(j > i && rl_class_key_macro(T, end, j - 1)))
                         paren_first = (i64)j;
                     i32 m = match[j];
                     j = m >= 0 ? (size_t)m + 1 : j + 1;
@@ -731,6 +732,7 @@ static void scope(Ps *ps, size_t i, size_t end, int ctx, NsList ns, AvpStr cls) 
         if (kw_idx >= 0) {
             AvpStr kind = head[kw_idx].t;
             size_t k = (size_t)kw_idx + 1;
+            if (kw_idx >= 2 && rl_class_key_macro(head, hn, (size_t)kw_idx - 2)) k++; /* MACRO(class) Name */
             while (k < hn && head[k].k == RL_ID && (TEQ(&head[k], "__attribute__") || TEQ(&head[k], "__declspec")))
                 k += 2;
             AvpStr name = avp_str("");
@@ -783,7 +785,9 @@ static void scope(Ps *ps, size_t i, size_t end, int ctx, NsList ns, AvpStr cls) 
                     if (is_open2(x)) depth++;
                     else if (is_close2(x)) depth--;
                     else if (depth == 0 && TEQ(x, "=")) break;
-                    else if (depth == 0 && x->k == RL_ID && !rl_tin(x, ATTR_SPECIFIERS)) vname = x;
+                    else if (depth == 0 && x->k == RL_ID && !rl_tin(x, ATTR_SPECIFIERS) &&
+                             !(all_caps_word(x->t) && z + 1 < tail.n && TEQ(tail.v[z + 1], ")")))
+                        vname = x; /* an upper-case macro call (`} ATTRIBUTE_ALIGNED(16);`) is an attribute */
                 }
                 if (vname) {
                     RlVar *v = RL_PUSH(a, &ps->out->vars);
@@ -1217,4 +1221,10 @@ bool rl_no_copy_in_retail(const RlParsed *P, const RlFunc *fn) {
         if (c->trailing && shsm_re_search(re, avp_str_strip(c->text), 0, AVP_END, NULL)) return true;
     }
     return false;
+}
+
+bool rl_class_key_macro(const RlTok *T, size_t n, size_t i) {
+    static const char *const CLASS_KEYS[] = {"class", "struct", "union", NULL};
+    return i + 3 < n && T[i].k == RL_ID && !rl_tin(&T[i], CLASS_KEYS) && TEQ(&T[i + 1], "(") &&
+           rl_tin(&T[i + 2], CLASS_KEYS) && TEQ(&T[i + 3], ")");
 }

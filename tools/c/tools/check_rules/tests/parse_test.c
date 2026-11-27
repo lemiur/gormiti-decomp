@@ -112,6 +112,32 @@ AVP_TEST(cpp_model) {
     CHECK(avp_set_has(P->func_names, avp_str("f")));
 }
 
+AVP_TEST(class_key_macro_head) {
+    /* Bullet's alignment macro takes the class-key: `MACRO(class) Name` is a class head, not a function */
+    RlParsed *P = parse("include/v.h", "#define ATTRIBUTE_ALIGNED16(a) a __attribute__ ((aligned (16)))\n"
+                                       "ATTRIBUTE_ALIGNED16(class) btVector3\n{\npublic:\n"
+                                       "    btVector3() {}\n    float length() const { return m_x; }\n    float m_x;\n};\n"
+                                       "ATTRIBUTE_ALIGNED16( struct)\tbtProxy : public btBase { int m_uid; };\n"
+                                       "int f(int a) { return a; }\n"
+                                       "class E { int e; } ATTRIBUTE_ALIGNED(16);\nstruct G { int g; } g1(2);\n");
+    REQUIRE(P->ok);
+    REQUIRE(P->p.vars.n == 1); /* the trailing macro call after E's body is an attribute, g1 a variable */
+    CHECK_STR(P->p.vars.v[0].name, "g1");
+    CHECK(!func(P, "ATTRIBUTE_ALIGNED16"));
+    REQUIRE(P->p.aggs.n == 4);
+    CHECK_STR(P->p.aggs.v[0].kind, "class");
+    CHECK_STR(P->p.aggs.v[0].name, "btVector3");
+    CHECK_EQ_I64(P->p.aggs.v[0].line, 2);
+    CHECK_STR(P->p.aggs.v[1].kind, "struct");
+    CHECK_STR(P->p.aggs.v[1].name, "btProxy");
+    REQUIRE(P->p.aggs.v[1].member_decls.n == 1);
+    CHECK_STR(P->p.aggs.v[1].member_decls.v[0].name, "m_uid");
+    REQUIRE(func(P, "btVector3::length"));
+    CHECK_STR(func(P, "btVector3::length")->in_class, "btVector3");
+    REQUIRE(func(P, "btVector3::btVector3"));
+    REQUIRE(func(P, "f"));
+}
+
 AVP_TEST(notes_and_derived) {
     RlParsed *P = parse("src/v.c", "#define DATA_OFFSET 4\n#define HDR_OFS 8\nvoid f(void) {\n"
                                    "    volatile u32 a; // volatile: delay loop, ref\n}\n"

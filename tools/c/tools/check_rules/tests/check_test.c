@@ -274,6 +274,18 @@ AVP_TEST(function_body_r14_r17) {
     CHECK(count(r, "R17", "match", "do { } while ( 0 )") == 1);
 }
 
+AVP_TEST(class_key_macro_members) {
+    /* the inline members of a `MACRO(class) Name` class are member functions, not locals of a function named after
+     * the macro */
+    Run r = check("include/t.h", "ATTRIBUTE_ALIGNED16(class) btSphereShape : public btConvexShape {\npublic:\n"
+                                 "    void setUnscaledRadius(float r) { m_radius = r; }\n"
+                                 "    virtual const char *getName() const { return \"SPHERE\"; }\n"
+                                 "    float m_radius;\n};\n");
+    CHECK(count(r, "R17", NULL, NULL) == 0);
+    for (size_t i = r.start; i < r.ck->findings.n; i++)
+        CHECK(!avp_str_eqz(r.ck->findings.v[i].func, "ATTRIBUTE_ALIGNED16"));
+}
+
 AVP_TEST(locals_control_literals) {
     Run r = check("src/t.c", "/* f */\nvoid f(int a) {\n    int unused;\n    extern int g_x;\n    register int k = a;\n"
                              "    if (a) g(k);\n    while ((a = h()) != 0) {}\n    if (a = 2) {}\n"

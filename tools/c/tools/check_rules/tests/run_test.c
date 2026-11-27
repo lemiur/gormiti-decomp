@@ -99,6 +99,27 @@ AVP_TEST(cpp_classes) {
     CHECK_STR(cs->v[1].name, "N::A::In");
 }
 
+AVP_TEST(cpp_classes_class_key_macro) {
+    /* `MACRO(class) Name` (Bullet's ATTRIBUTE_ALIGNED16) is a class head: its bases and methods are indexed */
+    RlParsed *P = rl_parse(avp_arena(), AVP_S("include/s.h"),
+                           AVP_S("ATTRIBUTE_ALIGNED16(class) btConvexShape : public btCollisionShape {\npublic:\n"
+                                 "  virtual ~btConvexShape();\n  virtual float getMargin() const = 0;\n};\n"
+                                 "ATTRIBUTE_ALIGNED16 (struct) btNode { int m_escape; };\n"),
+                           NULL);
+    const RlSrcClasses *cs = rl_cpp_classes(P);
+    REQUIRE(cs->n == 2);
+    const RlSrcClass *c = &cs->v[0];
+    CHECK_STR(c->name, "btConvexShape");
+    CHECK_EQ_I64(c->line, 1);
+    CHECK(!c->template_);
+    REQUIRE(c->bases.n == 1);
+    CHECK_STR(c->bases.v[0], "btCollisionShape");
+    REQUIRE(c->methods.n == 2);
+    CHECK_STR(c->methods.v[0].name, "~");
+    CHECK(c->methods.v[1].pure && c->methods.v[1].sig.const_);
+    CHECK_STR(cs->v[1].name, "btNode");
+}
+
 static const char *const BASE =
     "class Base {\npublic:\n    virtual ~Base();\n    virtual void fn_A();\n    int x;\n};\n"
     "class Derived : public Base {\npublic:\n    virtual void fn_B();\n};\n";
