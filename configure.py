@@ -1285,7 +1285,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom.c"),
