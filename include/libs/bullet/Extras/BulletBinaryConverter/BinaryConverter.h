@@ -1,15 +1,21 @@
 // Climax's Bullet shape converter (libBulletBinConverter): no public source exists; reconstructed from the target
 // and this game's DWARF (declaration file and lines of BulletObjectsHandler, member layout of
 // BulletBinaryConverter). Member functions are declared in the order of their definitions in BinaryConverter.cpp
-// (the link maps); the ones the Final link dropped are declared only.
+// (the link maps). Parameter names the DWARF does not record are invented, and so are the return types of the
+// functions the Final link dropped (load, the write functions, save).
 #ifndef BINARY_CONVERTER_H
 #define BINARY_CONVERTER_H
 
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision/CollisionShapes/btShapeHull.h"
-#include "BulletCollision/Gimpact/btGImpactShape.h"
 
+class btGImpactMeshShape;
+class btGImpactCompoundShape;
 struct RwChunkHeaderInfo;
+
+// The identifier that follows the RenderWare chunk header of a converter stream. The name is the Debug build's
+// assertion text in BulletBinaryConverter::read; that it is a macro is unconfirmed.
+#define BulletBinaryLoaderID 616
 
 // Receives the shapes a BulletBinaryConverter reads, and its messages.
 class BulletObjectsHandler

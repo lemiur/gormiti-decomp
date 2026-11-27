@@ -1,11 +1,17 @@
 // Climax's Bullet shape converter (libBulletBinConverter): no public source exists. Reconstructed from the target,
 // this game's DWARF (Final and Debug builds: parameters, locals and the line of every instruction) and the link
-// maps (definition order, and the functions the Final link dropped).
+// maps (definition order, and the functions the Final link dropped). The functions the Final link dropped and no
+// live function inlines (load, readGimpactMeshShape, the write functions, save, writeBufferToFile) are declared only.
 #include "libs/bullet/Extras/BulletBinaryConverter/BinaryConverter.h"
+// After BinaryConverter.h: MWCC emits the vtables a unit owns in reverse order of their class definitions, and the
+// target's .data holds BulletBinaryConverter's vtable after the Gimpact ones.
+#include "BulletCollision/Gimpact/btGImpactShape.h"
 
+#include <assert.h>
 #include <string.h>
 
-// Reverses the byte order of a 32-bit value. No copy in retail (inlined into its callers).
+// Reverses the byte order of a 32-bit value.
+// no copy in retail (inlined)
 int IntReverseByteOrder(int i)
 {
 	unsigned char b1, b2, b3, b4;
@@ -18,7 +24,8 @@ int IntReverseByteOrder(int i)
 	return ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + b4;
 }
 
-// Reverses the byte order of a float. No copy in retail (inlined into its callers).
+// Reverses the byte order of a float.
+// no copy in retail (inlined)
 float FloatReverseByteOrder(float f)
 {
 	int* tmp = (int*)&f;
@@ -44,7 +51,9 @@ bool BulletBinaryConverter::loadFromMemory(const char* data, unsigned long size)
 	return read(data, size);
 }
 
-// No copy in retail (inlined into its callers).
+// Reads a rotation matrix, row by row. The order in which the nine arguments are evaluated is unspecified: the
+// Final build reads them in row order, the Debug build in reverse.
+// no copy in retail (inlined)
 btMatrix3x3 BulletBinaryConverter::readMatrix()
 {
 	return btMatrix3x3(readFloat(), readFloat(), readFloat(),
@@ -52,7 +61,8 @@ btMatrix3x3 BulletBinaryConverter::readMatrix()
 					   readFloat(), readFloat(), readFloat());
 }
 
-// No copy in retail (inlined into its callers).
+// Reads a rotation matrix and an origin.
+// no copy in retail (inlined)
 btTransform BulletBinaryConverter::readTransform()
 {
 	btMatrix3x3 rot = readMatrix();
@@ -188,7 +198,8 @@ btStridingMeshInterface* BulletBinaryConverter::readStridingMesh()
 	return meshInterface;
 }
 
-// No copy in retail (inlined into its callers).
+// Reads a float and reverses its byte order.
+// no copy in retail (inlined)
 float BulletBinaryConverter::readFloat()
 {
 	float value = 0.0f;
@@ -199,7 +210,8 @@ float BulletBinaryConverter::readFloat()
 	return value;
 }
 
-// No copy in retail (dead-stripped).
+// Reads a 16-bit value and reverses its byte order.
+// no copy in retail (inlined)
 short BulletBinaryConverter::readShort()
 {
 	short value = 0;
@@ -221,7 +233,8 @@ int BulletBinaryConverter::readInt()
 	return value;
 }
 
-// No copy in retail (inlined into its callers).
+// Copies the next readSize bytes of the buffer to dst; past the end of the buffer it copies nothing and empties it.
+// no copy in retail (inlined)
 void BulletBinaryConverter::readBuff(char* dst, unsigned long readSize)
 {
 	if (m_currentBufferSize >= readSize)
@@ -237,7 +250,16 @@ void BulletBinaryConverter::readBuff(char* dst, unsigned long readSize)
 	}
 }
 
-// No copy in retail (inlined into its callers).
+// Skips the RenderWare chunk header in front of the shape data.
+// no copy in retail (inlined)
+void BulletBinaryConverter::skipRwHeader()
+{
+	m_currentBuffer += 20;
+	m_currentBufferSize -= 20;
+}
+
+// Frees the buffer and forgets it.
+// no copy in retail (inlined)
 void BulletBinaryConverter::reset()
 {
 	if (m_currentBuffer)
@@ -338,4 +360,32 @@ btCollisionShape* BulletBinaryConverter::readCollisionShape()
 	}
 
 	return shape;
+}
+
+// 0x80454C8C
+bool BulletBinaryConverter::read(const char* buffer, unsigned long size)
+{
+	reset();
+
+	m_currentBuffer = (char*)buffer;
+	m_currentBufferSize = size;
+
+	skipRwHeader();
+	int id = readInt();
+	assert(id == BulletBinaryLoaderID); // Debug build: assertion at this point (Gormiti Debug)
+	if (id == BulletBinaryLoaderID)
+	{
+		int collidersCnt = readInt();
+		for (int i = 0; i < collidersCnt; i++)
+		{
+			btTransform transform = readTransform();
+			btCollisionShape* shape = readCollisionShape();
+			if (shape)
+			{
+				m_objHandler->ShapeAdded(shape, shape->getLocalScaling(), transform);
+			}
+		}
+		return true;
+	}
+	return false;
 }
