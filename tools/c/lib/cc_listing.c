@@ -115,6 +115,11 @@ static bool search_reloc(AvpStr s, RelocM *m) {
             m->name_e = e;
             return true;
         }
+        if (e) {
+            /* A quoted name is one token: an '@' inside it (MWCC's "@unnamed@file@") is not a relocation tail. */
+            p = e - 1;
+            continue;
+        }
         e = match_unquoted(s, p);
         if (e && reloc_tail(s, e, m)) {
             m->start = m->name_s = p;

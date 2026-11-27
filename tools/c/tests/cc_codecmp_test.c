@@ -171,6 +171,13 @@ AVP_TEST(parse_row_operands) {
     r = cc_parse_row(a, 0, AVP_S("addi r3, r3, lbl_80004000-0x10@l"));
     CHECK_STR(r.norm, "addi r3, r3, SYM@l");
     CHECK_EQ_I64(r.ref.off, -16);
+    r = cc_parse_row(a, 0, AVP_S("bl \"getStart__Q24FMOD30@unnamed@file_cpp@FUi\""));
+    CHECK_STR(r.ref.name, "getStart__Q24FMOD30@unnamed@file_cpp@FUi");
+    CHECK_STR(r.ref.kind, "rel24");
+    CHECK_STR(r.norm, "bl SYM");
+    r = cc_parse_row(a, 0, AVP_S("lwz r0, \"x__Q24FMOD30@unnamed@file_cpp@FUi\"+0x4@sda21(r13)"));
+    CHECK_STR(r.ref.name, "x__Q24FMOD30@unnamed@file_cpp@FUi");
+    CHECK_STR(r.ref.kind, "sda21");
     r = cc_parse_row(a, 0, AVP_S("bl memset+0x8"));
     CHECK_STR(r.norm, "bl SYM");
     CHECK_STR(r.ref.kind, "rel24");
