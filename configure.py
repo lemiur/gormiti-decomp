@@ -1938,7 +1938,7 @@ config.libs = [
             Object(Matching, "libs/FMOD/src/fmod_dsp_soundcard.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_dsp_wavetable.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_dspi.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_codec.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_codec.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_codec_fsb.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_codec_raw.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_codec_user.cpp"),
