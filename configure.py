@@ -1372,7 +1372,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/rescache.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/rpskin.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcn.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcn.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcng.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skinmatrixblend.c"),
