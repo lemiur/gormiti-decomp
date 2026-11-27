@@ -13,9 +13,9 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 2798 / 24152 | 652604 / 5219464 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2798 / 24152 | 652604 / 5219464 |
-| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 80 | 8516 |
+| **matched under the rules** (headline) | 2798 / 24153 | 652604 / 5219548 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2799 / 24153 | 652688 / 5219548 |
+| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 79 | 8432 |
 | linked from source in total (objdiff "complete") | 2878 | 661120 |
 | `Matching` units | 299 / 1232 | |
 <!-- ledger:end numbers -->
@@ -1239,7 +1239,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/os/OS` | `__OSGetExceptionHandler` | 0x803934C0 | 16 | matched |  |
 | `revolution/os/OS` | `OSExceptionVector` | 0x803934D0 | 156 | ORIGINAL-ASM |  |
 | `revolution/os/OS` | `OSDefaultExceptionHandler` | 0x80393570 | 88 | ORIGINAL-ASM |  |
-| `revolution/os/OS` | `__OSPSInit` | 0x803935D0 | 84 | ORIGINAL-ASM |  |
+| `revolution/os/OS` | `__OSPSInit` | 0x803935D0 | 84 | MATCH-PENDING (R18) |  |
 | `revolution/os/OS` | `__OSGetDIConfig` | 0x80393630 | 16 | matched |  |
 | `revolution/os/OS` | `OSRegisterVersion` | 0x80393640 | 16 | matched |  |
 | `revolution/os/OS` | `OSGetAppGamename` | 0x80393650 | 132 | matched |  |
