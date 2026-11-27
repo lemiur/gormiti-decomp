@@ -44,6 +44,22 @@ bool BulletBinaryConverter::loadFromMemory(const char* data, unsigned long size)
 	return read(data, size);
 }
 
+// No copy in retail (inlined into its callers).
+btMatrix3x3 BulletBinaryConverter::readMatrix()
+{
+	return btMatrix3x3(readFloat(), readFloat(), readFloat(),
+					   readFloat(), readFloat(), readFloat(),
+					   readFloat(), readFloat(), readFloat());
+}
+
+// No copy in retail (inlined into its callers).
+btTransform BulletBinaryConverter::readTransform()
+{
+	btMatrix3x3 rot = readMatrix();
+	btVector3 orig = readVector3();
+	return btTransform(rot, orig);
+}
+
 // 0x80451E50
 btVector3 BulletBinaryConverter::readVector3()
 {
@@ -174,6 +190,40 @@ void BulletBinaryConverter::reset()
 	m_currentBuffer = NULL;
 	m_currentBufferSize = 0;
 	m_currentBufferCapacity = 0;
+}
+
+// 0x80453720
+btGImpactCompoundShape* BulletBinaryConverter::readGimpactCompaundShape()
+{
+	btGImpactCompoundShape* shape = new btGImpactCompoundShape();
+	int numChildren = readInt();
+	for (int i = 0; i < numChildren; i++)
+	{
+		btTransform chTransform = readTransform();
+		btCollisionShape* chshape = readCollisionShape();
+		if (chshape)
+		{
+			shape->addChildShape(chTransform, chshape);
+		}
+	}
+	return shape;
+}
+
+// 0x804542D0
+btCompoundShape* BulletBinaryConverter::readCompaundShape()
+{
+	btCompoundShape* shape = new btCompoundShape(true);
+	int numChildren = readInt();
+	for (int i = 0; i < numChildren; i++)
+	{
+		btTransform chTransform = readTransform();
+		btCollisionShape* chshape = readCollisionShape();
+		if (chshape)
+		{
+			shape->addChildShape(chTransform, chshape);
+		}
+	}
+	return shape;
 }
 
 // 0x80454B40
