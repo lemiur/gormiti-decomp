@@ -1268,7 +1268,7 @@ config.libs = [
     RenderWareLib(
         "RPworld",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/babinwor.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/babinwor.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baclump.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/bageomet.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/balight.c"),
