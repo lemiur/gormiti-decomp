@@ -1362,7 +1362,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/common/palquant.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/resmem.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/rwgrp.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/rwstring.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/rwstring.c"),
         ],
     ),
     RenderWareLib(
