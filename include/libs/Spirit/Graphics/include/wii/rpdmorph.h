@@ -64,12 +64,18 @@ typedef struct RpDMorphTarget {
     RwSphere boundingSphere;        /* 0x30 */
 } RpDMorphTarget;
 
+/* The GameCube delta-morph data of a geometry: the base arrays its targets apply to (Gormiti DWARF). */
+typedef struct DMorphPlatformDataTag {
+    void* basePointers[4];          /* 0x00 */
+} DMorphPlatformData;
+
 /* The delta-morph plugin data of a geometry: its targets and the current weight of each, which follow the
-   targets in the same block. */
+   targets in the same block, and the platform's data (Gormiti DWARF, gcn/dmorphcommon.c). */
 typedef struct rpDMorphGeometryData {
     RwUInt32 numDMorphTargets;      /* 0x00 */
     RpDMorphTarget* dMorphTargets;  /* 0x04 */
     RwReal* currValues;             /* 0x08 */
+    DMorphPlatformData platformData; /* 0x0C */
 } rpDMorphGeometryData;
 
 /* The offset of the delta-morph data pointer in a geometry (Gormiti link map: RpDMorph.a dmphgeom.obj). */

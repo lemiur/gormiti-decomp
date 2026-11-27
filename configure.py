@@ -1184,7 +1184,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/gcn/dmorphasm.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/gcn/dmorphcommon.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/dmorph/dmphanim.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphgeom.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/dmorph/dmphgeom.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphintp.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/dmorph/rpdmorph.c"),
         ],
