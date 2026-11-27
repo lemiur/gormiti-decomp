@@ -179,6 +179,7 @@ typedef struct GcObj {
     const char *dedup;
     i64 addr;
     const u8 *mk; /* masked() (computed on first use) */
+    i64 align;    /* built side: the symbol's alignment from MWCC's .comment section (0: unknown) */
 } GcObj;
 typedef AVP_VEC(GcObj *) GcObjVec;
 GcObj *gc_obj_new(AvpArena *a, const char *name, i64 off, i64 size, const u8 *data, i64 dlen, bool gap,

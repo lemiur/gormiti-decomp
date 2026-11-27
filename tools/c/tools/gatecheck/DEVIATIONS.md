@@ -48,3 +48,15 @@ No regular-expression engine exists yet; gatecheck's regexes are hand scanners, 
 ## D-gatecheck-post-4. Address-named objects paired by position must carry the same name
 - Behaviour: `layout` reports `ORDER` when a retail object `lbl_<hex>` and the built object paired with it at its place are both address-named and differ in name. Such objects are anonymous to the pairing (size and content only), so two zero-filled counters of equal size defined in the wrong order (MWCC puts uninitialised small data out in reverse order of definition) paired by position and passed; rppvs.c's `lbl_8052B348`/`lbl_8052B34C` `.sbss` counters flipped red at the link hash. The names are the source's own (symbols.txt), so a swap is a real difference.
 - Reason: a layout verdict that is green on a layout the link rejects.
+
+## D-gatecheck-post-5. A stripped section is compared in the link's own re-layout
+- Behaviour: when a built data section holds objects the link drops (`DEADSTRIP`, `DEDUP`) and the object records
+  every kept symbol's alignment (MWCC's `.comment` section: a 0x2C-byte `CodeWarrior` header, then one 8-byte entry
+  per symbol, alignment first), `layout` lays the kept objects out again in order, each at the next multiple of its
+  own alignment, and compares that layout (offsets, the section total and the whole-section bytes) exactly, with a
+  `RELAID` note. Without that record (assembler objects, bytes no symbol covers) the old allowance (`after_dead`,
+  `realigned`) still applies.
+- Reason: the allowance only excused a delta that returned to its value before the dropped object. Bullet's
+  function-local constants (`@LOCAL@buildTree__14btQuantizedBvhFii@sizeQuantizedNode`, `@LOCAL@dBoxBox2...@fudge_factor`,
+  map `UNUSED`) sit before a float and an 8-aligned double: the float moves back 4 bytes and the double 8, so the
+  delta went +4, +8 and a section the link lays out like retail's was reported `OFFSET`.

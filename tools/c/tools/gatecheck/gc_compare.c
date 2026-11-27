@@ -414,6 +414,55 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
     }
     for (size_t i = 0; i < nb; i++)
         if (!B[i]->dead) avp_vec_push(&Bl, B[i]);
+    /* The link drops the dead objects and lays the ones it keeps out again in order, each at the next multiple of
+       its own alignment. When the object records every kept object's alignment (MWCC's .comment section), compare
+       that layout: copies of the kept objects at their linked offsets, with the section's bytes and relocations
+       rebuilt from them. Without it (an assembler object, or bytes no symbol covers) the offset deltas are read
+       with the after_dead / realigned allowance below. */
+    bool relaid = false;
+    i64 relaid_size = 0;
+    u8 *relaid_bytes = NULL;
+    GcRelocVec relaid_relocs = {0};
+    if (ndead && Bl.n) {
+        bool known = true;
+        for (size_t q = 0; q < Bl.n && known; q++) known = Bl.v[q]->align > 0 && !Bl.v[q]->synthetic;
+        if (known) {
+            i64 pos = 0;
+            for (size_t q = 0; q < Bl.n; q++) {
+                GcObj *o = AVP_NEW(a, GcObj);
+                *o = *Bl.v[q];
+                o->off = (pos + o->align - 1) / o->align * o->align;
+                o->after_dead = false;
+                pos = gc_obj_end(o);
+                Bl.v[q] = o;
+            }
+            relaid = true;
+            relaid_size = pos;
+            if (bbytes) {
+                relaid_bytes = AVP_NEWN(a, u8, (size_t)pos + 1);
+                for (size_t q = 0; q < Bl.n; q++) {
+                    const GcObj *o = Bl.v[q];
+                    if (o->data && o->dlen) memcpy(relaid_bytes + o->off, o->data, (size_t)o->dlen);
+                    for (size_t z = 0; z < o->relocs.n; z++) {
+                        GcReloc rr = o->relocs.v[z];
+                        rr.off += o->off;
+                        avp_vec_push(&relaid_relocs, rr);
+                    }
+                }
+                gc_relocs_dict(&relaid_relocs);
+                bbytes = relaid_bytes;
+                blen = pos;
+                brelocs = &relaid_relocs;
+            }
+        }
+    }
+    /* offsets and sizes are the link's own: the stripped layout is compared as exactly as an unstripped one */
+    bool exact = !ndead || relaid;
+    if (relaid)
+        add(&c, "RELAID",
+            avp_pyfmt(a, "kept objects laid out again with their own alignments: 0x%X bytes (0x%X before stripping)",
+                      relaid_size, bsize),
+            false);
     GcPairVec pairs = gc_align_objects(Rl.v, Rl.n, Bl.v, Bl.n);
     u8 *used_r = AVP_NEWN(a, u8, Rl.n + 1), *used_b = AVP_NEWN(a, u8, Bl.n + 1);
     for (size_t q = 0; q < pairs.n; q++) {
@@ -565,7 +614,7 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
                 avp_pyfmt(a, "%s: retail size 0x%X, built size 0x%X (retail +0x%X, built +0x%X)", r->name, r->size,
                           b->size, r->off, b->off),
                 true);
-        if (moved || (r->size == b->size && !ndead))
+        if (moved || (r->size == b->size && exact))
             add(&c, "ORDER",
                 avp_pyfmt(a, "%s: retail +0x%X, built +0x%X (%s)", r->name, r->off, b->off,
                           moved ? "moved within the section" : "same neighbours, different offset"),
@@ -674,7 +723,13 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
 
     /* ---- totals and alignment */
     if (has_rspan) {
-        if (ndead) {
+        if (relaid) {
+            i64 d = rspan - relaid_size;
+            if (d < 0 || d >= (balign > 32 ? balign : 32))
+                add(&c, "TOTAL",
+                    avp_pyfmt(a, "built kept objects laid out end at 0x%X, retail span 0x%X", relaid_size, rspan),
+                    true);
+        } else if (ndead) {
             i64 live_sum = 0;
             for (size_t q = 0; q < Bl.n; q++) live_sum += Bl.v[q]->size;
             if (rspan < live_sum - 8 * (i64)Bl.n || rspan > bsize + 31)
@@ -693,7 +748,7 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
             true);
 
     /* ---- whole-section bytes (catches what the object pairing cannot explain) */
-    if (rbytes && bbytes && has_rspan && !ndead) {
+    if (rbytes && bbytes && has_rspan && exact) {
         i64 n = rspan;
         AvpI64Vec both = {0};
         for (size_t q = 0; q < rrelocs->n; q++) avp_vec_push(&both, rrelocs->v[q].off);
@@ -715,9 +770,9 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
                     at_r = R[q]->name;
                     break;
                 }
-            for (size_t q = 0; q < nb; q++)
-                if (B[q]->off <= k && k < gc_obj_end(B[q])) {
-                    at_b = B[q]->name;
+            for (size_t q = 0; q < Bl.n; q++)
+                if (Bl.v[q]->off <= k && k < gc_obj_end(Bl.v[q])) {
+                    at_b = Bl.v[q]->name;
                     break;
                 }
             add(&c, "BYTES",
@@ -731,6 +786,7 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
     }
     avp_vec_free(&pairs);
     avp_vec_free(&pre_dead);
+    avp_vec_free(&relaid_relocs);
     avp_vec_free(&Rl);
     avp_vec_free(&Bl);
     avp_vec_free(&left_r);

@@ -163,9 +163,30 @@ static GcRelocVec relocs_range(const GcRelocVec *v, i64 lo, i64 hi, i64 shift) {
     return out;
 }
 
+/* The per-symbol alignments MWCC records in its .comment section: a 0x2C-byte header starting "CodeWarrior", then
+   one 8-byte entry per symbol-table entry (alignment as a big-endian word, then flag bytes). The linker re-lays the
+   objects it keeps with these alignments. NULL when the object has no such section (an assembler object) or the
+   section does not have exactly one entry per symbol. */
+static i64 *comment_aligns(AvpArena *a, const GcElf *e) {
+    for (size_t k = 0; k < e->nsecs; k++) {
+        const GcSec *sec = &e->secs[k];
+        if (strcmp(sec->name, ".comment") != 0 || sec->type != 1) continue;
+        AvpStr d = gc_elf_section_data(e, sec);
+        if (d.n < 0x2C || memcmp(d.p, "CodeWarrior", 11) != 0 || d.n != 0x2C + 8 * e->nsyms) return NULL;
+        i64 *al = AVP_NEWN(a, i64, e->nsyms + 1);
+        for (size_t s = 0; s < e->nsyms; s++) {
+            const u8 *p = (const u8 *)d.p + 0x2C + 8 * s;
+            al[s] = ((i64)p[0] << 24) | ((i64)p[1] << 16) | ((i64)p[2] << 8) | (i64)p[3];
+        }
+        return al;
+    }
+    return NULL;
+}
+
 GcBuiltSections *gc_built_sections(AvpArena *a, GcElf *e, const AvpSet *kept, const GcDedupeVec *dedupe) {
     gc_elf_symbols(a, e);
     size_t ns = e->nsyms;
+    const i64 *aligns = comment_aligns(a, e);
     u8 *live = kept ? gc_live_symbols(a, e, kept, NULL) : NULL;
     const char **dedup_of = AVP_NEWN(a, const char *, ns + 1);
     if (live && dedupe && dedupe->n) {
@@ -301,6 +322,7 @@ GcBuiltSections *gc_built_sections(AvpArena *a, GcElf *e, const AvpSet *kept, co
                     GcObj *o = gc_obj_new(a, s->name, base + s->value, s->size,
                                           has ? (const u8 *)(od.p ? od.p : "") : NULL, (i64)od.n, false, false);
                     o->relocs = relocs_range(&relocs, base + s->value, base + s->value + s->size, base + s->value);
+                    if (aligns && s->index >= 0 && s->index < (i64)ns) o->align = aligns[s->index];
                     if (live && !live[s->index] && !gc_is_root_section(name)) {
                         o->dead = true;
                         o->dedup = dedup_of[s->index];

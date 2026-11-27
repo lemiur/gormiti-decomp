@@ -222,6 +222,69 @@ AVP_TEST(deadstrip_does_not_excuse_unexplained_padding) {
     CHECK(fx_has(res, "DEADSTRIP", false));
 }
 
+/* ---- the link's own re-layout from MWCC's per-symbol alignments (.comment) ---- */
+
+/* An MWCC-style object: .sdata2 holds float A, a 4-byte function-local constant @LOCAL@f@k, float B and an 8-aligned
+ * double D (A +0, @LOCAL@ +4, B +8, padding, D +0x10); .comment records each symbol's alignment. func references A, B
+ * and D, and @LOCAL@ too when ref_local. With extra_retail, the retail split also holds a float E after D. */
+static GcLayoutResult *comment_layout(bool ref_local, bool extra_retail) {
+    const FxAsmObj objs[] = {
+        {"A", 0, 4, FX_BODY(".float 1")},
+        {"B", 4, 4, FX_BODY(".float 2")},
+        {"D", 8, 8, FX_BODY(".double 3")},
+        {"E", 0x10, 4, FX_BODY(".float 4")},
+    };
+    size_t nobj = extra_retail ? 4 : 3;
+    u32 rend = FX_START + (extra_retail ? 0x18 : 0x10);
+    const char *asm_text = fx_data_asm(".sdata2", FX_START, rend, objs, nobj);
+    AvpBuf r, bd, cm;
+    avp_buf_init(&r, avp_arena());
+    avp_buf_init(&bd, avp_arena());
+    avp_buf_init(&cm, avp_arena());
+    const u32 rw[6] = {0x3F800000, 0x40000000, 0x40080000, 0, 0x40800000, 0};
+    for (int i = 0; i < (extra_retail ? 6 : 4); i++) fx_be32(&r, rw[i]);
+    const u32 bw[6] = {0x3F800000, 0x00000004, 0x40000000, 0, 0x40080000, 0};
+    for (int i = 0; i < 6; i++) fx_be32(&bd, bw[i]);
+    FxElfSym syms[6] = {{"x.cpp", 0, 0, GC_STT_FILE, 0, GC_SHN_ABS}, {"A", 0, 4, GC_STT_OBJECT, 0, 1},
+                        {"@LOCAL@f@k", 4, 4, GC_STT_OBJECT, 2, 1},    {"B", 8, 4, GC_STT_OBJECT, 0, 1},
+                        {"D", 16, 8, GC_STT_OBJECT, 0, 1},            {"func", 0, 16, GC_STT_FUNC, 1, 2}};
+    /* one 8-byte entry per symbol-table entry, the null symbol first: alignment, then flag bytes */
+    avp_buf_putn(&cm, "CodeWarrior", 11);
+    while (cm.n < 0x2C) avp_buf_putc(&cm, 0);
+    const u32 al[7] = {0, 1, 4, 4, 4, 8, 4};
+    for (int i = 0; i < 7; i++) {
+        fx_be32(&cm, al[i]);
+        fx_be32(&cm, 0);
+    }
+    FxElfRel rels[4] = {{2, 0, 2, 4, 0}, {2, 4, 4, 4, 0}, {2, 8, 5, 4, 0}, {2, 12, 3, 4, 0}};
+    FxElfSec secs[3] = {{".sdata2", 1, 2, 8, avp_buf_str(&bd), 0, 0},
+                        {".text", 1, 6, 4, AVP_S("`\0\0\0`\0\0\0`\0\0\0`\0\0\0"), 0, 0},
+                        {".comment", 1, 0, 1, avp_buf_str(&cm), 0, 0}};
+    return fx_layout(fx_elf(secs, 3, syms, 6, rels, ref_local ? 4 : 3), asm_text, avp_buf_str(&r), NULL);
+}
+
+AVP_TEST(deadstrip_relays_with_comment_alignments) {
+    /* the dead @LOCAL@ constant goes: B moves to +4 (its own alignment 4) and D to +8 (alignment 8), the retail layout */
+    GcLayoutResult *res = comment_layout(false, false);
+    fx_check_no_differences(res);
+    CHECK(fx_has(res, "DEADSTRIP", false));
+    CHECK(fx_has(res, "RELAID", false));
+}
+
+AVP_TEST(referenced_local_constant_is_kept_and_reported) {
+    /* referenced from func, the constant stays in the link, so retail's layout without it is a difference */
+    GcLayoutResult *res = comment_layout(true, false);
+    CHECK(!fx_has(res, "DEADSTRIP", false));
+    CHECK(!fx_has(res, "RELAID", false));
+    CHECK(fx_has(res, "EXTRA", true));
+}
+
+AVP_TEST(relaid_layout_still_reports_a_missing_retail_object) {
+    GcLayoutResult *res = comment_layout(false, true);
+    CHECK(fx_has(res, "RELAID", false));
+    CHECK(fx_has(res, "MISSING", true));
+}
+
 /* ---- weak objects the linker deduplicates ---- */
 static const char *weak_asm(void) {
     /* retail .data: Table (its word at +4 points at the RTTI record, which another unit holds) */
