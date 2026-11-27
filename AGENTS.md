@@ -131,11 +131,12 @@ for reading; never paste its output as source. Generated output goes in `build/`
 in `orig/`, the source archive and any disc image are never committed. Commit messages name the change
 (`match: reconstruct OSInit`, `split: add RVL SDK os units`).
 
-**Reference policy (user's ruling).** For third-party libraries (RVL SDK, MSL, the Metrowerks runtime, MetroTRK
-and similar public libraries), workers may use other public decomp projects' reconstructed source (for example
-zeldaret/tp, ogws) as a reference. Every source file that used such a reference carries a header comment naming
-the project and the file, e.g. `// Reference: zeldaret/tp libs/revolution/src/os/OSThread.c`. Game (Climax) code
-has no such reference other than SHSM's (item 4 above).
+**Reference policy (user's ruling, 2026-11-26).** Any public source may be used as a reference, including other
+public decompilation projects' reconstructed source (for example zeldaret/tp, ogws), the public releases of the
+open-source middleware in this link (zlib, Bullet Physics) and SHSM (item 4 above). This covers every library and the
+game (Climax) code. Every source file that used such a reference carries a header comment naming the project and the
+file, e.g. `// Reference: zeldaret/tp libs/revolution/src/os/OSThread.c`. The vendor-source ruling below still
+applies.
 
 **Reference first (user's ruling, 2026-10-23).** Before working on any library, check whether a public Wii (or
 GameCube, for shared libraries) decomp project, or SHSM, has already decompiled it. If one has, start from that
@@ -143,8 +144,7 @@ project's code rather than reconstructing from scratch, and bring it to this pro
 standards: our unit layout, headers and naming per module, the reader test and every [match] rule, the
 `// Reference:` header comment, and the byte gate on our binary. A reference body that matches only through a
 fakematch, or that differs from our build, is adapted, not copied as-is. The vendor-source ruling below still
-applies. Open item: whether the public releases of the open-source middleware in this link (zlib, Bullet Physics)
-count as such references is not yet ruled; SHSM matched zlib 1.2.3 from source.
+applies.
 
 **Vendor source (user's ruling, 2026-10-18, narrowed 2026-11-14).** Vendor `.c` source re-hosted without a licence
 is not used, not even for reading, and no vendor text is copied: declarations are written in this project's headers,

@@ -40,9 +40,9 @@ is still a starting point for its paired functions; its other functions are anot
 The Climax code is mostly another revision: 116 of its 142 units have no pair.
 
 zlib (outside the table): `adler32.c` and `crc32.c` are direct (1,056 and 2,060 bytes); `inflate.c` (4 of 6
-functions), `zutil.c` (1 of 2) are partial; `inffast.c` and `inftrees.c` have no pair. Once public zlib source is
-ruled usable (an open item in `AGENTS.md`), the two direct units are the cheapest next ports: they compile to 100%
-unchanged (`docs/toolchain.md`).
+functions), `zutil.c` (1 of 2) are partial; `inffast.c` and `inftrees.c` have no pair. Public zlib source is a
+usable reference (`AGENTS.md`, "Reference policy"); the two direct units are the cheapest next ports: they compile to
+100% unchanged (`docs/toolchain.md`).
 
 ## Directly portable units
 
