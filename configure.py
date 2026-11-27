@@ -1368,7 +1368,7 @@ config.libs = [
     RenderWareLib(
         "RpSkin2",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/bsplit.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/skin2/bsplit.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/rescache.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/rpskin.c"),
