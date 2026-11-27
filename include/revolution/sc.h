@@ -49,6 +49,7 @@ typedef enum SCItemID {
     SC_ITEM_ID_BT_SENSOR_BAR_POSITION,
     SC_ITEM_ID_DVD_CONFIG,
     SC_ITEM_ID_WWW_RESTRICTION,
+    SC_ITEM_ID_MOTION_PLUS_MOVIE,
     SC_ITEM_ID_TEMPORARY_TITLE_ID,
     SC_ITEM_ID_MAX_PLUS1
 } SCItemID;
@@ -155,18 +156,20 @@ typedef struct SCBtDeviceInfoArray {
     };
 } SCBtDeviceInfoArray;
 
-typedef struct SCBtCmpDeviceInfo {
+typedef struct SCBtCmpDevInfo {
     /* 0x00 */ BD_ADDR addr;
     /* 0x06 */ u8 name[64];
     /* 0x46 */ LINK_KEY linkKey;
-} SCBtCmpDeviceInfo;
+} SCBtCmpDevInfo;
 
-typedef struct SCBtCmpDeviceInfoArray {
+typedef struct SCBtCmpDevInfoArray {
     /* 0x000 */ u8 numRegist;
-    /* 0x001 */ SCBtCmpDeviceInfo devices[SC_MAX_DEV_ENTRY_FOR_SMP];
-} SCBtCmpDeviceInfoArray;
+    /* 0x001 */ SCBtCmpDevInfo devices[SC_MAX_DEV_ENTRY_FOR_SMP];
+} SCBtCmpDevInfoArray;
 
 /* Settings accessors (scapi.c). */
+u8 SCGetEuRgb60Mode(void);
+u8 SCGetProgressiveMode(void);
 u32 SCGetCounterBias(void);
 BOOL SCGetIdleMode(SCIdleModeInfo* info);
 u8 SCGetLanguage(void);
@@ -174,8 +177,8 @@ u8 SCGetScreenSaverMode(void);
 u8 SCGetSoundMode(void);
 void SCGetBtDeviceInfoArray(SCBtDeviceInfoArray* array);
 BOOL SCSetBtDeviceInfoArray(const SCBtDeviceInfoArray* array);
-void SCGetBtCmpDeviceInfoArray(SCBtCmpDeviceInfoArray* array);
-BOOL SCSetBtCmpDeviceInfoArray(const SCBtCmpDeviceInfoArray* array);
+void SCGetBtCmpDevInfoArray(SCBtCmpDevInfoArray* array);
+BOOL SCSetBtCmpDevInfoArray(const SCBtCmpDevInfoArray* array);
 u32 SCGetBtDpdSensibility(void);
 u8 SCGetWpadMotorMode(void);
 BOOL SCSetWpadMotorMode(u8 mode);
