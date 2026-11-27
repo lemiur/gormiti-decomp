@@ -68,6 +68,9 @@ public:
                                  FMOD_FILE_READCALLBACK userread, FMOD_FILE_SEEKCALLBACK userseek,
                                  int blockalign );
     FMOD_RESULT   setAdvancedSettings( FMOD_ADVANCEDSETTINGS *settings );
+    FMOD_RESULT   setCallback( FMOD_SYSTEM_CALLBACK callback );
+    FMOD_RESULT   close();
+    FMOD_RESULT   getChannelsPlaying( int *channels );
     FMOD_RESULT   getAdvancedSettings( FMOD_ADVANCEDSETTINGS *settings );
     FMOD_RESULT   setSpeakerMode( FMOD_SPEAKERMODE speakermode );
 
@@ -121,6 +124,9 @@ public:
 
     FMOD_RESULT   getDSPClock( unsigned int *hi, unsigned int *lo );
     FMOD_RESULT   setUserData( void *userdata );
+    FMOD_RESULT   getUserData( void **userdata );
+    FMOD_RESULT   getMemoryInfo( unsigned int memorybits, unsigned int event_memorybits, unsigned int *memoryused,
+                                 unsigned int *memoryused_array );
 
     bool          mInitialized;         // 0xC
     bool          mPluginsLoaded;       // 0xD
