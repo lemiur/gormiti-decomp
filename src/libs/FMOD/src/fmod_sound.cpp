@@ -392,7 +392,7 @@ Sound::setUserData
 Reconstructed from the target (SHSM's link has no copy).
 ====================
 */
-FMOD_RESULT Sound::setUserData( void *userdata ) {
+FMOD_RESULT Sound::setUserData( void *_userdata ) {
     FMOD_RESULT result;
     SoundI     *soundi;
 
@@ -405,7 +405,7 @@ FMOD_RESULT Sound::setUserData( void *userdata ) {
         return FMOD_ERR_NOTREADY;
     }
 
-    return soundi->setUserData( userdata );
+    return soundi->setUserData( _userdata );
 } // 0x804A4B18
 
 /*
@@ -416,7 +416,7 @@ Reconstructed from the target (SHSM's link has no copy). Unlike the others it do
 open state.
 ====================
 */
-FMOD_RESULT Sound::getUserData( void **userdata ) {
+FMOD_RESULT Sound::getUserData( void **_userdata ) {
     FMOD_RESULT result;
     SoundI     *soundi;
 
@@ -425,7 +425,7 @@ FMOD_RESULT Sound::getUserData( void **userdata ) {
         return result;
     }
 
-    return soundi->getUserData( userdata );
+    return soundi->getUserData( _userdata );
 } // 0x804A4B88
 
 /*
