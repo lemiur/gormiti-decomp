@@ -1576,7 +1576,7 @@ config.libs = [
     RVLSDKLib(
         "ai",
         [
-            Object(NonMatching, "revolution/ai/ai.c"),
+            Object(Matching, "revolution/ai/ai.c"),
         ],
     ),
     RVLSDKLib(
