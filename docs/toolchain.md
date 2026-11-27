@@ -94,7 +94,10 @@ under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` give
 FMOD (13 units ported from SHSM, all `Matching`: `fmod_plugin`, `fmod_listener`, `fmod_stringw`, `fmod_soundgroupi`,
 `fmod_file_user`, `fmod_time`, `fmod_eventuserproperty`, `fmod_sample_revolution`, `fmod_channelpool`, `fmod_string`,
 `fmod_metadata`, `fmod_dsp_connectionpool`, `dlmalloc`): every function matches under `FMODLib` (`Wii/1.0`,
-`cflags_fmod`) with SHSM's source unchanged apart from header paths and names. `flagsweep` over `dlmalloc`,
+`cflags_fmod`) with SHSM's source unchanged apart from header paths and names. 47 more FMOD units ported from SHSM
+match the same way (60 `Matching` FMOD units in all); where a function differs, the difference has been another
+revision of the source (a statement written differently, a narrowing cast, a function SHSM's link lacks), never
+the compiler: `flagsweep` over `ChannelEmulated::update` gives the same 13-row difference under every version. `flagsweep` over `dlmalloc`,
 `fmod_dsp_connectionpool`, `fmod_metadata`, `fmod_sample_revolution` and `fmod_channelpool` gives the same full match
 under every compiler in `tools/compilers/Wii/` (`0x4201_127` to `1.7`), so these units do not tell the versions apart
 and `Wii/1.0` stays. The `-i include/fmod` of `cflags_fmod` is unused: the FMOD headers are included by their DWARF
