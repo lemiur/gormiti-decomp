@@ -38,10 +38,10 @@ static u32 BI2DebugFlagHolder;
 
 static char GameNameBuffer[5];
 
-static f64 ZeroF;
-static f32 ZeroPS[2];
 static void (**OSExceptionTable)(__OSException, OSContext*);
 static BOOL AreWeInitialized;
+static f32 ZeroPS[2];
+static f64 ZeroF;
 BOOL __OSIsGcam;
 BOOL __OSInNandBoot;
 BOOL __OSInIPL;
@@ -397,7 +397,8 @@ static void CheckTargets(void) {
         break;
     case 0x81:
         OSReport("OS ERROR: boot program is not for RVL target. Please use correct boot program.\n");
-        OSPanic(__FILE__, 1153, "Failed to run app");
+#line 1160
+        OSPanic(__FILE__, __LINE__, "Failed to run app");
         break;
     default:
         break;
@@ -408,7 +409,8 @@ static void CheckTargets(void) {
         break;
     case 0x81:
         OSReport("OS ERROR: apploader[D].img is not for RVL target. Please use correct apploader[D].img.\n");
-        OSPanic(__FILE__, 1171, "Failed to run app");
+#line 1178
+        OSPanic(__FILE__, __LINE__, "Failed to run app");
         break;
     default:
         break;
@@ -437,7 +439,8 @@ static void CheckFirmare(void) {
         OSReport("OS ERROR: This firmware is an improper version for this SDK. Please use a correct Firmware.\n");
         OSFatal(fg, bg,
                 "\n\nERROR #002\nAn error has occurred.\nPress the Eject Button, remove the\nGame Disc, and turn off the power to \nthe console. \nPlease read the Wii Operations Manual \nfor further instructions.\n");
-        OSPanic(__FILE__, 1236, "Failed to run app");
+#line 1243
+        OSPanic(__FILE__, __LINE__, "Failed to run app");
     }
 }
 
@@ -530,6 +533,10 @@ static void ReportOSInfo(void) {
 void OSInit(void) {
     void* bi2StartAddr;
     void* arenaLo;
+    // The arena starts above the debugger stack. The link map lists _db_stack_addr among the linker-generated
+    // symbols and no __ArenaLo or __ArenaHi, and MEM1's default top is a constant in the code.
+    void* arenaAddr = (void*)OSRoundUp32B(_db_stack_addr);
+    u32 defaultArenaHi = 0x81700000;
 
     if (AreWeInitialized == FALSE) {
         AreWeInitialized = TRUE;
@@ -568,8 +575,8 @@ void OSInit(void) {
 
         arenaLo = (void*)*(u32*)OSPhysicalToCached(0x310C);
         if (arenaLo == 0) {
-            if (OSIsMEM1Region(__ArenaLo)) {
-                arenaLo = !BootInfo->arenaLo ? __ArenaLo : BootInfo->arenaLo;
+            if (OSIsMEM1Region(arenaAddr)) {
+                arenaLo = !BootInfo->arenaLo ? arenaAddr : BootInfo->arenaLo;
 
                 if (!BootInfo->arenaLo && (BI2DebugFlag && (*BI2DebugFlag < 2))) {
                     arenaLo = (void*)OSRoundUp32B(_stack_addr);
@@ -583,15 +590,15 @@ void OSInit(void) {
 
         arenaLo = (void*)*(u32*)OSPhysicalToCached(0x3110);
         if (arenaLo == 0) {
-            arenaLo = !BootInfo->arenaHi ? (void*)__ArenaHi : BootInfo->arenaHi;
+            arenaLo = !BootInfo->arenaHi ? (void*)defaultArenaHi : BootInfo->arenaHi;
         }
 
         OSSetMEM1ArenaHi(arenaLo);
 
         arenaLo = (void*)*(u32*)OSPhysicalToCached(0x3124);
         if (arenaLo != 0) {
-            if (OSIsMEM2Region(__ArenaLo)) {
-                arenaLo = __ArenaLo;
+            if (OSIsMEM2Region(arenaAddr)) {
+                arenaLo = arenaAddr;
 
                 if (BI2DebugFlag && (*BI2DebugFlag < 2)) {
                     arenaLo = (void*)OSRoundUp32B(_stack_addr);
@@ -719,7 +726,6 @@ static void OSExceptionInit(void) {
     /* Install the DB integrator, only if we are the first OSInit to be run. */
     destAddr = (void*)OSPhysicalToCached(OS_DBJUMPPOINT_ADDR);
     if (*(u32*)destAddr == 0) {
-        DBPrintf("Installing OSDBIntegrator\n");
         memcpy(destAddr, (void*)__OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         DCFlushRangeNoSync(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         __sync();
@@ -727,21 +733,16 @@ static void OSExceptionInit(void) {
     }
 
     for (exception = 0; exception < __OS_EXCEPTION_MAX; exception++) {
+        /* The debugger keeps every exception vector when it is present. */
         if (BI2DebugFlag && (*BI2DebugFlag >= 2)) {
-            if (__DBIsExceptionMarked(exception)) {
-                DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exception);
-                continue;
-            }
+            continue;
         }
 
         /* Patch the exception number into the copy of the vector. */
         *opCodeAddr = oldOpCode | exception;
 
-        /* Patch the DB vector: a jump to the debugger, or nops. */
-        if (__DBIsExceptionMarked(exception)) {
-            DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
-            memcpy((void*)__DBVECTOR, (void*)__OSDBJUMPSTART, (u32)__OSDBJUMPEND - (u32)__OSDBJUMPSTART);
-        } else {
+        /* Make sure the DB vector still holds nops. */
+        {
             u32* ops = (u32*)__DBVECTOR;
             int cb;
 
@@ -765,8 +766,6 @@ static void OSExceptionInit(void) {
 
     /* Restore the patched instruction so the vector can be installed again after a restart. */
     *opCodeAddr = oldOpCode;
-
-    DBPrintf("Exceptions initialized...\n");
 } // 0x80393240
 
 /*

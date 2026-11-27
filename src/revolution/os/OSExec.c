@@ -256,22 +256,44 @@ static void callback(u32 intType) {
     DVDLowIntType = intType;
 } // 0x803961E0
 
-/* Waits for the DVDLow command started above to finish and leaves for the system menu if it failed. */
-#define DVDLOW_WAIT(line)                                                           \
-    do {                                                                            \
-        while (DVDLowIntType == 0) {                                                \
-        }                                                                           \
-        if (DVDLowIntType != 1) {                                                   \
-            OSReport("\nOSExec(): Failed to exec %d in %d\n", DVDLowIntType, line); \
-            __OSReturnToMenuForError();                                             \
-        }                                                                           \
+/*
+ * CheckDVDLowIntType
+ *
+ * Leaves for the system menu, with a message, unless the DVDLow command
+ * that has just finished completed normally (inlined at every wait).
+ */
+static void CheckDVDLowIntType(u32 intType) {
+    switch (intType) {
+    case 1:
+        break;
+    case 2:
+        OSReport("\nDisc error occurred!\n");
+        __OSReturnToMenuForError();
+        break;
+    case 16:
+        OSReport("\nTimeout error occurred!\n");
+        __OSReturnToMenuForError();
+        break;
+    default:
+        OSReport("\nUnexpected error occurred!\n");
+        __OSReturnToMenuForError();
+        break;
+    }
+} // inlined (no copy in retail)
+
+/* Waits for the DVDLow command started above to finish. */
+#define DVDLOW_WAIT()                   \
+    do {                                \
+        while (DVDLowIntType == 0) {    \
+        }                               \
+        CheckDVDLowIntType(DVDLowIntType); \
     } while (0)
 
-/* Reports a failed ES call and resets. */
-#define ES_CHECK(rc, line)                                           \
-    if (rc) {                                                        \
-        OSReport("\nOSExec(): Failed to exec %d in %d\n", rc, line); \
-        __OSHotResetForError();                                      \
+/* Reports a failed ES call, with the source line of the call, and resets. */
+#define ES_CHECK(rc)                                                     \
+    if (rc) {                                                            \
+        OSReport("\nOSExec(): Failed to exec %d in %d\n", rc, __LINE__); \
+        __OSHotResetForError();                                          \
     }
 
 /*
@@ -335,15 +357,15 @@ void __OSLaunchNextFirmware(void) {
     } else {
         DVDLowIntType = 0;
         DVDLowClosePartition(callback);
-        DVDLOW_WAIT(920);
+        DVDLOW_WAIT();
 
         DVDLowIntType = 0;
         DVDLowUnencryptedRead((void*)gameTOC, 0x20, 0x10000, callback);
-        DVDLOW_WAIT(930);
+        DVDLOW_WAIT();
 
         DVDLowIntType = 0;
         DVDLowUnencryptedRead(partitionInfo, 0x800, (u32)gameTOC->partitionInfos, callback);
-        DVDLOW_WAIT(942);
+        DVDLOW_WAIT();
 
         current = NULL;
         info = partitionInfo;
@@ -370,7 +392,7 @@ void __OSLaunchNextFirmware(void) {
         }
 
         if (!current) {
-            OSReport("\nOSExec(): The specified game doesn't exist in the disc\n");
+            OSReport("\nThe specified game doesn't exist in the disc\n");
             __OSReturnToMenuForError();
         }
 
@@ -385,27 +407,30 @@ void __OSLaunchNextFirmware(void) {
             DVDLowOpenPartition((u32)current->gamePartition, NULL, 0, NULL, meta, callback);
         }
 
-        DVDLOW_WAIT(1003);
+        DVDLOW_WAIT();
 
         DVDLowIntType = 0;
         DVDLowClosePartition(callback);
-        DVDLOW_WAIT(1013);
+        DVDLOW_WAIT();
     }
 
     version = meta->head.sysVersion;
 
     rc = ESP_InitLib();
-    ES_CHECK(rc, 1024);
+#line 1037
+    ES_CHECK(rc);
 
     rc = ESP_GetTicketViews(version, NULL, &ticketCnt);
     if (ticketCnt != 1 || rc) {
-        OSReport("\nOSExec(): Failed to exec %d in %d\n", rc, 1033);
+#line 1046
+        OSReport("\nOSExec(): Failed to exec %d in %d\n", rc, __LINE__);
         __OSHotResetForError();
     }
 
     views = OSAllocFromMEM1ArenaLo(OSRoundUp32B(ticketCnt * sizeof(ESTicketView)), 0x20);
     rc = ESP_GetTicketViews(version, views, &ticketCnt);
-    ES_CHECK(rc, 1042);
+#line 1055
+    ES_CHECK(rc);
 
     DVDLowFinalize();
 
@@ -414,7 +439,8 @@ void __OSLaunchNextFirmware(void) {
     DCStoreRange(OSPhysicalToCached(OS_IOS_BLOCK_ADDR), OS_IOS_BLOCK_SIZE);
 
     rc = ESP_LaunchTitle(version, views);
-    ES_CHECK(rc, 1058);
+#line 1071
+    ES_CHECK(rc);
 
     ESP_CloseLib();
     DCInvalidateRange(OSPhysicalToCached(OS_IOS_BLOCK_ADDR), OS_IOS_BLOCK_SIZE);
@@ -438,7 +464,7 @@ void __OSLaunchNextFirmware(void) {
     DVDLowInit();
     DVDLowIntType = 0;
     DVDLowReadDiskID(&id, callback);
-    DVDLOW_WAIT(1102);
+    DVDLOW_WAIT();
 
     DVDLowIntType = 0;
 
@@ -448,7 +474,7 @@ void __OSLaunchNextFirmware(void) {
         DVDLowOpenPartition((u32)current->gamePartition, NULL, 0, NULL, meta, callback);
     }
 
-    DVDLOW_WAIT(1125);
+    DVDLOW_WAIT();
 } // 0x803961F0
 
 /*

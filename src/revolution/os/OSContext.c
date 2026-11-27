@@ -593,5 +593,4 @@ _restoreAndExit:
 void __OSContextInit(void) {
     __OSSetExceptionHandler(__OS_EXCEPTION_FLOATING_POINT, OSSwitchFPUContext);
     __OSFPUContext = NULL;
-    DBPrintf("FPU-unavailable handler installed\n");
 } // 0x80395530

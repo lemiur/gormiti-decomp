@@ -26,6 +26,7 @@ static int LeapYearDays[MONTH_MAX] = {0, 31, 60, 91, 121, 152, 182, 213, 244, 27
  * Reads the 64-bit time base, retrying if the upper half ticked over
  * between the two reads.
  */
+// ORIGINAL-ASM: time-base reads (mftbu/mftb); an asm function in the public RVL SDK OSTime.c
 asm OSTime OSGetTime(void) {
     nofralloc
 @retry:
@@ -37,6 +38,7 @@ asm OSTime OSGetTime(void) {
     blr
 } // 0x8039DD50
 
+// ORIGINAL-ASM: time-base read (mftb); an asm function in the public RVL SDK OSTime.c
 asm OSTick OSGetTick(void) {
     nofralloc
     mftb r3

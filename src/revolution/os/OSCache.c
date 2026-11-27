@@ -333,7 +333,6 @@ void L2GlobalInvalidate(void) {
     }
     PPCMtl2cr(PPCMfl2cr() & ~L2CR_L2I);
     while (PPCMfl2cr() & L2CR_L2IP) {
-        DBPrintf(">>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n");
     }
 }
 
@@ -401,19 +400,15 @@ static void DMAErrorHandler(OSError error, OSContext* context, ...) {
 void __OSCacheInit(void) {
     if (!(PPCMfhid0() & HID0_ICE)) {
         ICEnable();
-        DBPrintf("L1 i-caches initialized\n");
     }
     if (!(PPCMfhid0() & HID0_DCE)) {
         DCEnable();
-        DBPrintf("L1 d-caches initialized\n");
     }
 
     if (!(PPCMfl2cr() & L2CR_L2E)) {
         L2Init();
         L2Enable();
-        DBPrintf("L2 cache initialized\n");
     }
 
     OSSetErrorHandler(OS_ERROR_MACHINE_CHECK, DMAErrorHandler);
-    DBPrintf("Locked cache machine check handler installed\n");
 } // 0x80394BB0

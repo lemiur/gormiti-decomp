@@ -226,6 +226,7 @@ static void DecrementerExceptionCallback(register __OSException exception, regis
  * Saves the registers the first-level handler left live into context,
  * then continues in C.
  */
+// ORIGINAL-ASM: first-level exception stub; an asm function in the public RVL SDK OSAlarm.c
 static asm void DecrementerExceptionHandler(register __OSException exception, register OSContext* context) {
     nofralloc
     stw r0, OS_CONTEXT_R0(context)

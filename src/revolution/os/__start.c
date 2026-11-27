@@ -3,8 +3,9 @@
 // Reference: zeldaret/tp libs/revolution/src/os/__start.c
 //
 // The program entry point. __start runs from .init before anything is set up: it loads the registers and the
-// stack, initialises the hardware, copies and clears the data sections, starts the debugger the disc's boot
-// information asks for, then calls main with the arguments the BI2 carries.
+// stack, copies and clears the data sections, initialises the hardware, starts the debugger the disc's boot
+// information asks for, then calls main with the arguments the BI2 carries. This SDK's __start initialises the
+// data before the hardware, calls no DBInit, and flushes each cleared section (__my_flush_cache).
 #include <revolution/os.h>
 #include <revolution/os/__ppc_eabi_init.h>
 #include <revolution/db.h>
@@ -70,6 +71,7 @@ __declspec(section ".init") __declspec(weak) asm void __start(void) {
     nofralloc
 
     bl __init_registers
+    bl __init_data
     bl __init_hardware
 
     // First stack frame: back chain and saved LR are -1
@@ -77,8 +79,6 @@ __declspec(section ".init") __declspec(weak) asm void __start(void) {
     stwu r1, -8(r1)
     stw r0, 4(r1)
     stw r0, 0(r1)
-
-    bl __init_data
 
     // Route no exception to the debugger yet
     li r0, 0
@@ -165,7 +165,6 @@ _no_args:
     li r15, 0
 
 _init_os:
-    bl DBInit
     bl OSInit
 
     // Check pad 3 when the drive inquiry did not run or found device code 1
@@ -195,6 +194,36 @@ _after_init_metro_trk_bba:
 } // 0x80006070
 
 /*
+ * __my_flush_cache
+ *
+ * Writes back and invalidates the data cache blocks covering a cleared section, then flash-invalidates the
+ * instruction cache by pulsing HID0[ICFI].
+ */
+// ORIGINAL-ASM: a leaf in .init with a dcbf loop over ctr and HID0 moves (mfspr/mtspr); no public reference
+// has it (rebuilt from the bytes)
+__declspec(section ".init") static asm void __my_flush_cache(register void* addr, register unsigned int nBytes) {
+    nofralloc
+    cmplwi nBytes, 0
+    blelr
+    clrlwi r5, addr, 27     // offset of addr in its 32-byte block
+    add nBytes, nBytes, r5
+    addi nBytes, nBytes, 31
+    srwi nBytes, nBytes, 5  // blocks covered
+    mtctr nBytes
+loop:
+    dcbf r0, addr
+    addi addr, addr, 32
+    bdnz loop
+    mfspr r6, HID0
+    ori r7, r6, 0x8         // HID0[ICFI]
+    mtspr HID0, r7
+    isync
+    sync
+    mtspr HID0, r6
+    blr
+} // 0x800061E0
+
+/*
  * __copy_rom_section
  *
  * Copies one section from its load address to its run address and flushes it from the caches.
@@ -217,6 +246,7 @@ __declspec(section ".init") static void __init_bss_section(void* dst, unsigned i
     }
 
     memset(dst, 0, size);
+    __my_flush_cache(dst, size);
 } // inlined (no copy in retail)
 
 /*
