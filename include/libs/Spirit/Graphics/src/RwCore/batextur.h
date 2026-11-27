@@ -117,6 +117,10 @@ extern RwPluginRegistry texDictTKList;
 struct RwModuleInfo;
 extern struct RwModuleInfo textureModule;
 
+RwBool RwTextureSetFindCallBack(RwTextureCallBackFind callBack);
+RwTextureCallBackFind RwTextureGetFindCallBack(void);
+RwBool RwTextureSetReadCallBack(RwTextureCallBackRead callBack);
+RwTextureCallBackRead RwTextureGetReadCallBack(void);
 RwBool RwTextureSetMipmapping(RwBool enable);
 RwBool RwTextureGetMipmapping(void);
 RwBool RwTextureSetAutoMipmapping(RwBool enable);

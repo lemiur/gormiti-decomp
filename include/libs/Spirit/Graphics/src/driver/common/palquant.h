@@ -21,12 +21,12 @@ typedef struct RwPalQuant {
 } RwPalQuant;
 
 /* Defined in palquant.c, unit not yet reconstructed. */
-RwBool _rwPalQuantInit(RwPalQuant* pq);
-RwInt32 _rwPalQuantResolvePalette(RwRGBA* palette, RwInt32 maxcols, RwPalQuant* pq);
-void _rwPalQuantMatchImage(RwUInt8* dstPixels, RwInt32 dstStride, RwInt32 dstDepth, RwInt32 dstPacked,
+RwBool RwPalQuantInit(RwPalQuant* pq);
+RwInt32 RwPalQuantResolvePalette(RwRGBA* palette, RwInt32 maxcols, RwPalQuant* pq);
+void RwPalQuantMatchImage(RwUInt8* dstPixels, RwInt32 dstStride, RwInt32 dstDepth, RwInt32 dstPacked,
                            RwPalQuant* pq, RwImage* img);
-void _rwPalQuantAddImage(RwPalQuant* pq, RwImage* img, RwReal weight);
-void _rwPalQuantTerm(RwPalQuant* pq);
+void RwPalQuantAddImage(RwPalQuant* pq, RwImage* img, RwReal weight);
+void RwPalQuantTerm(RwPalQuant* pq);
 
 #ifdef __cplusplus
 }
