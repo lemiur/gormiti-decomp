@@ -1278,7 +1278,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/world/bameshop.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/bapipew.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/basector.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baworld.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/baworld.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/baworobj.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/climaxcommon.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform.c"),
