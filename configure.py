@@ -1337,7 +1337,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/batextur.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/batkbin.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/batkreg.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/batypehf.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/batypehf.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/bavector.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dl2drend.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dlconvrt.c"),
