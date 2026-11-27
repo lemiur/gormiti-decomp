@@ -24,53 +24,8 @@ m_numVertices(0)
 	m_shapeType = TETRAHEDRAL_SHAPE_PROXYTYPE;
 }
 
-// The map lists the four vertex constructors UNUSED in btTetrahedronShape.obj, with the sizes
-// these bodies compile to (0x80, 0xC8, 0x110 and 0x138).
-btBU_Simplex1to4::btBU_Simplex1to4(const btVector3& pt0) : btPolyhedralConvexShape (),
-m_numVertices(0)
-{
-	m_shapeType = TETRAHEDRAL_SHAPE_PROXYTYPE;
-	addVertex(pt0);
-} // no copy in retail (dead-stripped)
-
-btBU_Simplex1to4::btBU_Simplex1to4(const btVector3& pt0,const btVector3& pt1) : btPolyhedralConvexShape (),
-m_numVertices(0)
-{
-	m_shapeType = TETRAHEDRAL_SHAPE_PROXYTYPE;
-	addVertex(pt0);
-	addVertex(pt1);
-} // no copy in retail (dead-stripped)
-
-btBU_Simplex1to4::btBU_Simplex1to4(const btVector3& pt0,const btVector3& pt1,const btVector3& pt2) : btPolyhedralConvexShape (),
-m_numVertices(0)
-{
-	m_shapeType = TETRAHEDRAL_SHAPE_PROXYTYPE;
-	addVertex(pt0);
-	addVertex(pt1);
-	addVertex(pt2);
-} // no copy in retail (dead-stripped)
-
-btBU_Simplex1to4::btBU_Simplex1to4(const btVector3& pt0,const btVector3& pt1,const btVector3& pt2,const btVector3& pt3) : btPolyhedralConvexShape (),
-m_numVertices(0)
-{
-	m_shapeType = TETRAHEDRAL_SHAPE_PROXYTYPE;
-	addVertex(pt0);
-	addVertex(pt1);
-	addVertex(pt2);
-	addVertex(pt3);
-} // no copy in retail (dead-stripped)
-
-
-
-
-
-// The map lists it UNUSED in btTetrahedronShape.obj (0x38, the size this body compiles to).
-void btBU_Simplex1to4::addVertex(const btVector3& pt)
-{
-	m_vertices[m_numVertices++] = pt;
-
-	recalcLocalAabb();
-} // no copy in retail (dead-stripped)
+// The four vertex constructors and addVertex are listed UNUSED in the map; they are declared in
+// the header only (dead-stripped, and nothing in this unit's layout needs their bodies).
 
 
 // 0x8043D02C

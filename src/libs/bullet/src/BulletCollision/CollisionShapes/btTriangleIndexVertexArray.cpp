@@ -16,22 +16,8 @@ subject to the following restrictions:
 
 #include "BulletCollision/CollisionShapes/btTriangleIndexVertexArray.h"
 
-// The map lists it UNUSED in btTriangleIndexVertexArray.obj (0x208, the size this body compiles to).
-btTriangleIndexVertexArray::btTriangleIndexVertexArray(int numTriangles,int* triangleIndexBase,int triangleIndexStride,int numVertices,btScalar* vertexBase,int vertexStride)
-: m_hasAabb(0)
-{
-	btIndexedMesh mesh;
-
-	mesh.m_numTriangles = numTriangles;
-	mesh.m_triangleIndexBase = (const unsigned char *)triangleIndexBase;
-	mesh.m_triangleIndexStride = triangleIndexStride;
-	mesh.m_numVertices = numVertices;
-	mesh.m_vertexBase = (const unsigned char *)vertexBase;
-	mesh.m_vertexStride = vertexStride;
-
-	addIndexedMesh(mesh);
-
-} // no copy in retail (dead-stripped)
+// The constructor from one mesh's arrays is listed UNUSED in the map; it is declared in the
+// header only (dead-stripped, and nothing in this unit's layout needs its body).
 
 // 0x8043D4CC
 btTriangleIndexVertexArray::~btTriangleIndexVertexArray()
