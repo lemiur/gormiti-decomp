@@ -1,0 +1,53 @@
+# Exceptions record
+
+Functions whose status is not plain `matched`, and the review rulings that let a function count. Every entry
+names the function, the rule and the deviation. The rule checker (`build/tools/check_rules.exe`) takes its allow
+list from this file, and `build/tools/ledger.exe exceptions-check` checks it against `symbols.txt`, the source,
+`configure.py` and the checker. The numbers are in [progress.md](progress.md).
+
+## MATCH-PENDING
+
+| unit | function | rule | deviation |
+|---|---|---|---|
+
+## RULE-EXCEPTION
+
+| location | rule | deviation |
+|---|---|---|
+
+## ORIGINAL-ASM
+
+Functions written in assembly in the original (an `asm` function in a C source, or an assembly source unit such as
+MetroTRK's `__exception.s`). Listed apart and left out of both counts and totals.
+
+| unit | function | evidence |
+|---|---|---|
+
+### Header-level asm inlines (ORIGINAL-ASM)
+
+Header-level `asm` inlines of the original: listed once, by header path and name; counted neither as matched nor as
+open, and their callers are not R18 findings.
+
+| header | helper | evidence |
+|---|---|---|
+
+## Listed inline-asm helpers (R18 original-helper exception; counted)
+
+| unit | function | helper | evidence |
+|---|---|---|---|
+
+## Review rulings (counted)
+
+| function | rule | ruling |
+|---|---|---|
+
+## Permuter uses
+
+None.
+
+## Open items that do not block a match
+
+- **Unit names from the `rule` tier (55 units):** the SDK, runtime and Mobiclip objects named by rule rather than by
+  evidence (`docs/setup.md`, "Unit names"): `revolution/<lib>/<stem>.c`, `Runtime.PPCEABI.H/GCN_mem_alloc.c` and
+  `libMobiclip/<stem>.cpp`. Directory and extension of the SDK ones are unconfirmed.
+- **`game/Objects/FrontEnd/FMA_Borders/`:** the DWARF path is `FMA Borders/`; dtk split lines cannot hold a space.

@@ -14,3 +14,7 @@ config/**/*.txt  text eol=lf
 
 # POSIX shell script run by git as the pre-commit hook: LF in every checkout
 tools/hooks/pre-commit-c text eol=lf
+
+# Generated reports: regenerated at every merge, never worth reading as a diff
+config/GORMITI/baseline_report.json -diff
+docs/progress.md -diff
