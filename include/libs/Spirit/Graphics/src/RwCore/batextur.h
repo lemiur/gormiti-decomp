@@ -110,6 +110,13 @@ typedef RwBool (*RwTextureCallBackMipmapName)(RwChar* name, RwChar* maskName, Rw
 extern RwPluginRegistry textureTKList;
 extern RwPluginRegistry texDictTKList;
 
+/*
+ * The texture module's registration (where its globals lie, how often it is open). The Gormiti
+ * DWARF and link map place its definition in babintex.c; batextur.c opens and closes it.
+ */
+struct RwModuleInfo;
+extern struct RwModuleInfo textureModule;
+
 RwBool RwTextureSetMipmapping(RwBool enable);
 RwBool RwTextureGetMipmapping(void);
 RwBool RwTextureSetAutoMipmapping(RwBool enable);
