@@ -39,7 +39,7 @@ static const char *fixture(double *now) {
     put(root, "config/TEST01/config.yml", "object: orig/TEST01/sys/main.dol\nobject_base: \".\"\n");
     put(root, "config/TEST01/splits.txt", "game/A.cpp:\n\t.text start:0x10 end:0x20\n");
     put(root, "tools/README", "x\n");
-    put(root, "build/tools/sjiswrap.exe", "");
+    put(root, "tools/bin/sjiswrap.exe", "");
     put(root, "src/game/A.cpp", "int a;\n");
     put(root, "include/game/A.h", "// a\n");
     put(root, "build/TEST01/src/game/A.o", "obj");

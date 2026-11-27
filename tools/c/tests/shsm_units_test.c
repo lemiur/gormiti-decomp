@@ -57,7 +57,7 @@ static const char *make_fixture(void) {
     fx_write(d, "config/TEST01/config.yml", "object: orig/TEST01/sys/main.dol\nobject_base: \"base dir\"  # c\n");
     fx_write(d, "config/TEST01/splits.txt", "game/S.c:\n\t.text start:0x10 end:0x20\n");
     fx_write(d, "tools/README", "x\n");
-    fx_write(d, "build/tools/sjiswrap.exe", "");
+    fx_write(d, "tools/bin/sjiswrap.exe", "");
     fx_write(d, "src/game/A.cpp", "int a;\n");
     return d;
 }

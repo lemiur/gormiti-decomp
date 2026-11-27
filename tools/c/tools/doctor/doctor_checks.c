@@ -31,7 +31,7 @@ const DoctorPin doctor_pins[] = {
      .zip_sha256 = "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65"},
     {.key = "binutils", .path = "build/binutils", .version = "2.42-2", .asset = "windows-x86_64.zip",
      .zip_sha256 = "bd95bd57607efb45c437e97b77ec199073e242869027eb72196b0720611bb1c1"},
-    {.key = "sjiswrap", .path = "build/tools/sjiswrap.exe", .version = "v1.2.2", .asset = "sjiswrap-windows-x86.exe",
+    {.key = "sjiswrap", .path = "tools/bin/sjiswrap.exe", .version = "v1.2.2", .asset = "sjiswrap-windows-x86.exe",
      .sha256 = "01d50fa1148cfc3c3b16658c6c9b1c0d9f5324cde79ed6c09ef8353af9d63adf"},
     {.key = "permuter", .path = "tools/permuter", .url = "https://github.com/simonlindholm/decomp-permuter",
      .commit = "059609d4aec73eb0650726772954e1ad575825f8"},

@@ -20,7 +20,7 @@ static const char **compiler_cmd(AvpArena *a, const char *root, const FsVariant 
 {
     const char *exe = avp_sprintf(a, "%s\\tools\\compilers\\%s\\mwcceppc.exe", root,
                                   avp_cz(a, avp_str_replace(a, v->version, AVP_S("/"), AVP_S("\\"), -1)));
-    const char *wrap = permute_join(a, root, "build\\tools\\sjiswrap.exe");
+    const char *wrap = permute_join(a, root, "tools\\bin\\sjiswrap.exe");
     AvpStrVec toks = fs_flag_tokens(&v->flags);
     const char **cmd = avp_alloc(a, (toks.n + 7) * sizeof *cmd);
     size_t n = 0;

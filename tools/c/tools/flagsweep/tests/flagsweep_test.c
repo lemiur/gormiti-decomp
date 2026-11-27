@@ -928,7 +928,7 @@ static AvpMap *compile_c(const char *src, const FsFlags *flags, const char *dir,
     AvpStr stem, ext;
     avp_path_splitext(avp_cz(a, avp_path_basename(src)), &stem, &ext);
     const char *obj = avp_sprintf(a, "%s\\%.*s.o", dir, AVP_SF(stem));
-    const char *wrap = avp_sprintf(a, "%s\\build\\tools\\sjiswrap.exe", avp_root());
+    const char *wrap = avp_sprintf(a, "%s\\tools\\bin\\sjiswrap.exe", avp_root());
     AvpStrVec t = fs_flag_tokens(flags);
     const char **cmd = avp_alloc(a, (t.n + 7) * sizeof *cmd);
     size_t n = 0;

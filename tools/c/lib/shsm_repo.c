@@ -231,7 +231,7 @@ ShsmRepo *shsm_repo_new(const char *root, const char *version) {
     r->tools_dir = avp_join(a, R, "tools");
     r->bin_dir = avp_join(a, R, "tools", "bin");
     r->compilers_dir = avp_join(a, R, "tools", "compilers");
-    r->sjiswrap = avp_join(a, R, "build", "tools", "sjiswrap.exe");
+    r->sjiswrap = avp_join(a, R, "tools", "bin", "sjiswrap.exe"); /* configure.py's default; ninja downloads it */
     r->src_dir = avp_join(a, R, "src");
     r->include_dir = avp_join(a, R, "include");
     return r;
