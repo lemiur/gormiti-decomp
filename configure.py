@@ -1183,7 +1183,7 @@ config.libs = [
         [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/gcn/dmorphasm.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/gcn/dmorphcommon.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphanim.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/dmorph/dmphanim.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphgeom.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/dmphintp.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/dmorph/rpdmorph.c"),
@@ -1333,7 +1333,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baresamp.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/baresour.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/bastream.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/basync.c"),
+            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/basync.c", extra_cflags=["-inline noauto"]),  # retail inlines no call (docs/toolchain.md)
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/batextur.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/batkbin.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/batkreg.c"),
