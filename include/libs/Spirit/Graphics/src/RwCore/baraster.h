@@ -114,6 +114,10 @@ void* _rwRasterClose(void* instance, RwInt32 offset, RwInt32 size);
 RwRaster* RwRasterUnlock(RwRaster* raster);
 RwRaster* RwRasterUnlockPalette(RwRaster* raster);
 RwBool RwRasterDestroy(RwRaster* raster);
+RwBool RwRasterClear(RwInt32 pixelValue);
+RwRaster* RwRasterPushContext(RwRaster* raster);
+RwRaster* RwRasterPopContext(void);
+RwRaster* RwRasterSubRaster(RwRaster* subRaster, RwRaster* raster, RwRect* rect);
 RwInt32 RwRasterRegisterPlugin(RwInt32 size, RwUInt32 pluginID,
                                RwPluginObjectConstructor constructCB,
                                RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);

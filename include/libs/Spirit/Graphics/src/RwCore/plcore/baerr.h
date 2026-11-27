@@ -47,6 +47,7 @@ typedef enum RwErrorCodePlugin_errcore {
     E_RW_ENDOFSTREAM = 5,
     E_RW_INVSTREAMACCESSTYPE = 13,
     E_RW_INVSTREAMTYPE = 14,
+    E_RW_RASTERSTACKEMPTY = 21,     /* name: Gormiti Debug error table; value from retail */
     E_RW_ZEROLENGTH = 25,           /* name invented: RwV2dNormalize's zero-length vector */
     /* The pipeline codes (E_RX_*): names from the error table of Gormiti's Debug build (_rwdb_errcore), in the
        table's order; each is the entry at the position of the value retail passes (the values are retail's). */
