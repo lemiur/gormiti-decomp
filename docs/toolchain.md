@@ -63,7 +63,7 @@ Base cflags (dtk-template / SHSM): `-nodefaults -proc gekko -align powerpc -enum
 |---|---|---|---|---|
 | `RVLSDKLib` | `ai arc ax axfx base dsp dvd esp euart exi fs gx ipc kpad mem mix mtx nand NdevExi2A os pad sc si sp tpl usb vi wenc wpad` | `Wii/1.0` | `-ipa file` | banners `0x4302_145`; SHSM's SDK profile (its per-object exceptions: EXIBios `-schedule off`, OSFatal/AXVPB/KPAD `-fp_contract off`, NdevExi2AD `GC/3.0a5 -O0`) |
 | `HBMLib` | `homebuttonLib` | `Wii/1.0` | `-ipa file -fp_contract off -sdata 0 -sdata2 0 -RTTI on` | banner `0x4302_145` (SHSM: `0x4201_142`, `Wii/1.0a`); flags from SHSM |
-| `BTELib` | `bte` | `GC/3.0a5` | `-ipa file -fp_contract off` | SHSM: stack `GC/3.0a5`, ten glue units `Wii/1.0` per object |
+| `BTELib` | `bte` | `GC/3.0a5` | `-ipa file -fp_contract off` | Confirmed: stack `GC/3.0a5`, ten glue units (gki_buffer, gki_time, gki_ppc, hcisu_h2, uusb_ppc, bte_hcisu, bte_init, bte_logmsg, bte_main, btu_task1) `Wii/1.0` per object, as in SHSM; all 731 functions match with SHSM's source unchanged (the Dec 2009 BTE has the same function list and sizes as SHSM's) |
 | `RuntimeLib` | `Runtime.PPCEABI.H` | `Wii/1.0` | `-use_lmw_stmw on -str reuse,pool,readonly -gccinc -common off -func_align 4` | SHSM |
 | `MSLLib` | `MSL_C.PPCEABI.bare.H`, `MSL_C++.PPCEABI.bare.H` | `Wii/1.0` | `-use_lmw_stmw on -str reuse -pragma "readonly_strings on" -gccinc -common off -ipa file -func_align 4 -fp_contract off` | SHSM (MSL C only; MSL C++ untested anywhere) |
 | `TRKLib` | `TRK_Hollywood_Revolution` | `Wii/1.0` | `-use_lmw_stmw on -str reuse,pool -gccinc -common off -pool off -func_align 4` | SHSM |
