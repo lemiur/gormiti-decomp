@@ -11,6 +11,10 @@ inline void* operator new(size_t, void* ptr) {
     return ptr;
 }
 
+inline void* operator new[](size_t, void* ptr) {
+    return ptr;
+}
+
 inline void operator delete(void*, void*) {}
 
 #endif
