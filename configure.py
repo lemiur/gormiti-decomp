@@ -1570,7 +1570,7 @@ config.libs = [
     RVLSDKLib(
         "pad",
         [
-            Object(NonMatching, "revolution/pad/Pad.c"),
+            Object(Matching, "revolution/pad/Pad.c"),
         ],
     ),
     RVLSDKLib(
