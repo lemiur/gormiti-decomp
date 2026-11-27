@@ -66,7 +66,7 @@ void __AXOutInitDSP(void);
 void __AXOutInit(u32 mode);
 
 // AXComp (the compressor curve the DSP program reads)
-extern u16 __AXCompressorTable[];
+extern u16 __AXCompressorDefaultTable[];
 
 // AXSPB: the studio block holds the depop levels the DSP program fades out of each mix bus.
 #pragma pack(push, 1)
@@ -155,6 +155,7 @@ void __AXServiceVPB(AXVPB* vpb);
 void __AXDumpVPB(AXVPB* vpb);
 void __AXSyncPBs(u32 baseCycles);
 void __AXVPBInit(void);
+void __AXVPBInitSpecifyMem(u32 num_voices, void* mem);
 AXPB* __AXGetPBs(void);
 void __AXSetPBDefault(AXVPB* vpb);
 extern s32 __AXMaxVoices;

@@ -402,6 +402,7 @@ typedef struct _AXPROFILE {
 // AX
 void AXInit(void);
 void AXInitEx(u32 mode);
+void AXInitSpecifyMem(u32 num_voices, void* mem);
 void AXQuit(void);
 BOOL AXIsInit(void);
 
@@ -439,6 +440,8 @@ void AXGetAuxCCallback(AXAuxCallback* callback, void** context);
 // AXCL
 void AXSetMode(u32 mode);
 u32 AXGetMode(void);
+void AXSetCompressor(BOOL enable);
+u16 AXGetMasterVolume(void);
 u16 AXGetAuxAReturnVolume(void);
 u16 AXGetAuxBReturnVolume(void);
 u16 AXGetAuxCReturnVolume(void);
