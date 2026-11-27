@@ -1978,7 +1978,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventi.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventimpl_complex.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventimpl_simple.cpp"),
-            Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventinstancepool.cpp"),
+            Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_eventinstancepool.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventlayer.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventparameteri.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventprojecti.cpp"),
