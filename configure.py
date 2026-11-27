@@ -1227,7 +1227,7 @@ config.libs = [
         [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/hanim/hanimopt.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/hanim/rphanim.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/hanim/stdkey.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/hanim/stdkey.c"),
         ],
     ),
     RenderWareLib(
