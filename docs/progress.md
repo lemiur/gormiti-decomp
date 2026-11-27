@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 2902 / 24153 | 678568 / 5219548 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2903 / 24153 | 678652 / 5219548 |
+| **matched under the rules** (headline) | 2931 / 24153 | 707000 / 5219548 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 2932 / 24153 | 707084 / 5219548 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 79 | 8432 |
-| linked from source in total (objdiff "complete") | 2982 | 687084 |
-| `Matching` units | 312 / 1232 | |
+| linked from source in total (objdiff "complete") | 3011 | 715516 |
+| `Matching` units | 318 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -5848,29 +5848,29 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_music` | `__dt__Q24FMOD12ChannelMusicFv` | 0x804682B8 | 64 | matched |  |
 | `libs/FMOD/src/fmod_music` | `__sinit_\fmod_music_cpp` | 0x804682F8 | 568 | matched | placeholder (compiler-generated name) |
 | `libs/FMOD/src/fmod_plugin` | `release__Q24FMOD6PluginFv` | 0x80468530 | 64 | matched |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `defaultMetaData__Q24FMOD5CodecFP16FMOD_CODEC_STATE12FMOD_TAGTYPEPcPvUi16FMOD_TAGDATATYPEi` | 0x80468570 | 28 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `defaultFileSeek__Q24FMOD5CodecFPvUiPv` | 0x8046858C | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `defaultFileRead__Q24FMOD5CodecFPvPvUiPUiPv` | 0x80468594 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `__ct__Q24FMOD13PluginFactoryFv` | 0x804685A4 | 196 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `release__Q24FMOD13PluginFactoryFv` | 0x80468668 | 592 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `setSystem__Q24FMOD13PluginFactoryFPQ24FMOD7SystemI` | 0x804688B8 | 12 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `setPluginPath__Q24FMOD13PluginFactoryFPCc` | 0x804688C4 | 96 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `unloadPlugin__Q24FMOD13PluginFactoryFUi` | 0x80468924 | 564 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `registerCodec__Q24FMOD13PluginFactoryFPQ24FMOD25FMOD_CODEC_DESCRIPTION_EXPUiUi` | 0x80468B58 | 468 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `registerOutput__Q24FMOD13PluginFactoryFPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EXPUi` | 0x80468D2C | 536 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getNumCodecs__Q24FMOD13PluginFactoryFPi` | 0x80468F44 | 60 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getNumDSPs__Q24FMOD13PluginFactoryFPi` | 0x80468F80 | 60 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getNumOutputs__Q24FMOD13PluginFactoryFPi` | 0x80468FBC | 60 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getCodecHandle__Q24FMOD13PluginFactoryFiPUi` | 0x80468FF8 | 116 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getDSPHandle__Q24FMOD13PluginFactoryFiPUi` | 0x8046906C | 116 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getOutputHandle__Q24FMOD13PluginFactoryFiPUi` | 0x804690E0 | 116 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getCodec__Q24FMOD13PluginFactoryFUiPPQ24FMOD25FMOD_CODEC_DESCRIPTION_EX` | 0x80469154 | 104 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getDSP__Q24FMOD13PluginFactoryFUiPPQ24FMOD23FMOD_DSP_DESCRIPTION_EX` | 0x804691BC | 104 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `getOutput__Q24FMOD13PluginFactoryFUiPPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EX` | 0x80469224 | 104 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `createCodec__Q24FMOD13PluginFactoryFPQ24FMOD25FMOD_CODEC_DESCRIPTION_EXPPQ24FMOD5Codec` | 0x8046928C | 340 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `defaultGetWaveFormat__Q24FMOD5CodecFP16FMOD_CODEC_STATEiP21FMOD_CODEC_WAVEFORMAT` | 0x804693E0 | 120 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `createDSP__Q24FMOD13PluginFactoryFPQ24FMOD23FMOD_DSP_DESCRIPTION_EXPPQ24FMOD4DSPI` | 0x80469458 | 1012 | parked, not written |  |
-| `libs/FMOD/src/fmod_pluginfactory` | `createOutput__Q24FMOD13PluginFactoryFPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EXPPQ24FMOD6Output` | 0x8046984C | 308 | parked, not written |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `defaultMetaData__Q24FMOD5CodecFP16FMOD_CODEC_STATE12FMOD_TAGTYPEPcPvUi16FMOD_TAGDATATYPEi` | 0x80468570 | 28 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `defaultFileSeek__Q24FMOD5CodecFPvUiPv` | 0x8046858C | 8 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `defaultFileRead__Q24FMOD5CodecFPvPvUiPUiPv` | 0x80468594 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `__ct__Q24FMOD13PluginFactoryFv` | 0x804685A4 | 196 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `release__Q24FMOD13PluginFactoryFv` | 0x80468668 | 592 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `setSystem__Q24FMOD13PluginFactoryFPQ24FMOD7SystemI` | 0x804688B8 | 12 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `setPluginPath__Q24FMOD13PluginFactoryFPCc` | 0x804688C4 | 96 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `unloadPlugin__Q24FMOD13PluginFactoryFUi` | 0x80468924 | 564 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `registerCodec__Q24FMOD13PluginFactoryFPQ24FMOD25FMOD_CODEC_DESCRIPTION_EXPUiUi` | 0x80468B58 | 468 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `registerOutput__Q24FMOD13PluginFactoryFPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EXPUi` | 0x80468D2C | 536 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getNumCodecs__Q24FMOD13PluginFactoryFPi` | 0x80468F44 | 60 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getNumDSPs__Q24FMOD13PluginFactoryFPi` | 0x80468F80 | 60 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getNumOutputs__Q24FMOD13PluginFactoryFPi` | 0x80468FBC | 60 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getCodecHandle__Q24FMOD13PluginFactoryFiPUi` | 0x80468FF8 | 116 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getDSPHandle__Q24FMOD13PluginFactoryFiPUi` | 0x8046906C | 116 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getOutputHandle__Q24FMOD13PluginFactoryFiPUi` | 0x804690E0 | 116 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getCodec__Q24FMOD13PluginFactoryFUiPPQ24FMOD25FMOD_CODEC_DESCRIPTION_EX` | 0x80469154 | 104 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getDSP__Q24FMOD13PluginFactoryFUiPPQ24FMOD23FMOD_DSP_DESCRIPTION_EX` | 0x804691BC | 104 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `getOutput__Q24FMOD13PluginFactoryFUiPPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EX` | 0x80469224 | 104 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `createCodec__Q24FMOD13PluginFactoryFPQ24FMOD25FMOD_CODEC_DESCRIPTION_EXPPQ24FMOD5Codec` | 0x8046928C | 340 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `defaultGetWaveFormat__Q24FMOD5CodecFP16FMOD_CODEC_STATEiP21FMOD_CODEC_WAVEFORMAT` | 0x804693E0 | 120 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `createDSP__Q24FMOD13PluginFactoryFPQ24FMOD23FMOD_DSP_DESCRIPTION_EXPPQ24FMOD4DSPI` | 0x80469458 | 1012 | parked, 100% |  |
+| `libs/FMOD/src/fmod_pluginfactory` | `createOutput__Q24FMOD13PluginFactoryFPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EXPPQ24FMOD6Output` | 0x8046984C | 308 | parked, 100% |  |
 | `libs/FMOD/src/fmod_reverb` | `release__Q24FMOD6ReverbFv` | 0x80469980 | 60 | matched |  |
 | `libs/FMOD/src/fmod_reverb` | `set3DAttributes__Q24FMOD6ReverbFPC11FMOD_VECTORff` | 0x804699BC | 104 | matched |  |
 | `libs/FMOD/src/fmod_reverb` | `get3DAttributes__Q24FMOD6ReverbFP11FMOD_VECTORPfPf` | 0x80469A24 | 104 | matched |  |
@@ -6093,7 +6093,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/wii/src/fmod_dsp_connection_wii` | `FMOD_DSP_Connection_MixStereoToStereo_SIMD` | 0x80481194 | 368 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
 | `libs/FMOD/wii/src/fmod_dsp_connection_wii` | `FMOD_DSP_Connection_MixMonoTo5_1_SIMD` | 0x80481304 | 952 | parked, 96.6% |  |
 | `libs/FMOD/wii/src/fmod_dsp_connection_wii` | `FMOD_DSP_Connection_Mix5_1To5_1_SIMD` | 0x804816BC | 936 | parked, 97.1% |  |
-| `libs/FMOD/wii/src/fmod_dsp_convert_wii` | `FMOD_DSP_Convert_FloatToPCM16` | 0x80481A64 | 460 | parked, not written |  |
+| `libs/FMOD/wii/src/fmod_dsp_convert_wii` | `FMOD_DSP_Convert_FloatToPCM16` | 0x80481A64 | 460 | parked, 97.8% |  |
 | `libs/FMOD/wii/src/fmod_os_misc` | `FMOD_OS_Memory_Alloc__Fi` | 0x80481C30 | 20 | matched |  |
 | `libs/FMOD/wii/src/fmod_os_misc` | `FMOD_OS_Memory_Realloc__FPvi` | 0x80481C44 | 152 | matched |  |
 | `libs/FMOD/wii/src/fmod_os_misc` | `FMOD_OS_Memory_Free__FPv` | 0x80481CDC | 12 | matched |  |
@@ -6182,7 +6182,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_dsp_connectionpool` | `close__Q24FMOD17DSPConnectionPoolFv` | 0x804875E0 | 220 | matched |  |
 | `libs/FMOD/src/fmod_dsp_connectionpool` | `alloc__Q24FMOD17DSPConnectionPoolFPPQ24FMOD14DSPConnectionIb` | 0x804876BC | 1064 | matched |  |
 | `libs/FMOD/src/fmod_dsp_connectionpool` | `free__Q24FMOD17DSPConnectionPoolFPQ24FMOD14DSPConnectionIb` | 0x80487AE4 | 372 | matched |  |
-| `libs/FMOD/src/fmod_dsp_convert` | `convert__Q24FMOD4DSPIFPvPv17FMOD_SOUND_FORMAT17FMOD_SOUND_FORMATUiiif` | 0x80487C58 | 3920 | parked, not written |  |
+| `libs/FMOD/src/fmod_dsp_convert` | `convert__Q24FMOD4DSPIFPvPv17FMOD_SOUND_FORMAT17FMOD_SOUND_FORMATUiiif` | 0x80487C58 | 3920 | matched |  |
 | `libs/FMOD/src/fmod_dsp_filter` | `release__Q24FMOD9DSPFilterFb` | 0x80488BA8 | 80 | matched |  |
 | `libs/FMOD/src/fmod_dsp_filter` | `execute__Q24FMOD9DSPFilterFPfPPfPUiiPi16FMOD_SPEAKERMODEUi` | 0x80488BF8 | 1756 | matched |  |
 | `libs/FMOD/src/fmod_dsp_filter` | `startBuffering__Q24FMOD9DSPFilterFUi` | 0x804892D4 | 376 | matched |  |
@@ -6197,10 +6197,10 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_dsp_resampler` | `setPosition__Q24FMOD12DSPResamplerFUib` | 0x8048A2F4 | 112 | parked, 100% |  |
 | `libs/FMOD/src/fmod_dsp_resampler` | `setFinished__Q24FMOD12DSPResamplerFbb` | 0x8048A364 | 160 | parked, 100% |  |
 | `libs/FMOD/src/fmod_dsp_resampler` | `getFinished__Q24FMOD12DSPResamplerFPb` | 0x8048A404 | 100 | parked, 100% |  |
-| `libs/FMOD/src/fmod_dsp_resampler_linear` | `FMOD_Resampler_Linear` | 0x8048A468 | 10236 | parked, not written |  |
-| `libs/FMOD/src/fmod_dsp_resampler_multiinput` | `execute__Q24FMOD22DSPResamplerMultiInputFPfPPfPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048CC64 | 1176 | parked, not written |  |
-| `libs/FMOD/src/fmod_dsp_resampler_multiinput` | `addInput__Q24FMOD22DSPResamplerMultiInputFPQ24FMOD4DSPI` | 0x8048D0FC | 96 | parked, not written |  |
-| `libs/FMOD/src/fmod_dsp_resampler_nointerp` | `FMOD_Resampler_NoInterp` | 0x8048D15C | 5944 | parked, not written |  |
+| `libs/FMOD/src/fmod_dsp_resampler_linear` | `FMOD_Resampler_Linear` | 0x8048A468 | 10236 | matched |  |
+| `libs/FMOD/src/fmod_dsp_resampler_multiinput` | `execute__Q24FMOD22DSPResamplerMultiInputFPfPPfPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048CC64 | 1176 | matched |  |
+| `libs/FMOD/src/fmod_dsp_resampler_multiinput` | `addInput__Q24FMOD22DSPResamplerMultiInputFPQ24FMOD4DSPI` | 0x8048D0FC | 96 | matched |  |
+| `libs/FMOD/src/fmod_dsp_resampler_nointerp` | `FMOD_Resampler_NoInterp` | 0x8048D15C | 5944 | matched |  |
 | `libs/FMOD/src/fmod_dsp_soundcard` | `alloc__Q24FMOD12DSPSoundCardFPQ24FMOD23FMOD_DSP_DESCRIPTION_EX` | 0x8048E894 | 192 | matched |  |
 | `libs/FMOD/src/fmod_dsp_soundcard` | `release__Q24FMOD12DSPSoundCardFb` | 0x8048E954 | 120 | matched |  |
 | `libs/FMOD/src/fmod_dsp_soundcard` | `execute__Q24FMOD12DSPSoundCardFPvPPvPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048E9CC | 528 | matched |  |
@@ -6332,30 +6332,30 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_output_software` | `release__Q24FMOD14OutputSoftwareFv` | 0x8049D0D4 | 124 | matched |  |
 | `libs/FMOD/src/fmod_output_software` | `createSample__Q24FMOD14OutputSoftwareFUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample` | 0x8049D150 | 1512 | matched |  |
 | `libs/FMOD/src/fmod_output_software` | `getSampleMaxChannelsCallback__Q24FMOD14OutputSoftwareFP17FMOD_OUTPUT_STATEUi17FMOD_SOUND_FORMAT` | 0x8049D738 | 8 | matched |  |
-| `libs/FMOD/src/fmod_file` | `FMOD_File_SetDiskBusy` | 0x8049D740 | 92 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `fileThreadFunc__4FMODFPv` | 0x8049D79C | 172 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `getFileThread__Q24FMOD4FileFv` | 0x8049D848 | 420 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `__ct__Q24FMOD4FileFv` | 0x8049D9EC | 84 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `init__Q24FMOD4FileFUii` | 0x8049DA40 | 152 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `shutDown__Q24FMOD4FileFv` | 0x8049DAD8 | 232 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `open__Q24FMOD4FileFPCcUibPCc` | 0x8049DBC0 | 600 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `close__Q24FMOD4FileFv` | 0x8049DE18 | 488 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `cancel__Q24FMOD4FileFv` | 0x8049E000 | 28 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `reallyCancel__Q24FMOD4FileFv` | 0x8049E01C | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `flip__Q24FMOD4FileFb` | 0x8049E024 | 616 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `seekAndReset__Q24FMOD4FileFv` | 0x8049E28C | 236 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `checkBufferedStatus__Q24FMOD4FileFv` | 0x8049E378 | 808 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `read__Q24FMOD4FileFPvUiUiPUi` | 0x8049E6A0 | 1656 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `getByte__Q24FMOD4FileFPUc` | 0x8049ED18 | 76 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `getByte__Q24FMOD4FileFPi` | 0x8049ED64 | 80 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `getWord__Q24FMOD4FileFPUs` | 0x8049EDB4 | 76 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `getWord__Q24FMOD4FileFPUi` | 0x8049EE00 | 76 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `getWord__Q24FMOD4FileFPi` | 0x8049EE4C | 76 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `seek__Q24FMOD4FileFii` | 0x8049EE98 | 464 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `tell__Q24FMOD4FileFPUi` | 0x8049F068 | 56 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `setStartOffset__Q24FMOD4FileFUi` | 0x8049F0A0 | 44 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `enableDoubleBuffer__Q24FMOD4FileFUiPv` | 0x8049F0CC | 440 | parked, not written |  |
-| `libs/FMOD/src/fmod_file` | `setName__Q24FMOD4FileFPc` | 0x8049F284 | 80 | parked, not written |  |
+| `libs/FMOD/src/fmod_file` | `FMOD_File_SetDiskBusy` | 0x8049D740 | 92 | matched |  |
+| `libs/FMOD/src/fmod_file` | `fileThreadFunc__4FMODFPv` | 0x8049D79C | 172 | matched |  |
+| `libs/FMOD/src/fmod_file` | `getFileThread__Q24FMOD4FileFv` | 0x8049D848 | 420 | matched |  |
+| `libs/FMOD/src/fmod_file` | `__ct__Q24FMOD4FileFv` | 0x8049D9EC | 84 | matched |  |
+| `libs/FMOD/src/fmod_file` | `init__Q24FMOD4FileFUii` | 0x8049DA40 | 152 | matched |  |
+| `libs/FMOD/src/fmod_file` | `shutDown__Q24FMOD4FileFv` | 0x8049DAD8 | 232 | matched |  |
+| `libs/FMOD/src/fmod_file` | `open__Q24FMOD4FileFPCcUibPCc` | 0x8049DBC0 | 600 | matched |  |
+| `libs/FMOD/src/fmod_file` | `close__Q24FMOD4FileFv` | 0x8049DE18 | 488 | matched |  |
+| `libs/FMOD/src/fmod_file` | `cancel__Q24FMOD4FileFv` | 0x8049E000 | 28 | matched |  |
+| `libs/FMOD/src/fmod_file` | `reallyCancel__Q24FMOD4FileFv` | 0x8049E01C | 8 | matched |  |
+| `libs/FMOD/src/fmod_file` | `flip__Q24FMOD4FileFb` | 0x8049E024 | 616 | matched |  |
+| `libs/FMOD/src/fmod_file` | `seekAndReset__Q24FMOD4FileFv` | 0x8049E28C | 236 | matched |  |
+| `libs/FMOD/src/fmod_file` | `checkBufferedStatus__Q24FMOD4FileFv` | 0x8049E378 | 808 | matched |  |
+| `libs/FMOD/src/fmod_file` | `read__Q24FMOD4FileFPvUiUiPUi` | 0x8049E6A0 | 1656 | matched |  |
+| `libs/FMOD/src/fmod_file` | `getByte__Q24FMOD4FileFPUc` | 0x8049ED18 | 76 | matched |  |
+| `libs/FMOD/src/fmod_file` | `getByte__Q24FMOD4FileFPi` | 0x8049ED64 | 80 | matched |  |
+| `libs/FMOD/src/fmod_file` | `getWord__Q24FMOD4FileFPUs` | 0x8049EDB4 | 76 | matched |  |
+| `libs/FMOD/src/fmod_file` | `getWord__Q24FMOD4FileFPUi` | 0x8049EE00 | 76 | matched |  |
+| `libs/FMOD/src/fmod_file` | `getWord__Q24FMOD4FileFPi` | 0x8049EE4C | 76 | matched |  |
+| `libs/FMOD/src/fmod_file` | `seek__Q24FMOD4FileFii` | 0x8049EE98 | 464 | matched |  |
+| `libs/FMOD/src/fmod_file` | `tell__Q24FMOD4FileFPUi` | 0x8049F068 | 56 | matched |  |
+| `libs/FMOD/src/fmod_file` | `setStartOffset__Q24FMOD4FileFUi` | 0x8049F0A0 | 44 | matched |  |
+| `libs/FMOD/src/fmod_file` | `enableDoubleBuffer__Q24FMOD4FileFUiPv` | 0x8049F0CC | 440 | matched |  |
+| `libs/FMOD/src/fmod_file` | `setName__Q24FMOD4FileFPc` | 0x8049F284 | 80 | matched |  |
 | `libs/FMOD/src/fmod_file_disk` | `reallyOpen__Q24FMOD8DiskFileFPCcPUi` | 0x8049F2D4 | 204 | matched |  |
 | `libs/FMOD/src/fmod_file_disk` | `reallyClose__Q24FMOD8DiskFileFv` | 0x8049F3A0 | 72 | matched |  |
 | `libs/FMOD/src/fmod_file_disk` | `reallyRead__Q24FMOD8DiskFileFPvUiPUi` | 0x8049F3E8 | 236 | matched |  |
@@ -6796,7 +6796,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `buildSoundBankList__Q24FMOD11EventGroupIFv` | 0x804B0CB4 | 876 | parked, 99.2% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `loadEventData__Q24FMOD11EventGroupIF19FMOD_EVENT_RESOURCEUi` | 0x804B1020 | 8 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `loadEventDataInternal__Q24FMOD11EventGroupIF19FMOD_EVENT_RESOURCEUiPQ24FMOD6EventI` | 0x804B1028 | 992 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `adjustLoadCount__Q24FMOD11EventGroupIFi` | 0x804B1408 | 56 | parked, 92.9% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `adjustLoadCount__Q24FMOD11EventGroupIFi` | 0x804B1408 | 56 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `freeEventData__Q24FMOD11EventGroupIFPQ24FMOD5Eventb` | 0x804B1440 | 140 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `freeEventDataInternal__Q24FMOD11EventGroupIFPQ24FMOD6EventIbb` | 0x804B14CC | 532 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `freeInstanceData__Q24FMOD11EventGroupIFPQ24FMOD6EventIb` | 0x804B16E0 | 252 | parked, 100% |  |
@@ -6816,7 +6816,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `getNumProperties__Q24FMOD11EventGroupIFPi` | 0x804B2218 | 60 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `duplicateEvent__Q24FMOD11EventGroupIFPQ24FMOD6EventIPPQ24FMOD6EventI` | 0x804B2254 | 464 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `createInstances__Q24FMOD11EventGroupIFPQ24FMOD6EventI` | 0x804B2424 | 264 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `stealEventInstance__Q24FMOD11EventGroupIFPQ24FMOD6EventIPPQ24FMOD6EventIb` | 0x804B252C | 1164 | parked, 95.8% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `stealEventInstance__Q24FMOD11EventGroupIFPQ24FMOD6EventIPPQ24FMOD6EventIb` | 0x804B252C | 1164 | parked, 96.1% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `getEventInstance__Q24FMOD11EventGroupIFPQ24FMOD6EventIPPQ24FMOD5EventUi` | 0x804B29B8 | 832 | parked, 99.3% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `load__Q24FMOD11EventGroupIFPQ24FMOD4FileUiP19FMOD_EVENT_LOADINFO` | 0x804B2CF8 | 4688 | parked, 98.5% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventgroupi` | `getState__Q24FMOD11EventGroupIFPUi` | 0x804B3F48 | 284 | parked, 100% |  |
@@ -7123,7 +7123,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `getEventByProjectID__Q24FMOD13EventProjectIFUiUiPPQ24FMOD5Event` | 0x804CB4C8 | 92 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `getNumEvents__Q24FMOD13EventProjectIFPi` | 0x804CB524 | 32 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `addLSDGroup__Q24FMOD13EventProjectIFPPQ24FMOD11EventGroupIRiPQ24FMOD11EventGroupIPPQ24FMOD6EventIiRi` | 0x804CB544 | 308 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `loadSampleData__Q24FMOD13EventProjectIFPiiPPciUi` | 0x804CB678 | 2064 | parked, 92.2% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `loadSampleData__Q24FMOD13EventProjectIFPiiPPciUi` | 0x804CB678 | 2064 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `setUserData__Q24FMOD13EventProjectIFPv` | 0x804CBE88 | 12 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `getUserData__Q24FMOD13EventProjectIFPPv` | 0x804CBE94 | 32 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventprojecti` | `stopAllEvents__Q24FMOD13EventProjectIFb` | 0x804CBEB4 | 168 | parked, 98.8% |  |
@@ -7256,43 +7256,43 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty` | `init__Q24FMOD12UserPropertyFPQ24FMOD12UserProperty` | 0x804D40DC | 160 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty` | `release__Q24FMOD12UserPropertyFv` | 0x804D417C | 172 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty` | `load__Q24FMOD12UserPropertyFPQ24FMOD4FileUi` | 0x804D4228 | 508 | matched |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getStartSegment__Q24FMOD30@unnamed@fmod_musicengine_cpp@FUiRCQ24FMOD10MusicStatePUi` | 0x804D4424 | 448 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getStartSegment__Q24FMOD30@unnamed@fmod_musicengine_cpp@FUiRCQ24FMOD10MusicStatePUi` | 0x804D4424 | 448 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `addTheme__Q24FMOD17MusicStatePrimaryFUiPUi` | 0x804D45E4 | 120 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `removeTheme__Q24FMOD17MusicStatePrimaryFUi` | 0x804D465C | 140 | parked, 96.0% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `removeTheme__Q24FMOD17MusicStatePrimaryFUi` | 0x804D465C | 140 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `isCueActive__Q24FMOD17MusicStatePrimaryCFUi` | 0x804D46E8 | 88 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getThemeStackTop__Q24FMOD17MusicStatePrimaryCFv` | 0x804D4740 | 76 | parked, 50.5% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getThemeStackTop__Q24FMOD17MusicStatePrimaryCFv` | 0x804D4740 | 76 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getSceneStackTop__Q24FMOD17MusicStatePrimaryCFv` | 0x804D478C | 8 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `addTheme__Q24FMOD19MusicStateSecondaryFUiPUi` | 0x804D4794 | 24 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `removeTheme__Q24FMOD19MusicStateSecondaryFUi` | 0x804D47AC | 28 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `isCueActive__Q24FMOD19MusicStateSecondaryCFUi` | 0x804D47C8 | 36 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getThemeStackTop__Q24FMOD19MusicStateSecondaryCFv` | 0x804D47EC | 8 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getSceneStackTop__Q24FMOD19MusicStateSecondaryCFv` | 0x804D47F4 | 36 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getCurrentBeat__Q24FMOD9MusicSyncCFUxPiPi` | 0x804D4818 | 396 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getNextSyncTime__Q24FMOD9MusicSyncCFUxQ34FMOD5Theme9SyncStyle` | 0x804D49A4 | 188 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `__ct__Q24FMOD11MusicEngineFv` | 0x804D4A60 | 168 | parked, 66.1% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `init__Q24FMOD11MusicEngineFPQ24FMOD6SystemUiPQ24FMOD13MusicSettings` | 0x804D4B08 | 508 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `release__Q24FMOD11MusicEngineFv` | 0x804D4D04 | 324 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getCurrentBeat__Q24FMOD9MusicSyncCFUxPiPi` | 0x804D4818 | 396 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getNextSyncTime__Q24FMOD9MusicSyncCFUxQ34FMOD5Theme9SyncStyle` | 0x804D49A4 | 188 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `__ct__Q24FMOD11MusicEngineFv` | 0x804D4A60 | 168 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `init__Q24FMOD11MusicEngineFPQ24FMOD6SystemUiPQ24FMOD13MusicSettings` | 0x804D4B08 | 508 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `release__Q24FMOD11MusicEngineFv` | 0x804D4D04 | 324 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `start__Q24FMOD11MusicEngineFv` | 0x804D4E48 | 16 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `stop__Q24FMOD11MusicEngineFv` | 0x804D4E58 | 128 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `reset__Q24FMOD11MusicEngineFv` | 0x804D4ED8 | 400 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `stop__Q24FMOD11MusicEngineFv` | 0x804D4E58 | 128 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `reset__Q24FMOD11MusicEngineFv` | 0x804D4ED8 | 400 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `setVolume__Q24FMOD11MusicEngineFf` | 0x804D5068 | 56 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getVolume__Q24FMOD11MusicEngineFPf` | 0x804D50A0 | 56 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `setPaused__Q24FMOD11MusicEngineFb` | 0x804D50D8 | 144 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `setPaused__Q24FMOD11MusicEngineFb` | 0x804D50D8 | 144 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getPaused__Q24FMOD11MusicEngineFPb` | 0x804D5168 | 32 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `setMute__Q24FMOD11MusicEngineFb` | 0x804D5188 | 56 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getMute__Q24FMOD11MusicEngineFPb` | 0x804D51C0 | 56 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getInfo__Q24FMOD11MusicEngineFP15FMOD_MUSIC_INFO` | 0x804D51F8 | 144 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getInfo__Q24FMOD11MusicEngineFP15FMOD_MUSIC_INFO` | 0x804D51F8 | 144 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `setCallback__Q24FMOD11MusicEngineFPF23FMOD_MUSIC_CALLBACKTYPEPvPvPv_11FMOD_RESULTPv` | 0x804D5288 | 16 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `update__Q24FMOD11MusicEngineFv` | 0x804D5298 | 784 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `beginTheme__Q24FMOD11MusicEngineFUiPQ24FMOD15ThemeStackEntry` | 0x804D55A8 | 1176 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `endTheme__Q24FMOD11MusicEngineFRCQ24FMOD15ThemeStackEntry` | 0x804D5A40 | 416 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `update__Q24FMOD11MusicEngineFv` | 0x804D5298 | 784 | parked, 99.6% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `beginTheme__Q24FMOD11MusicEngineFUiPQ24FMOD15ThemeStackEntry` | 0x804D55A8 | 1176 | parked, 99.6% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `endTheme__Q24FMOD11MusicEngineFRCQ24FMOD15ThemeStackEntry` | 0x804D5A40 | 416 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `beginCue__Q24FMOD11MusicEngineFUi` | 0x804D5BE0 | 248 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `endCue__Q24FMOD11MusicEngineFUi` | 0x804D5CD8 | 80 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `beginDefaultTransition__Q24FMOD11MusicEngineFUi` | 0x804D5D28 | 1024 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `beginDefaultTransition__Q24FMOD11MusicEngineFUi` | 0x804D5D28 | 1024 | parked, 99.7% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `updatePosition__Q24FMOD11MusicEngineFUiUi` | 0x804D6128 | 8 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `startSegment__Q24FMOD11MusicEngineFUi` | 0x804D6130 | 76 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `endSegment__Q24FMOD11MusicEngineFUi` | 0x804D617C | 76 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getNextSegment__Q34FMOD11MusicEngine11PlayerEntryCFUiRCQ24FMOD10LinkFilterPUi` | 0x804D61C8 | 608 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_musicengine` | `getNextSegment__Q34FMOD11MusicEngine11PlayerEntryCFUiRCQ24FMOD10LinkFilterPUi` | 0x804D61C8 | 608 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicsystemi` | `isActive__Q24FMOD12MusicPromptIFPb` | 0x804D6428 | 32 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicsystemi` | `getMemoryInfo__Q24FMOD12MusicPromptIFUiUiPUiPUi` | 0x804D6448 | 8 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicsystemi` | `release__Q24FMOD9CuePromptFv` | 0x804D6450 | 64 | matched |  |
