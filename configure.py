@@ -1901,7 +1901,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/src/fmod_channelgroup.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_channelgroupi.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_channeli.cpp"),
-            Object(NonMatching, "libs/FMOD/src/fmod_channelpool.cpp"),
+            Object(Matching, "libs/FMOD/src/fmod_channelpool.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_globals.cpp"),
             Object(Matching, "libs/FMOD/src/fmod_listener.cpp"),
             Object(NonMatching, "libs/FMOD/src/fmod_metadata.cpp"),
