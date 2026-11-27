@@ -1262,7 +1262,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/uvanim/linear.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/uvanim/param.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/uvanim/rpuvanim.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/uvanim/stdkey.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/uvanim/stdkey.c"),
         ],
     ),
     RenderWareLib(
