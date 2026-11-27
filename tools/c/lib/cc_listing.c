@@ -149,6 +149,17 @@ static bool match_branch_sym(AvpStr s, size_t *name_e, bool *has_off, i64 *off) 
     return false;
 }
 
+/* The text after the last comma outside double quotes (a quoted symbol may contain commas). */
+static AvpStr last_operand(AvpStr args) {
+    size_t start = 0;
+    bool inq = false;
+    for (size_t k = 0; k < args.n; k++) {
+        if (args.p[k] == '"') inq = !inq;
+        else if (args.p[k] == ',' && !inq) start = k + 1;
+    }
+    return avp_strn(args.p + start, args.n - start);
+}
+
 /* _BRANCH_OP.match(op) */
 static bool is_branch_op(AvpStr op) {
     static const char *const ends[] = {"", "l", "a", "la"};
@@ -254,8 +265,8 @@ CcRow cc_parse_row(AvpArena *a, i64 addr, AvpStr text0) {
         avp_buf_putn(&nb, args.p + m.end, args.n - m.end);
         norm = avp_strn(avp_buf_cz(&nb), nb.n);
     } else if (is_branch_op(op) && args.n) {
-        AvpStr before, last;
-        if (!avp_str_rpartition(args, AVP_S(","), &before, &last)) last = args;
+        AvpStr last;
+        last = last_operand(args);
         last = sstrip(last);
         bool label = last.n > 3 && memcmp(last.p, ".L_", 3) == 0;
         for (size_t k = 3; label && k < last.n; k++) label = is_hex((u8)last.p[k]);

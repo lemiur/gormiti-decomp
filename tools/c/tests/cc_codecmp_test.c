@@ -178,6 +178,11 @@ AVP_TEST(parse_row_operands) {
     r = cc_parse_row(a, 0, AVP_S("lwz r0, \"x__Q24FMOD30@unnamed@file_cpp@FUi\"+0x4@sda21(r13)"));
     CHECK_STR(r.ref.name, "x__Q24FMOD30@unnamed@file_cpp@FUi");
     CHECK_STR(r.ref.kind, "sda21");
+    r = cc_parse_row(a, 0, AVP_S("bl \"find__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashInt\""));
+    CHECK(r.has_ref);
+    CHECK_STR(r.ref.name, "find__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashInt");
+    CHECK_STR(r.ref.kind, "rel24");
+    CHECK_STR(r.norm, "bl SYM");
     r = cc_parse_row(a, 0, AVP_S("bl memset+0x8"));
     CHECK_STR(r.norm, "bl SYM");
     CHECK_STR(r.ref.kind, "rel24");
