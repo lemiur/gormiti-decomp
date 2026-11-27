@@ -1349,7 +1349,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dltexdic.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dltextur.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/wii/dltoken.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/im3dpipe.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/wii/nodeDolphinSubmitNoLight.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/os/wii/osintf.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2altmdl.c"),
