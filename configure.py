@@ -1297,7 +1297,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vbuffer.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtools.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/vtxdesc.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/vtxfmt.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/wrldpipe.c"),
         ],
