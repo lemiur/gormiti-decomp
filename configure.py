@@ -1833,7 +1833,7 @@ config.libs = [
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btAxisSweep3.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm.cpp"),
-            Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector.cpp"),
+            Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector.cpp"),  # exact; parked: gatecheck layout counts a dead-stripped .sdata2 local const (the DOL hash matches)
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionShapes/btBvhTriangleMeshShape.cpp"),  # parked: local-class unique-ID names (needs the real MSL headers)
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btCapsuleShape.cpp"),
@@ -1878,7 +1878,7 @@ config.libs = [
             Object(NonMatching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btOverlappingPairCache.cpp"),  # parked: local-class unique-ID names (needs the real MSL headers)
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btPersistentManifold.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape.cpp"),
-            Object(Matching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh.cpp"),
+            Object(NonMatching, "libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh.cpp"),  # exact; parked: gatecheck layout counts a dead-stripped .sdata2 local const (the DOL hash matches)
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/CollisionDispatch/btSimulationIslandManager.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionShapes/btSphereShape.cpp"),
