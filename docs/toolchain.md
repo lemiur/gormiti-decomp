@@ -70,7 +70,7 @@ Base cflags (dtk-template / SHSM): `-nodefaults -proc gekko -align powerpc -enum
 | `GameLib` | plain objects (`game/`, `libs/FBXml`) | `Wii/1.0` | `-func_align 4 -fp_contract off -use_lmw_stmw on -str noreuse -O3 -ipa file` (`cflags_game`) | SHSM's Climax profile |
 | `RenderWareLib` | `RwCore RPworld RPCollis RPCrowd RPId Rp* Rt* rtanim rtdict` | `Wii/1.0` | `cflags_game` | SHSM |
 | `FMODLib` | `fmodex`, `fmod_event` | `Wii/1.0` | `cflags_game -i include/fmod` | SHSM rules its own FMOD `Wii/1.0a` (4.2), but records that `MusicSettings::MusicSettings` hoists its loop-invariant copy under `Wii/1.0` and later, "reproducing Gormiti's copy". Gormiti's FMOD is therefore taken as a 4.3 build; to confirm per unit. |
-| `ZlibLib` | `Zlib` | `Wii/1.0` | `cflags_game -i include/zlib` | checked, see below |
+| `ZlibLib` | `Zlib` | `Wii/1.0` | `cflags_game -i include/libs/ZLib/include` | checked, see below |
 | `MiddlewareLib` | `libbulletcollision libbulletdynamics libbulletmath libBulletBinConverter YanAI libMobiclip` | `Wii/1.0` | `cflags_game` | none: a guess. Mobiclip is a prebuilt vendor library (banner `0x4302_145`) |
 
 Quick check (zlib; the sources were not kept). SHSM's six matched zlib 1.2.3 inflate-side sources, compiled

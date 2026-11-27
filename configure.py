@@ -424,7 +424,7 @@ def ZlibLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
         "mw_version": "Wii/1.0",
-        "cflags": [*cflags_game, "-i include/zlib"],
+        "cflags": [*cflags_game, "-i include/libs/ZLib/include"],
         "progress_category": "middleware",
         "objects": objects,
     }
@@ -1445,7 +1445,7 @@ config.libs = [
     ZlibLib(
         "Zlib",
         [
-            Object(NonMatching, "libs/ZLib/src/adler32.c"),
+            Object(Matching, "libs/ZLib/src/adler32.c"),
             Object(NonMatching, "libs/ZLib/src/compress.c"),
             Object(NonMatching, "libs/ZLib/src/crc32.c"),
             Object(NonMatching, "libs/ZLib/src/deflate.c"),
