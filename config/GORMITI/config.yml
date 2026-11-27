@@ -32,17 +32,9 @@ force_active:
   - __destroy_global_chain_reference
   - __fini_cpp_exceptions_reference
 
-# zlib inflateInit2_ stores zcalloc's address; dtk names the zero-size section-end label
-# `.text.1587` (trees.obj, same address) instead, which a source-built zutil.o does not define.
-add_relocations:
-  - source: .text:0x8038CF08
-    type: ha
-    target: zcalloc
-  - source: .text:0x8038CF10
-    type: l
-    target: zcalloc
 # zlib inflate: fixedtables() (inlined) addresses lenfix through a spilled high half
 # (lis r0 / stw / lwz / addi), which dtk's analysis does not pair.
+add_relocations:
   - source: .text:0x8038D1E8
     type: ha
     target: "@LOCAL@fixedtables__Fe@lenfix"

@@ -33,6 +33,14 @@ awk 'NR==FNR { if (match($0, /scope:[a-z]+/)) sc[$1" "$3] = substr($0, RSTART, R
      { k = $1" "$3; if ((k in sc) && match($0, /scope:[a-z]+/)) $0 = substr($0, 1, RSTART-1) sc[k] substr($0, RSTART+RLENGTH); print }' \
   "$OUT/elfconfig/symbols.txt" "$OUT/mapconfig/symbols.txt" > config/GORMITI/symbols.txt
 
+#    The map also lists a zero-size `.text.<N>` label at the end of some objects. When it
+#    shares its address with a function, dtk names the label instead of the function as the
+#    target of address-pair relocations and a source-built unit fails to link; drop those.
+awk 'NR==FNR { n[$3]++; next }
+     !($1 ~ /^\.text\.[0-9]+$/ && n[$3] > 1)' \
+  config/GORMITI/symbols.txt config/GORMITI/symbols.txt > "$OUT/symbols.filtered" \
+  && cp "$OUT/symbols.filtered" config/GORMITI/symbols.txt
+
 # 3. Compile units from DWARF: low_pc and name.
 "$READELF" --debug-dump=info "$ELF" 2>/dev/null | awk '
   /DW_TAG_compile_unit/ { cu = 1; lo = ""; nm = ""; next }
