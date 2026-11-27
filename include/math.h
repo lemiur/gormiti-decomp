@@ -18,6 +18,7 @@ double ceil(double x);
 
 inline double fabs(double x) { return __fabs(x); }
 inline float fabsf(float x) { return fabs(x); }
+inline float powf(float x, float y) { return pow(x, y); }
 
 #ifdef __cplusplus
 }

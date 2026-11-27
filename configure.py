@@ -1991,7 +1991,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_segmentplayer.cpp"),
             Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_simplemempool.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_soundbank.cpp"),
-            Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_sounddef.cpp"),
+            Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_sounddef.cpp"),
         ],
     ),
     MiddlewareLib(
