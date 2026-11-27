@@ -56,6 +56,8 @@ void* MEMDestroyExpHeap(MEMHeapHandle heap);
 void* MEMAllocFromExpHeapEx(MEMHeapHandle heap, u32 size, int alignment);
 u32 MEMResizeForMBlockExpHeap(MEMHeapHandle heap, void* memBlock, u32 size);
 void MEMFreeToExpHeap(MEMHeapHandle heap, void* memBlock);
+u32 MEMGetTotalFreeSizeForExpHeap(MEMHeapHandle heap);
+u32 MEMGetAllocatableSizeForExpHeapEx(MEMHeapHandle heap, int alignment);
 u32 MEMGetSizeForMBlockExpHeap(const void* memBlock);
 
 /*
