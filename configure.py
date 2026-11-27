@@ -1982,7 +1982,7 @@ config.libs = [
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventlayer.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventparameteri.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventprojecti.cpp"),
-            Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventreverb.cpp"),
+            Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_eventreverb.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventsound.cpp"),
             Object(NonMatching, "libs/FMOD/tools/fmod_event/src/fmod_eventsystemi.cpp"),
             Object(Matching, "libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty.cpp"),
