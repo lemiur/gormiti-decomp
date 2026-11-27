@@ -48,6 +48,7 @@ typedef enum {
     WUD_STATE_SYNC_6 = 6,
     WUD_STATE_SYNC_STORED_LINK_KEY_TO_EEPROM = 7,
     WUD_STATE_SYNC_WAIT_FOR_STORING = 8,
+    WUD_STATE_SYNC_9 = 9,
     WUD_STATE_SYNC_WAIT_FOR_READING = 10,
     WUD_STATE_SYNC_11 = 11,
     WUD_STATE_SYNC_12 = 12,
@@ -118,12 +119,13 @@ typedef enum {
 
 typedef enum {
     WUD_STATE_INIT_START = 0,
-    WUD_STATE_INIT_WAIT_FOR_INITIALIZATION = 1,
-    WUD_STATE_INIT_GET_DEV_INFO_FROM_WII_FIT = 2,
-    WUD_STATE_INIT_GET_DEV_INFO = 3,
-    WUD_STATE_INIT_UNK5 = 4,
-    WUD_STATE_INIT_DONE = 5,
-    WUD_STATE_INIT_INITIALIZED = 6,
+    WUD_STATE_INIT_WAIT_FOR_DEVICE_UP = 1,
+    WUD_STATE_INIT_WAIT_FOR_INITIALIZATION = 2,
+    WUD_STATE_INIT_GET_DEV_INFO_FROM_WII_FIT = 3,
+    WUD_STATE_INIT_GET_DEV_INFO = 4,
+    WUD_STATE_INIT_UNK5 = 5,
+    WUD_STATE_INIT_DONE = 6,
+    WUD_STATE_INIT_INITIALIZED = 7,
     WUD_STATE_INIT_ERROR = 255,
 } WUDInitState;
 
@@ -224,18 +226,12 @@ typedef struct WUDCB {
 
     /* 0x744 */ u16 bufferStatus0;
     /* 0x746 */ u16 bufferStatus1;
-    /* 0x748 */ s16 waitStartSearchFrames;
+    /* 0x748 */ u8 waitDeviceUpFrames; // name invented: frames left for the stack to come up
+    /* 0x749 */ s8 waitStartSearchFrames;
     /* 0x74A */ s16 waitIncomingFrames;
 } WUDControlBlock;
 
-extern WUDControlBlock _wcb;
-extern WUDDevInfo _work;
-
-extern SCBtDeviceInfoArray _scArray;
-
-extern BD_ADDR_PTR _dev_handle_to_bda[WUD_MAX_DEV_ENTRY];
-extern u16 _dev_handle_queue_size[WUD_MAX_DEV_ENTRY];
-extern u16 _dev_handle_notack_num[WUD_MAX_DEV_ENTRY];
+extern WUDControlBlock __rvl_wudcb;
 
 /* wud/WUD.c */
 WUDDevInfo* WUDiGetDiscoverDevice(void);
@@ -247,7 +243,7 @@ void WUDiSetNotAckNumForHandle(UINT8 handle, u16 count);
 u16 WUDiGetNotAckNumForHandle(UINT8 handle);
 
 /* wud/WUDHidHost.c */
-void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH *p_data);
+void WUDiHidHostEventCallback(tBTA_HH_EVT event, tBTA_HH *p_data);
 
 /* wud/debug_msg.c */
 void WUD_DEBUGPrint(const char* fmt, ...);
