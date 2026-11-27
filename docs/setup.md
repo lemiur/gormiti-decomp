@@ -76,4 +76,16 @@ What it does:
   toolkits include the SDK's concatenated `rwplcore.h`/`rwcore.h` instead; the per-module headers keep one
   declaration each. SHSM's `rwtypes.h` has no DWARF counterpart and sits at `include/libs/Spirit/Graphics/rwtypes.h`
   (header name unconfirmed). A header ported from SHSM carries `// Reference: SHSM <path>`.
+- **FMOD header layout.** The same rule: SHSM `include/fmod/X.h` is `include/libs/FMOD/src/X.h`, except the event
+  system's headers (`fmod_event.h`, `fmod_event*.h`, `fmod_music*.h`, `fmod_composition*.h`, `fmod_sound{bank,def}.h`,
+  `fmod_simplemempool.h`, `fmod_buckethash.h`, `fmod_segmentplayer.h`) in `libs/FMOD/tools/fmod_event/src/`, the Wii
+  headers (`fmod_channel_revolution.h`, `fmod_sample_revolution.h`, `fmod_output_revolution.h`, `fmod_codec_dsp.h`,
+  `fmod_codec_gcadpcm.h`, `fmodwii.h`) in `libs/FMOD/wii/src/` and `dlmalloc.h` in `libs/FMOD/lib/dlmalloc/`. The
+  public headers (`fmod.h`, `fmod.hpp`, `fmod_codec.h`, `fmod_dsp.h`, `fmod_event.h`, `fmod_event.hpp`,
+  `fmod_memoryinfo.h`, `fmodwii.h`) also exist as copies in `libs/FMOD/api/rvl/inc/`, the directory the game's units
+  include them from; FMOD's own units use the `src` (or `tools`, `wii`) copy. Where the line tables name a header SHSM
+  does not have, the declarations move to it: `FMOD::Global` and `gGlobal` to `fmod_globals.h`, `FMOD::Plugin` to
+  `fmod_plugin.h`, the wide-character string routines to `fmod_stringw.h`. Headers of the RVL SDK and MSL that FMOD
+  needs are minimal (`include/revolution/{types,dvd,ax}.h`, `os/OSCache.h`, `include/{new,string.h,stdio.h,stdlib.h}`):
+  only the declarations in use, to be completed by the SDK work.
 - Library `.text` sizes, DWARF coverage and per-library compiler hypotheses: `docs/toolchain.md`.

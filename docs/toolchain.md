@@ -91,6 +91,15 @@ RenderWare (first linked unit, `libs/Spirit/Graphics/tool/dict/rtdict.c`, ported
 under `RenderWareLib` (`Wii/1.0`, `cflags_rw` = `cflags_game`); `flagsweep` gives the same 7/7 under `Wii/1.0a`,
 `Wii/1.1` and `Wii/1.3`, so the unit does not tell the versions apart and `Wii/1.0` stays.
 
+FMOD (13 units ported from SHSM, all `Matching`: `fmod_plugin`, `fmod_listener`, `fmod_stringw`, `fmod_soundgroupi`,
+`fmod_file_user`, `fmod_time`, `fmod_eventuserproperty`, `fmod_sample_revolution`, `fmod_channelpool`, `fmod_string`,
+`fmod_metadata`, `fmod_dsp_connectionpool`, `dlmalloc`): every function matches under `FMODLib` (`Wii/1.0`,
+`cflags_fmod`) with SHSM's source unchanged apart from header paths and names. `flagsweep` over `dlmalloc`,
+`fmod_dsp_connectionpool`, `fmod_metadata`, `fmod_sample_revolution` and `fmod_channelpool` gives the same full match
+under every compiler in `tools/compilers/Wii/` (`0x4201_127` to `1.7`), so these units do not tell the versions apart
+and `Wii/1.0` stays. The `-i include/fmod` of `cflags_fmod` is unused: the FMOD headers are included by their DWARF
+paths (`docs/setup.md`, "FMOD header layout").
+
 Which CodeWarrior installation built each compile unit: the MSL include directories in the Final ELF's line-table
 directory lists name the install. `CW for Wii v1.1`: the game (509 units), FBXml, YanAI, zlib, Bullet and the
 RenderWare plugins and toolkits (`libs/Spirit/Graphics/plugin`, `tool`, 89 units). `CW for Wii v1.2`: FMOD (96).
