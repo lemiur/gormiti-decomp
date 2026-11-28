@@ -77,6 +77,9 @@ u8 *gc_live_symbols(AvpArena *a, GcElf *e, const AvpSet *kept, const AvpSet *dro
             const GcSym *t = &e->syms[r->sym];
             avp_vec_clear(&tgts);
             if (strncmp(t->name, "...", 3) == 0 && t->shndx != 0 && t->shndx != GC_SHN_ABS) {
+                /* code addresses a pooled section as base + offset, so a live use of the base keeps every object
+                   of the section; the base itself is flagged too (gc_built_sections reads it as "kept whole") */
+                avp_vec_push(&tgts, t->index);
                 if (t->shndx < (i64)e->nsecs)
                     for (size_t q = 0; q < owners[t->shndx].n; q++) avp_vec_push(&tgts, owners[t->shndx].v[q].index);
             } else if (t->type == GC_STT_SECTION) {
@@ -226,6 +229,17 @@ GcBuiltSections *gc_built_sections(AvpArena *a, GcElf *e, const AvpSet *kept, co
         avp_set_free(defined);
         avp_map_free(drop);
     }
+    /* A section whose pool base a live reference uses is kept whole: code reaches its objects as base + offset, so
+       the link cannot move them. A weak object in it that this unit's retail copy does not define, where retail has
+       no object over it, lost to another unit's copy (or to none, when no copy is used): the link keeps its slot,
+       zero-filled, in place (HBMBase's copies of homebutton::gui::Interface's vtable and RTTI record). */
+    bool *whole_sec = AVP_NEWN(a, bool, e->nsecs + 1);
+    if (live)
+        for (size_t k = 0; k < ns; k++) {
+            const GcSym *s = &e->syms[k];
+            if (live[s->index] && strncmp(s->name, "...", 3) == 0 && s->shndx > 0 && s->shndx < (i64)e->nsecs)
+                whole_sec[s->shndx] = true;
+        }
     /* group the data sections by base name, in order of first appearance */
     AVP_VEC(const char *) names = {0};
     AVP_VEC(AVP_VEC(GcSec *)) groups = {0};
@@ -327,6 +341,10 @@ GcBuiltSections *gc_built_sections(AvpArena *a, GcElf *e, const AvpSet *kept, co
                         o->dead = true;
                         o->dedup = dedup_of[s->index];
                     }
+                    /* a candidate only: gc_compare_section takes it as a zero-filled slot where retail has no
+                       object of its own over it */
+                    if (live && whole_sec[sec->index] && s->bind == GC_STB_WEAK && !set_has(kept, s->name))
+                        o->inplace = true;
                     avp_vec_push(&bs->objs, o);
                     pos = s->value + s->size;
                 }

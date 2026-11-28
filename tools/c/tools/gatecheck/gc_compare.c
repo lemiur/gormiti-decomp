@@ -368,10 +368,32 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
                         const u8 *rbytes, i64 rlen, const u8 *bbytes, i64 blen, const GcRelocVec *rrelocs,
                         const GcRelocVec *brelocs) {
     Ctx c = {a, F, secname};
-    size_t ndead = 0;
-    ObjList stripped = {0};
+    ObjList Rl = {0}, Bl = {0};
+    for (size_t i = 0; i < nr; i++) {
+        const GcObj *o = R[i];
+        bool nonzero = false;
+        for (i64 k = 0; o->data && k < o->dlen && !nonzero; k++) nonzero = o->data[k] != 0;
+        if (!o->gap || nonzero || o->relocs.n) avp_vec_push(&Rl, R[i]);
+    }
+    /* A weak loser in a section the link keeps whole (gc_built_sections' inplace candidate) keeps its slot,
+       zero-filled, where retail has no object of its own over it; a retail object there is its counterpart (a
+       renamed copy, say), and the built object is compared as usual. */
+    u8 *slot = AVP_NEWN(a, u8, nb + 1);
+    for (size_t i = 0; i < nb; i++) {
+        if (!B[i]->inplace) continue;
+        bool covered = false;
+        for (size_t q = 0; q < Rl.n && !covered; q++)
+            covered = Rl.v[q]->off < gc_obj_end(B[i]) && B[i]->off < gc_obj_end(Rl.v[q]);
+        slot[i] = !covered;
+    }
+    size_t ndead = 0; /* dead objects the link removes (a zero-filled slot is not counted: nothing moves) */
+    ObjList stripped = {0}, zeroed = {0};
     AVP_VEC(const char *) dunits = {0};
     for (size_t i = 0; i < nb; i++) {
+        if (slot[i]) {
+            avp_vec_push(&zeroed, B[i]);
+            continue;
+        }
         if (!B[i]->dead) continue;
         ndead++;
         if (!B[i]->dedup) {
@@ -390,12 +412,22 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
                       names_joined(a, stripped.v, stripped.n)),
             false);
     }
+    if (zeroed.n) {
+        i64 sz = 0;
+        for (size_t i = 0; i < zeroed.n; i++) sz += zeroed.v[i]->size;
+        add(&c, "INPLACE",
+            avp_pyfmt(a,
+                      "%d weak built objects (0x%X bytes) lose to another copy and keep their slots, zero-filled, in a "
+                      "section the link keeps whole: %s",
+                      zeroed.n, sz, names_joined(a, zeroed.v, zeroed.n)),
+            false);
+    }
     avp_sort(dunits.v, dunits.n, sizeof(const char *), cmp_cstr, NULL, false);
     for (size_t u = 0; u < dunits.n; u++) {
         ObjList dups = {0};
         i64 sz = 0;
         for (size_t i = 0; i < nb; i++)
-            if (B[i]->dead && B[i]->dedup && strcmp(B[i]->dedup, dunits.v[u]) == 0) {
+            if (B[i]->dead && !slot[i] && B[i]->dedup && strcmp(B[i]->dedup, dunits.v[u]) == 0) {
                 avp_vec_push(&dups, B[i]);
                 sz += B[i]->size;
             }
@@ -405,36 +437,53 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
             false);
         avp_vec_free(&dups);
     }
-    ObjList Rl = {0}, Bl = {0};
-    for (size_t i = 0; i < nr; i++) {
-        const GcObj *o = R[i];
-        bool nonzero = false;
-        for (i64 k = 0; o->data && k < o->dlen && !nonzero; k++) nonzero = o->data[k] != 0;
-        if (!o->gap || nonzero || o->relocs.n) avp_vec_push(&Rl, R[i]);
-    }
     for (size_t i = 0; i < nb; i++)
-        if (!B[i]->dead) avp_vec_push(&Bl, B[i]);
+        if (!B[i]->dead && !slot[i]) avp_vec_push(&Bl, B[i]);
     /* The link drops the dead objects and lays the ones it keeps out again in order, each at the next multiple of
        its own alignment. When the object records every kept object's alignment (MWCC's .comment section), compare
        that layout: copies of the kept objects at their linked offsets, with the section's bytes and relocations
        rebuilt from them. Without it (an assembler object, or bytes no symbol covers) the offset deltas are read
-       with the after_dead / realigned allowance below. */
+       with the after_dead / realigned allowance below. An in-place slot (INPLACE) is laid out like a kept object
+       and filled with zeros. */
     bool relaid = false;
     i64 relaid_size = 0;
     u8 *relaid_bytes = NULL;
     GcRelocVec relaid_relocs = {0};
+    if (zeroed.n && bbytes && !(ndead && Bl.n)) {
+        /* nothing moves: the section's own bytes and relocations, without the zero-filled slots' */
+        relaid_bytes = AVP_NEWN(a, u8, (size_t)(blen > 0 ? blen : 0) + 1);
+        if (blen > 0) memcpy(relaid_bytes, bbytes, (size_t)blen);
+        for (size_t q = 0; q < zeroed.n; q++) {
+            const GcObj *o = zeroed.v[q];
+            i64 lo = o->off < 0 ? 0 : o->off, hi = gc_obj_end(o) < blen ? gc_obj_end(o) : blen;
+            if (hi > lo) memset(relaid_bytes + lo, 0, (size_t)(hi - lo));
+        }
+        for (size_t z = 0; z < brelocs->n; z++) {
+            bool inside = false;
+            for (size_t q = 0; q < zeroed.n && !inside; q++)
+                inside = zeroed.v[q]->off <= brelocs->v[z].off && brelocs->v[z].off < gc_obj_end(zeroed.v[q]);
+            if (!inside) avp_vec_push(&relaid_relocs, brelocs->v[z]);
+        }
+        gc_relocs_dict(&relaid_relocs);
+        bbytes = relaid_bytes;
+        brelocs = &relaid_relocs;
+    }
     if (ndead && Bl.n) {
         bool known = true;
         for (size_t q = 0; q < Bl.n && known; q++) known = Bl.v[q]->align > 0 && !Bl.v[q]->synthetic;
+        for (size_t q = 0; q < zeroed.n && known; q++) known = zeroed.v[q]->align > 0;
         if (known) {
             i64 pos = 0;
-            for (size_t q = 0; q < Bl.n; q++) {
+            for (size_t i = 0, q = 0; i < nb; i++) {
+                if (B[i]->dead && !slot[i]) continue;
+                i64 off = (pos + B[i]->align - 1) / B[i]->align * B[i]->align;
+                pos = off + B[i]->size;
+                if (slot[i]) continue; /* a zero-filled slot */
                 GcObj *o = AVP_NEW(a, GcObj);
                 *o = *Bl.v[q];
-                o->off = (pos + o->align - 1) / o->align * o->align;
+                o->off = off;
                 o->after_dead = false;
-                pos = gc_obj_end(o);
-                Bl.v[q] = o;
+                Bl.v[q++] = o;
             }
             relaid = true;
             relaid_size = pos;
@@ -481,7 +530,8 @@ void gc_compare_section(AvpArena *a, GcFindingVec *F, const char *secname, GcObj
         const char *nm = short_name(a, r, b);
         i64 delta = b->off - r->off;
         bool skipped = false;
-        for (i64 z = prev_j + 1; z <= j; z++) skipped |= Bl.v[z]->after_dead;
+        /* (a zero-filled slot is no removal: with nothing removed there is nothing to excuse) */
+        for (i64 z = prev_j + 1; z <= j && ndead; z++) skipped |= Bl.v[z]->after_dead;
         if (delta != prev_delta) {
             bool returns = false;
             for (size_t z = 0; z < pre_dead.n; z++) returns |= pre_dead.v[z] == delta;

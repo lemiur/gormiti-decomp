@@ -370,6 +370,128 @@ AVP_TEST(dedupe_ignores_names_the_unit_defines) {
     CHECK(!fx_has(res, "EXTRA", true));
 }
 
+/* ---- weak losers in a section the link keeps whole (a pooled section: code addresses it as base + offset) ---- */
+
+/* .data: Table (+0, word 1 points at @3), a weak copy of __vt__X (+0x10, slot 0 points at func, slot 1 is 1) and the
+ * string @3 (+0x18); func addresses the section through its pool base `...data.0`. */
+static AvpStr pooled_built_named(const char *vt) {
+    AvpBuf b;
+    avp_buf_init(&b, avp_arena());
+    fx_be32(&b, 1);
+    fx_be32(&b, 0);
+    fx_be32(&b, 3);
+    fx_be32(&b, 4);
+    fx_be32(&b, 0);
+    fx_be32(&b, 1);
+    avp_buf_putn(&b, "name\0\0\0\0", 8);
+    FxElfSym syms[6] = {{"x.cpp", 0, 0, GC_STT_FILE, 0, GC_SHN_ABS},  {"Table", 0, 16, GC_STT_OBJECT, 0, 1},
+                        {"...data.0", 0, 0, GC_STT_NOTYPE, 0, 1},     {vt, 0x10, 8, GC_STT_OBJECT, 2, 1},
+                        {"@3", 0x18, 5, GC_STT_OBJECT, 0, 1},          {"func", 0, 16, GC_STT_FUNC, 1, 2}};
+    /* .data: Table+4 -> @3, __vt__X+0 -> func; .text: func+2 -> ...data.0 (R_PPC_ADDR16_HA) */
+    FxElfRel rels[3] = {{1, 4, 5, 1, 0}, {1, 0x10, 6, 1, 0}, {2, 2, 3, 6, 0}};
+    FxElfSec secs[2] = {{".data", 1, 3, 8, avp_buf_str(&b), 0, 0},
+                        {".text", 1, 6, 4, AVP_S("`\0\0\0`\0\0\0`\0\0\0`\0\0\0"), 0, 0}};
+    return fx_elf(secs, 2, syms, 6, rels, 3);
+}
+static AvpStr pooled_built(void) { return pooled_built_named("__vt__X"); }
+
+AVP_TEST(pooled_weak_loser_keeps_a_zero_filled_slot) {
+    /* retail (HBMBase's homebutton::gui::Interface vtable): the losing copy's 8 bytes stay in place as zeros */
+    const FxAsmObj objs[] = {
+        {"Table", 0, 16,
+         FX_BODY(".4byte 0x00000001", ".4byte lbl_80300018", ".4byte 0x00000003", ".4byte 0x00000004")},
+        {"gap_07_80300010_data", 0x10, 8, FX_BODY(".skip 0x8")},
+        {"lbl_80300018", 0x18, 8, FX_BODY(".string \"name\"")},
+    };
+    const char *asm_text = fx_data_asm(".data", FX_START, FX_START + 0x20, objs, FX_N(objs));
+    AvpBuf r;
+    avp_buf_init(&r, avp_arena());
+    fx_be32(&r, 1);
+    fx_be32(&r, FX_START + 0x18);
+    fx_be32(&r, 3);
+    fx_be32(&r, 4);
+    for (int i = 0; i < 8; i++) avp_buf_putc(&r, 0);
+    avp_buf_putn(&r, "name\0\0\0\0", 8);
+    GcLayoutResult *res = fx_layout(pooled_built(), asm_text, avp_buf_str(&r), NULL);
+    fx_check_no_differences(res);
+    const GcFinding *f = fx_find(res, "INPLACE");
+    REQUIRE(f != NULL);
+    CHECK(strstr(f->text, "__vt__X") != NULL);
+    CHECK(!fx_has(res, "DEADSTRIP", false));
+    CHECK(!fx_has(res, "RELAID", false));
+}
+
+AVP_TEST(pooled_weak_loser_slot_is_not_removed) {
+    /* a retail layout without the slot (the string moved back to +0x10) is a difference: the section is kept whole,
+       and with a retail object over it the weak copy is no loser but an object compared as usual */
+    const FxAsmObj objs[] = {
+        {"Table", 0, 16,
+         FX_BODY(".4byte 0x00000001", ".4byte lbl_80300010", ".4byte 0x00000003", ".4byte 0x00000004")},
+        {"lbl_80300010", 0x10, 8, FX_BODY(".string \"name\"")},
+    };
+    const char *asm_text = fx_data_asm(".data", FX_START, FX_START + 0x18, objs, FX_N(objs));
+    AvpBuf r;
+    avp_buf_init(&r, avp_arena());
+    fx_be32(&r, 1);
+    fx_be32(&r, FX_START + 0x10);
+    fx_be32(&r, 3);
+    fx_be32(&r, 4);
+    avp_buf_putn(&r, "name\0\0\0\0", 8);
+    GcLayoutResult *res = fx_layout(pooled_built(), asm_text, avp_buf_str(&r), NULL);
+    CHECK(!fx_has(res, "INPLACE", false));
+    CHECK(fx_has(res, "EXTRA", true));
+    CHECK(fx_has(res, "OFFSET", true) || fx_has(res, "TOTAL", true));
+}
+
+AVP_TEST(pooled_weak_copy_the_unit_defines_is_compared) {
+    /* retail keeps this unit's copy of __vt__X: it is an ordinary object, compared byte for byte */
+    const FxAsmObj objs[] = {
+        {"Table", 0, 16,
+         FX_BODY(".4byte 0x00000001", ".4byte lbl_80300018", ".4byte 0x00000003", ".4byte 0x00000004")},
+        {"__vt__X", 0x10, 8, FX_BODY(".4byte func", ".4byte 0x00000002")},
+        {"lbl_80300018", 0x18, 8, FX_BODY(".string \"name\"")},
+    };
+    const char *asm_text = fx_data_asm(".data", FX_START, FX_START + 0x20, objs, FX_N(objs));
+    AvpBuf r;
+    avp_buf_init(&r, avp_arena());
+    fx_be32(&r, 1);
+    fx_be32(&r, FX_START + 0x18);
+    fx_be32(&r, 3);
+    fx_be32(&r, 4);
+    fx_be32(&r, 0x80004000u);
+    fx_be32(&r, 2);
+    avp_buf_putn(&r, "name\0\0\0\0", 8);
+    GcLayoutResult *res = fx_layout(pooled_built(), asm_text, avp_buf_str(&r), NULL);
+    CHECK(!fx_has(res, "INPLACE", false));
+    CHECK(fx_has(res, "CONTENT", true)); /* slot 1: retail 2, built 1 */
+}
+
+AVP_TEST(pooled_weak_object_under_a_retail_object_is_its_counterpart) {
+    /* retail holds an object of another name over the slot (MWCC's local-class vtable numbering, $8467 against $7335):
+       not a loser; the pair is compared and the rename is a note */
+    const FxAsmObj objs[] = {
+        {"Table", 0, 16,
+         FX_BODY(".4byte 0x00000001", ".4byte lbl_80300018", ".4byte 0x00000003", ".4byte 0x00000004")},
+        {"\"__vt__Q21A1B$8467x_cpp\"", 0x10, 8, FX_BODY(".4byte func", ".4byte 0x00000001")},
+        {"lbl_80300018", 0x18, 5, FX_BODY(".string \"name\"")},
+        {"gap_07_8030001D_data", 0x1D, 3, FX_BODY(".skip 0x3")},
+    };
+    const char *asm_text = fx_data_asm(".data", FX_START, FX_START + 0x20, objs, FX_N(objs));
+    AvpBuf r;
+    avp_buf_init(&r, avp_arena());
+    fx_be32(&r, 1);
+    fx_be32(&r, FX_START + 0x18);
+    fx_be32(&r, 3);
+    fx_be32(&r, 4);
+    fx_be32(&r, 0x80004000u);
+    fx_be32(&r, 1);
+    avp_buf_putn(&r, "name\0\0\0\0", 8);
+    GcLayoutResult *res = fx_layout(pooled_built_named("__vt__Q21A1B$7335x_cpp"), asm_text, avp_buf_str(&r), NULL);
+    CHECK(!fx_has(res, "INPLACE", false));
+    fx_check_no_differences(res);
+    CHECK(fx_has(res, "RENAME", false));
+}
+
 static bool has_name(const GcWeakVec *v, const char *name) {
     for (size_t i = 0; i < v->n; i++)
         if (strcmp(v->v[i].name, name) == 0) return true;

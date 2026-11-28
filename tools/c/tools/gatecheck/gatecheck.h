@@ -29,6 +29,7 @@ AvpStr gc_cp_prefix(AvpStr s, size_t n);
 /* ---- ELF32 big-endian (gatecheck.Elf) ---------------------------------------------------------------------------- */
 enum { GC_SHT_SYMTAB = 2, GC_SHT_RELA = 4, GC_SHT_NOBITS = 8, GC_SHT_REL = 9 };
 enum { GC_STT_NOTYPE, GC_STT_OBJECT, GC_STT_FUNC, GC_STT_SECTION, GC_STT_FILE };
+enum { GC_STB_LOCAL, GC_STB_GLOBAL, GC_STB_WEAK };
 #define GC_SHN_ABS 0xFFF1
 
 typedef struct {
@@ -176,6 +177,8 @@ typedef struct GcObj {
     i64 dlen;
     GcRelocVec relocs;
     bool gap, synthetic, anon, dead, after_dead, has_addr;
+    bool inplace; /* built side: a weak object this unit's retail copy does not define, in a section the link keeps
+                     whole; where retail has no object over it, the link keeps its slot, zero-filled */
     const char *dedup;
     i64 addr;
     const u8 *mk; /* masked() (computed on first use) */
@@ -241,7 +244,8 @@ typedef struct {
 } GcDedupe; /* name -> label */
 typedef AVP_VEC(GcDedupe) GcDedupeVec;
 
-/* live_symbols: a flag per symbol index, set for the symbols the linker keeps (dropped may be NULL) */
+/* live_symbols: a flag per symbol index, set for the symbols the linker keeps (dropped may be NULL); a pool base
+   symbol (`...data.0`) is flagged when a live reference uses it, which keeps its section whole */
 u8 *gc_live_symbols(AvpArena *a, GcElf *e, const AvpSet *kept, const AvpSet *dropped);
 GcBuiltSections *gc_built_sections(AvpArena *a, GcElf *e, const AvpSet *kept, const GcDedupeVec *dedupe);
 

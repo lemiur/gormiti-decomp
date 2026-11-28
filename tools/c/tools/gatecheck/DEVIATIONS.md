@@ -60,3 +60,17 @@ No regular-expression engine exists yet; gatecheck's regexes are hand scanners, 
   function-local constants (`@LOCAL@buildTree__14btQuantizedBvhFii@sizeQuantizedNode`, `@LOCAL@dBoxBox2...@fudge_factor`,
   map `UNUSED`) sit before a float and an 8-aligned double: the float moves back 4 bytes and the double 8, so the
   delta went +4, +8 and a section the link lays out like retail's was reported `OFFSET`.
+
+## D-gatecheck-post-6. A weak loser in a section the link keeps whole keeps its slot, zero-filled
+- Behaviour: a pool base symbol (`...data.0`) that a live reference uses marks its section as kept whole (code reaches
+  its objects as base + offset, so the link cannot move them; every object in it was already kept alive). A weak object
+  in such a section that this unit's retail asm does not define, and over which retail has no object of its own, is
+  taken as a loser of weak resolution: the link leaves its slot in place, zero-filled. `layout` notes it (`INPLACE`),
+  lays the section out with the slot (nothing moves), and compares the section's bytes with the slot's bytes and
+  relocations removed. A retail object over the slot makes the weak object an ordinary one (a renamed copy, such as
+  MWCC's renumbered local-class vtables `$8467` against `$7335`). Sections without a live pool base keep the
+  stripped re-layout of D-gatecheck-post-5.
+- Reason: HBMBase's copies of `homebutton::gui::Interface`'s vtable (`UNUSED` in the map, owned by HBMGUIManager.o)
+  and RTTI record (HBMGUIManager.o's copy is kept) are zeros in retail at their own offsets, with the type-name string
+  between them still in place; the checker reported the vtable `EXTRA` and re-laid the RTTI record out of the
+  section, while the link's DOL hash was green.
