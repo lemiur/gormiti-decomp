@@ -1,9 +1,10 @@
 // Reference: SHSM include/fmod/fmod_channel_stream.h
 /*
- * FMOD::ChannelStream, the real channel of a stream (fmod_async.cpp). The data members are the
- * layout only; the overrides are the slots of its vtable __vt__Q24FMOD13ChannelStream that differ from
- * ChannelReal's (init, close, alloc( DSPI * ), getPaused and updateSpeakerLevels are inherited).
- * Layout: Gormiti DWARF (sibling.exe types ChannelStream), size 0xD4.
+ * FMOD::ChannelStream, the real channel of a stream (fmod_channel_stream.cpp). It forwards to the real
+ * channels that play the stream's sample and keeps the sample filled from the stream. The overrides are
+ * the slots of its vtable __vt__Q24FMOD13ChannelStream that differ from ChannelReal's (init, close,
+ * alloc( DSPI * ), getPaused, updateSpeakerLevels and isVirtual are inherited).
+ * Layout and member names: Gormiti DWARF (sibling.exe types ChannelStream), size 0xD4.
  */
 #ifndef _FMOD_CHANNEL_STREAM_H
 #define _FMOD_CHANNEL_STREAM_H
@@ -15,14 +16,22 @@ namespace FMOD {
 
 class ChannelStream : public ChannelReal, public LinkedListNode {
 public:
-    bool            mFinished;              // 0x70
-    unsigned char   field_0x71[0xD4 - 0x71];
+    bool            mFinished;              // 0x70, the stream has ended or failed
+    unsigned int    mLastPCM;               // 0x74, the real channel's position at the last update
+    unsigned int    mDecodeOffset;          // 0x78, where the next block is decoded into the sample
+    unsigned int    mSamplesPlayed;         // 0x7C
+    unsigned int    mSamplesWritten;        // 0x80
+    LinkedListNode  mStreamNode;            // 0x84, in SystemI::mStreamListChannelHead
+    int             mNumRealChannels;       // 0x90
+    ChannelReal    *mRealChannel[16];       // 0x94
+
+    ChannelStream();
 
     virtual FMOD_RESULT set2DFreqVolumePanFor3D();
-    virtual bool        isStream();
+    virtual bool        isStream() { return true; }
     virtual FMOD_RESULT moveChannelGroup( ChannelGroupI *oldchannelgroup, ChannelGroupI *newchannelgroup,
                                           bool forcedspreconnect );
-    virtual             ~ChannelStream();
+    // Destructor is compiler-generated (implicit; no DWARF subprogram for ~ChannelStream).
     virtual FMOD_RESULT alloc();
     virtual FMOD_RESULT start();
     virtual FMOD_RESULT update( int delta );
@@ -36,8 +45,10 @@ public:
     virtual FMOD_RESULT setSpeakerMix( float frontleft, float frontright, float center, float lfe,
                                        float backleft, float backright, float sideleft, float sideright );
     virtual FMOD_RESULT setSpeakerLevels( int speaker, float *levels, int numlevels );
-    virtual FMOD_RESULT setPosition( unsigned int position, unsigned int postype );
-    virtual FMOD_RESULT setPositionEx( unsigned int position, unsigned int postype, bool fromsetposition );
+    virtual FMOD_RESULT setPosition( unsigned int position, unsigned int postype ) {
+        return setPositionEx( position, postype, false );
+    }
+    virtual FMOD_RESULT setPositionEx( unsigned int position, unsigned int postype, bool fromasync );
     virtual FMOD_RESULT getPosition( unsigned int *position, unsigned int postype );
     virtual FMOD_RESULT setLoopPoints( unsigned int loopstart, unsigned int looplength );
     virtual FMOD_RESULT setLoopCount( int loopcount );
@@ -59,7 +70,7 @@ public:
                                          unsigned short a1, unsigned short a2 );
     virtual FMOD_RESULT getBiquadFilter( bool *active, unsigned short *b0, unsigned short *b1,
                                          unsigned short *b2, unsigned short *a1, unsigned short *a2 );
-    virtual FMOD_RESULT setControllerSpeaker( unsigned int speaker, int controller );
+    virtual FMOD_RESULT setControllerSpeaker( unsigned int controllerspeaker, int subchannel );
     virtual FMOD_RESULT getControllerSpeaker( unsigned int *speaker );
 };
 

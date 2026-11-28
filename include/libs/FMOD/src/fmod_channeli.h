@@ -16,11 +16,20 @@
 #define CHANNELI_FLAG_0x1           0x00000001
 #define CHANNELI_FLAG_0x2           0x00000002
 #define CHANNELI_FLAG_PAUSED        0x00000004
+// Set while the channel is muted: ChannelRealManual3D::set2DFreqVolumePanFor3D gives its voice volume 0.
+#define CHANNELI_FLAG_0x8           0x00000008
 #define CHANNELI_FLAG_PLAYINGPAUSED 0x00000040
 // Set on the music player's voices when MusicSong::play prepares them (meaning from use).
 #define CHANNELI_FLAG_0x800         0x00000800
 // ChannelI::stopEx flag the music player passes when it releases a voice (meaning from use).
 #define CHANNELI_STOPFLAG_0x4       0x00000004
+
+// The last call that panned a channel: setPan, setSpeakerMix or setSpeakerLevels (Gormiti DWARF).
+typedef enum {
+    FMOD_CHANNEL_PANMODE_PAN           = 0,
+    FMOD_CHANNEL_PANMODE_SPEAKERMIX    = 1,
+    FMOD_CHANNEL_PANMODE_SPEAKERLEVELS = 2
+} FMOD_CHANNEL_PANMODE;
 
 namespace FMOD {
 
@@ -43,9 +52,13 @@ public:
     ChannelReal    *mRealChannel[16];   // 0x30
     unsigned int    mHandleCurrent;     // 0x70
     unsigned int    mFlags;             // 0x74
-    unsigned char   field_0x78[0x8C - 0x78];
+    FMOD_CHANNEL_PANMODE mLastPanMode;  // 0x78, how the channel was last panned
+    unsigned char   field_0x7C[0x8C - 0x7C];
     ChannelGroupI  *mChannelGroup;      // 0x8C
-    unsigned char   field_0x90[0xA8 - 0x90];
+    LinkedListNode  mChannelGroupNode;  // 0x90
+    float           mFadeVolume;        // 0x9C
+    float           mFadeTarget;        // 0xA0
+    unsigned int    mEndDelay;          // 0xA4
     FMOD_UINT64P    mDSPClockDelay;     // 0xA8
     unsigned char   field_0xB0[0xC4 - 0xB0];
     float           mVolume;            // 0xC4
@@ -64,14 +77,31 @@ public:
     float           mReverbDryVolume;   // 0x134
     float           mVolume3D;          // 0x138
     float           mPitch3D;           // 0x13C
-    unsigned char   field_0x140[0x164 - 0x140];
+    FMOD_VECTOR     mPosition3D;        // 0x140
+    FMOD_VECTOR     mVelocity3D;        // 0x14C
+    float           mDistance;          // 0x158
+    float           mMinDistance;       // 0x15C
+    float           mMaxDistance;       // 0x160
     float           mConeVolume3D;      // 0x164
     unsigned char   field_0x168[0x180 - 0x168];
     float           mDirectOcclusion;   // 0x180
-    unsigned char   field_0x184[0x1B0 - 0x184];
+    float           mReverbOcclusion;   // 0x184
+    float           mDirectOcclusionTarget; // 0x188
+    float           mReverbOcclusionTarget; // 0x18C
+    float           mUserDirectOcclusion;   // 0x190
+    float           mUserReverbOcclusion;   // 0x194
+    FMOD_VECTOR    *mRolloffPoint;      // 0x198
+    int             mNumRolloffPoints;  // 0x19C
+    float           mSpread;            // 0x1A0, the 3D speaker spread angle, in degrees
+    float           m3DPanLevel;        // 0x1A4, 0 pans in 2D, 1 fully in 3D
+    float           m3DDopplerLevel;    // 0x1A8
+    unsigned char   field_0x1AC[0x1B0 - 0x1AC];
 
     // Called by the public FMOD::Channel methods (fmod_channel.cpp).
     static FMOD_RESULT validate( Channel *channel, ChannelI **channeli );
+
+    // Routes a subchannel (-1: all of them) to the Wii Remote speakers (fmod_channeli.cpp).
+    FMOD_RESULT setControllerSpeaker( unsigned int controllerspeaker, int subchannel );
 
     ChannelI();
     FMOD_RESULT init();
@@ -118,6 +148,7 @@ public:
     FMOD_RESULT isPlaying( bool *isplaying );
     FMOD_RESULT getAudibility( float *audibility );
     FMOD_RESULT getCurrentSound( SoundI **sound );
+    FMOD_RESULT getFinalFrequency( float *frequency );   // added for fmod_eventsound (retail name)
     FMOD_RESULT setMode( FMOD_MODE mode );
     FMOD_RESULT getMode( FMOD_MODE *mode );
     FMOD_RESULT setUserData( void *userdata );

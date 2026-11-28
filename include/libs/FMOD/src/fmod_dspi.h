@@ -133,6 +133,14 @@ public:
     static FMOD_RESULT convert( void *outbuffer, void *inbuffer, FMOD_SOUND_FORMAT outformat,
                                 FMOD_SOUND_FORMAT informat, unsigned int length, int outchannels,
                                 int inchannels, float volume );
+
+    // Turns a speaker mix into per-speaker levels for each input channel of a channels-channel
+    // signal, in the layout the speaker map selects (fmod_dspi.cpp; parameter names: Gormiti DWARF).
+    static FMOD_RESULT calculateSpeakerLevels( float frontleft, float frontright, float center, float lfe,
+                                               float backleft, float backright, float sideleft,
+                                               float sideright, FMOD_SPEAKERMODE speakermode, int channels,
+                                               FMOD_SPEAKERMAPTYPE speakermap, float *outlevels,
+                                               int *numinputlevels );
 };
 
 class DSPFilter : public DSPI {

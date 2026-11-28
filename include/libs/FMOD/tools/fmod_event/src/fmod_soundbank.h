@@ -74,6 +74,10 @@ public:
     // ---- added for fmod_eventimpl_simple (signature from the retail name; parameter names invented) ----
     FMOD_RESULT createStreamInstance( unsigned int mode, unsigned int eventmode, EventI *eventi, EventGroupI *eventgroupi );
     FMOD_RESULT createSampleInstance( unsigned int eventmode, EventI *event, EventGroupI *eventgroup, Bundle *bundle );
+
+    // ---- added for fmod_eventsound (signatures from the retail names; parameter names invented) ----
+    FMOD_RESULT getSoundInstance( unsigned int mode, Sound **sound );
+    FMOD_RESULT releaseSoundInstance( Sound *sound );
 };
 
 } // namespace FMOD

@@ -186,6 +186,12 @@ typedef unsigned int FMOD_INITFLAGS;
 #define FMOD_SOFTWARE              0x00000040
 #define FMOD_CREATESTREAM          0x00000080
 #define FMOD_CREATECOMPRESSEDSAMPLE 0x00000200
+/* ---- added for fmod_compositioncore: FMOD_MODE bits (FMOD Ex public API values) ---- */
+#define FMOD_CREATESAMPLE          0x00000100
+#define FMOD_IGNORETAGS            0x02000000
+/* ---- added for fmod_channel_stream: FMOD_MODE bits (FMOD Ex public API values) ---- */
+#define FMOD_OPENUSER              0x00000400
+#define FMOD_NONBLOCKING           0x00010000
 /* ---- added for fmod_eventgroupi: FMOD_MODE bit (FMOD Ex public API value) ---- */
 #define FMOD_2D                    0x00000008
 /* ---- added for fmod_channel_real: 3D mode bits (FMOD Ex public API values) ---- */
@@ -195,6 +201,8 @@ typedef unsigned int FMOD_INITFLAGS;
 #define FMOD_3D_LINEARROLLOFF      0x00200000
 #define FMOD_3D_CUSTOMROLLOFF      0x04000000
 #define FMOD_3D_IGNOREGEOMETRY     0x40000000
+/* FMOD_INITFLAGS bit: 3D coordinates are right-handed (added for fmod_eventparameteri). */
+#define FMOD_INIT_3D_RIGHTHANDED 0x00000002
 /* FMOD_INITFLAGS bit: no software mixing. */
 #define FMOD_INIT_SOFTWARE_DISABLE 0x00000004
 /* FMOD_INITFLAGS bit: the DSP units time themselves (CPU usage per unit). */
@@ -491,6 +499,7 @@ struct FMOD_REVERB_PROPERTIES {
 };
 
 #define FMOD_REVERB_FLAGS_HIGHQUALITYREVERB   0x00000400
+#define FMOD_REVERB_FLAGS_HIGHQUALITYDPL2REVERB 0x00000800
 
 /* The "off" preset (public FMOD_PRESET_OFF). */
 #define FMOD_PRESET_OFF { 0, -1, 7.5f, 1.00f, -10000, -10000, 0, 1.00f, 1.00f, 1.0f, -2602, 0.007f, { 0.0f, 0.0f, 0.0f }, 200, 0.011f, { 0.0f, 0.0f, 0.0f }, 0.250f, 0.000f, 0.250f, 0.000f, -5.0f, 5000.0f, 250.0f, 0.0f, 0.0f, 0.0f, 0x33F }

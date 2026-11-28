@@ -10,6 +10,7 @@
 #include <libs/FMOD/src/fmod_channeli.h>
 #include <libs/FMOD/src/fmod_dspi.h>
 #include <libs/FMOD/src/fmod_dsp_connectionpool.h>
+#include <libs/FMOD/src/fmod_listener.h>
 #include <libs/FMOD/src/fmod_reverbi.h>
 #include <libs/FMOD/src/fmod_downmix.h>
 #include <libs/FMOD/src/fmod_memory.h>
@@ -25,6 +26,17 @@ class Output;
 class PluginFactory;
 class ChannelGroupI;
 class System;
+
+// One speaker of the output layout: where it sits and the angle the 3D panner uses (layout: Gormiti
+// DWARF, size 0x1C; declaration file unconfirmed).
+class FMOD_SPEAKERCONFIG {
+public:
+    FMOD_SPEAKER mSpeaker;              // 0x00
+    FMOD_VECTOR  mPosition;             // 0x04
+    int          mXZAngle;              // 0x10, degrees around the listener, 0 to 359
+    float        mDistance;             // 0x14
+    bool         mActive;               // 0x18
+};
 
 class SystemI : public LinkedListNode {
 public:
@@ -161,11 +173,21 @@ public:
     int           mDSPReadBuffIndex;    // 0x1184
     unsigned char field_0x1188[0x91D0 - 0x1188];
     FMOD_UINT64P  mDSPClock;            // 0x91D0
-    unsigned char field_0x91D8[0x93AC - 0x91D8];
+    Listener      mListener[4];         // 0x91D8
+    int           mNumListeners;        // 0x9398
+    float         mDistanceScale;       // 0x939C
+    float         mRolloffScale;        // 0x93A0
+    float         mDopplerScale;        // 0x93A4
+    float       (*mRolloffCallback)( FMOD_CHANNEL *, float ); // 0x93A8
     PluginFactory *mPluginFactory;      // 0x93AC
     unsigned char field_0x93B0[0x9544 - 0x93B0];
     int           mIndex;               // 0x9544, 1-based slot among the systems created
-    unsigned char field_0x9548[0x9564 - 0x9548];
+    int           mNumSoftwareChannels;     // 0x9548 (Gormiti DWARF)
+    int           mMinHardwareChannels2D;   // 0x954C
+    int           mMaxHardwareChannels2D;   // 0x9550
+    int           mMinHardwareChannels3D;   // 0x9554
+    int           mMaxHardwareChannels3D;   // 0x9558
+    unsigned char field_0x955C[0x9564 - 0x955C];
     ChannelGroupI *mChannelGroup;       // 0x9564, the master group
     unsigned char field_0x9568[0x95E0 - 0x9568];
     FMOD_DSP_RESAMPLER mResampleMethod; // 0x95E0
@@ -178,10 +200,22 @@ public:
     SpeakerLevelsPool mSpeakerLevelsPool; // 0x9600
     unsigned char field_0x9608[0x9610 - 0x9608];
     FMOD_SPEAKERMODE mSpeakerMode;      // 0x9610
-    unsigned char field_0x9614[0x9714 - 0x9614];
+    FMOD_SPEAKERCONFIG mSpeaker[8];     // 0x9614, indexed by FMOD_SPEAKER
+    FMOD_SPEAKERCONFIG *mSpeakerList[8]; // 0x96F4, the active speakers by angle, NULL-terminated
     ReverbI       mReverbGlobal;        // 0x9714
     Downmix      *mDownmix;             // 0x995C, NULL on the Wii
-    unsigned char field_0x9960[0x9AEC - 0x9960];
+    // The stream channels the stream thread updates, and the stream sounds (names: Gormiti DWARF).
+    LinkedListNode  mStreamListChannelHead;     // 0x9960
+    LinkedListNode *mStreamListChannelCurrent;  // 0x996C
+    LinkedListNode *mStreamListChannelNext;     // 0x9970, the stream thread's next node
+    LinkedListNode  mStreamListSoundHead;       // 0x9974
+    // Thread mStreamThread (0x9980) and bool mStreamThreadActive (0x9AA4) in the Gormiti DWARF; not typed
+    // here, since a Thread member would change the implicit destructor emitted in fmod_globals.
+    unsigned char field_0x9980[0x9AA8 - 0x9980];
+    FMOD_OS_CRITICALSECTION *mStreamRealchanCrit; // 0x9AA8, guards the stream channels' real channels
+    FMOD_OS_CRITICALSECTION *mStreamUpdateCrit;   // 0x9AAC, held while a stream is updated
+    FMOD_OS_CRITICALSECTION *mStreamListCrit;     // 0x9AB0, guards the stream lists
+    unsigned char field_0x9AB4[0x9AEC - 0x9AB4];  // TimeStamp mStreamTimeStamp (Gormiti DWARF)
                                         // 0x9AEC, vtable pointer (sizeof 0x9AF0)
 
     SystemI();

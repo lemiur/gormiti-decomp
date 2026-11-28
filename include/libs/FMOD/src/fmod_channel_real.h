@@ -27,6 +27,13 @@ class ChannelGroupI;
 // Set by ChannelPool::allocateChannel when it takes a channel; ChannelMusic sets it on its own channel (meaning
 // from use).
 #define CHANNELREAL_FLAG_0x10       0x00000010
+// Set when a channel is stopped or returned to its pool, cleared when it is allocated (meaning from use in
+// fmod_channelpool.cpp and fmod_channel_stream.cpp).
+#define CHANNELREAL_FLAG_0x80       0x00000080
+// Set by ChannelPool::allocateChannel with CHANNELREAL_FLAG_0x10; cleared when a stream stops its channels.
+#define CHANNELREAL_FLAG_0x100      0x00000100
+// Tested by ChannelStream::setPaused, which then leaves the real channels alone (meaning unknown).
+#define CHANNELREAL_FLAG_0x4000     0x00004000
 
 class ChannelReal {
 public:

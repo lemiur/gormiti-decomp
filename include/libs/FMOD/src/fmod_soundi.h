@@ -28,12 +28,15 @@ class SystemI;
 #define SOUNDI_FLAG_EOF             0x00000008
 #define SOUNDI_FLAG_0x10            0x00000010
 #define SOUNDI_FLAG_0x40            0x00000040
-#define SOUNDI_FLAG_PRELOADED       0x00000100 // release returns FMOD_ERR_PRELOADED
+#define SOUNDI_FLAG_0x80            0x00000080 // a stream whose whole length fits its sample (fmod_channel_stream)
+#define SOUNDI_FLAG_PRELOADED      0x00000100 // release returns FMOD_ERR_PRELOADED
 #define SOUNDI_FLAG_PROGRAMMERSOUND 0x00000200 // release returns FMOD_ERR_PROGRAMMERSOUND
+#define SOUNDI_FLAG_0x400           0x00000400 // set while a stream waits on FMOD_OPENSTATE_SETPOSITION (fmod_channel_stream)
 
 // SoundI::mDefaultChannelMask bits set from FMOD_SPEAKERMAPTYPE (names invented).
 #define SOUNDI_CHANNELMASK_ALLMONO   0x10000000
 #define SOUNDI_CHANNELMASK_ALLSTEREO 0x20000000
+#define SOUNDI_CHANNELMASK_51_PROTOOLS 0x40000000
 
 struct SoundSentenceEntry {
     int          mIndex;        // 0x00
@@ -80,7 +83,8 @@ public:
     unsigned char              field_0xF4[0x108 - 0xF4];
     AsyncData                 *mAsyncData;                  // 0x108, the parameters of a non-blocking open
     FMOD_OPENSTATE             mOpenState;                  // 0x10C
-    unsigned char              field_0x110[0x120 - 0x110];
+    SoundGroupI               *mSoundGroup;                 // 0x110
+    LinkedListNode             mSoundGroupNode;             // 0x114
     int                        mNumAudible;                 // 0x120, number of channels of this sound playing
     FMOD_SOUND_PCMREADCALLBACK   mPostReadCallback;         // 0x124
     FMOD_SOUND_PCMSETPOSCALLBACK mPostSetPositionCallback;  // 0x128
@@ -89,6 +93,8 @@ public:
     SoundI();
 
     static FMOD_RESULT validate( Sound *sound, SoundI **soundi );
+    // The sound's internal user data (added for fmod_eventsound: an event sound keeps its SoundBank there).
+    FMOD_RESULT getUserDataInternal( void **userdata );
 
     // The 49 slots of the vtable, in retail order.
     virtual bool        isStream() { return false; } // false unless the sound is a stream (inline: weak)

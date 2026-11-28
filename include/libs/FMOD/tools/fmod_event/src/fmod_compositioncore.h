@@ -1,10 +1,12 @@
 // Reference: SHSM include/fmod/fmod_compositioncore.h
 /*
- * FMOD::Parameter and FMOD::ParameterRepository: a composition parameter and the registry that finds it.
- * Only what composition conditions use is declared; the slot lists are those of the retail
- * CoreParameter and CoreParameterRepository vtables (the base part of the derived tables).
- * Header named after the Gormiti unit (fmod_compositioncore.cpp); layout: Gormiti DWARF
- * (sibling.exe types Parameter, ParameterRepository).
+ * The core of the Event system's music composition model: the abstract entities the music player works
+ * with (segments, sample containers, themes, links, parameters, cues, scenes, timelines) and their playing
+ * instances (SegmentInstance, SampleContainerInstance with its SampleContainerState play order), the
+ * Quantization and TransitionType flag sets with Segment::quantizeTime's bar and beat arithmetic, the
+ * MusicEntityListing of named cues and parameters, and the repositories that find each entity, which the
+ * installed CoreFactory supplies. Slot lists: the retail vtables (the Core* implementations name the pure
+ * slots); layouts: Gormiti DWARF. Header named after the Gormiti unit (fmod_compositioncore.cpp).
  */
 #ifndef _FMOD_COMPOSITIONCORE_H
 #define _FMOD_COMPOSITIONCORE_H
@@ -17,9 +19,11 @@ namespace FMOD {
 class Scene;
 class Condition;
 class PlaybackHelper;
+class Segment;
 class SegmentInstance;
 class SampleContainer;
 class TransitionType;
+class Channel;
 
 // Where a time may be quantized to: a set of flags (free, bar, beat). Layout: Gormiti DWARF
 // (sibling.exe types Quantization); flag objects: the retail symbols.
@@ -30,6 +34,10 @@ public:
     static const Quantization BEAT_FLAG;
 
     static Quantization fromTransitionType( const TransitionType &type );  // no copy in retail (dead-stripped)
+
+    // Whether any of flags is set. Name invented: inlined into Segment::quantizeTime, whose tests read the
+    // bits through a const path (they reload where a plain read would be reused).
+    bool isSet( const Quantization &flags ) const { return ( m_bits & flags.m_bits ) != 0; }
 
     unsigned int m_bits;                            // 0x00
 };
@@ -47,11 +55,225 @@ public:
     unsigned int m_bits;                            // 0x00
 };
 
+class SampleContainerInstance;
+class CueRepository;
+class ParameterRepository;
+class SceneRepository;
+class ThemeRepository;
+class TimelineRepository;
+class SegmentRepository;
+class LinkRepository;
+
+// Where the composition repositories come from (the runtime installs a RuntimeCoreFactory). Slots: retail
+// __vt__Q24FMOD11CoreFactory (pure; named after __vt__Q24FMOD18RuntimeCoreFactory); Gormiti DWARF: size 0x4.
+class CoreFactory {
+public:
+    // vtable pointer at 0x00: the first virtual below
+    virtual ~CoreFactory() {}                                               // slot 0x08
+    virtual CueRepository *getCueRepository() const = 0;                    // slot 0x0C
+    virtual ParameterRepository *getParameterRepository() const = 0;        // slot 0x10
+    virtual SceneRepository *getSceneRepository() const = 0;                // slot 0x14
+    virtual ThemeRepository *getThemeRepository() const = 0;                // slot 0x18
+    virtual TimelineRepository *getTimelineRepository() const = 0;          // slot 0x1C
+    virtual SegmentRepository *getSegmentRepository() const = 0;            // slot 0x20
+    virtual LinkRepository *getLinkRepository() const = 0;                  // slot 0x24
+}; // size 0x4
+
+void Composition_SetCoreFactory( CoreFactory *factory );
+CoreFactory *Composition_GetCoreFactory();
+
+// Where a sample container is in its play order: the sample it plays and, for shuffled play, the order.
+// Layout: Gormiti DWARF (sibling.exe types SampleContainerState).
+class SampleContainerState {
+public:
+    SampleContainerState() : m_container( 0 ), m_sampleindex( -1 ), m_shufflelist( 0 ) {}
+
+    FMOD_RESULT init( const SampleContainer *container, const SampleContainerState *prev );    // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT release();                                                                      // no copy in retail (dead-stripped or inlined)
+    int getSampleIndex() const;
+    FMOD_RESULT setShuffleList( const int *shufflelist );                                       // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT calcNextState( const SampleContainerState *prev );
+
+    const SampleContainer *m_container;             // 0x00
+    int m_sampleindex;                              // 0x04
+    int *m_shufflelist;                             // 0x08
+}; // size 0xC
+
+// One playing (or cached) sample of a sample container. Slots: retail __vt__Q24FMOD23SampleContainerInstance
+// (the pure slots named after __vt__Q24FMOD27CoreSampleContainerInstance); layout: Gormiti DWARF
+// (sibling.exe types SampleContainerInstance).
+class SampleContainerInstance {
+public:
+    static const FMOD_MODE SOUND_MODE;
+
+    // vtable pointer at 0x00: the first virtual below
+    virtual ~SampleContainerInstance() {}                                       // slot 0x08
+    virtual FMOD_RESULT init( SampleContainerState *state );                    // slot 0x0C
+    virtual FMOD_RESULT release();                                              // slot 0x10
+    virtual SampleContainerState *getState() const { return m_state; }          // slot 0x14
+    virtual FMOD_RESULT cacheSound( unsigned int mode ) = 0;                    // slot 0x18
+    virtual FMOD_RESULT updateSound( FMOD_OPENSTATE *openstate, bool *starving ) = 0;  // slot 0x1C
+    virtual FMOD_RESULT playSound( const PlaybackHelper *helper, Channel **channel ) const = 0;   // slot 0x20
+    virtual FMOD_RESULT getSoundMode( unsigned int *mode ) const = 0;           // slot 0x24
+    virtual FMOD_RESULT getSoundLength( unsigned int *length, unsigned int lengthtype ) const = 0;  // slot 0x28
+    virtual FMOD_RESULT getFrequency( float *frequency ) const = 0;             // slot 0x2C
+
+    FMOD_RESULT cache( unsigned long long start_time, unsigned long long end_time,
+                       unsigned long long start_position );                     // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT start( unsigned long long start_time, unsigned long long end_time,
+                       unsigned long long start_position );
+    FMOD_RESULT stop();                                                         // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT update();                                                       // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT pause();                                                        // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT unpause( unsigned long long unpause_time );
+    FMOD_RESULT seek( long long delta, unsigned long long seek_time, unsigned long long min_delay );
+    FMOD_RESULT setEndTime( unsigned long long end_time );                      // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT getOpenState( FMOD_OPENSTATE *openstate, bool *starving );      // no copy in retail (dead-stripped or inlined)
+    // The open state alone. Inline (no copy in retail); SegmentInstance::update keeps the state it reads in
+    // a register, which a pointer argument would not allow.
+    FMOD_RESULT getOpenState( FMOD_OPENSTATE &openstate ) const { openstate = m_openstate; return FMOD_OK; }
+
+    // Whether the channel is still valid. Name invented; an inline defined in fmod_compositioncore.cpp
+    // (no copy in retail).
+    inline bool isChannelValid() const;
+
+    const PlaybackHelper *m_helper;                 // 0x04
+    SampleContainerState *m_state;                  // 0x08
+    Channel *m_channel;                             // 0x0C
+    unsigned long long m_start_time;                // 0x10
+    unsigned long long m_end_time;                  // 0x18
+    unsigned long long m_start_position;            // 0x20
+    FMOD_OPENSTATE m_openstate;                     // 0x28
+    bool m_starving;                                // 0x2C
+}; // size 0x30
+
+// A set of samples a segment plays, and the order it plays them in. Slots: retail
+// __vt__Q24FMOD15SampleContainer (the pure slots named after __vt__Q24FMOD19CoreSampleContainer); layout:
+// Gormiti DWARF (sibling.exe types SampleContainer, PlayMode).
+class SampleContainer {
+public:
+    enum PlayMode {
+        Sequential     = 0,
+        Random         = 1,
+        RandomNoRepeat = 2,
+        Shuffled       = 3
+    };
+
+    // vtable pointer at 0x00: the first virtual below
+    virtual ~SampleContainer() {}                                               // slot 0x08
+    virtual FMOD_RESULT init( PlayMode playmode );                              // slot 0x0C
+    virtual FMOD_RESULT release() { return FMOD_OK; }                           // slot 0x10
+    virtual PlayMode getPlayMode() const { return m_playmode; }                 // slot 0x14
+    virtual FMOD_RESULT createInstance( SampleContainerInstance **instance,
+                                        const SampleContainerInstance *prev ) const;   // slot 0x18
+    virtual bool isEmpty() const = 0;                                           // slot 0x1C
+    virtual unsigned int sampleCount() const = 0;                               // slot 0x20
+    virtual FMOD_RESULT createInstance( SampleContainerState *state,
+                                        SampleContainerInstance **instance ) const = 0;   // slot 0x24
+    virtual FMOD_RESULT calcNextState( SampleContainerState **state,
+                                       const SampleContainerState *prev ) const;   // slot 0x28
+
+    PlayMode m_playmode;                            // 0x04
+}; // size 0x8
+
+// Where a segment's timeline is: when it started and how many instances of the segment run it. Slots:
+// retail __vt__Q24FMOD8Timeline; layout: Gormiti DWARF (sibling.exe types Timeline).
+class Timeline {
+public:
+    // vtable pointer at 0x00: the first virtual below
+    virtual ~Timeline() {}                                                      // slot 0x08
+
+    void startInstance( unsigned long long start_time );                        // no copy in retail (dead-stripped or inlined)
+    void endInstance();                                                         // no copy in retail (dead-stripped or inlined)
+    unsigned long long getPosition( unsigned long long time ) const;            // no copy in retail (dead-stripped or inlined)
+
+    unsigned int m_id;                              // 0x04
+    unsigned long long m_start_time;                // 0x08
+    int m_numinstances;                             // 0x10
+}; // size 0x18
+
+// The repository of the segment timelines. Slots: retail __vt__Q24FMOD18TimelineRepository.
+class TimelineRepository {
+public:
+    static TimelineRepository *repository();       // no copy in retail (dead-stripped)
+
+    // vtable pointer at 0x00: the first virtual below
+    virtual ~TimelineRepository() {}                                            // slot 0x08
+    virtual Timeline *getTimeline( unsigned int id ) const = 0;                 // slot 0x0C
+};
+
+// How and when a segment instance hands over to the next one. Layout: Gormiti DWARF
+// (sibling.exe types TransitionInfo).
+class TransitionInfo {
+public:
+    TransitionInfo( TransitionType type, unsigned long long time ) : m_type( type ), m_time( time ) {}
+
+    TransitionType m_type;                          // 0x00
+    unsigned long long m_time;                      // 0x08
+}; // size 0x10
+
+// One playing (or cached) segment: its sample container instance and when it starts and ends. Slots: retail
+// __vt__Q24FMOD15SegmentInstance; layout: Gormiti DWARF (sibling.exe types SegmentInstance, State).
+class SegmentInstance {
+public:
+    enum State {
+        Empty           = 0,
+        Loading         = 1,
+        ScheduledToPlay = 2,
+        Playing         = 3,
+        ZeroLength      = 4,
+        Ending          = 5,
+        Finished        = 6
+    };
+
+    SegmentInstance();                              // no copy in retail (dead-stripped)
+
+    // vtable pointer at 0x00: the first virtual below
+    virtual FMOD_RESULT init( const PlaybackHelper *helper, const Segment *segment,
+                              SampleContainerInstance *container );             // slot 0x08
+    virtual FMOD_RESULT release();                                              // slot 0x0C
+
+    FMOD_RESULT getPosition( unsigned long long time, unsigned long long &position ) const;
+    FMOD_RESULT getLength( unsigned long long &length );
+    FMOD_RESULT pause();
+    FMOD_RESULT unpause( unsigned long long unpause_time );
+    FMOD_RESULT seek( long long delta, unsigned long long seek_time, unsigned long long min_delay );
+    FMOD_RESULT getStarving( bool *starving ) const;
+    TransitionInfo getTransition() const;
+    FMOD_RESULT cache( unsigned long long time );
+    FMOD_RESULT update( const SegmentInstance *prev );
+    FMOD_RESULT start( const SegmentInstance *prev );
+    FMOD_RESULT stop();
+    void syncToEnd( const SegmentInstance *prev );                              // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT setEndTime( unsigned long long end_time );
+    FMOD_RESULT startTimeline();                                                // no copy in retail (dead-stripped or inlined)
+    FMOD_RESULT endTimeline();                                                  // no copy in retail (dead-stripped or inlined)
+
+    const PlaybackHelper *m_helper;                 // 0x04
+    SampleContainerInstance *m_container;           // 0x08
+    const Segment *m_segment;                       // 0x0C
+    unsigned long long m_start_time;                // 0x10
+    unsigned long long m_end_time;                  // 0x18
+    unsigned long long m_start_position;            // 0x20
+    State m_state;                                  // 0x28
+}; // size 0x30
+
 // A piece of music the segment players queue. Slots: retail __vt__Q24FMOD7Segment (the pure slots
 // named after __vt__Q24FMOD11CoreSegment); layout: Gormiti DWARF (sibling.exe types Segment).
 class Segment {
 public:
     struct TimeSignature {
+        // Both take the other signature by value: PlaybackHelperI::updateSync copies it to the stack before it
+        // assigns member-wise and before it compares (names invented; bodies from that code). Not operator=:
+        // MusicSync::clear assigns a whole MusicSync with the implicit bitwise copy.
+        void set( TimeSignature other ) {
+            upper = other.upper;
+            lower = other.lower;
+        }
+        bool operator!=( TimeSignature other ) const {
+            return other.upper != upper || other.lower != lower;
+        }
+
         unsigned char upper;                        // 0x00
         unsigned char lower;                        // 0x01
     }; // size 0x2
@@ -64,7 +286,7 @@ public:
                                             unsigned int stepsequence, Quantization *matches );
 
     // vtable pointer at 0x00: the first virtual below
-    virtual ~Segment();                             // slot 0x08
+    virtual ~Segment() {}                           // slot 0x08
     virtual FMOD_RESULT init();                     // slot 0x0C
     virtual FMOD_RESULT release();                  // slot 0x10
     virtual FMOD_RESULT createInstance( const PlaybackHelper *helper, SegmentInstance **instance,

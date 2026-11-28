@@ -51,6 +51,13 @@ typedef enum {
     FMOD_DSP_TYPE_FORCEINT = 65536
 } FMOD_DSP_TYPE;
 
+// ---- added for fmod_eventsound (public FMOD Ex 4.x header) ----
+// The parameters of the oscillator DSP unit.
+typedef enum {
+    FMOD_DSP_OSCILLATOR_TYPE,
+    FMOD_DSP_OSCILLATOR_RATE
+} FMOD_DSP_OSCILLATOR;
+
 struct FMOD_DSP_STATE {
     FMOD_DSP       *instance;
     void           *plugindata;

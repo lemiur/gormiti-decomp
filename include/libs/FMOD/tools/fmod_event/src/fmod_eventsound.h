@@ -33,6 +33,18 @@ class Sound;
 #define EVENTSOUND_FLAG_0x08         0x0008  // with 0x10: EventImplSimple::update checks the channel still plays
 #define EVENTSOUND_FLAG_0x80         0x0080  // counts as playing in EventImplSimple::update
 #define EVENTSOUND_FLAG_0x100        0x0100  // set once the sound has been started (EventImplSimple::update)
+// ---- added for fmod_eventsound ----
+// 0x02, 0x04 and 0x10 are the sound's play style read by loadFromFEV (one of the three is set): 0x02 and 0x10
+// loop (stopSound lets a 0x10 sound play out its loop), 0x04 plays once.
+#define EVENTSOUND_FLAG_WAITPREVIOUS 0x0020  // waits for the previous sound to finish (isWaitPrevious)
+#define EVENTSOUND_FLAG_RESCHEDULE   0x0200  // the channel's start delay must be recalculated (reschedule)
+
+// EventSoundDef::m_flags (names invented): the fade-in shape in bits 0-3, the fade-out shape in bits 4-7.
+#define EVENTSOUNDDEF_FADEIN_SHIFT    0
+#define EVENTSOUNDDEF_FADEOUT_SHIFT   4
+#define EVENTSOUNDDEF_FADETYPE_2      2       // the default fade shape (init)
+#define EVENTSOUNDDEF_FLAG_AUTOPITCH  0x0100  // automatic pitch is enabled (loadFromFEV)
+#define EVENTSOUNDDEF_FLAG_0x200      0x0200  // taken from the sound's file flags (loadFromFEV)
 
 // size 0x34 (Gormiti DWARF: sibling.exe types EventSoundDef)
 class EventSoundDef {
@@ -53,6 +65,10 @@ public:
 
     EventSoundDef();
     FMOD_RESULT init();
+    // ---- added for fmod_eventsound ----
+    FMOD_RESULT init( EventSoundDef *src );                // no copy in retail (dead-stripped)
+    FMOD_RESULT release();                                 // no copy in retail (inlined)
+    FMOD_RESULT setSoundDefName( const char *name );       // no copy in retail (dead-stripped)
 };
 
 // size 0x8C
@@ -93,7 +109,7 @@ public:
     FMOD_RESULT createOneshotSounds( SimpleMemPool *mempool );
 
     // ---- added for fmod_eventimpl_simple (signatures from the retail names; parameter names invented) ----
-    FMOD_RESULT release( bool freesound );
+    FMOD_RESULT release( bool releasedef );
     FMOD_RESULT loadFromFEV( File *file, unsigned int fileversion );
     FMOD_RESULT unload();
     FMOD_RESULT stopSound( bool immediate );
@@ -111,6 +127,17 @@ public:
     FMOD_RESULT setReverbDryLevelDB( float drylevel );
     FMOD_RESULT set3DAttributes( const FMOD_VECTOR *position, const FMOD_VECTOR *velocity,
                                  const FMOD_VECTOR *orientation );
+
+    // ---- added for fmod_eventsound (names from the retail symbols) ----
+    FMOD_RESULT getProgrammerSelectedIndex( int *index );
+    FMOD_RESULT load( unsigned int mode, bool *dontplay );
+    FMOD_RESULT releaseOneshotSounds();                    // no copy in retail (dead-stripped)
+    FMOD_RESULT clearPending();
+    bool isStartPending();
+    FMOD_RESULT setStartPending();
+    EventSound *getTopLevelSound();                        // no copy in retail (inlined)
+    FMOD_RESULT getEndTime( unsigned long long *end_time );
+    FMOD_RESULT reschedule();
 };
 
 } // namespace FMOD

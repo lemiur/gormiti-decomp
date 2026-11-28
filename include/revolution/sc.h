@@ -104,9 +104,11 @@ typedef enum {
 } SCSensorBarPosition;
 
 typedef void (*SCFlushCallback)(u32 result);
+typedef void (*SCReloadConfFileCallback)(s32 result);
 
 void SCInit(void);
 u32 SCCheckStatus(void);
+s32 SCReloadConfFileAsync(u8* bufp, u32 bufSize, SCReloadConfFileCallback callback);
 void SCFlushAsync(SCFlushCallback callback);
 
 /* Item access (scsystem.c). */
@@ -164,6 +166,11 @@ typedef struct SCBtCmpDevInfoArray {
     /* 0x000 */ u8 numRegist;
     /* 0x001 */ SCBtCmpDevInfo devices[SC_MAX_DEV_ENTRY_FOR_SMP];
 } SCBtCmpDevInfoArray;
+
+/* Values of SCGetSoundMode. */
+#define SC_SOUND_MODE_MONO     0
+#define SC_SOUND_MODE_STEREO   1
+#define SC_SOUND_MODE_SURROUND 2
 
 /* Settings accessors (scapi.c). */
 u8 SCGetEuRgb60Mode(void);

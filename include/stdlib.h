@@ -15,6 +15,7 @@ void exit(int status);
 char* getenv(const char* name);
 double strtod(const char* str, char** end);
 long strtol(const char* str, char** end, int base);
+int abs(int n);
 int atoi(const char* str);
 long atol(const char* str);
 

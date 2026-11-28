@@ -70,6 +70,7 @@ class SoundBank;
 #define SOUNDDEF_PLAYMODE_RANDOM_NOREPEAT  2
 #define SOUNDDEF_PLAYMODE_PROGRAMMER       3
 #define SOUNDDEF_PLAYMODE_SHUFFLE          4
+#define SOUNDDEF_PLAYMODE_PROGRAMMERSELECTED 5  // the event callback picks the entry (EventSound::load; added for fmod_eventsound)
 #define SOUNDDEF_PLAYMODE_SHUFFLE_GLOBAL   6
 
 // SoundDefDef::m_flags layout (names invented): pitch recalculation mode in bits 0-1, the pitch and volume

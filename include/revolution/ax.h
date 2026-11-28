@@ -162,6 +162,10 @@ typedef struct _AXPBADDR {
     /* 0x0E */ u16 currentAddressLo;
 } AXPBADDR;
 
+/* Values of AXPBADDR::loopFlag. */
+#define AXPBADDR_LOOP_OFF 0
+#define AXPBADDR_LOOP_ON  1
+
 typedef struct _AXPBADPCM {
     /* 0x00 */ u16 a[8][2];
     /* 0x20 */ u16 gain;

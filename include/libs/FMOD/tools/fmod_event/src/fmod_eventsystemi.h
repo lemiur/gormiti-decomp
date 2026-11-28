@@ -40,6 +40,8 @@ class SoundDefDef;
 #define EVENTI_DATA_INSTANCE  0x00000004
 #define EVENTI_TYPE_COMPLEX   0x00000008
 // ---- end fmod_eventgroupi ----
+// EventSystemI::m_flags bit: a listener moved since the last update (name invented; added for fmod_eventparameteri).
+#define EVENTSYSTEMI_FLAG_LISTENERCHANGED 0x00000008
 
 // size 0xBC
 class EventSystemI : public EventSystem, public LinkedListNode {

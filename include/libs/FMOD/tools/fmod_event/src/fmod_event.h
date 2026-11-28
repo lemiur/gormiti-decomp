@@ -143,6 +143,9 @@ typedef struct FMOD_EVENT_LOADINFO FMOD_EVENT_LOADINFO;
 // ---- added for fmod_eventgroupi (public FMOD Ex 4.x header; layouts: Gormiti DWARF) ----
 // FMOD_EVENT_INITFLAGS bit: event and group names are not loaded.
 #define FMOD_EVENT_INIT_DONTUSENAMES 0x00000004
+// FMOD_EVENT_INITFLAGS bit: a new instance's parameters start at their minimum rather than at the parent's values
+// (added for fmod_eventparameteri).
+#define FMOD_EVENT_INIT_RESETPARAMSTOMINIMUM 0x00000100
 
 struct FMOD_GUID {
     unsigned int   Data1;           // 0x00
@@ -227,6 +230,25 @@ typedef struct FMOD_EVENT_INFO FMOD_EVENT_INFO;
 // ---- added for fmod_eventimpl_simple (FMOD_EVENT_INITFLAGS of the public API) ----
 #define FMOD_EVENT_INIT_USER_ASSETMANAGER   0x00000001
 #define FMOD_EVENT_INIT_FAIL_ON_MAXSTREAMS  0x00000002
+// ---- added for fmod_eventsound (public API value) ----
+// A SOUNDDEF_SELECTINDEX callback receives an FMOD_EVENT_SOUNDDEFINFO instead of the sound definition's name.
+#define FMOD_EVENT_INIT_DETAILED_SOUNDDEF_INFO 0x00000040
+
+// ---- added for fmod_eventsound (public FMOD Ex 4.x header; layouts: Gormiti DWARF) ----
+typedef enum {
+    FMOD_EVENT_SOUNDDEF_ENTRYTYPE_WAVETABLE,
+    FMOD_EVENT_SOUNDDEF_ENTRYTYPE_OSCILLATOR,
+    FMOD_EVENT_SOUNDDEF_ENTRYTYPE_NULL,
+    FMOD_EVENT_SOUNDDEF_ENTRYTYPE_PROGRAMMER
+} FMOD_EVENT_SOUNDDEF_ENTRYTYPE;
+
+// What a SOUNDDEF_SELECTINDEX callback is told about the sound definition. size 0x10
+typedef struct {
+    char                          *name;        // 0x00
+    int                            numentries;  // 0x04
+    char                         **entrynames;  // 0x08, a wave's file name, NULL for other entries
+    FMOD_EVENT_SOUNDDEF_ENTRYTYPE *entrytypes;  // 0x0C
+} FMOD_EVENT_SOUNDDEFINFO;
 
 namespace FMOD {
 
@@ -268,6 +290,30 @@ public:
     FMOD_RESULT F_API getParentGroup( EventGroup **group );
     FMOD_RESULT F_API getChannelGroup( ChannelGroup **channelgroup );
 };
+
+// ---- added for fmod_eventparameteri ----
+/*
+ * 'EventParameter' API: a handle, as Event. Its methods (in fmod_eventparameteri.cpp) validate the
+ * handle (EventParameterI::validate) and forward to the EventParameterI it names. All twelve were
+ * compiled; the link keeps the first four (Gormiti map: the others UNUSED).
+ */
+class EventParameter {
+public:
+    FMOD_RESULT F_API getInfo( int *index, char **name );
+    FMOD_RESULT F_API getRange( float *rangemin, float *rangemax );
+    FMOD_RESULT F_API setValue( float value );
+    FMOD_RESULT F_API getValue( float *value );
+    FMOD_RESULT F_API setVelocity( float value );
+    FMOD_RESULT F_API getVelocity( float *value );
+    FMOD_RESULT F_API setSeekSpeed( float value );
+    FMOD_RESULT F_API getSeekSpeed( float *value );
+    FMOD_RESULT F_API setUserData( void *userdata );
+    FMOD_RESULT F_API getUserData( void **userdata );
+    FMOD_RESULT F_API keyOff();
+    FMOD_RESULT F_API getMemoryInfo( unsigned int memorybits, unsigned int event_memorybits, unsigned int *memoryused,
+                                     unsigned int *memoryused_details );
+};
+// ---- end fmod_eventparameteri ----
 
 // ---- added for fmod_eventgroupi ----
 /*
