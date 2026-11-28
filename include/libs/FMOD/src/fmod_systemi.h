@@ -25,6 +25,7 @@ class SoundGroupI;
 class Output;
 class PluginFactory;
 class ChannelGroupI;
+class DSPCodec;
 class System;
 
 enum FMOD_DSPCONNECTIONREQUEST_CMD {
@@ -205,7 +206,9 @@ public:
     float         mDopplerScale;        // 0x93A4
     float       (*mRolloffCallback)( FMOD_CHANNEL *, float ); // 0x93A8
     PluginFactory *mPluginFactory;      // 0x93AC
-    unsigned char field_0x93B0[0x9544 - 0x93B0];
+    unsigned char field_0x93B0[0x94BC - 0x93B0];
+    FMOD_ADVANCEDSETTINGS mAdvancedSettings; // 0x94BC
+    unsigned char field_0x9504[0x9544 - 0x9504];
     int           mIndex;               // 0x9544, 1-based slot among the systems created
     int           mNumSoftwareChannels;     // 0x9548 (Gormiti DWARF)
     int           mMinHardwareChannels2D;   // 0x954C
@@ -248,6 +251,7 @@ public:
     FMOD_RESULT createDSP( FMOD_DSP_DESCRIPTION *description, DSPI **dsp );
     FMOD_RESULT createDSP( FMOD_DSP_DESCRIPTION_EX *description, DSPI **dsp, bool uselocks );
     FMOD_RESULT flushDSPConnectionRequests( bool calledfrommainthread );
+    FMOD_RESULT allocateDSPCodec( FMOD_SOUND_FORMAT format, DSPCodec **dspcodec );
     // vtable __vt__Q24FMOD7SystemI, one slot. Implicitly empty: its weak copy is emitted in fmod_globals
     // (the first unit that destroys a SystemI).
     virtual ~SystemI() {}

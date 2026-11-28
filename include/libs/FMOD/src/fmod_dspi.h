@@ -134,6 +134,14 @@ public:
         }
         return FMOD_OK;
     }
+    FMOD_RESULT getActive( bool *active ) {
+        if ( mFlags & 0x2 ) {
+            *active = true;
+        } else {
+            *active = false;
+        }
+        return FMOD_OK;
+    }
     void setBypass( bool bypass ) {
         if ( bypass ) {
             mFlags |= 0x4;

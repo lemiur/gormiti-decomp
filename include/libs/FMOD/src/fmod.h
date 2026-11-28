@@ -191,6 +191,8 @@ typedef unsigned int FMOD_INITFLAGS;
 #define FMOD_IGNORETAGS            0x02000000
 /* ---- added for fmod_channel_stream: FMOD_MODE bits (FMOD Ex public API values) ---- */
 #define FMOD_OPENUSER              0x00000400
+#define FMOD_OPENONLY              0x00002000
+#define FMOD_ACCURATETIME          0x00004000
 #define FMOD_NONBLOCKING           0x00010000
 /* ---- added for fmod_eventgroupi: FMOD_MODE bit (FMOD Ex public API value) ---- */
 #define FMOD_2D                    0x00000008
@@ -205,6 +207,8 @@ typedef unsigned int FMOD_INITFLAGS;
 #define FMOD_INIT_3D_RIGHTHANDED 0x00000002
 /* FMOD_INITFLAGS bit: no software mixing. */
 #define FMOD_INIT_SOFTWARE_DISABLE 0x00000004
+#define FMOD_INIT_SOFTWARE_OCCLUSION 0x00000008
+#define FMOD_INIT_SOFTWARE_HRTF 0x00000010
 /* FMOD_INITFLAGS bit: the DSP units time themselves (CPU usage per unit). */
 #define FMOD_INIT_ENABLE_PROFILE 0x00000020
 /* FMOD_INITFLAGS bit: the mixer runs from System::update instead of its own thread (Wii). */

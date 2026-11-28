@@ -19,6 +19,7 @@
 // Set while the channel is muted: ChannelRealManual3D::set2DFreqVolumePanFor3D gives its voice volume 0.
 #define CHANNELI_FLAG_0x8           0x00000008
 #define CHANNELI_FLAG_PLAYINGPAUSED 0x00000040
+#define CHANNELI_FLAG_0x80          0x00000080
 // Set on the music player's voices when MusicSong::play prepares them (meaning from use).
 #define CHANNELI_FLAG_0x800         0x00000800
 // ChannelI::stopEx flag the music player passes when it releases a voice (meaning from use).
@@ -60,7 +61,9 @@ public:
     float           mFadeTarget;        // 0xA0
     unsigned int    mEndDelay;          // 0xA4
     FMOD_UINT64P    mDSPClockDelay;     // 0xA8
-    unsigned char   field_0xB0[0xC4 - 0xB0];
+    FMOD_UINT64P    mDSPClockEnd;       // 0xB0
+    FMOD_UINT64P    mDSPClockPause;     // 0xB8
+    float           mLowPassGain;       // 0xC0
     float           mVolume;            // 0xC4
     float           mFrequency;         // 0xC8
     float           mPan;               // 0xCC

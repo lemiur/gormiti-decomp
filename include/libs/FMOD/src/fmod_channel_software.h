@@ -18,6 +18,7 @@ namespace FMOD {
 class DSPCodec;
 class DSPConnectionI;
 class DSPResampler;
+class ReverbI;
 
 class ChannelSoftware : public ChannelRealManual3D {
 public:
@@ -66,6 +67,11 @@ public:
     virtual FMOD_RESULT getWaveData( float *wavearray, int numvalues, int channeloffset );
     virtual FMOD_RESULT getDSPHead( DSPI **dsp );
     virtual FMOD_RESULT setMode( FMOD_MODE mode );
+
+    FMOD_RESULT setupDSPCodec( DSPI *dsp );
+    FMOD_RESULT updateDirectMix( float volume );
+    FMOD_RESULT updateReverbMix( ReverbI *reverb, float volume );
+    inline FMOD_RESULT connectReverb( DSPI *dsp );
 };
 
 } // namespace FMOD
