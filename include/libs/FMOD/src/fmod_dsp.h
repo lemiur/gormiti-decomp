@@ -10,8 +10,16 @@
 #include <libs/FMOD/src/fmod.h>
 
 typedef struct FMOD_DSP FMOD_DSP;
-typedef struct FMOD_DSP_PARAMETERDESC FMOD_DSP_PARAMETERDESC;
 typedef struct FMOD_DSP_STATE FMOD_DSP_STATE;
+
+typedef struct FMOD_DSP_PARAMETERDESC {
+    float min;
+    float max;
+    float defaultval;
+    char  name[16];
+    char  label[16];
+    char *description;
+} FMOD_DSP_PARAMETERDESC;
 
 /* FMOD_DSP_CATEGORY (internal: Gormiti DWARF) and FMOD_DSP_TYPE (public API; values: Gormiti DWARF). */
 typedef enum {
@@ -71,16 +79,16 @@ typedef struct FMOD_DSP_DESCRIPTION {
     unsigned int             version;
     int                      channels;
     FMOD_DSP_CREATECALLBACK  create;
-    void                    *release;
-    void                    *reset;
+    FMOD_RESULT            (*release)( FMOD_DSP_STATE *dsp_state );
+    FMOD_RESULT            (*reset)( FMOD_DSP_STATE *dsp_state );
     FMOD_RESULT            (*read)( FMOD_DSP_STATE *dsp_state, float *inbuffer, float *outbuffer,
                                     unsigned int length, int inchannels, int outchannels );
-    void                    *setposition;
+    FMOD_RESULT            (*setposition)( FMOD_DSP_STATE *dsp_state, unsigned int pos );
     int                      numparameters;
     FMOD_DSP_PARAMETERDESC  *paramdesc;
-    void                    *setparameter;
-    void                    *getparameter;
-    void                    *config;
+    FMOD_RESULT            (*setparameter)( FMOD_DSP_STATE *dsp_state, int index, float value );
+    FMOD_RESULT            (*getparameter)( FMOD_DSP_STATE *dsp_state, int index, float *value, char *valuestr );
+    FMOD_RESULT            (*config)( FMOD_DSP_STATE *dsp_state, void *hwnd, int show );
     int                      configwidth;
     int                      configheight;
     void                    *userdata;

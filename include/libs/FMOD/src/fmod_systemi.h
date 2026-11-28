@@ -27,6 +27,26 @@ class PluginFactory;
 class ChannelGroupI;
 class System;
 
+enum FMOD_DSPCONNECTIONREQUEST_CMD {
+    DSPCONNECTION_REQUEST_ADDINPUT = 0,
+    DSPCONNECTION_REQUEST_ADDINPUT_ERRCHECK = 1,
+    DSPCONNECTION_REQUEST_DISCONNECTFROM = 2,
+    DSPCONNECTION_REQUEST_DISCONNECTALLINPUTS = 3,
+    DSPCONNECTION_REQUEST_DISCONNECTALLOUTPUTS = 4,
+    DSPCONNECTION_REQUEST_DISCONNECTALL = 5,
+    DSPCONNECTION_REQUEST_INSERTINBETWEENFORADDDSP = 6,
+    DSPCONNECTION_REQUEST_REVERBUPDATEPARAMETERS = 7
+};
+
+class DSPConnectionRequest : public LinkedListNode {
+public:
+    DSPI                         *mThis;        // 0x0C
+    DSPI                         *mTarget;      // 0x10
+    DSPConnectionI               *mConnection;  // 0x14
+    FMOD_DSPCONNECTIONREQUEST_CMD mRequest;     // 0x18
+    int                           mInputIndex;  // 0x1C
+};
+
 // One speaker of the output layout: where it sits and the angle the 3D panner uses (layout: Gormiti
 // DWARF, size 0x1C; declaration file unconfirmed).
 class FMOD_SPEAKERCONFIG {
@@ -159,7 +179,8 @@ public:
     unsigned int  mDSPBlockSize;        // 0x4F0, samples in one DSP block
     unsigned int  mDSPBufferSize;       // 0x4F4
     float        *mDSPReadBuff[2];      // 0x4F8, the two buffers the sound card's output alternates between
-    unsigned char field_0x500[0x708 - 0x500];
+    unsigned char field_0x500[0x508 - 0x500];
+    float        *mDSPMixBuff[128];     // 0x508
     DSPConnectionPool mDSPConnectionPool;   // 0x708, the DSP graph's connections (Gormiti DWARF)
     FMOD_OS_CRITICALSECTION *mDSPCrit;  // 0x1130, guards the DSP tree
     FMOD_OS_CRITICALSECTION *mDSPLockCrit; // 0x1134, guards DSP execution (Gormiti DWARF)
@@ -171,7 +192,11 @@ public:
     unsigned char field_0x1148[0x114C - 0x1148];
     TimeStamp     mDSPTimeStamp;        // 0x114C, times the mixer (stampIn/stampOut around each pass)
     int           mDSPReadBuffIndex;    // 0x1184
-    unsigned char field_0x1188[0x91D0 - 0x1188];
+    DSPConnectionRequest mConnectionRequest[1024]; // 0x1188
+    DSPConnectionRequest mConnectionRequestUsedHead; // 0x9188
+    DSPConnectionRequest mConnectionRequestFreeHead; // 0x91A8
+    bool          mConnectionRequestFlushing; // 0x91C8
+    unsigned char field_0x91C9[0x91D0 - 0x91C9];
     FMOD_UINT64P  mDSPClock;            // 0x91D0
     Listener      mListener[4];         // 0x91D8
     int           mNumListeners;        // 0x9398
@@ -219,6 +244,7 @@ public:
                                         // 0x9AEC, vtable pointer (sizeof 0x9AF0)
 
     SystemI();
+    FMOD_RESULT stopDSP( DSPI *dsp );
     FMOD_RESULT createDSP( FMOD_DSP_DESCRIPTION *description, DSPI **dsp );
     FMOD_RESULT createDSP( FMOD_DSP_DESCRIPTION_EX *description, DSPI **dsp, bool uselocks );
     FMOD_RESULT flushDSPConnectionRequests( bool calledfrommainthread );

@@ -48,6 +48,7 @@ public:
 #define DSPI_FLAG_BYPASS   0x00000004
 #define DSPI_FLAG_FINISHED 0x00000008
 #define DSPI_FLAG_0x10     0x00000010
+#define DSPI_FLAG_0x20     0x00000020
 #define DSPI_FLAG_0x100    0x00000100
 
 class DSPI : public Plugin, public FMOD_DSP_STATE {
@@ -104,22 +105,34 @@ public:
 
     FMOD_RESULT addInputQueued( DSPI *target, bool checkcircular, DSPConnectionI *connection,
                                 DSPConnectionI **connection_out );
+    FMOD_RESULT addInputInternal( DSPI *target, bool checkcircular, DSPConnectionI *connection,
+                                  DSPConnectionI **connection_out, bool protect );
     FMOD_RESULT disconnectFrom( DSPI *target, DSPConnectionI *connection );
+    FMOD_RESULT disconnectFromInternal( DSPI *target, DSPConnectionI *connection, bool protect );
     FMOD_RESULT disconnectAll( bool inputs, bool outputs );
+    FMOD_RESULT disconnectAllInternal( bool inputs, bool outputs, bool protect );
+    FMOD_RESULT doesUnitExist( DSPI *target, bool protect );
+    FMOD_RESULT getInput( int index, DSPI **inputdsp, DSPConnectionI **input, bool protect );
     FMOD_RESULT getOutput( int index, DSPI **outputdsp, DSPConnectionI **output, bool protect );
+    FMOD_RESULT getNumInputs( int *numinputs, bool protect );
+    FMOD_RESULT getNumOutputs( int *numoutputs, bool protect );
     FMOD_RESULT insertInputBetween( DSPI *dsptoinsert, int inputindex, DSPConnectionI **connection_out );
+    FMOD_RESULT insertInputBetweenInternal( DSPI *dsp, int inputindex, DSPConnectionI *connection, bool protect );
+    FMOD_RESULT removeInternal( bool protect );
+    FMOD_RESULT setUserData( void *userdata );
     FMOD_RESULT updateTreeLevel( int level );
     FMOD_RESULT updateDSPTick( unsigned int tick );
     static FMOD_RESULT validate( DSP *dsp, DSPI **dspi );
 
     // Inline helpers behind DSP::setActive and DSP::setBypass (mFlags bits 0x2 and 0x4). Retail has
     // no out-of-line copy; the names are invented after the public setters they serve.
-    void setActive( bool active ) {
+    FMOD_RESULT setActive( bool active ) {
         if ( active ) {
             mFlags |= 0x2;
         } else {
             mFlags &= ~0x2;
         }
+        return FMOD_OK;
     }
     void setBypass( bool bypass ) {
         if ( bypass ) {
