@@ -66,6 +66,7 @@ open, and their callers are not R18 findings.
 |---|---|---|
 | `include/revolution/os/OSFastCast.h` | `OSInitFastCast`, `__OSu16tof32`, `__OSf32tou8`, `__OSf32tou16`, `__OSf32tos16` | the SDK header `OSFastCast.h` (doldecomp/ogws, xbret/xenoblade; imported with SHSM's SDK header tree, `include/revolution/os/OSFastCast.h`): GQR set-up and quantised `psq_l`/`psq_st` casts; a GQR and a quantised load or store have no C spelling. Included by RenderWare's `vtxfmt.c`; the other callers (THP, HBM math and layout units) are not reconstructed yet. |
 | `include/libs/bullet/src/LinearMath/btScalar.h` | `btSqrt` | Climax's Wii square root in Bullet's `btScalar.h` (in place of upstream's `sqrtf`): a `frsqrte` estimate, one Newton-Raphson step in single and one in double precision, then `y * (1/sqrt(y))`. The Final ELF keeps an out-of-line weak copy (`btSqrt(float)`, 0x48 bytes, in `game/System/Physics/BulletPhysics.cpp`), declared at `btScalar.h:234` with the DWARF locals `in_x`, `x`, `c_half`, `c_three`, `E`, `w0`, `w1`, `result` and one line per instruction; the Debug build has the same sequence; every Bullet unit inlines it. |
+| `include/revolution/hbm/nw4hbm/math/arithmetic.h` | `FSelect` | sdk_2009's nw4hbm `arithmetic.h` helper (one `asm { fsel }`); called through `Rect::Normalize` from both `CalcRect` instances (`ut_TagProcessorBase`). |
 
 ## Listed inline-asm helpers (R18 original-helper exception; counted)
 
@@ -82,6 +83,7 @@ open, and their callers are not R18 findings.
 | `revolution/gx/GXLight` | `GXLoadLightObjImm` | `static inline void PushLight(const register GXLightObj* lt_obj, register volatile void* dest)` | tp's text (`static inline`, register locals, three zero words, the colour, six paired singles) written as plain `asm`. ogws's equivalent `WriteLightObj` hard-codes r6 and is marked a fake match there; this version names every register. |
 | `revolution/gx/GXInit` | `IsWriteGatherBufferEmpty` | `asm BOOL IsWriteGatherBufferEmpty(void)` | tp's whole `asm` function verbatim (`sync`, `mfspr r3, WPAR`, `andi.`); WPAR has no C spelling. Dead-stripped in retail: no address, counted nowhere (it would be ORIGINAL-ASM if a copy existed). Source marker `// ASM-HELPER` at the function. |
 | `Runtime.PPCEABI.H/__init_cpp_exceptions` | `__init_cpp_exceptions` | `static inline char* GetR2(void)` | Reads the small-data base register `r2` via `asm { mr toc, r2 }`; C cannot name `r2`. Called only in `__init_cpp_exceptions`; ported from SHSM. Counted. |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `CalcRect` (char and wchar_t instances) | `inline f32 FSelect(register f32 cond, register f32 ifPos, register f32 ifNeg)` (`include/revolution/hbm/nw4hbm/math/arithmetic.h`), through `Rect::Normalize` | sdk_2009's `nw4hbm/math/arithmetic.h` helper verbatim (one `asm { fsel }` on `register` floats). `Wii/1.0` has no single-precision `fsel` intrinsic (`__fsels` is undefined) and `__fsel` returns double (adds `frsp`). Source marker `// ASM-HELPER` at the function. |
 
 ## Review rulings (counted)
 
