@@ -1,7 +1,7 @@
 // Reference: SHSM include/rwsdk/plcore/rwfdlibm.h ("retail" in this file's comments is SHSM's retail build)
 // Name, locals and evidence: Gormiti link map and DWARF (RpHAnim.a stdkey.obj): _rwIEEEFloatShapeType,
 // the GET_FLOAT_WORD/SET_FLOAT_WORD blocks gf_u and sf_u, and the locals of the expanded bodies
-// (all at the line of their use: the bodies are macros).
+// Reference: fdlibm e_acosf.c and k_sinf.c (the constants, the steps and the arc cosine's locals, in the order the DWARF lists them)
 // Reference: fdlibm e_acosf.c and k_sinf.c (the constants and steps)
 // Header and macro names invented: the SDK header this code came from is not known.
 #ifndef RWSDK_PLCORE_RWFDLIBM_H
@@ -60,7 +60,7 @@ static const RwReal qS4 = 7.7038154006e-02f;
 /* result = the arc cosine of x, in radians. x is evaluated several times. */
 #define rwACosFMacro(result, x)                                                                \
     do {                                                                                       \
-        RwReal df, c, s, w, r, q, p, z;                                                        \
+        RwReal z, p, q, r, w, s, c, df;                                                        \
         RwInt32 hx, ix;                                                                        \
                                                                                                \
         GET_FLOAT_WORD(hx, x);                                                                 \
@@ -92,10 +92,11 @@ static const RwReal qS4 = 7.7038154006e-02f;
         } else { /* x > 0.5 */                                                                 \
             z = 0.5f * (one - (x));                                                            \
             s = _rwSqrt(z);                                                                    \
+            df = s;                                                                            \
             {                                                                                  \
                 int idf;                                                                       \
                                                                                                \
-                GET_FLOAT_WORD(idf, s);                                                        \
+                GET_FLOAT_WORD(idf, df);                                                       \
                 SET_FLOAT_WORD(df, idf & 0xFFFFF000); /* s with its low 12 mantissa bits cleared */ \
             }                                                                                  \
             c = (z - df * df) / (s + df);                                                      \
@@ -118,7 +119,7 @@ static const RwReal S6 = 1.5896910177e-10f;
 /* result = the sine of x for |x| up to about pi/4 (fdlibm's __kernel_sinf with no tail). */
 #define rwKernelSinFMacro(result, x)                                \
     do {                                                            \
-        RwReal z, r, v;                                             \
+        RwReal z, v, r;                                             \
                                                                     \
         z = (x) * (x);                                              \
         v = z * (x);                                                \
