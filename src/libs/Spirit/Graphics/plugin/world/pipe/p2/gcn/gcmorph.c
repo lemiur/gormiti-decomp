@@ -16,6 +16,12 @@
 static void _rwDlV3dInterp(void* dst, void* src1, void* src2, float* scale, int count, unsigned int inSize,
                            unsigned int outSize, int outSkip);
 
+/*
+ * ==================== _rwDlV3dInterpPosGQRSetup ====================
+ * Sets GQR6 to store interpolated positions in the geometry's position format, and returns the
+ * size in bytes of one stored component (floats when the geometry has no vertex format).
+ */
+// ASM-HELPER: GQR6 (mtspr only), C cannot name the paired-single quantisation register; a function of its own in the Debug build.
 static void _rwDlV3dInterpPosGQRSetup(RpGameCubeVtxFmt* fmt, unsigned int* outSize) {
     register unsigned int gqr = 0;
 
@@ -32,14 +38,41 @@ static void _rwDlV3dInterpPosGQRSetup(RpGameCubeVtxFmt* fmt, unsigned int* outSi
     asm {
         mtspr GQR6, gqr
     }
-}
+} // no copy in retail (inlined)
+
+/*
+ * ==================== _rwDlV3dInterpNormGQRSetup ====================
+ * Sets GQR6 to store interpolated normals in the geometry's normal format, and returns the size
+ * in bytes of one stored component and the bytes to skip after each normal (the binormal and
+ * tangent of an NBT format).
+ */
+// ASM-HELPER: GQR6 (mtspr only), C cannot name the paired-single quantisation register; a function of its own in the Debug build.
+static void _rwDlV3dInterpNormGQRSetup(RpGameCubeVtxFmt* fmt, unsigned int* outSize, int* outSkip) {
+    register unsigned int gqr = 0;
+
+    if (fmt != NULL) {
+        unsigned char vtxFmtTypeConvTable[5] = { 4, 6, 5, 7, 0 };
+        unsigned char vtxFmtSizeConvTable[5] = { 1, 1, 2, 2, 4 };
+        unsigned char vtxFmtNormConvTable[5] = { 0, 6, 0, 14, 0 };
+
+        gqr = (vtxFmtNormConvTable[fmt->norm] << 8) | vtxFmtTypeConvTable[fmt->norm];
+        *outSize = vtxFmtSizeConvTable[fmt->norm];
+        *outSkip = (fmt->nbt != 0) ? *outSize * 6 : 0;
+    } else {
+        *outSize = 4;
+        *outSkip = 0;
+    }
+
+    asm {
+        mtspr GQR6, gqr
+    }
+} // no copy in retail (inlined)
 
 /*
  * ==================== _rxGCInstanceMorphUpdate ====================
  * Updates a morphing geometry's vertex buffer for the given interpolator's start/end morph
  * targets and blend factor, then flushes the updated buffers and invalidates the vertex cache.
  */
-// ASM-HELPER: GQR6 (mtspr only), C cannot name the PowerPC graphics quantisation register GQR6.
 void _rxGCInstanceMorphUpdate(RpGeometry* geometry, RxGameCubeVertexBuffer* vbHeader, RpInterpolator* interp) {
     unsigned int size;
     int skip;
@@ -67,29 +100,8 @@ void _rxGCInstanceMorphUpdate(RpGeometry* geometry, RxGameCubeVertexBuffer* vbHe
 
     if (geometry->flags & rpGEOMETRYNORMALS) {
         void* dstNormals = vbHeader->attr[1].array;
-        RpGameCubeVtxFmt* fmt = RpGeometryGetGameCubeVtxFmt(geometry);
-        register unsigned int gqr = 0;
 
-        if (fmt != NULL) {
-            unsigned char vtxFmtTypeConvTable[5] = { 4, 6, 5, 7, 0 };
-            unsigned char vtxFmtSizeConvTable[5] = { 1, 1, 2, 2, 4 };
-            unsigned char vtxFmtNormConvTable[5] = { 0, 6, 0, 14, 0 };
-
-            gqr = (vtxFmtNormConvTable[fmt->norm] << 8) | vtxFmtTypeConvTable[fmt->norm];
-            size = vtxFmtSizeConvTable[fmt->norm];
-            if (fmt->nbt != 0) {
-                skip = size * 6;
-            } else {
-                skip = 0;
-            }
-        } else {
-            size = 4;
-            skip = 0;
-        }
-
-        asm {
-            mtspr GQR6, gqr
-        }
+        _rwDlV3dInterpNormGQRSetup(RpGeometryGetGameCubeVtxFmt(geometry), &size, &skip);
         _rwDlV3dInterp(dstNormals, morphTarget1->normals, morphTarget2->normals, &scale, geometry->numVertices, 4,
                        size, skip);
         DCFlushRange(vbHeader->attr[1].array, geometry->numVertices * (size * 3 + skip));
