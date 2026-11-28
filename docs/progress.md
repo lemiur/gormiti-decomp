@@ -13,14 +13,14 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 3764 / 24152 | 1060000 / 5219464 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3765 / 24152 | 1060084 / 5219464 |
-| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 80 | 8516 |
-| linked from source in total (objdiff "complete") | 3845 | 1068600 |
-| `Matching` units | 391 / 1232 | |
+| **matched under the rules** (headline) | 3884 / 24127 | 1075932 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3885 / 24127 | 1076016 / 5207700 |
+| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
+| linked from source in total (objdiff "complete") | 3993 | 1096296 |
+| `Matching` units | 424 / 1232 | |
 <!-- ledger:end numbers -->
 
-Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
+Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
 
 ## Function status
 
@@ -207,197 +207,200 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `MSL_C/MSL_Common/Src/extras` | `stricmp` | 0x802C6CF0 | 160 | parked, not written |  |
 | `MSL_C/MSL_Common/Src/extras` | `strnicmp` | 0x802C6D90 | 4 | parked, not written |  |
 | `MSL_C/MSL_Common/Src/extras` | `strupr` | 0x802C6D94 | 84 | parked, not written |  |
-| `Runtime.PPCEABI.H/__mem` | `strlen` | 0x802D1270 | 28 | parked, not written |  |
-| `Runtime.PPCEABI.H/__mem` | `__fill_mem` | 0x80005F34 | 180 | parked, not written |  |
-| `Runtime.PPCEABI.H/__mem` | `memset` | 0x80005FE8 | 48 | parked, not written |  |
-| `Runtime.PPCEABI.H/__va_arg` | `__va_arg` | 0x802D128C | 200 | parked, not written |  |
-| `Runtime.PPCEABI.H/global_destructor_chain` | `__register_global_object` | 0x802D1354 | 24 | parked, not written |  |
-| `Runtime.PPCEABI.H/global_destructor_chain` | `__destroy_global_chain` | 0x802D136C | 72 | parked, not written |  |
-| `Runtime.PPCEABI.H/global_destructor_chain` | `__register_atexit` | 0x802D13B4 | 76 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `dthandler__3stdFv` | 0x802D1400 | 4 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `duhandler__3stdFv` | 0x802D1404 | 4 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `terminate__3stdFv` | 0x802D1408 | 12 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `unexpected__3stdFv` | 0x802D1414 | 12 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `__throw_catch_compare` | 0x802D1420 | 564 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `__construct_new_array` | 0x802D1654 | 260 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `__dt__26__partial_array_destructorFv` | 0x802D1758 | 188 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `__construct_array` | 0x802D1814 | 248 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `__destroy_arr` | 0x802D190C | 120 | parked, not written |  |
-| `Runtime.PPCEABI.H/NMWException` | `__destroy_new_array` | 0x802D1984 | 128 | parked, not written |  |
-| `Runtime.PPCEABI.H/ptmf` | `__ptmf_scall` | 0x802D1A04 | 40 | parked, not written |  |
-| `Runtime.PPCEABI.H/ptmf` | `__ptmf_scall4` | 0x802D1A2C | 40 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__cvt_fp2unsigned` | 0x802D1A54 | 92 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__save_fpr` | 0x802D1AB0 | 76 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__restore_fpr` | 0x802D1AFC | 76 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__save_gpr` | 0x802D1B48 | 76 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__restore_gpr` | 0x802D1B94 | 76 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__div2u` | 0x802D1BE0 | 236 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__div2i` | 0x802D1CCC | 312 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__mod2u` | 0x802D1E04 | 228 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__mod2i` | 0x802D1EE8 | 268 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__shl2i` | 0x802D1FF4 | 36 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__cvt_sll_dbl` | 0x802D2018 | 176 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__cvt_sll_flt` | 0x802D20C8 | 180 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__cvt_ull_flt` | 0x802D217C | 160 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__cvt_dbl_usll` | 0x802D221C | 204 | parked, not written |  |
-| `Runtime.PPCEABI.H/runtime` | `__cvt_dbl_ull` | 0x802D22E8 | 168 | parked, not written |  |
-| `Runtime.PPCEABI.H/__init_cpp_exceptions` | `__init_cpp_exceptions` | 0x802D2390 | 60 | parked, not written |  |
-| `Runtime.PPCEABI.H/__init_cpp_exceptions` | `__fini_cpp_exceptions` | 0x802D23CC | 52 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__register_fragment` | 0x802D2400 | 76 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__unregister_fragment` | 0x802D244C | 40 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_FindExceptionFragment__FPcP12FragmentInfo` | 0x802D2474 | 152 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_FindExceptionRecord__FPcP15MWExceptionInfo` | 0x802D250C | 432 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_NextAction__FP14ActionIterator` | 0x802D26BC | 432 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_PopStackFrame__FP12ThrowContextP15MWExceptionInfo` | 0x802D286C | 1364 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_UnwindStack__FP12ThrowContextP15MWExceptionInfoPv` | 0x802D2DC0 | 1292 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__unexpected` | 0x802D32CC | 440 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_LongJump__FP12ThrowContextPvPv` | 0x802D3484 | 260 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_ThrowHandler__FP12ThrowContext` | 0x802D3588 | 1032 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__throw` | 0x802D3990 | 324 | parked, not written |  |
-| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__end__catch` | 0x802D3AD4 | 44 | parked, not written |  |
-| `Runtime.PPCEABI.H/GCN_mem_alloc` | `__sys_alloc` | 0x802D3B00 | 184 | parked, not written |  |
-| `Runtime.PPCEABI.H/GCN_mem_alloc` | `__sys_free` | 0x802D3BB8 | 184 | parked, not written |  |
-| `MetroTRK/__exception` | `pad_00_80004000_init` | 0x80004000 | 7988 | parked, asm (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targsupp` | `pad_03_802B0F84_text` | 0x802B0F84 | 32 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_initialize` | 0x802B0FA4 | 60 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_shutdown` | 0x802B0FE0 | 8 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_open` | 0x802B0FE8 | 36 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_close` | 0x802B100C | 8 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_read` | 0x802B1014 | 180 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_write` | 0x802B10C8 | 116 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_pre_continue` | 0x802B113C | 36 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_post_stop` | 0x802B1160 | 36 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_peek` | 0x802B1184 | 116 | parked, not written |  |
-| `MetroTRK/custconn/cc_gdev` | `gdev_cc_initinterrupts` | 0x802B11F8 | 36 | parked, not written |  |
-| `MetroTRK/custconn/MWCriticalSection_gc` | `MWInitializeCriticalSection` | 0x802B121C | 4 | parked, not written |  |
-| `MetroTRK/custconn/MWCriticalSection_gc` | `MWEnterCriticalSection` | 0x802B1220 | 48 | parked, not written |  |
-| `MetroTRK/custconn/MWCriticalSection_gc` | `MWExitCriticalSection` | 0x802B1250 | 8 | parked, not written |  |
-| `MetroTRK/custconn/CircleBuffer` | `CBGetBytesAvailableForRead` | 0x802B1258 | 8 | parked, not written |  |
-| `MetroTRK/custconn/CircleBuffer` | `CircleBufferInitialize` | 0x802B1260 | 36 | parked, not written |  |
-| `MetroTRK/custconn/CircleBuffer` | `CircleBufferWriteBytes` | 0x802B1284 | 264 | parked, not written |  |
-| `MetroTRK/custconn/CircleBuffer` | `CircleBufferReadBytes` | 0x802B138C | 264 | parked, not written |  |
-| `MetroTRK/flush_cache` | `TRK_flush_cache` | 0x802B1494 | 56 | parked, not written |  |
-| `MetroTRK/main_TRK` | `TRK_main` | 0x802B14CC | 60 | parked, not written |  |
-| `MetroTRK/mainloop` | `TRK_NubMainLoop` | 0x802B1508 | 236 | parked, not written |  |
-| `MetroTRK/mem_TRK` | `TRK_memcpy` | 0x802B15F4 | 316 | parked, not written |  |
-| `MetroTRK/mem_TRK` | `TRK_memset` | 0x802B1730 | 296 | parked, not written |  |
-| `MetroTRK/dispatch` | `TRK_DispatchMessage` | 0x802B1858 | 288 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `InitMetroTRK` | 0x802B1978 | 152 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `InitMetroTRK_BBA` | 0x802B1A10 | 148 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `EnableMetroTRKInterrupts` | 0x802B1AA4 | 4 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `TRKTargetTranslate` | 0x802B1AA8 | 104 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `__TRK_copy_vectors` | 0x802B1B10 | 308 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `TRKInitializeTarget` | 0x802B1C44 | 72 | parked, not written |  |
-| `MetroTRK/dolphin_trk` | `__TRKreset` | 0x802B1C8C | 16 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRKLoadContext` | 0x802B1C9C | 136 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRKEXICallBack` | 0x802B1D24 | 56 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `InitMetroTRKCommTable` | 0x802B1D5C | 312 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRKUARTInterruptHandler` | 0x802B1E94 | 4 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRK_InitializeIntDrivenUART` | 0x802B1E98 | 84 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `EnableEXI2Interrupts` | 0x802B1EEC | 44 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRKPollUART` | 0x802B1F18 | 20 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRKReadUARTN` | 0x802B1F2C | 60 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRK_WriteUARTN` | 0x802B1F68 | 60 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `ReserveEXI2Port` | 0x802B1FA4 | 20 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `UnreserveEXI2Port` | 0x802B1FB8 | 20 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `TRK_board_display` | 0x802B1FCC | 24 | parked, not written |  |
-| `MetroTRK/dolphin_trk_glue` | `InitializeProgramEndTrap` | 0x802B1FE4 | 84 | parked, not written |  |
-| `MetroTRK/notify` | `TRKDoNotifyStopped` | 0x802B2038 | 144 | parked, not written |  |
-| `MetroTRK/nubevent` | `TRKInitializeEventQueue` | 0x802B20C8 | 36 | parked, not written |  |
-| `MetroTRK/nubevent` | `TRKGetNextEvent` | 0x802B20EC | 140 | parked, not written |  |
-| `MetroTRK/nubevent` | `TRKPostEvent` | 0x802B2178 | 204 | parked, not written |  |
-| `MetroTRK/nubevent` | `TRKConstructEvent` | 0x802B2244 | 24 | parked, not written |  |
-| `MetroTRK/nubevent` | `TRKDestructEvent` | 0x802B225C | 8 | parked, not written |  |
-| `MetroTRK/nubinit` | `TRK_InitializeNub` | 0x802B2264 | 172 | parked, not written |  |
-| `MetroTRK/nubinit` | `TRK_TerminateNub` | 0x802B2310 | 36 | parked, not written |  |
-| `MetroTRK/nubinit` | `TRK_NubWelcome` | 0x802B2334 | 12 | parked, not written |  |
-| `MetroTRK/nubinit` | `TRK_InitializeEndian` | 0x802B2340 | 116 | parked, not written |  |
-| `MetroTRK/serpoll` | `TRKTestForPacket` | 0x802B23B4 | 204 | parked, not written |  |
-| `MetroTRK/serpoll` | `TRKGetInput` | 0x802B2480 | 44 | parked, not written |  |
-| `MetroTRK/serpoll` | `TRKProcessInput` | 0x802B24AC | 64 | parked, not written |  |
-| `MetroTRK/serpoll` | `TRKInitializeSerialHandler` | 0x802B24EC | 8 | parked, not written |  |
-| `MetroTRK/serpoll` | `TRKTerminateSerialHandler` | 0x802B24F4 | 8 | parked, not written |  |
-| `MetroTRK/string_TRK` | `TRK_strlen` | 0x802B24FC | 28 | parked, not written |  |
-| `MetroTRK/support` | `TRK_SuppAccessFile` | 0x802B2518 | 500 | parked, not written |  |
-| `MetroTRK/support` | `TRK_RequestSend` | 0x802B270C | 296 | parked, not written |  |
-| `MetroTRK/support` | `HandleOpenFileSupportRequest` | 0x802B2834 | 280 | parked, not written |  |
-| `MetroTRK/support` | `HandleCloseFileSupportRequest` | 0x802B294C | 228 | parked, not written |  |
-| `MetroTRK/support` | `HandlePositionFileSupportRequest` | 0x802B2A30 | 268 | parked, not written |  |
-| `MetroTRK/targcont` | `TRKTargetContinue` | 0x802B2B3C | 52 | parked, not written |  |
-| `MetroTRK/mpc_7xx_603e` | `TRKSaveExtended1Block` | 0x802B2B70 | 452 | parked, not written |  |
-| `MetroTRK/mpc_7xx_603e` | `TRKRestoreExtended1Block` | 0x802B2D34 | 356 | parked, not written |  |
-| `MetroTRK/msg` | `TRK_MessageSend` | 0x802B2E98 | 100 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRK_InitializeMessageBuffers` | 0x802B2EFC | 32 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRK_GetFreeBuffer` | 0x802B2F1C | 156 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKGetBuffer` | 0x802B2FB8 | 36 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRK_ReleaseBuffer` | 0x802B2FDC | 40 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKResetBuffer` | 0x802B3004 | 40 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRK_SetBufferPosition` | 0x802B302C | 48 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRK_AppendBuffer` | 0x802B305C | 164 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRK_ReadBuffer` | 0x802B3100 | 144 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKAppendBuffer1_ui32` | 0x802B3190 | 208 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKAppendBuffer1_ui64` | 0x802B3260 | 244 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKAppendBuffer_ui8` | 0x802B3354 | 100 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKAppendBuffer_ui32` | 0x802B33B8 | 240 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKReadBuffer1_ui64` | 0x802B34A8 | 224 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKReadBuffer_ui8` | 0x802B3588 | 152 | parked, not written |  |
-| `MetroTRK/msgbuf` | `TRKReadBuffer_ui32` | 0x802B3620 | 232 | parked, not written |  |
-| `MetroTRK/msghndlr` | `GetTRKConnected` | 0x802B3708 | 8 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRK_DoConnect` | 0x802B3710 | 112 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoDisconnect` | 0x802B3780 | 136 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoReset` | 0x802B3808 | 108 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoOverride` | 0x802B3874 | 108 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoReadMemory` | 0x802B38E0 | 564 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoWriteMemory` | 0x802B3B14 | 528 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoReadRegisters` | 0x802B3D24 | 508 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoWriteRegisters` | 0x802B3F20 | 672 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoContinue` | 0x802B41C0 | 196 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoStep` | 0x802B4284 | 644 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoStop` | 0x802B4508 | 184 | parked, not written |  |
-| `MetroTRK/msghndlr` | `TRKDoSetOption` | 0x802B45C0 | 204 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__read_console` | 0x802B468C | 104 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__TRK_write_console` | 0x802B46F4 | 104 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__close_console` | 0x802B475C | 4 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__read_file` | 0x802B4760 | 8 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__write_file` | 0x802B4768 | 8 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__close_file` | 0x802B4770 | 112 | parked, not written |  |
-| `MetroTRK/mslsupp` | `__access_file` | 0x802B47E0 | 172 | parked, not written |  |
-| `MetroTRK/targimpl` | `__TRK_get_MSR` | 0x802B488C | 8 | parked, not written |  |
-| `MetroTRK/targimpl` | `__TRK_set_MSR` | 0x802B4894 | 8 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKValidMemory32` | 0x802B489C | 248 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRK_ppc_memcpy` | 0x802B4994 | 204 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessMemory` | 0x802B4A60 | 336 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessDefault` | 0x802B4BB0 | 248 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessFP` | 0x802B4CA8 | 316 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessExtended1` | 0x802B4DE4 | 356 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessExtended2` | 0x802B4F48 | 368 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRK_InterruptHandler` | 0x802B50B8 | 404 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKExceptionHandler` | 0x802B524C | 156 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKPostInterruptEvent` | 0x802B52E8 | 184 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKSwapAndGo` | 0x802B53A0 | 196 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKInterruptHandlerEnableInterrupts` | 0x802B5464 | 84 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetInterrupt` | 0x802B54B8 | 92 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAddStopInfo` | 0x802B5514 | 512 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetAddExceptionInfo` | 0x802B5714 | 156 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetCheckStep` | 0x802B57B0 | 292 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetSingleStep` | 0x802B58D4 | 136 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetStepOutOfRange` | 0x802B595C | 116 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetGetPC` | 0x802B59D0 | 16 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetSupportRequest` | 0x802B59E0 | 500 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetStopped` | 0x802B5BD4 | 16 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetSetStopped` | 0x802B5BE4 | 16 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetStop` | 0x802B5BF4 | 24 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessSPR` | 0x802B5C0C | 220 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessPairedSingleRegister` | 0x802B5CE8 | 168 | parked, not written |  |
-| `MetroTRK/targimpl` | `ReadFPSCR` | 0x802B5D90 | 36 | parked, not written |  |
-| `MetroTRK/targimpl` | `WriteFPSCR` | 0x802B5DB4 | 36 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessFPRegister` | 0x802B5DD8 | 456 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessSpecialReg` | 0x802B5FA0 | 104 | parked, not written |  |
-| `MetroTRK/targimpl` | `TRKTargetSetInputPendingPtr` | 0x802B6008 | 16 | parked, not written |  |
-| `MetroTRK/targimpl` | `ConvertAddress` | 0x802B6018 | 8 | parked, not written |  |
-| `MetroTRK/targimpl` | `GetThreadInfo` | 0x802B6020 | 144 | parked, not written |  |
-| `MetroTRK/target_options` | `SetUseSerialIO` | 0x802B60B0 | 8 | parked, not written |  |
-| `MetroTRK/target_options` | `GetUseSerialIO` | 0x802B60B8 | 8 | parked, not written |  |
+| `Runtime.PPCEABI.H/__mem` | `strlen` | 0x802D1270 | 28 | matched |  |
+| `Runtime.PPCEABI.H/__mem` | `__fill_mem` | 0x80005F34 | 180 | matched |  |
+| `Runtime.PPCEABI.H/__mem` | `memset` | 0x80005FE8 | 48 | matched |  |
+| `Runtime.PPCEABI.H/__va_arg` | `__va_arg` | 0x802D128C | 200 | matched |  |
+| `Runtime.PPCEABI.H/global_destructor_chain` | `__register_global_object` | 0x802D1354 | 24 | matched |  |
+| `Runtime.PPCEABI.H/global_destructor_chain` | `__destroy_global_chain` | 0x802D136C | 72 | matched |  |
+| `Runtime.PPCEABI.H/global_destructor_chain` | `__register_atexit` | 0x802D13B4 | 76 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `dthandler__3stdFv` | 0x802D1400 | 4 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `duhandler__3stdFv` | 0x802D1404 | 4 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `terminate__3stdFv` | 0x802D1408 | 12 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `unexpected__3stdFv` | 0x802D1414 | 12 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `__throw_catch_compare` | 0x802D1420 | 564 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `__construct_new_array` | 0x802D1654 | 260 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `__dt__26__partial_array_destructorFv` | 0x802D1758 | 188 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `__construct_array` | 0x802D1814 | 248 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `__destroy_arr` | 0x802D190C | 120 | matched |  |
+| `Runtime.PPCEABI.H/NMWException` | `__destroy_new_array` | 0x802D1984 | 128 | matched |  |
+| `Runtime.PPCEABI.H/ptmf` | `__ptmf_scall` | 0x802D1A04 | 40 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/ptmf` | `__ptmf_scall4` | 0x802D1A2C | 40 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_fp2unsigned` | 0x802D1A54 | 92 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__save_fpr` | 0x802D1AB0 | 76 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__restore_fpr` | 0x802D1AFC | 76 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__save_gpr` | 0x802D1B48 | 76 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__restore_gpr` | 0x802D1B94 | 76 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__div2u` | 0x802D1BE0 | 236 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__div2i` | 0x802D1CCC | 312 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__mod2u` | 0x802D1E04 | 228 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__mod2i` | 0x802D1EE8 | 268 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__shl2i` | 0x802D1FF4 | 36 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_sll_dbl` | 0x802D2018 | 176 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_sll_flt` | 0x802D20C8 | 180 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_ull_flt` | 0x802D217C | 160 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_dbl_usll` | 0x802D221C | 204 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_dbl_ull` | 0x802D22E8 | 168 | ORIGINAL-ASM |  |
+| `Runtime.PPCEABI.H/__init_cpp_exceptions` | `__init_cpp_exceptions` | 0x802D2390 | 60 | matched |  |
+| `Runtime.PPCEABI.H/__init_cpp_exceptions` | `__fini_cpp_exceptions` | 0x802D23CC | 52 | matched |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__register_fragment` | 0x802D2400 | 76 | parked, 93.7% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__unregister_fragment` | 0x802D244C | 40 | parked, 100% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_FindExceptionFragment__FPcP12FragmentInfo` | 0x802D2474 | 152 | parked, 100% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_FindExceptionRecord__FPcP15MWExceptionInfo` | 0x802D250C | 432 | parked, 89.9% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_NextAction__FP14ActionIterator` | 0x802D26BC | 432 | parked, 88.8% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_PopStackFrame__FP12ThrowContextP15MWExceptionInfo` | 0x802D286C | 1364 | parked, 79.5% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_UnwindStack__FP12ThrowContextP15MWExceptionInfoPv` | 0x802D2DC0 | 1292 | parked, 97.6% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__unexpected` | 0x802D32CC | 440 | parked, 99.0% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_LongJump__FP12ThrowContextPvPv` | 0x802D3484 | 260 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `ExPPC_ThrowHandler__FP12ThrowContext` | 0x802D3588 | 1032 | parked, 93.2% |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__throw` | 0x802D3990 | 324 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
+| `Runtime.PPCEABI.H/Gecko_ExceptionPPC` | `__end__catch` | 0x802D3AD4 | 44 | parked, 100% |  |
+| `Runtime.PPCEABI.H/GCN_mem_alloc` | `__sys_alloc` | 0x802D3B00 | 184 | matched |  |
+| `Runtime.PPCEABI.H/GCN_mem_alloc` | `__sys_free` | 0x802D3BB8 | 184 | matched |  |
+| `MetroTRK/__exception` | `pad_00_80004000_init` | 0x80004000 | 7988 | ORIGINAL-ASM |  |
+| `MetroTRK/targsupp` | `TRKAccessFile` | 0x802B0F84 | 8 | ORIGINAL-ASM |  |
+| `MetroTRK/targsupp` | `TRKOpenFile` | 0x802B0F8C | 8 | ORIGINAL-ASM |  |
+| `MetroTRK/targsupp` | `TRKCloseFile` | 0x802B0F94 | 8 | ORIGINAL-ASM |  |
+| `MetroTRK/targsupp` | `TRKPositionFile` | 0x802B0F9C | 8 | ORIGINAL-ASM |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_initialize` | 0x802B0FA4 | 60 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_shutdown` | 0x802B0FE0 | 8 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_open` | 0x802B0FE8 | 36 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_close` | 0x802B100C | 8 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_read` | 0x802B1014 | 180 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_write` | 0x802B10C8 | 116 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_pre_continue` | 0x802B113C | 36 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_post_stop` | 0x802B1160 | 36 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_peek` | 0x802B1184 | 116 | matched |  |
+| `MetroTRK/custconn/cc_gdev` | `gdev_cc_initinterrupts` | 0x802B11F8 | 36 | matched |  |
+| `MetroTRK/custconn/MWCriticalSection_gc` | `MWInitializeCriticalSection` | 0x802B121C | 4 | matched |  |
+| `MetroTRK/custconn/MWCriticalSection_gc` | `MWEnterCriticalSection` | 0x802B1220 | 48 | matched |  |
+| `MetroTRK/custconn/MWCriticalSection_gc` | `MWExitCriticalSection` | 0x802B1250 | 8 | matched |  |
+| `MetroTRK/custconn/CircleBuffer` | `CBGetBytesAvailableForRead` | 0x802B1258 | 8 | matched |  |
+| `MetroTRK/custconn/CircleBuffer` | `CircleBufferInitialize` | 0x802B1260 | 36 | matched |  |
+| `MetroTRK/custconn/CircleBuffer` | `CircleBufferWriteBytes` | 0x802B1284 | 264 | matched |  |
+| `MetroTRK/custconn/CircleBuffer` | `CircleBufferReadBytes` | 0x802B138C | 264 | matched |  |
+| `MetroTRK/flush_cache` | `TRK_flush_cache` | 0x802B1494 | 56 | ORIGINAL-ASM |  |
+| `MetroTRK/main_TRK` | `TRK_main` | 0x802B14CC | 60 | matched |  |
+| `MetroTRK/mainloop` | `TRK_NubMainLoop` | 0x802B1508 | 236 | matched |  |
+| `MetroTRK/mem_TRK` | `TRK_memcpy` | 0x802B15F4 | 316 | matched |  |
+| `MetroTRK/mem_TRK` | `TRK_memset` | 0x802B1730 | 296 | matched |  |
+| `MetroTRK/dispatch` | `TRK_DispatchMessage` | 0x802B1858 | 288 | matched |  |
+| `MetroTRK/dolphin_trk` | `InitMetroTRK` | 0x802B1978 | 152 | ORIGINAL-ASM |  |
+| `MetroTRK/dolphin_trk` | `InitMetroTRK_BBA` | 0x802B1A10 | 148 | ORIGINAL-ASM |  |
+| `MetroTRK/dolphin_trk` | `EnableMetroTRKInterrupts` | 0x802B1AA4 | 4 | matched |  |
+| `MetroTRK/dolphin_trk` | `TRKTargetTranslate` | 0x802B1AA8 | 104 | matched |  |
+| `MetroTRK/dolphin_trk` | `__TRK_copy_vectors` | 0x802B1B10 | 308 | matched |  |
+| `MetroTRK/dolphin_trk` | `TRKInitializeTarget` | 0x802B1C44 | 72 | matched |  |
+| `MetroTRK/dolphin_trk` | `__TRKreset` | 0x802B1C8C | 16 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRKLoadContext` | 0x802B1C9C | 136 | ORIGINAL-ASM |  |
+| `MetroTRK/dolphin_trk_glue` | `TRKEXICallBack` | 0x802B1D24 | 56 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `InitMetroTRKCommTable` | 0x802B1D5C | 312 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRKUARTInterruptHandler` | 0x802B1E94 | 4 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRK_InitializeIntDrivenUART` | 0x802B1E98 | 84 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `EnableEXI2Interrupts` | 0x802B1EEC | 44 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRKPollUART` | 0x802B1F18 | 20 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRKReadUARTN` | 0x802B1F2C | 60 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRK_WriteUARTN` | 0x802B1F68 | 60 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `ReserveEXI2Port` | 0x802B1FA4 | 20 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `UnreserveEXI2Port` | 0x802B1FB8 | 20 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `TRK_board_display` | 0x802B1FCC | 24 | matched |  |
+| `MetroTRK/dolphin_trk_glue` | `InitializeProgramEndTrap` | 0x802B1FE4 | 84 | matched |  |
+| `MetroTRK/notify` | `TRKDoNotifyStopped` | 0x802B2038 | 144 | matched |  |
+| `MetroTRK/nubevent` | `TRKInitializeEventQueue` | 0x802B20C8 | 36 | matched |  |
+| `MetroTRK/nubevent` | `TRKGetNextEvent` | 0x802B20EC | 140 | matched |  |
+| `MetroTRK/nubevent` | `TRKPostEvent` | 0x802B2178 | 204 | matched |  |
+| `MetroTRK/nubevent` | `TRKConstructEvent` | 0x802B2244 | 24 | matched |  |
+| `MetroTRK/nubevent` | `TRKDestructEvent` | 0x802B225C | 8 | matched |  |
+| `MetroTRK/nubinit` | `TRK_InitializeNub` | 0x802B2264 | 172 | matched |  |
+| `MetroTRK/nubinit` | `TRK_TerminateNub` | 0x802B2310 | 36 | matched |  |
+| `MetroTRK/nubinit` | `TRK_NubWelcome` | 0x802B2334 | 12 | matched |  |
+| `MetroTRK/nubinit` | `TRK_InitializeEndian` | 0x802B2340 | 116 | matched |  |
+| `MetroTRK/serpoll` | `TRKTestForPacket` | 0x802B23B4 | 204 | matched |  |
+| `MetroTRK/serpoll` | `TRKGetInput` | 0x802B2480 | 44 | matched |  |
+| `MetroTRK/serpoll` | `TRKProcessInput` | 0x802B24AC | 64 | matched |  |
+| `MetroTRK/serpoll` | `TRKInitializeSerialHandler` | 0x802B24EC | 8 | matched |  |
+| `MetroTRK/serpoll` | `TRKTerminateSerialHandler` | 0x802B24F4 | 8 | matched |  |
+| `MetroTRK/string_TRK` | `TRK_strlen` | 0x802B24FC | 28 | matched |  |
+| `MetroTRK/support` | `TRK_SuppAccessFile` | 0x802B2518 | 500 | matched |  |
+| `MetroTRK/support` | `TRK_RequestSend` | 0x802B270C | 296 | matched |  |
+| `MetroTRK/support` | `HandleOpenFileSupportRequest` | 0x802B2834 | 280 | matched |  |
+| `MetroTRK/support` | `HandleCloseFileSupportRequest` | 0x802B294C | 228 | matched |  |
+| `MetroTRK/support` | `HandlePositionFileSupportRequest` | 0x802B2A30 | 268 | matched |  |
+| `MetroTRK/targcont` | `TRKTargetContinue` | 0x802B2B3C | 52 | matched |  |
+| `MetroTRK/mpc_7xx_603e` | `TRKSaveExtended1Block` | 0x802B2B70 | 452 | ORIGINAL-ASM |  |
+| `MetroTRK/mpc_7xx_603e` | `TRKRestoreExtended1Block` | 0x802B2D34 | 356 | ORIGINAL-ASM |  |
+| `MetroTRK/msg` | `TRK_MessageSend` | 0x802B2E98 | 100 | matched |  |
+| `MetroTRK/msgbuf` | `TRK_InitializeMessageBuffers` | 0x802B2EFC | 32 | matched |  |
+| `MetroTRK/msgbuf` | `TRK_GetFreeBuffer` | 0x802B2F1C | 156 | matched |  |
+| `MetroTRK/msgbuf` | `TRKGetBuffer` | 0x802B2FB8 | 36 | matched |  |
+| `MetroTRK/msgbuf` | `TRK_ReleaseBuffer` | 0x802B2FDC | 40 | matched |  |
+| `MetroTRK/msgbuf` | `TRKResetBuffer` | 0x802B3004 | 40 | matched |  |
+| `MetroTRK/msgbuf` | `TRK_SetBufferPosition` | 0x802B302C | 48 | matched |  |
+| `MetroTRK/msgbuf` | `TRK_AppendBuffer` | 0x802B305C | 164 | matched |  |
+| `MetroTRK/msgbuf` | `TRK_ReadBuffer` | 0x802B3100 | 144 | matched |  |
+| `MetroTRK/msgbuf` | `TRKAppendBuffer1_ui32` | 0x802B3190 | 208 | matched |  |
+| `MetroTRK/msgbuf` | `TRKAppendBuffer1_ui64` | 0x802B3260 | 244 | matched |  |
+| `MetroTRK/msgbuf` | `TRKAppendBuffer_ui8` | 0x802B3354 | 100 | matched |  |
+| `MetroTRK/msgbuf` | `TRKAppendBuffer_ui32` | 0x802B33B8 | 240 | matched |  |
+| `MetroTRK/msgbuf` | `TRKReadBuffer1_ui64` | 0x802B34A8 | 224 | matched |  |
+| `MetroTRK/msgbuf` | `TRKReadBuffer_ui8` | 0x802B3588 | 152 | matched |  |
+| `MetroTRK/msgbuf` | `TRKReadBuffer_ui32` | 0x802B3620 | 232 | matched |  |
+| `MetroTRK/msghndlr` | `GetTRKConnected` | 0x802B3708 | 8 | matched |  |
+| `MetroTRK/msghndlr` | `TRK_DoConnect` | 0x802B3710 | 112 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoDisconnect` | 0x802B3780 | 136 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoReset` | 0x802B3808 | 108 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoOverride` | 0x802B3874 | 108 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoReadMemory` | 0x802B38E0 | 564 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoWriteMemory` | 0x802B3B14 | 528 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoReadRegisters` | 0x802B3D24 | 508 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoWriteRegisters` | 0x802B3F20 | 672 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoContinue` | 0x802B41C0 | 196 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoStep` | 0x802B4284 | 644 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoStop` | 0x802B4508 | 184 | matched |  |
+| `MetroTRK/msghndlr` | `TRKDoSetOption` | 0x802B45C0 | 204 | matched |  |
+| `MetroTRK/mslsupp` | `__read_console` | 0x802B468C | 104 | matched |  |
+| `MetroTRK/mslsupp` | `__TRK_write_console` | 0x802B46F4 | 104 | matched |  |
+| `MetroTRK/mslsupp` | `__close_console` | 0x802B475C | 4 | matched |  |
+| `MetroTRK/mslsupp` | `__read_file` | 0x802B4760 | 8 | matched |  |
+| `MetroTRK/mslsupp` | `__write_file` | 0x802B4768 | 8 | matched |  |
+| `MetroTRK/mslsupp` | `__close_file` | 0x802B4770 | 112 | matched |  |
+| `MetroTRK/mslsupp` | `__access_file` | 0x802B47E0 | 172 | matched |  |
+| `MetroTRK/targimpl` | `__TRK_get_MSR` | 0x802B488C | 8 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `__TRK_set_MSR` | 0x802B4894 | 8 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `TRKValidMemory32` | 0x802B489C | 248 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRK_ppc_memcpy` | 0x802B4994 | 204 | parked, 100% (C with an inline-asm block; listed helper when linked) |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessMemory` | 0x802B4A60 | 336 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessDefault` | 0x802B4BB0 | 248 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessFP` | 0x802B4CA8 | 316 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessExtended1` | 0x802B4DE4 | 356 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessExtended2` | 0x802B4F48 | 368 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRK_InterruptHandler` | 0x802B50B8 | 404 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `TRKExceptionHandler` | 0x802B524C | 156 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `TRKPostInterruptEvent` | 0x802B52E8 | 184 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKSwapAndGo` | 0x802B53A0 | 196 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `TRKInterruptHandlerEnableInterrupts` | 0x802B5464 | 84 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `TRKTargetInterrupt` | 0x802B54B8 | 92 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetAddStopInfo` | 0x802B5514 | 512 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetAddExceptionInfo` | 0x802B5714 | 156 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetCheckStep` | 0x802B57B0 | 292 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetSingleStep` | 0x802B58D4 | 136 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetStepOutOfRange` | 0x802B595C | 116 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetGetPC` | 0x802B59D0 | 16 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetSupportRequest` | 0x802B59E0 | 500 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetStopped` | 0x802B5BD4 | 16 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetSetStopped` | 0x802B5BE4 | 16 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetStop` | 0x802B5BF4 | 24 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessSPR` | 0x802B5C0C | 220 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessPairedSingleRegister` | 0x802B5CE8 | 168 | parked, 100% |  |
+| `MetroTRK/targimpl` | `ReadFPSCR` | 0x802B5D90 | 36 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `WriteFPSCR` | 0x802B5DB4 | 36 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessFPRegister` | 0x802B5DD8 | 456 | parked, 96.0% |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessSpecialReg` | 0x802B5FA0 | 104 | parked, 100% |  |
+| `MetroTRK/targimpl` | `TRKTargetSetInputPendingPtr` | 0x802B6008 | 16 | parked, 100% |  |
+| `MetroTRK/targimpl` | `ConvertAddress` | 0x802B6018 | 8 | parked, 100% |  |
+| `MetroTRK/targimpl` | `GetThreadInfo` | 0x802B6020 | 144 | parked, 100% |  |
+| `MetroTRK/target_options` | `SetUseSerialIO` | 0x802B60B0 | 8 | matched |  |
+| `MetroTRK/target_options` | `GetUseSerialIO` | 0x802B60B8 | 8 | matched |  |
 | `revolution/os/__start` | `__check_pad3` | 0x80006020 | 40 | matched |  |
 | `revolution/os/__start` | `__set_debug_bba` | 0x80006050 | 12 | matched |  |
 | `revolution/os/__start` | `__get_debug_bba` | 0x80006060 | 8 | matched |  |
