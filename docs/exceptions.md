@@ -452,10 +452,11 @@ bytes. SHSM's sdk-wpad-3 rulings carry over unless a paragraph says otherwise.
 - **WPADHIDParser.c (lane 5c).** Ported from robojumper/sdk_2009-12-11 `source/wpad/WPADHIDParser.c`, the public
   decompilation of this SDK drop (it names this game's debug ELF in its type comments). Built with
   `-lang c99 -fp_contract off` (mixed declarations as in the reference; SHSM's `-fp_contract off` ruling for the
-  pointer calibration carries over). 32 of 33 functions are exact; `__parse_dpd_data` stays at 98.07%
-  (register/schedule only, same control flow; a pointer-to-object lever reaches 98.8% but is not adopted: the
-  reference text is the surviving form), so the unit stays `NonMatching`. `GET_DPD_BASIC_REPORT_*` index the report
-  with `(data + n)[k]` instead of the reference's `(u8 *)((u32)data + n)[k]` (same bytes, no offset cast). The
+  pointer calibration carries over). It includes `<errno.h>` as the reference does; `include/errno.h` carries
+  MSL's `#pragma errno_name errno` (the CodeWarrior MSL headers' form for a plain `extern int errno`; public MSL
+  decomps write `#pragma errno_name ...`, same bytes here), without which `__parse_dpd_data` reloads the status
+  pointer after the `sin`/`cos` calls and allocates one callee-saved register fewer. `GET_DPD_BASIC_REPORT_*`
+  index the report with `(data + n)[k]` instead of the reference's `(u8 *)((u32)data + n)[k]` (same bytes, no offset cast). The
   reference's `__wpadGetFsConfig`, `__wpadGetMpConfig`, `__wpadGetExtType2`, `__wpadInitExtension`,
   `__wpadInvertRxBuffer`, `__wpadGet*RxBuffer`, `__wpadCertReset`, `__parse_acc_data`, `__clamp`, `__parse_fs_data`,
   `__parse_bk_data` and `__parse_tr_data` have no copy in the map (inlined; nothing dead-stripped is written).

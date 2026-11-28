@@ -4,12 +4,12 @@
 // acknowledge reports drive the extension handshake and the memory/register reads queued by WPAD.c; the data
 // reports are decoded into the receive buffer samples (buttons, accelerometer, pointer, extension data).
 //
-// Unit parked: __parse_dpd_data is complete but differs from retail in register allocation only (98.07%; retail
-// keeps the final loop's object address in a callee-saved register across the sin/cos calls and uses one more
-// callee-saved register).
+// <errno.h> is included as in the reference: its errno_name pragma tells the compiler that sin and cos write
+// only errno, so __parse_dpd_data keeps the object address it loaded before those calls.
 #include <revolution/wpad/__wpad.h>
 #include <revolution/wud.h>
 #include <revolution/os/OSCrc.h>
+#include <errno.h>
 #include <math.h>
 #include <stddef.h>
 #include <string.h>
