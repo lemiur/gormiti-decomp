@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/world/baclump.c
-// Parked (NonMatching): RpClumpGetNumAtomics, RpAtomicOverrideAlpha, RpAtomicOverridesAlpha, RpAtomicOverrideAlphaCurrent, RpAtomicSetAlpha and RpClumpRemoveAtomic have no body yet; RpAtomicCreate, RpAtomicSetGeometry and RpAtomicClone differ.
 // Reference: bfbbdecomp/bfbb config/GQPE78/symbols.txt (function names), include/rwsdk/rpworld.h
 // Reference: tgsm/pbg config/GPLE9G/symbols.txt (function and data names)
 /*
@@ -18,6 +17,7 @@
 #include <libs/Spirit/Graphics/src/RwCore/plcore/badevice.h>
 #include <libs/Spirit/Graphics/src/RwCore/baframe.h>
 #include <libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe.h>
+#include <libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/babinary.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/baerr.h>
 #include <libs/Spirit/Graphics/include/wii/rpdbgerr.h>
@@ -593,6 +593,21 @@ RwBool _rpClumpRegisterExtensions(void) {
     return TRUE;
 } // 0x8030A274
 
+/* Counts each atomic in a clump's atomic list. */
+static RpAtomic* ClumpAtomicCount(RpAtomic* atomic, void* data) {
+    (*(RwInt32*)data)++;
+    return atomic;
+}
+
+/* Returns the number of atomics in a clump. */
+RwInt32 RpClumpGetNumAtomics(RpClump* clump) {
+    RwInt32 nNumAtomics = 0;
+
+    RpClumpForAllAtomics(clump, ClumpAtomicCount, &nNumAtomics);
+
+    return nNumAtomics;
+} // 0x8030A2F0
+
 /* Renders the clump's atomics that are flagged for rendering; NULL if any of them failed. */
 RpClump* RpClumpRender(RpClump* clump) {
     RpClump* result = clump;
@@ -673,36 +688,6 @@ RpClump* RpClumpForAllLights(RpClump* clump, RpLightCallBack callback, void* pDa
     return clump;
 } // 0x8030A494
 
-/*
- * Sets an atomic's geometry, taking a reference to the new one and releasing the old; the atomic's
- * bounding sphere becomes the geometry's first morph target's.
- */
-RpAtomic* RpAtomicSetGeometry(RpAtomic* atomic, RpGeometry* geometry, RwUInt32 flags) {
-    RwFrame* frame;
-
-    if (geometry != atomic->geometry) {
-        if (geometry != NULL) {
-            RpGeometryAddRef(geometry);
-        }
-
-        if (atomic->geometry != NULL) {
-            RpGeometryDestroy(atomic->geometry);
-        }
-
-        atomic->geometry = geometry;
-        if (geometry != NULL) {
-            atomic->boundingSphere = geometry->morphTarget[0].boundingSphere;
-        }
-
-        frame = RpAtomicGetFrame(atomic);
-        if (frame && RpAtomicGetWorld(atomic) != NULL) {
-            RwFrameUpdateObjects(frame);
-        }
-    }
-
-    return atomic;
-} // no copy in retail (dead-stripped or inlined)
-
 /* Creates an atomic with no geometry and no frame, rendered by the default callback. */
 RpAtomic* RpAtomicCreate(void) {
     RpAtomic* atomic;
@@ -745,9 +730,74 @@ RpAtomic* RpAtomicCreate(void) {
     rwLinkListInitialize(&atomic->llWorldSectorsInAtomic);
 
     _rwPluginRegistryInitObject(&atomicTKList, atomic);
+    atomic->overrideAlpha = 0;
+    atomic->alpha = 0xFF;
 
     return atomic;
 } // 0x8030A50C
+
+/*
+ * Sets an atomic's geometry, taking a reference to the new one and releasing the old; the atomic's
+ * bounding sphere becomes the geometry's first morph target's.
+ */
+RpAtomic* RpAtomicSetGeometry(RpAtomic* atomic, RpGeometry* geometry, RwUInt32 flags) {
+    if (geometry != atomic->geometry) {
+        RwFrame* frame;
+
+        if (geometry != NULL) {
+            RpGeometryAddRef(geometry);
+        }
+
+        if (atomic->geometry != NULL) {
+            RpGeometryDestroy(atomic->geometry);
+        }
+
+        atomic->geometry = geometry;
+        if (!(flags & rpATOMICSAMEBOUNDINGSPHERE)) {
+            if (geometry != NULL) {
+                atomic->boundingSphere = geometry->morphTarget[0].boundingSphere;
+            }
+
+            frame = RpAtomicGetFrame(atomic);
+            if (frame && RpAtomicGetWorld(atomic) != NULL) {
+                RwFrameUpdateObjects(frame);
+            }
+        }
+    }
+
+    return atomic;
+} // 0x8030A658
+
+/* Returns the atomic's override alpha when enabled, otherwise the given alpha. */
+RwUInt8 RpAtomicOverrideAlpha(RpAtomic* atomic, RwUInt8 alpha) {
+    if (atomic->overrideAlpha) {
+        return atomic->alpha;
+    }
+
+    return alpha;
+} // 0x8030A724
+
+/* Returns whether the atomic has an alpha override enabled. */
+RwBool RpAtomicOverridesAlpha(RpAtomic* atomic) {
+    return atomic->overrideAlpha != 0;
+} // 0x8030A740
+
+/* Returns the current executing atomic's override alpha when enabled, otherwise the given alpha. */
+unsigned char RpAtomicOverrideAlphaCurrent(unsigned char alpha) {
+    RpAtomic* atomic = (RpAtomic*)_rxExecCtxGlobal.params.dataParam;
+
+    if (atomic != NULL && atomic->object.object.type == rpATOMIC && atomic->overrideAlpha) {
+        return atomic->alpha;
+    }
+
+    return alpha;
+} // 0x8030A754
+
+/* Sets and enables an atomic's alpha override. */
+void RpAtomicSetAlpha(RpAtomic* atomic, RwUInt8 alpha) {
+    atomic->alpha = alpha;
+    atomic->overrideAlpha = 1;
+} // 0x8030A788
 
 /* Destroys an atomic: its plugin data, its instanced data, its geometry reference and its frame link. */
 RwBool RpAtomicDestroy(RpAtomic* atomic) {
@@ -781,6 +831,8 @@ RpAtomic* RpAtomicClone(RpAtomic* atomic) {
     newAtomic->boundingSphere = atomic->boundingSphere;
     newAtomic->renderCallBack = atomic->renderCallBack;
     newAtomic->pipeline = atomic->pipeline;
+    newAtomic->overrideAlpha = atomic->overrideAlpha;
+    newAtomic->alpha = atomic->alpha;
     newAtomic->interpolator = atomic->interpolator;
     newAtomic->pad = 0x101;
 
@@ -915,6 +967,14 @@ RpClump* RpClumpRemoveCamera(RpClump* clump, RwCamera* camera) {
 
     return clump;
 } // no copy in retail (dead-stripped or inlined)
+
+/* Removes an atomic from a clump. */
+RpClump* RpClumpRemoveAtomic(RpClump* clump, RpAtomic* atomic) {
+    rwLinkListRemoveLLLink(&atomic->inClumpLink);
+    atomic->clump = NULL;
+
+    return clump;
+} // 0x8030AE9C
 
 /* Reads an atomic on its own (with its geometry, without a frame) from a stream. */
 RpAtomic* RpAtomicStreamRead(RwStream* stream) {

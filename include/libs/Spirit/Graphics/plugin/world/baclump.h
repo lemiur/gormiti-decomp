@@ -27,6 +27,9 @@ typedef enum RpInterpolatorFlag {
 #define rpATOMIC 1
 #define rpCLUMP 2
 
+/* RpAtomicSetGeometryFlag: flags to RpAtomicSetGeometry. */
+#define rpATOMICSAMEBOUNDINGSPHERE 0x01
+
 /* RpAtomicFlag: kept in an atomic's object flags. */
 typedef enum RpAtomicFlag {
     rpATOMICCOLLISIONTEST = 0x01,
@@ -106,6 +109,8 @@ struct RpAtomic {
     RwUInt16 pad;                       /* 0x62 */ // pad: name as in the RenderWare SDK
     RwLinkList llWorldSectorsInAtomic;  /* 0x64 */
     RxPipeline* pipeline;               /* 0x6C */
+    RwUInt8 alpha;                      /* 0x70 */
+    RwInt32 overrideAlpha;              /* 0x74 */
 };
 
 /* Called for each atomic of an iteration; NULL stops it. */
@@ -168,6 +173,12 @@ RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwa
 RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
 RpAtomic* RpAtomicSetFrame(RpAtomic* atomic, RwFrame* frame);
+RwInt32 RpClumpGetNumAtomics(RpClump* clump);
+RwUInt8 RpAtomicOverrideAlpha(RpAtomic* atomic, RwUInt8 alpha);
+RwBool RpAtomicOverridesAlpha(RpAtomic* atomic);
+unsigned char RpAtomicOverrideAlphaCurrent(unsigned char alpha);
+void RpAtomicSetAlpha(RpAtomic* atomic, RwUInt8 alpha);
+RpClump* RpClumpRemoveAtomic(RpClump* clump, RpAtomic* atomic);
 
 #ifdef __cplusplus
 }

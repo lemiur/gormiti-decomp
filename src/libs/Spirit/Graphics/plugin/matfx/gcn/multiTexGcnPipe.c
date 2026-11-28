@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/plugin/matfx/gcn/multiTexGcnPipe.c
-// Parked (NonMatching): _rpGameCubeMTMeshRenderCallBack differs (another revision of the TEV set-up).
 // Unit name and boundary: Gormiti link map (RpMatFx.a multiTexGcnPipe.obj)
 // Names and layout: Gormiti link map and DWARF (RpMatFx.a multiTexGcnPipe.obj), Final and Debug builds.
 // _rpGameCubeMTMeshRenderCallBack is unpaired with Gormiti (another revision): its callbacks take no object LTM; the retail assembly decides.
@@ -31,6 +30,7 @@
 #include <libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bavector.h>
 #include <libs/Spirit/Graphics/plugin/world/climaxcommon.h>
+#include <libs/Spirit/Graphics/plugin/world/baclump.h>
 #include <libs/Spirit/Graphics/plugin/matfx/multiTex.h>
 #include <libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData.h>
 
@@ -227,8 +227,8 @@ static RwMatrix* GetTexFrameMatrix(RpGameCubeTexFrameID refFrame, RwMatrix* obje
  * lighting source instead for as long as its stage is set up. texGenTexture is indexed by a stage's texture
  * coordinate whether or not the stage has one (the original's bug, kept).
  */
-static RpMTEffect* _rpGameCubeMTEffectSend(RpMTEffect* effect, unsigned int numTextures, unsigned char* coordMap,
-                                           RwMatrix* objectLTM, RxGameCubePipeData* pipeData) {
+RpMTEffect* _rpGameCubeMTEffectSend(RpMTEffect* effect, unsigned int numTextures, unsigned char* coordMap,
+                                    RwMatrix* objectLTM, RxGameCubePipeData* pipeData) {
     int i;
     _TevRasSrc rasSrc;
     signed char texGenTexture[8];
@@ -548,13 +548,14 @@ static void _rpGameCubeMTEffectClean(RpMTEffect* effect) {
  * to the alpha of its colour. Unpaired: retail's callbacks are not given the object's LTM, which Gormiti's are.
  */
 void _rpGameCubeMTMeshRenderCallBack(RxGameCubeDisplayList* dList, RpMaterial* material, void* object,
-                                            RxGameCubePipeData* pipeData, RwMatrix* objectLTM) {
+                                    RxGameCubePipeData* pipeData, RwMatrix* objectLTM) {
     RpMultiTexture* mt;
     rpMultiTextureGameCubeExt* mtExt;
     RwBlendFunction srcBlend;
     RwBlendFunction dstBlend;
     int i;
     RpGameCubeMTConfig* config;
+    RwRGBA color;
 
     mt = RpMaterialGetMultiTexture(material, rwID_GAMECUBE);
     mtExt = (rpMultiTextureGameCubeExt*)mt->extension;
@@ -566,16 +567,16 @@ void _rpGameCubeMTMeshRenderCallBack(RxGameCubeDisplayList* dList, RpMaterial* m
         _rwDlTextureSet(mt->textures[i], i);
     }
 
-    if (mtExt->preRenderCallBack) {
-        mtExt->preRenderCallBack(material, object, pipeData, mtExt->callBackData);
-    }
-
-    GXSetChanMatColor(GX_COLOR0A0, *(GXColor*)&material->color);
+    color = material->color;
+    color.alpha = RpAtomicOverrideAlphaCurrent(color.alpha);
+    GXSetChanMatColor(GX_COLOR0A0, *(GXColor*)&color);
 
     if (mt->effect) {
         _rpGameCubeMTEffectSend(mt->effect, mt->numTextures, mt->coordMap, objectLTM, pipeData);
 
         if (material->color.alpha < 255) {
+            color = material->color;
+            color.alpha = RpAtomicOverrideAlphaCurrent(color.alpha);
             config = RpGameCubeMTEffectGetConfig(mt->effect);
 
             GXSetTevKColor(GX_KCOLOR0, *(GXColor*)&material->color);
@@ -591,6 +592,10 @@ void _rpGameCubeMTMeshRenderCallBack(RxGameCubeDisplayList* dList, RpMaterial* m
                             GX_TEVPREV);
         }
 
+        if (mtExt->preRenderCallBack) {
+            mtExt->preRenderCallBack(material, object, objectLTM, pipeData, mtExt->callBackData);
+        }
+
         cxGXCallDisplayList(dList->displayList, dList->size);
         _rpGameCubeMTEffectClean(mt->effect);
     } else {
@@ -598,7 +603,7 @@ void _rpGameCubeMTMeshRenderCallBack(RxGameCubeDisplayList* dList, RpMaterial* m
     }
 
     if (mtExt->postRenderCallBack) {
-        mtExt->postRenderCallBack(material, object, pipeData, mtExt->callBackData);
+        mtExt->postRenderCallBack(material, object, objectLTM, pipeData, mtExt->callBackData);
     }
 
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void*)srcBlend);

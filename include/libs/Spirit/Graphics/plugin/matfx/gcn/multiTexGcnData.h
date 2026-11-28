@@ -455,7 +455,7 @@ extern void RpGameCubeTevIndUnpack(RpGameCubeTevInd* data, unsigned int* pkData)
  * pipeline stage, both given callBackData. Retail's callbacks take four arguments: Gormiti's (a later revision)
  * take the object's LTM, too.
  */
-typedef RpMaterial* (*RpMultiTextureGameCubeCallBack)(RpMaterial* material, void* object,
+typedef RpMaterial* (*RpMultiTextureGameCubeCallBack)(RpMaterial* material, void* object, RwMatrix* objectLTM,
                                                       RxGameCubePipeData* pipeData, void* callBackData);
 
 typedef struct rpMultiTextureGameCubeExt {

@@ -63,8 +63,10 @@ typedef struct RtAnimInterpolatorInfo {
     RtAnimKeyFrameStreamWriteCallBack keyFrameStreamWriteCB;     /* 0x24 */
     RtAnimKeyFrameStreamGetSizeCallBack keyFrameStreamGetSizeCB; /* 0x28 */
     RwInt32 customDataSize;                                      /* 0x2C: bytes of custom data per animation */
-    RwInt32 field_0x30;                                          /* 0x30: not in the 3.7.0.2 header; purpose unknown (only copied here) */
-} RtAnimInterpolatorInfo; /* size 0x34 */
+#ifndef RWSDK_RTANIM_TOOL_C
+    RwInt32 field_0x30;                                          /* 0x30: keyFrameDataLockCB in DWARF; omitted in rtanim.c (0x30-byte entries) */
+#endif
+} RtAnimInterpolatorInfo;
 
 /*
  * RtAnimAnimation: the keyframes of one animation. The keyframes start with one per node at time

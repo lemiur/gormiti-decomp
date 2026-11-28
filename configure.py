@@ -1256,7 +1256,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/multiTexEffect.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcn.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnData.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/matfx/gcn/multiTexGcnPipe.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/gcn/nbtGen.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/matfx/rpmatfx.c"),
         ],
@@ -1308,7 +1308,7 @@ config.libs = [
         "RPworld",
         [
             Object(Matching, "libs/Spirit/Graphics/plugin/world/babinwor.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/baclump.c", extra_cflags=["-O4,p", "-func_align 4"]),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/baclump.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/bageomet.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/balight.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/bamateri.c", extra_cflags=["-O4,p", "-func_align 4"]),
@@ -1323,7 +1323,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/climaxplatform.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geomcond.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/geominst.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/ibuffer.c", extra_cflags=["-O4,p", "-func_align 4"]),
@@ -1344,7 +1344,7 @@ config.libs = [
     RenderWareLib(
         "rtanim",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/tool/anim/rtanim.c"),
+            Object(Matching, "libs/Spirit/Graphics/tool/anim/rtanim.c"),
         ],
     ),
     RenderWareLib(
@@ -1396,7 +1396,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap.c", extra_cflags=["-O4,p", "-func_align 4"]),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2renderstate.c", extra_cflags=["-O4,p", "-func_align 4"]),
+            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2renderstate.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/driver/common/palquant.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/resmem.c"),
