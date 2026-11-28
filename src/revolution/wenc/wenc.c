@@ -2,8 +2,18 @@
 #include <revolution/wenc.h>
 #include <string.h>
 
+typedef struct WENCInfoInternal {
+    /* 0x00 */ s32 xn;
+    /* 0x04 */ s32 dl;
+    /* 0x08 */ s32 qn;
+    /* 0x0C */ s32 dn;
+    /* 0x10 */ s32 dlh;
+    /* 0x14 */ s32 dlq;
+} WENCInfoInternal;
+
 // 0x803C84C4
 s32 WENCGetEncodeData(WENCInfo* info, u32 flag, const s16* pcmData, s32 samples, u8* adpcmData) {
+    WENCInfoInternal* state = (WENCInfoInternal*)info;
     const f64 table[] = {0.89843750, 0.89843750, 0.89843750, 0.89843750,
                          1.19921875, 1.59765625, 2.00000000, 2.39843750};
 
@@ -39,12 +49,12 @@ s32 WENCGetEncodeData(WENCInfo* info, u32 flag, const s16* pcmData, s32 samples,
         dlh = 0;
         dlq = 0;
     } else {
-        xn = info->xn;
-        dl = info->dl;
-        qn = info->qn;
-        dn = info->dn;
-        dlh = info->dlh;
-        dlq = info->dlq;
+        xn = state->xn;
+        dl = state->dl;
+        qn = state->qn;
+        dn = state->dn;
+        dlh = state->dlh;
+        dlq = state->dlq;
     }
 
     for (i = 0; i < samples; i++) {
@@ -111,12 +121,12 @@ s32 WENCGetEncodeData(WENCInfo* info, u32 flag, const s16* pcmData, s32 samples,
         }
     }
 
-    info->xn = xn;
-    info->dl = dl;
-    info->qn = qn;
-    info->dn = dn;
-    info->dlh = dlh;
-    info->dlq = dlq;
+    state->xn = xn;
+    state->dl = dl;
+    state->qn = qn;
+    state->dn = dn;
+    state->dlh = dlh;
+    state->dlq = dlq;
 
     return samples;
 }

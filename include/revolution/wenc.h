@@ -18,15 +18,10 @@ enum {
     WENC_FLAG_USER_INFO = 1 << 0 /* continue from the state in WENCInfo (clear: start a new stream) */
 };
 
-/* Encoder state carried from one packet to the next (0x20 bytes). */
+/* Encoder state carried from one packet to the next (0x20 bytes, 1-byte aligned in Nintendo's
+ * 2009 SDK header, confirmed by Gormiti's DWARF and OutputRevolution's ControllerInfo size 0x72). */
 typedef struct WENCInfo {
-    /* 0x00 */ s32 xn;  /* the last decoded sample */
-    /* 0x04 */ s32 dl;  /* the quantiser step */
-    /* 0x08 */ s32 qn;  /* the last quantised difference */
-    /* 0x0C */ s32 dn;  /* the residue of the last difference */
-    /* 0x10 */ s32 dlh; /* the step halved */
-    /* 0x14 */ s32 dlq; /* the step quartered */
-    /* 0x18 */ u8 padding[8]; // pad: doldecomp/ogws WENCInfo
+    /* 0x00 */ u8 data[32];
 } WENCInfo;
 
 s32 WENCGetEncodeData(WENCInfo* info, u32 flag, const s16* pcmData, s32 samples, u8* adpcmData);
