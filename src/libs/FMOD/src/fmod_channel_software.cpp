@@ -1,5 +1,4 @@
 // Unit name and boundary: Gormiti link map (fmodex.a fmod_channel_software.obj) and DWARF
-// Reference: FMOD Ex 4.x software channel implementation (Gormiti DWARF + retail asm)
 /*
  * fmod_channel_software.cpp: FMOD::ChannelSoftware, the real channel of a software-mixed voice.
  */
@@ -143,6 +142,12 @@ FMOD_RESULT ChannelSoftware::close() {
     return FMOD_OK;
 }
 
+// Sets up a DSPCodec (from the codec pool) to decode the channel's sample: its codec takes the sample's
+// wave format and reads the sample's memory through the DSP's memory file.
+// The locals follow Gormiti's DWARF (result, dspcodec, codec, sample, and fsb in the FSB block; the Final
+// keeps dspcodec and fsb in no register). The FSB block's other lines (334 to 371) emit no code here.
+// Open: soundcodec, the sample's codec (or its parent's), is not in the DWARF; retail holds the value in r27
+// with no variable recorded, and the original's spelling of it is unknown.
 // 0x80459820
 FMOD_RESULT ChannelSoftware::setupDSPCodec( DSPI *dsp ) {
     FMOD_RESULT result;
@@ -157,7 +162,8 @@ FMOD_RESULT ChannelSoftware::setupDSPCodec( DSPI *dsp ) {
     }
 
     soundcodec = sample->mCodec;
-    codec = ((DSPCodec *)dsp)->mCodec;
+    dspcodec   = (DSPCodec *)dsp;
+    codec      = dspcodec->mCodec;
     soundcodec = soundcodec ? soundcodec : sample->mSubSoundParent->mCodec;
     if ( !soundcodec ) {
         return FMOD_ERR_INTERNAL;
@@ -174,22 +180,22 @@ FMOD_RESULT ChannelSoftware::setupDSPCodec( DSPI *dsp ) {
                                             sample->mSubSoundIndex, codec->waveformat );
     codec->mFlags = soundcodec->mFlags;
 
-    ((DSPCodec *)dsp)->mNoDMA->mNewPosition = -1;
-    ((DSPCodec *)dsp)->mCodec->mFile = &((DSPCodec *)dsp)->mMemoryFile;
-    ((DSPCodec *)dsp)->mMemoryFile.init( sample->mLengthBytes, 0 );
-    ((DSPCodec *)dsp)->mMemoryFile.mPosition = 0;
-    ((DSPCodec *)dsp)->mMemoryFile.mMem      = sample->mBuffer;
+    dspcodec->mNoDMA->mNewPosition = -1;
+    dspcodec->mCodec->mFile = &dspcodec->mMemoryFile;
+    dspcodec->mMemoryFile.init( sample->mLengthBytes, 0 );
+    dspcodec->mMemoryFile.mPosition = 0;
+    dspcodec->mMemoryFile.mMem      = sample->mBuffer;
 
     if ( sample->mType == FMOD_SOUND_TYPE_FSB ) {
         CodecFSB *fsb = (CodecFSB *)soundcodec;
-        soundcodec->mDescription.getwaveformat( static_cast<FMOD_CODEC_STATE *>( soundcodec ),
-                                                sample->mSubSoundIndex, codec->waveformat );
+        fsb->mDescription.getwaveformat( static_cast<FMOD_CODEC_STATE *>( fsb ), sample->mSubSoundIndex,
+                                         codec->waveformat );
     }
 
     if ( sample->mFormat == FMOD_SOUND_FORMAT_PCM16 ) {
-        ((DSPCodec *)dsp)->mWaveFormat.blockalign = ((DSPCodec *)dsp)->mWaveFormat.channels * 2;
-        ((DSPCodec *)dsp)->mWaveFormat.lengthbytes =
-            ((DSPCodec *)dsp)->mWaveFormat.lengthpcm * ((DSPCodec *)dsp)->mWaveFormat.blockalign;
+        dspcodec->mWaveFormat.blockalign = dspcodec->mWaveFormat.channels * 2;
+        dspcodec->mWaveFormat.lengthbytes =
+            dspcodec->mWaveFormat.lengthpcm * dspcodec->mWaveFormat.blockalign;
     }
 
     dsp->mDescription.channels = sample->mChannels;
@@ -198,7 +204,7 @@ FMOD_RESULT ChannelSoftware::setupDSPCodec( DSPI *dsp ) {
 
     mMinFrequency = 0.0f;
 
-    mDSPCodec = (DSPCodec *)dsp;
+    mDSPCodec = dspcodec;
     mDSPCodec->mLength           = mSound->mLength;
     mDSPCodec->mDefaultFrequency = sample->mDefaultFrequency;
     mDSPCodec->mLoopCount        = mLoopCount;
