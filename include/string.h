@@ -1,3 +1,4 @@
+// Reference: SHSM include/string.h
 #ifndef _MSL_STRING_H
 #define _MSL_STRING_H
 
@@ -22,6 +23,7 @@ char* strncpy(char* dst, const char* src, size_t n);
 char* strcat(char* dst, const char* src);
 char* strncat(char* dst, const char* src, size_t n);
 char* strchr(const char* str, int chr);
+char* strrchr(const char* str, int chr);
 char* strstr(const char* str, const char* pat);
 char* strtok(char* str, const char* set);
 

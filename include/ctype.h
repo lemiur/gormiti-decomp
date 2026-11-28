@@ -10,7 +10,13 @@ extern "C" {
 
 /* Class bits of the locale's ctype map. */
 #define __alpha_char 0x0001
+#define __blank_char 0x0002
+#define __cntrl_char 0x0004
 #define __digit_char 0x0008
+#define __graph_char 0x0010
+#define __lower_char 0x0020
+#define __print_char 0x0040
+#define __punct_char 0x0080
 #define __space_char 0x0100
 #define __upper_char 0x0200
 #define __hex_char 0x0400

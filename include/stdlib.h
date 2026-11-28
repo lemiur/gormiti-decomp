@@ -1,3 +1,4 @@
+// Reference: SHSM include/stdlib.h
 #ifndef _MSL_STDLIB_H
 #define _MSL_STDLIB_H
 
@@ -11,16 +12,21 @@ extern "C" {
 #define EXIT_FAILURE 1
 #define RAND_MAX 32767
 
+void abort(void);
+int atexit(void (*func)(void));
 void exit(int status);
 char* getenv(const char* name);
 double strtod(const char* str, char** end);
 long strtol(const char* str, char** end, int base);
+unsigned long strtoul(const char* str, char** end, int base);
 int abs(int n);
 int atoi(const char* str);
 long atol(const char* str);
 
 typedef int (*_compare_function)(const void*, const void*);
 
+void* bsearch(const void* key, const void* table_base, size_t num_members, size_t member_size,
+              _compare_function compare_members);
 void qsort(void* table_base, size_t num_members, size_t member_size, _compare_function compare_members);
 
 int rand(void);
