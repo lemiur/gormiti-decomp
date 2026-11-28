@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 4985 / 24127 | 1401460 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4992 / 24127 | 1404060 / 5207700 |
+| **matched under the rules** (headline) | 5063 / 24127 | 1428504 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 5070 / 24127 | 1431104 / 5207700 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 5100 | 1424340 |
-| `Matching` units | 564 / 1232 | |
+| linked from source in total (objdiff "complete") | 5178 | 1451384 |
+| `Matching` units | 567 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -1038,39 +1038,39 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/wpad/WPAD` | `__wpadCertGetParamCallback` | 0x8037E640 | 360 | matched |  |
 | `revolution/wpad/WPAD` | `__wpadCertVerifyParamY` | 0x8037E7B0 | 740 | matched |  |
 | `revolution/wpad/WPAD` | `__wpadCertWork` | 0x8037EAA0 | 3332 | matched |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadAbortInitExtension` | 0x8037F7B0 | 404 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetDevConfig` | 0x8037F950 | 2656 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadCheckCalibration` | 0x803803B0 | 320 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetClConfig` | 0x803804F0 | 192 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig` | 0x803805B0 | 2096 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig2` | 0x80380DE0 | 456 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadIsExtEncryptMain` | 0x80380FB0 | 72 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetExtType` | 0x80381000 | 1708 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetGameInfo` | 0x803816B0 | 420 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadCheckDataFormat` | 0x80381860 | 288 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `WPADiHIDParser` | 0x80381980 | 320 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_20_status_report` | 0x80381AC0 | 1088 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_21_user_data` | 0x80381F00 | 880 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_22_ack` | 0x80382270 | 264 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_dpd_data` | 0x80382380 | 1172 | parked, 98.1% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_dpdex_data` | 0x80382820 | 632 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_cl_data` | 0x80382AA0 | 1356 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_bl_data` | 0x80382FF0 | 256 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_vs_data` | 0x803830F0 | 376 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_mp_data` | 0x80383270 | 2304 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_ext_data` | 0x80383B70 | 1324 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_30_data_type` | 0x803840A0 | 52 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_31_data_type` | 0x803840E0 | 208 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_32_data_type` | 0x803841B0 | 68 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_33_data_type` | 0x80384200 | 268 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_34_data_type` | 0x80384310 | 68 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_35_data_type` | 0x80384360 | 224 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_36_data_type` | 0x80384440 | 168 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_37_data_type` | 0x803844F0 | 336 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_3d_data_type` | 0x80384640 | 40 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_3e_data_type` | 0x80384670 | 360 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_3f_data_type` | 0x803847E0 | 344 | parked, 100% |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_unused_report` | 0x80384940 | 4 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadAbortInitExtension` | 0x8037F7B0 | 404 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetDevConfig` | 0x8037F950 | 2656 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadCheckCalibration` | 0x803803B0 | 320 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetClConfig` | 0x803804F0 | 192 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig` | 0x803805B0 | 2096 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig2` | 0x80380DE0 | 456 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadIsExtEncryptMain` | 0x80380FB0 | 72 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetExtType` | 0x80381000 | 1708 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetGameInfo` | 0x803816B0 | 420 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadCheckDataFormat` | 0x80381860 | 288 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `WPADiHIDParser` | 0x80381980 | 320 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_20_status_report` | 0x80381AC0 | 1088 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_21_user_data` | 0x80381F00 | 880 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_22_ack` | 0x80382270 | 264 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_dpd_data` | 0x80382380 | 1172 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_dpdex_data` | 0x80382820 | 632 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_cl_data` | 0x80382AA0 | 1356 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_bl_data` | 0x80382FF0 | 256 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_vs_data` | 0x803830F0 | 376 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_mp_data` | 0x80383270 | 2304 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_ext_data` | 0x80383B70 | 1324 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_30_data_type` | 0x803840A0 | 52 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_31_data_type` | 0x803840E0 | 208 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_32_data_type` | 0x803841B0 | 68 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_33_data_type` | 0x80384200 | 268 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_34_data_type` | 0x80384310 | 68 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_35_data_type` | 0x80384360 | 224 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_36_data_type` | 0x80384440 | 168 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_37_data_type` | 0x803844F0 | 336 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_3d_data_type` | 0x80384640 | 40 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_3e_data_type` | 0x80384670 | 360 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_3f_data_type` | 0x803847E0 | 344 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_unused_report` | 0x80384940 | 4 | matched |  |
 | `revolution/wpad/WPADEncrypt` | `WPADiCreateKey` | 0x80384950 | 1496 | matched |  |
 | `revolution/wpad/WPADEncrypt` | `WPADiCreateKeyFor3rd` | 0x80384F30 | 1520 | matched |  |
 | `revolution/wpad/WPADEncrypt` | `WPADiDecode` | 0x80385520 | 740 | matched |  |
@@ -1736,31 +1736,31 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/ax/AXSPB` | `__AXSPBInit` | 0x803B1410 | 88 | matched |  |
 | `revolution/ax/AXSPB` | `__AXSPBQuit` | 0x803B1470 | 4 | matched |  |
 | `revolution/ax/AXSPB` | `__AXDepopVoice` | 0x803B1480 | 348 | matched |  |
-| `revolution/ax/AXVPB` | `__AXGetNumVoices` | 0x803B15E0 | 8 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXServiceVPB` | 0x803B15F0 | 1360 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXSyncPBs` | 0x803B1B40 | 784 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXGetPBs` | 0x803B1E50 | 8 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXSetPBDefault` | 0x803B1E60 | 64 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXVPBInit` | 0x803B1EA0 | 48 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXVPBInitSpecifyMem` | 0x803B1ED0 | 68 | parked, 99.4% |  |
-| `revolution/ax/AXVPB` | `__AXVPBInitCommon` | 0x803B1F20 | 652 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `__AXVPBQuit` | 0x803B21B0 | 24 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceSrcType` | 0x803B21D0 | 192 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceState` | 0x803B2290 | 112 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceType` | 0x803B2300 | 76 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceAddr` | 0x803B2350 | 232 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceCurrentAddr` | 0x803B2440 | 84 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceAdpcm` | 0x803B24A0 | 152 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceSrc` | 0x803B2540 | 132 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceSrcRatio` | 0x803B25D0 | 120 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceAdpcmLoop` | 0x803B2650 | 96 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceLpf` | 0x803B26B0 | 104 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceLpfCoefs` | 0x803B2720 | 92 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXGetLpfCoefs` | 0x803B2780 | 188 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceBiquad` | 0x803B2840 | 152 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceBiquadCoefs` | 0x803B28E0 | 108 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXSetVoiceRmtOn` | 0x803B2950 | 76 | parked, 100% |  |
-| `revolution/ax/AXVPB` | `AXGetMaxVoices` | 0x803B29A0 | 8 | parked, 100% |  |
+| `revolution/ax/AXVPB` | `__AXGetNumVoices` | 0x803B15E0 | 8 | matched |  |
+| `revolution/ax/AXVPB` | `__AXServiceVPB` | 0x803B15F0 | 1360 | matched |  |
+| `revolution/ax/AXVPB` | `__AXSyncPBs` | 0x803B1B40 | 784 | matched |  |
+| `revolution/ax/AXVPB` | `__AXGetPBs` | 0x803B1E50 | 8 | matched |  |
+| `revolution/ax/AXVPB` | `__AXSetPBDefault` | 0x803B1E60 | 64 | matched |  |
+| `revolution/ax/AXVPB` | `__AXVPBInit` | 0x803B1EA0 | 48 | matched |  |
+| `revolution/ax/AXVPB` | `__AXVPBInitSpecifyMem` | 0x803B1ED0 | 68 | matched |  |
+| `revolution/ax/AXVPB` | `__AXVPBInitCommon` | 0x803B1F20 | 652 | matched |  |
+| `revolution/ax/AXVPB` | `__AXVPBQuit` | 0x803B21B0 | 24 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceSrcType` | 0x803B21D0 | 192 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceState` | 0x803B2290 | 112 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceType` | 0x803B2300 | 76 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceAddr` | 0x803B2350 | 232 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceCurrentAddr` | 0x803B2440 | 84 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceAdpcm` | 0x803B24A0 | 152 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceSrc` | 0x803B2540 | 132 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceSrcRatio` | 0x803B25D0 | 120 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceAdpcmLoop` | 0x803B2650 | 96 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceLpf` | 0x803B26B0 | 104 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceLpfCoefs` | 0x803B2720 | 92 | matched |  |
+| `revolution/ax/AXVPB` | `AXGetLpfCoefs` | 0x803B2780 | 188 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceBiquad` | 0x803B2840 | 152 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceBiquadCoefs` | 0x803B28E0 | 108 | matched |  |
+| `revolution/ax/AXVPB` | `AXSetVoiceRmtOn` | 0x803B2950 | 76 | matched |  |
+| `revolution/ax/AXVPB` | `AXGetMaxVoices` | 0x803B29A0 | 8 | matched |  |
 | `revolution/ax/AXProf` | `__AXGetCurrentProfile` | 0x803B29B0 | 64 | matched |  |
 | `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiInit` | 0x803B29F0 | 100 | matched |  |
 | `revolution/axfx/AXFXReverbHi` | `AXFXReverbHiShutdown` | 0x803B2A60 | 36 | matched |  |
@@ -2167,26 +2167,26 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/sc/scsystem` | `__SCFlushSyncCallback` | 0x803C76D0 | 12 | matched |  |
 | `revolution/sc/scsystem` | `SCFlushAsync` | 0x803C76E0 | 540 | matched |  |
 | `revolution/sc/scsystem` | `MyNandCallback` | 0x803C7900 | 824 | matched |  |
-| `revolution/sc/scapi` | `SCGetAspectRatio` | 0x803C7C40 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetDisplayOffsetH` | 0x803C7CA0 | 116 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetEuRgb60Mode` | 0x803C7D20 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetIdleMode` | 0x803C7D80 | 12 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetLanguage` | 0x803C7D90 | 108 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetProgressiveMode` | 0x803C7E00 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetScreenSaverMode` | 0x803C7E60 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetSoundMode` | 0x803C7EC0 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetCounterBias` | 0x803C7F20 | 64 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetBtDeviceInfoArray` | 0x803C7F60 | 12 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCSetBtDeviceInfoArray` | 0x803C7F70 | 12 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetBtCmpDevInfoArray` | 0x803C7F80 | 12 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCSetBtCmpDevInfoArray` | 0x803C7F90 | 12 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetBtDpdSensibility` | 0x803C7FA0 | 104 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetWpadMotorMode` | 0x803C8010 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCSetWpadMotorMode` | 0x803C8070 | 8 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetWpadSensorBarPosition` | 0x803C8080 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetWpadSpeakerVolume` | 0x803C80E0 | 84 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCSetWpadSpeakerVolume` | 0x803C8140 | 8 | parked, 100% |  |
-| `revolution/sc/scapi` | `SCGetSimpleAddressRegionIdHi` | 0x803C8150 | 240 | parked, 99.6% |  |
+| `revolution/sc/scapi` | `SCGetAspectRatio` | 0x803C7C40 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCGetDisplayOffsetH` | 0x803C7CA0 | 116 | matched |  |
+| `revolution/sc/scapi` | `SCGetEuRgb60Mode` | 0x803C7D20 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCGetIdleMode` | 0x803C7D80 | 12 | matched |  |
+| `revolution/sc/scapi` | `SCGetLanguage` | 0x803C7D90 | 108 | matched |  |
+| `revolution/sc/scapi` | `SCGetProgressiveMode` | 0x803C7E00 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCGetScreenSaverMode` | 0x803C7E60 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCGetSoundMode` | 0x803C7EC0 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCGetCounterBias` | 0x803C7F20 | 64 | matched |  |
+| `revolution/sc/scapi` | `SCGetBtDeviceInfoArray` | 0x803C7F60 | 12 | matched |  |
+| `revolution/sc/scapi` | `SCSetBtDeviceInfoArray` | 0x803C7F70 | 12 | matched |  |
+| `revolution/sc/scapi` | `SCGetBtCmpDevInfoArray` | 0x803C7F80 | 12 | matched |  |
+| `revolution/sc/scapi` | `SCSetBtCmpDevInfoArray` | 0x803C7F90 | 12 | matched |  |
+| `revolution/sc/scapi` | `SCGetBtDpdSensibility` | 0x803C7FA0 | 104 | matched |  |
+| `revolution/sc/scapi` | `SCGetWpadMotorMode` | 0x803C8010 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCSetWpadMotorMode` | 0x803C8070 | 8 | matched |  |
+| `revolution/sc/scapi` | `SCGetWpadSensorBarPosition` | 0x803C8080 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCGetWpadSpeakerVolume` | 0x803C80E0 | 84 | matched |  |
+| `revolution/sc/scapi` | `SCSetWpadSpeakerVolume` | 0x803C8140 | 8 | matched |  |
+| `revolution/sc/scapi` | `SCGetSimpleAddressRegionIdHi` | 0x803C8150 | 240 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `__SCF1` | 0x803C8240 | 368 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `SCGetProductArea` | 0x803C83B0 | 132 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `SCGetProductGameRegion` | 0x803C8440 | 132 | matched |  |
@@ -2965,7 +2965,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/kpad/KPAD` | `clamp_stick_circle` | 0x803F9080 | 296 | parked, 100% |  |
 | `revolution/kpad/KPAD` | `clamp_stick_cross` | 0x803F91B0 | 548 | parked, 100% |  |
 | `revolution/kpad/KPAD` | `read_kpad_ext` | 0x803F93E0 | 4040 | parked, 100% |  |
-| `revolution/kpad/KPAD` | `KPADiMplsSamplingCallback` | 0x803FA3B0 | 160 | parked, 60.9% |  |
+| `revolution/kpad/KPAD` | `KPADiMplsSamplingCallback` | 0x803FA3B0 | 160 | parked, 100% |  |
 | `revolution/kpad/KPAD` | `KPADRead` | 0x803FA450 | 12 | parked, 100% |  |
 | `revolution/kpad/KPAD` | `KPADiRead` | 0x803FA460 | 2056 | parked, 98.5% |  |
 | `revolution/kpad/KPAD` | `KPADInit` | 0x803FAC70 | 12 | parked, 100% |  |
