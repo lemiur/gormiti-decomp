@@ -403,20 +403,23 @@ void __AXVPBInit(void) {
  * __AXVPBInitSpecifyMem
  *
  * Like __AXVPBInit, but over num_voices voices in a caller-supplied, 32-byte aligned buffer (parameter blocks, then
- * ITD buffers, then voice blocks). Does nothing when the arguments are unusable.
- * Open: the voice-block pointer is computed in r0 where the target reuses r3 (register allocation only).
+ * ITD buffers, then voice blocks), carved off with one cursor. Does nothing when the arguments are unusable.
  */
 // 0x803B1ED0
 void __AXVPBInitSpecifyMem(u32 num_voices, void* mem) {
+    u8* ptr;
+
     if (num_voices > AX_VOICE_MAX || mem == NULL || ((u32)mem & 0x1F) != 0) {
         return;
     }
 
     __AXMaxVoices = num_voices;
 
-    __AXITD = (AXITD*)((u8*)mem + num_voices * sizeof(AXPB));
+    ptr = (u8*)mem + num_voices * sizeof(AXPB);
+    __AXITD = (AXITD*)ptr;
     __AXPB = (AXPB*)mem;
-    __AXVPB = (AXVPB*)(__AXITD + num_voices);
+    ptr += num_voices * sizeof(AXITD);
+    __AXVPB = (AXVPB*)ptr;
 
     __AXVPBInitCommon();
 }

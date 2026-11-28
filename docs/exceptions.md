@@ -276,7 +276,9 @@ Ports of SHSM's `revolution/ax` (10 units), `revolution/mem` (4), `revolution/ip
   at 0x803AEFA0 and 0x803B1ED0), `AXSetCompressor` and `AXGetMasterVolume` (AXCL, one-word accessors named after
   `AXSetMasterVolume`), `MEMGetTotalFreeSizeForExpHeap` and `MEMGetAllocatableSizeForExpHeapEx` (the second is in
   ogws; the first is not in any reference), `SCGetSimpleAddressRegionIdHi` (`SCSimpleAddress` and the checks on its id
-  are invented from the asm; PROVISIONAL). `ISFS_CreateDir` and `SCGetEuRgb60Mode`/`SCGetProgressiveMode` are tp's
+  are invented from the asm, PROVISIONAL; the checks agree with freeqaz/rb3's `SCGetSimpleAddressID` and
+  `SCGetSimpleAddressRegionIdHi`, and the target's re-tested TRUE/FALSE result shows them as one inlined helper, here
+  the static `SCGetSimpleAddress`, an invented name). `ISFS_CreateDir` and `SCGetEuRgb60Mode`/`SCGetProgressiveMode` are tp's
   text; `SCGetBtCmpDevInfoArray`/`SCSetBtCmpDevInfoArray` take this link's map names (SHSM named them
   `...CmpDeviceInfoArray`, unverified there) and `__AXCompressorDefaultTable` is the map's name for SHSM's
   `__AXCompressorTable` table (the `.sbss` pointer now carries the name `__AXCompressorTable`).
@@ -290,10 +292,6 @@ Ports of SHSM's `revolution/ax` (10 units), `revolution/mem` (4), `revolution/ip
   `AXPROFILE.unk_0x34`. `ISFS_GetUsageAsync` is absent from tp (named after the `ISFS_xxxAsync` pairs; the map has the
   name), as are the `ES_IOCTL_*` constants. `SC_PRODUCT_INFO_ADDR`/`_SIZE` (scsystem) are invented. The names
   `__AXCompressorReleaseFrames` and `__AXCompressorTable` (`.sbss`) are the map's.
-- **Open, parked (not counted):** `__AXVPBInitSpecifyMem` (99.41%: the voice-block pointer is computed in r0 where
-  retail reuses r3; control flow and every instruction otherwise match, so `AXVPB` stays `NonMatching`) and
-  `SCGetSimpleAddressRegionIdHi` (99.58%: `id` and `enabled` take swapped callee-saved registers, r29 and r30; `scapi`
-  stays `NonMatching`). `levers.exe` found nothing for either.
 
 ## AXFX and NAND rulings (lane 5)
 
