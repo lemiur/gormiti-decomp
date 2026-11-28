@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 3884 / 24127 | 1075932 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3885 / 24127 | 1076016 / 5207700 |
+| **matched under the rules** (headline) | 4045 / 24127 | 1144836 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4046 / 24127 | 1144920 / 5207700 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 3993 | 1096296 |
-| `Matching` units | 424 / 1232 | |
+| linked from source in total (objdiff "complete") | 4154 | 1165200 |
+| `Matching` units | 495 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -46,167 +46,167 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/NdevExi2AD/exi2` | `__DBEXIWriteReg` | 0x80503C34 | 260 | matched |  |
 | `revolution/NdevExi2AD/exi2` | `__DBEXIReadRam` | 0x80503D38 | 224 | matched |  |
 | `revolution/NdevExi2AD/exi2` | `__DBEXIWriteRam` | 0x80503E18 | 224 | matched |  |
-| `MSL_C/MSL_Common/Src/alloc` | `Block_subBlock` | 0x802B60C0 | 516 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `Block_link` | 0x802B62C4 | 336 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `SubBlock_merge_next` | 0x802B6414 | 168 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `allocate_from_var_pools` | 0x802B64BC | 576 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `soft_allocate_from_var_pools` | 0x802B66FC | 220 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `FixBlock_construct` | 0x802B67D8 | 292 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `allocate_from_fixed_pools` | 0x802B68FC | 520 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `deallocate_from_fixed_pools` | 0x802B6B04 | 492 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `__pool_allocate_resize` | 0x802B6CF0 | 608 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `malloc` | 0x802B6F50 | 160 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `free` | 0x802B6FF0 | 304 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `realloc` | 0x802B7120 | 792 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/alloc` | `calloc` | 0x802B7438 | 192 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/ansi_files` | `__close_all` | 0x802B74F8 | 164 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/ansi_files` | `__flush_all` | 0x802B759C | 108 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__ull2dec` | 0x802B7608 | 220 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__timesdec` | 0x802B76E4 | 648 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__str2dec` | 0x802B796C | 236 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__two_exp` | 0x802B7A58 | 796 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__equals_dec` | 0x802B7D74 | 228 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__less_dec` | 0x802B7E58 | 256 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__minus_dec` | 0x802B7F58 | 1244 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__num2dec_internal` | 0x802B8434 | 356 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__num2dec` | 0x802B8598 | 420 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__dec2num` | 0x802B873C | 1868 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/arith` | `abs` | 0x802B8E88 | 16 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/bsearch` | `bsearch` | 0x802B8E98 | 240 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/buffer_io` | `__prep_buffer` | 0x802B8F88 | 40 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/buffer_io` | `__load_buffer` | 0x802B8FB0 | 252 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/buffer_io` | `__flush_buffer` | 0x802B90AC | 184 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/char_io` | `__get_char` | 0x802B9164 | 304 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/char_io` | `ungetc` | 0x802B9294 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/char_io` | `__ungetc` | 0x802B9298 | 220 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/direct_io` | `fwrite` | 0x802B9374 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/direct_io` | `__fwrite` | 0x802B9378 | 776 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/file_io` | `fclose` | 0x802B9680 | 188 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/file_io` | `fflush` | 0x802B973C | 308 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/file_io` | `__msl_strnicmp` | 0x802B9870 | 184 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/FILE_POS` | `_ftell` | 0x802B9928 | 168 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/FILE_POS` | `ftell` | 0x802B99D0 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/FILE_POS` | `_fseek` | 0x802B99D4 | 452 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mbstring` | `mbtowc` | 0x802B9B98 | 24 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mbstring` | `__mbtowc_noconv` | 0x802B9BB0 | 76 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mbstring` | `__wctomb_noconv` | 0x802B9BFC | 28 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mbstring` | `mbstowcs` | 0x802B9C18 | 192 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mbstring` | `wcstombs` | 0x802B9CD8 | 184 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem` | `memmove` | 0x802B9D90 | 204 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem` | `memchr` | 0x802B9E5C | 44 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem` | `__memrchr` | 0x802B9E88 | 44 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem` | `memcmp` | 0x802B9EB4 | 76 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_aligned` | 0x802B9F00 | 188 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_rev_aligned` | 0x802B9FBC | 168 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_unaligned` | 0x802BA064 | 192 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_rev_unaligned` | 0x802BA124 | 172 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/math_api` | `__fpclassifyf` | 0x802BA1D0 | 96 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/math_api` | `__signbitd` | 0x802BA230 | 24 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/math_api` | `__fpclassifyd` | 0x802BA248 | 124 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/misc_io` | `__stdio_atexit` | 0x802BA2C4 | 16 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `parse_format` | 0x802BA2D4 | 1468 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `long2str` | 0x802BA890 | 576 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `longlong2str` | 0x802BAAD0 | 688 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `double2hex` | 0x802BAD80 | 968 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `round_decimal` | 0x802BB148 | 296 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `float2str` | 0x802BB270 | 1948 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `__pformatter` | 0x802BBA0C | 2220 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `__FileWrite` | 0x802BC2B8 | 88 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `__StringWrite` | 0x802BC310 | 108 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `printf` | 0x802BC37C | 204 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `fprintf` | 0x802BC448 | 200 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `vprintf` | 0x802BC510 | 124 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `vsnprintf` | 0x802BC58C | 136 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `vsprintf` | 0x802BC614 | 132 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `snprintf` | 0x802BC698 | 244 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/printf` | `sprintf` | 0x802BC78C | 212 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/qsort` | `qsort` | 0x802BC860 | 368 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/rand` | `rand` | 0x802BC9D0 | 32 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/rand` | `srand` | 0x802BC9F0 | 8 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/scanf` | `parse_format` | 0x802BC9F8 | 1684 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/scanf` | `__sformatter` | 0x802BD08C | 3224 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/scanf` | `__StringRead` | 0x802BDD24 | 136 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/scanf` | `sscanf` | 0x802BDDAC | 304 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/signal` | `raise` | 0x802BDEDC | 168 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strcpy` | 0x802BDF84 | 192 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strncpy` | 0x802BE044 | 68 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strcat` | 0x802BE088 | 44 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strncat` | 0x802BE0B4 | 76 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strcmp` | 0x802BE100 | 284 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strncmp` | 0x802BE21C | 64 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strchr` | 0x802BE25C | 48 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strrchr` | 0x802BE28C | 72 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strtok` | 0x802BE2D4 | 292 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/string` | `strstr` | 0x802BE3F8 | 108 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtold` | `__strtold` | 0x802BE464 | 4900 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtold` | `atof` | 0x802BF788 | 92 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtoul` | `__strtoul` | 0x802BF7E4 | 1044 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtoul` | `__strtoull` | 0x802BFBF8 | 1192 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtoul` | `strtoul` | 0x802C00A0 | 168 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtoul` | `atoi` | 0x802C0148 | 196 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/strtoul` | `atol` | 0x802C020C | 196 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wmem` | `wmemcpy` | 0x802C02D0 | 8 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wmem` | `wmemchr` | 0x802C02D8 | 40 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `parse_format` | 0x802C0300 | 1424 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `long2str` | 0x802C0890 | 580 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `longlong2str` | 0x802C0AD4 | 700 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `double2hex` | 0x802C0D90 | 1108 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `round_decimal` | 0x802C11E4 | 296 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `float2str` | 0x802C130C | 1936 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `__wpformatter` | 0x802C1A9C | 2444 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `__wStringWrite` | 0x802C2428 | 108 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `swprintf` | 0x802C2494 | 248 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wprintf` | `vswprintf` | 0x802C258C | 140 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wstring` | `wcslen` | 0x802C2618 | 28 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wstring` | `wcscpy` | 0x802C2634 | 28 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wstring` | `wcsncpy` | 0x802C2650 | 68 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wstring` | `wcscmp` | 0x802C2694 | 52 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wstring` | `wcschr` | 0x802C26C8 | 44 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/wchar_io` | `fwide` | 0x802C26F4 | 120 | parked, not written |  |
-| `MSL_C/PPC_EABI/SRC/sysenv.GCN` | `getenv` | 0x802C276C | 8 | parked, not written |  |
-| `MSL_C/PPC_EABI/SRC/uart_console_io_gcn` | `__write_console` | 0x802C2774 | 208 | parked, not written |  |
-| `MSL_C/PPC_EABI/SRC/abort_exit_ppc_eabi` | `abort` | 0x802C2844 | 52 | parked, not written |  |
-| `MSL_C/PPC_EABI/SRC/abort_exit_ppc_eabi` | `atexit` | 0x802C2878 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/secure_error` | `__msl_runtime_constraint_violation_s` | 0x802C287C | 24 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/math_sun` | `scalbn` | 0x802C2894 | 64 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Src/math_sun` | `roundf` | 0x802C28D4 | 188 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_acos` | `__ieee754_acos` | 0x802C2990 | 716 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_asin` | `__ieee754_asin` | 0x802C2C5C | 664 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_atan2` | `__ieee754_atan2` | 0x802C2EF4 | 600 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_exp` | `__ieee754_exp` | 0x802C314C | 560 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_fmod` | `__ieee754_fmod` | 0x802C337C | 896 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_log` | `__ieee754_log` | 0x802C36FC | 692 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_log10` | `__ieee754_log10` | 0x802C39B0 | 276 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_pow` | `__ieee754_pow` | 0x802C3AC4 | 2068 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2` | `__ieee754_rem_pio2` | 0x802C42D8 | 900 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_cos` | `__kernel_cos` | 0x802C465C | 272 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_rem_pio2` | `__kernel_rem_pio2` | 0x802C476C | 5816 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_sin` | `__kernel_sin` | 0x802C5E24 | 192 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan` | `__kernel_tan` | 0x802C5EE4 | 592 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_atan` | `atan` | 0x802C6134 | 560 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ceil` | `ceil` | 0x802C6364 | 332 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign` | `copysign` | 0x802C64B0 | 44 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_cos` | `cos` | 0x802C64DC | 200 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_floor` | `floor` | 0x802C65A4 | 336 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp` | `frexp` | 0x802C66F4 | 136 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp` | `ldexp` | 0x802C677C | 364 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_sin` | `sin` | 0x802C68E8 | 204 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_tan` | `tan` | 0x802C69B4 | 120 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_acos` | `acos` | 0x802C6A2C | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_asin` | `asin` | 0x802C6A30 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_atan2` | `atan2` | 0x802C6A34 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_exp` | `exp` | 0x802C6A38 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_fmod` | `fmod` | 0x802C6A3C | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_log` | `log` | 0x802C6A40 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_log10` | `log10` | 0x802C6A44 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_pow` | `pow` | 0x802C6A48 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_sqrt` | `__ieee754_sqrt` | 0x802C6A4C | 584 | parked, not written |  |
-| `MSL_C/PPC_EABI/SRC/math_ppc` | `nan` | 0x802C6C94 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_sqrt` | `sqrt` | 0x802C6C98 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/extras` | `strlwr` | 0x802C6C9C | 84 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/extras` | `stricmp` | 0x802C6CF0 | 160 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/extras` | `strnicmp` | 0x802C6D90 | 4 | parked, not written |  |
-| `MSL_C/MSL_Common/Src/extras` | `strupr` | 0x802C6D94 | 84 | parked, not written |  |
+| `MSL_C/MSL_Common/Src/alloc` | `Block_subBlock` | 0x802B60C0 | 516 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `Block_link` | 0x802B62C4 | 336 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `SubBlock_merge_next` | 0x802B6414 | 168 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `allocate_from_var_pools` | 0x802B64BC | 576 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `soft_allocate_from_var_pools` | 0x802B66FC | 220 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `FixBlock_construct` | 0x802B67D8 | 292 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `allocate_from_fixed_pools` | 0x802B68FC | 520 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `deallocate_from_fixed_pools` | 0x802B6B04 | 492 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `__pool_allocate_resize` | 0x802B6CF0 | 608 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `malloc` | 0x802B6F50 | 160 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `free` | 0x802B6FF0 | 304 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `realloc` | 0x802B7120 | 792 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/alloc` | `calloc` | 0x802B7438 | 192 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/ansi_files` | `__close_all` | 0x802B74F8 | 164 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/ansi_files` | `__flush_all` | 0x802B759C | 108 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__ull2dec` | 0x802B7608 | 220 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__timesdec` | 0x802B76E4 | 648 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__str2dec` | 0x802B796C | 236 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__two_exp` | 0x802B7A58 | 796 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__equals_dec` | 0x802B7D74 | 228 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__less_dec` | 0x802B7E58 | 256 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__minus_dec` | 0x802B7F58 | 1244 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__num2dec_internal` | 0x802B8434 | 356 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__num2dec` | 0x802B8598 | 420 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/ansi_fp` | `__dec2num` | 0x802B873C | 1868 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/arith` | `abs` | 0x802B8E88 | 16 | matched |  |
+| `MSL_C/MSL_Common/Src/bsearch` | `bsearch` | 0x802B8E98 | 240 | matched |  |
+| `MSL_C/MSL_Common/Src/buffer_io` | `__prep_buffer` | 0x802B8F88 | 40 | matched |  |
+| `MSL_C/MSL_Common/Src/buffer_io` | `__load_buffer` | 0x802B8FB0 | 252 | matched |  |
+| `MSL_C/MSL_Common/Src/buffer_io` | `__flush_buffer` | 0x802B90AC | 184 | matched |  |
+| `MSL_C/MSL_Common/Src/char_io` | `__get_char` | 0x802B9164 | 304 | matched |  |
+| `MSL_C/MSL_Common/Src/char_io` | `ungetc` | 0x802B9294 | 4 | matched |  |
+| `MSL_C/MSL_Common/Src/char_io` | `__ungetc` | 0x802B9298 | 220 | matched |  |
+| `MSL_C/MSL_Common/Src/direct_io` | `fwrite` | 0x802B9374 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/direct_io` | `__fwrite` | 0x802B9378 | 776 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/file_io` | `fclose` | 0x802B9680 | 188 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/file_io` | `fflush` | 0x802B973C | 308 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/file_io` | `__msl_strnicmp` | 0x802B9870 | 184 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/FILE_POS` | `_ftell` | 0x802B9928 | 168 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/FILE_POS` | `ftell` | 0x802B99D0 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/FILE_POS` | `_fseek` | 0x802B99D4 | 452 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/mbstring` | `mbtowc` | 0x802B9B98 | 24 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/mbstring` | `__mbtowc_noconv` | 0x802B9BB0 | 76 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/mbstring` | `__wctomb_noconv` | 0x802B9BFC | 28 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/mbstring` | `mbstowcs` | 0x802B9C18 | 192 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/mbstring` | `wcstombs` | 0x802B9CD8 | 184 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/mem` | `memmove` | 0x802B9D90 | 204 | matched |  |
+| `MSL_C/MSL_Common/Src/mem` | `memchr` | 0x802B9E5C | 44 | matched |  |
+| `MSL_C/MSL_Common/Src/mem` | `__memrchr` | 0x802B9E88 | 44 | matched |  |
+| `MSL_C/MSL_Common/Src/mem` | `memcmp` | 0x802B9EB4 | 76 | matched |  |
+| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_aligned` | 0x802B9F00 | 188 | matched |  |
+| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_rev_aligned` | 0x802B9FBC | 168 | matched |  |
+| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_unaligned` | 0x802BA064 | 192 | matched |  |
+| `MSL_C/MSL_Common/Src/mem_funcs` | `__copy_longs_rev_unaligned` | 0x802BA124 | 172 | matched |  |
+| `MSL_C/MSL_Common/Src/math_api` | `__fpclassifyf` | 0x802BA1D0 | 96 | matched |  |
+| `MSL_C/MSL_Common/Src/math_api` | `__signbitd` | 0x802BA230 | 24 | matched |  |
+| `MSL_C/MSL_Common/Src/math_api` | `__fpclassifyd` | 0x802BA248 | 124 | matched |  |
+| `MSL_C/MSL_Common/Src/misc_io` | `__stdio_atexit` | 0x802BA2C4 | 16 | matched |  |
+| `MSL_C/MSL_Common/Src/printf` | `parse_format` | 0x802BA2D4 | 1468 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `long2str` | 0x802BA890 | 576 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `longlong2str` | 0x802BAAD0 | 688 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `double2hex` | 0x802BAD80 | 968 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `round_decimal` | 0x802BB148 | 296 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `float2str` | 0x802BB270 | 1948 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `__pformatter` | 0x802BBA0C | 2220 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `__FileWrite` | 0x802BC2B8 | 88 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `__StringWrite` | 0x802BC310 | 108 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `printf` | 0x802BC37C | 204 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `fprintf` | 0x802BC448 | 200 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `vprintf` | 0x802BC510 | 124 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `vsnprintf` | 0x802BC58C | 136 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `vsprintf` | 0x802BC614 | 132 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `snprintf` | 0x802BC698 | 244 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/printf` | `sprintf` | 0x802BC78C | 212 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/qsort` | `qsort` | 0x802BC860 | 368 | matched |  |
+| `MSL_C/MSL_Common/Src/rand` | `rand` | 0x802BC9D0 | 32 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/rand` | `srand` | 0x802BC9F0 | 8 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/scanf` | `parse_format` | 0x802BC9F8 | 1684 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/scanf` | `__sformatter` | 0x802BD08C | 3224 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/scanf` | `__StringRead` | 0x802BDD24 | 136 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/scanf` | `sscanf` | 0x802BDDAC | 304 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/signal` | `raise` | 0x802BDEDC | 168 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strcpy` | 0x802BDF84 | 192 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strncpy` | 0x802BE044 | 68 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strcat` | 0x802BE088 | 44 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strncat` | 0x802BE0B4 | 76 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strcmp` | 0x802BE100 | 284 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strncmp` | 0x802BE21C | 64 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strchr` | 0x802BE25C | 48 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strrchr` | 0x802BE28C | 72 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strtok` | 0x802BE2D4 | 292 | matched |  |
+| `MSL_C/MSL_Common/Src/string` | `strstr` | 0x802BE3F8 | 108 | matched |  |
+| `MSL_C/MSL_Common/Src/strtold` | `__strtold` | 0x802BE464 | 4900 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/strtold` | `atof` | 0x802BF788 | 92 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/strtoul` | `__strtoul` | 0x802BF7E4 | 1044 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/strtoul` | `__strtoull` | 0x802BFBF8 | 1192 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/strtoul` | `strtoul` | 0x802C00A0 | 168 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/strtoul` | `atoi` | 0x802C0148 | 196 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/strtoul` | `atol` | 0x802C020C | 196 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wmem` | `wmemcpy` | 0x802C02D0 | 8 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wmem` | `wmemchr` | 0x802C02D8 | 40 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `parse_format` | 0x802C0300 | 1424 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `long2str` | 0x802C0890 | 580 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `longlong2str` | 0x802C0AD4 | 700 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `double2hex` | 0x802C0D90 | 1108 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `round_decimal` | 0x802C11E4 | 296 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `float2str` | 0x802C130C | 1936 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `__wpformatter` | 0x802C1A9C | 2444 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `__wStringWrite` | 0x802C2428 | 108 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `swprintf` | 0x802C2494 | 248 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wprintf` | `vswprintf` | 0x802C258C | 140 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wstring` | `wcslen` | 0x802C2618 | 28 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wstring` | `wcscpy` | 0x802C2634 | 28 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wstring` | `wcsncpy` | 0x802C2650 | 68 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wstring` | `wcscmp` | 0x802C2694 | 52 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wstring` | `wcschr` | 0x802C26C8 | 44 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/wchar_io` | `fwide` | 0x802C26F4 | 120 | matched |  |
+| `MSL_C/PPC_EABI/SRC/sysenv.GCN` | `getenv` | 0x802C276C | 8 | matched |  |
+| `MSL_C/PPC_EABI/SRC/uart_console_io_gcn` | `__write_console` | 0x802C2774 | 208 | matched | unit name unconfirmed |
+| `MSL_C/PPC_EABI/SRC/abort_exit_ppc_eabi` | `abort` | 0x802C2844 | 52 | matched |  |
+| `MSL_C/PPC_EABI/SRC/abort_exit_ppc_eabi` | `atexit` | 0x802C2878 | 4 | matched |  |
+| `MSL_C/MSL_Common/Src/secure_error` | `__msl_runtime_constraint_violation_s` | 0x802C287C | 24 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/math_sun` | `scalbn` | 0x802C2894 | 64 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Src/math_sun` | `roundf` | 0x802C28D4 | 188 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_acos` | `__ieee754_acos` | 0x802C2990 | 716 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_asin` | `__ieee754_asin` | 0x802C2C5C | 664 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_atan2` | `__ieee754_atan2` | 0x802C2EF4 | 600 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_exp` | `__ieee754_exp` | 0x802C314C | 560 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_fmod` | `__ieee754_fmod` | 0x802C337C | 896 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_log` | `__ieee754_log` | 0x802C36FC | 692 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_log10` | `__ieee754_log10` | 0x802C39B0 | 276 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_pow` | `__ieee754_pow` | 0x802C3AC4 | 2068 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2` | `__ieee754_rem_pio2` | 0x802C42D8 | 900 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_cos` | `__kernel_cos` | 0x802C465C | 272 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_rem_pio2` | `__kernel_rem_pio2` | 0x802C476C | 5816 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_sin` | `__kernel_sin` | 0x802C5E24 | 192 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan` | `__kernel_tan` | 0x802C5EE4 | 592 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_atan` | `atan` | 0x802C6134 | 560 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ceil` | `ceil` | 0x802C6364 | 332 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign` | `copysign` | 0x802C64B0 | 44 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_cos` | `cos` | 0x802C64DC | 200 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_floor` | `floor` | 0x802C65A4 | 336 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp` | `frexp` | 0x802C66F4 | 136 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp` | `ldexp` | 0x802C677C | 364 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_sin` | `sin` | 0x802C68E8 | 204 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/s_tan` | `tan` | 0x802C69B4 | 120 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_acos` | `acos` | 0x802C6A2C | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_asin` | `asin` | 0x802C6A30 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_atan2` | `atan2` | 0x802C6A34 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_exp` | `exp` | 0x802C6A38 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_fmod` | `fmod` | 0x802C6A3C | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_log` | `log` | 0x802C6A40 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_log10` | `log10` | 0x802C6A44 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_pow` | `pow` | 0x802C6A48 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/e_sqrt` | `__ieee754_sqrt` | 0x802C6A4C | 584 | matched | unit name unconfirmed |
+| `MSL_C/PPC_EABI/SRC/math_ppc` | `nan` | 0x802C6C94 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common_Embedded/Math/Double_precision/w_sqrt` | `sqrt` | 0x802C6C98 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/extras` | `strlwr` | 0x802C6C9C | 84 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/extras` | `stricmp` | 0x802C6CF0 | 160 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/extras` | `strnicmp` | 0x802C6D90 | 4 | matched | unit name unconfirmed |
+| `MSL_C/MSL_Common/Src/extras` | `strupr` | 0x802C6D94 | 84 | matched | unit name unconfirmed |
 | `Runtime.PPCEABI.H/__mem` | `strlen` | 0x802D1270 | 28 | matched |  |
 | `Runtime.PPCEABI.H/__mem` | `__fill_mem` | 0x80005F34 | 180 | matched |  |
 | `Runtime.PPCEABI.H/__mem` | `memset` | 0x80005FE8 | 48 | matched |  |
