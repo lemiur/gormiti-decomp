@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 3381 / 24153 | 886632 / 5219548 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3382 / 24153 | 886716 / 5219548 |
+| **matched under the rules** (headline) | 3465 / 24153 | 948268 / 5219548 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3466 / 24153 | 948352 / 5219548 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 79 | 8432 |
-| linked from source in total (objdiff "complete") | 3461 | 895148 |
-| `Matching` units | 371 / 1232 | |
+| linked from source in total (objdiff "complete") | 3545 | 956784 |
+| `Matching` units | 376 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -4737,13 +4737,13 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `processCollision__26btBoxBoxCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80402B28 | 472 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `calculateTimeOfImpact__26btBoxBoxCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80402D00 | 8 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm` | `getAllContactManifolds__26btBoxBoxCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80402D08 | 312 | matched |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__ct__16btBoxBoxDetectorFP10btBoxShapeP10btBoxShape` | 0x80402E40 | 24 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dLineClosestApproach__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3PfPf` | 0x80402E58 | 244 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `intersectRectQuad2__FPfPfPf` | 0x80402F4C | 520 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `cullPoints2__FiPfiiPi` | 0x80403154 | 1052 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dBoxBox2__FRC9btVector3PCfRC9btVector3RC9btVector3PCfRC9btVector3R9btVector3PfPiiP12dContactGeomiRQ236btDiscreteCollisionDetectorInterface6Result` | 0x80403570 | 7068 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `getClosestPoints__16btBoxBoxDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8040510C | 692 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__dt__16btBoxBoxDetectorFv` | 0x804053C0 | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__ct__16btBoxBoxDetectorFP10btBoxShapeP10btBoxShape` | 0x80402E40 | 24 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dLineClosestApproach__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3PfPf` | 0x80402E58 | 244 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `intersectRectQuad2__FPfPfPf` | 0x80402F4C | 520 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `cullPoints2__FiPfiiPi` | 0x80403154 | 1052 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `dBoxBox2__FRC9btVector3PCfRC9btVector3RC9btVector3PCfRC9btVector3R9btVector3PfPiiP12dContactGeomiRQ236btDiscreteCollisionDetectorInterface6Result` | 0x80403570 | 7068 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `getClosestPoints__16btBoxBoxDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8040510C | 692 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btBoxBoxDetector` | `__dt__16btBoxBoxDetectorFv` | 0x804053C0 | 64 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getAabb__10btBoxShapeCFRC11btTransformR9btVector3R9btVector3` | 0x80405400 | 600 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `calculateLocalInertia__10btBoxShapeCFfR9btVector3` | 0x80405658 | 344 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btBoxShape` | `getPreferredPenetrationDirection__10btBoxShapeCFiR9btVector3` | 0x804057B0 | 268 | matched |  |
@@ -4941,26 +4941,26 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `calculateTimeOfImpact__33btConvexConcaveCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x804115A0 | 2832 | parked, 100% |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `__dt__Q233btConvexConcaveCollisionAlgorithm73LocalTriangleSphereCastCallback$7230btConvexConcaveCollisionAlgorithm_cppFv` | 0x804120B0 | 88 | parked, not written |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm` | `processTriangle__Q233btConvexConcaveCollisionAlgorithm73LocalTriangleSphereCastCallback$7230btConvexConcaveCollisionAlgorithm_cppFP9btVector3ii` | 0x80412108 | 524 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__Q223btConvexConvexAlgorithm10CreateFuncFP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x80412314 | 44 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__Q223btConvexConvexAlgorithm10CreateFuncFv` | 0x80412340 | 64 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__23btConvexConvexAlgorithmFv` | 0x80412380 | 148 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__24btPerturbedContactResultFv` | 0x80412414 | 64 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `processCollision__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412454 | 1060 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiA__17btGjkPairDetectorFP13btConvexShape` | 0x80412878 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiB__17btGjkPairDetectorFP13btConvexShape` | 0x80412880 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingDistance__17btGjkPairDetectorCFv` | 0x80412888 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingAxis__17btGjkPairDetectorCFv` | 0x80412890 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `btPlaneSpace1__FRC9btVector3R9btVector3R9btVector3` | 0x80412898 | 372 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__12btQuaternionFRC9btVector3RCf` | 0x80412A0C | 264 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__11btMatrix3x3FRC12btQuaternion` | 0x80412B14 | 208 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ml__FRC12btQuaternionRC12btQuaternion` | 0x80412BE4 | 188 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `inverse__12btQuaternionCFv` | 0x80412CA0 | 48 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__24btPerturbedContactResultFP16btManifoldResultRC11btTransformRC11btTransformRC11btTransformbP12btIDebugDraw` | 0x80412CD0 | 596 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `calculateTimeOfImpact__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412F24 | 772 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__15btGjkConvexCastFv` | 0x80413228 | 88 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `addContactPoint__24btPerturbedContactResultFRC9btVector3RC9btVector3f` | 0x80413280 | 3080 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getAllContactManifolds__23btConvexConvexAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80413E88 | 312 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `CreateCollisionAlgorithm__Q223btConvexConvexAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x80413FC0 | 172 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__Q223btConvexConvexAlgorithm10CreateFuncFP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x80412314 | 44 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__Q223btConvexConvexAlgorithm10CreateFuncFv` | 0x80412340 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__23btConvexConvexAlgorithmFv` | 0x80412380 | 148 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__24btPerturbedContactResultFv` | 0x80412414 | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `processCollision__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412454 | 1060 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiA__17btGjkPairDetectorFP13btConvexShape` | 0x80412878 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `setMinkowskiB__17btGjkPairDetectorFP13btConvexShape` | 0x80412880 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingDistance__17btGjkPairDetectorCFv` | 0x80412888 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getCachedSeparatingAxis__17btGjkPairDetectorCFv` | 0x80412890 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `btPlaneSpace1__FRC9btVector3R9btVector3R9btVector3` | 0x80412898 | 372 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__12btQuaternionFRC9btVector3RCf` | 0x80412A0C | 264 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__11btMatrix3x3FRC12btQuaternion` | 0x80412B14 | 208 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ml__FRC12btQuaternionRC12btQuaternion` | 0x80412BE4 | 188 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `inverse__12btQuaternionCFv` | 0x80412CA0 | 48 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__ct__24btPerturbedContactResultFP16btManifoldResultRC11btTransformRC11btTransformRC11btTransformbP12btIDebugDraw` | 0x80412CD0 | 596 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `calculateTimeOfImpact__23btConvexConvexAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80412F24 | 772 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `__dt__15btGjkConvexCastFv` | 0x80413228 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `addContactPoint__24btPerturbedContactResultFRC9btVector3RC9btVector3f` | 0x80413280 | 3080 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `getAllContactManifolds__23btConvexConvexAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80413E88 | 312 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm` | `CreateCollisionAlgorithm__Q223btConvexConvexAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x80413FC0 | 172 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `__ct__17btConvexHullShapeFPCfii` | 0x8041406C | 956 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `setLocalScaling__17btConvexHullShapeFRC9btVector3` | 0x80414428 | 36 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btConvexHullShape` | `addPoint__17btConvexHullShapeFRC9btVector3` | 0x8041444C | 348 | matched |  |
@@ -5194,25 +5194,25 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `__ct__17btGjkPairDetectorFPC13btConvexShapePC13btConvexShapeP22btVoronoiSimplexSolverP30btConvexPenetrationDepthSolver` | 0x8042B75C | 88 | matched |  |
 | `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `getClosestPoints__17btGjkPairDetectorFRCQ236btDiscreteCollisionDetectorInterface17ClosestPointInputRQ236btDiscreteCollisionDetectorInterface6ResultP12btIDebugDrawb` | 0x8042B7B4 | 3336 | matched |  |
 | `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkPairDetector` | `__dt__17btGjkPairDetectorFv` | 0x8042C4BC | 64 | matched |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGetHash__Fii` | 0x8042C4FC | 12 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGetAngle__FRC9btVector3RC9btVector3RC9btVector3` | 0x8042C508 | 208 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGenerateInternalEdgeInfo__FP22btBvhTriangleMeshShapeP17btTriangleInfoMap` | 0x8042C5D8 | 1168 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getUserPointer__16btCollisionShapeCFv` | 0x8042CA68 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__dt__23btConnectivityProcessorFv` | 0x8042CA70 | 88 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btNearestPointInLineSegment__FRC9btVector3RC9btVector3RC9btVector3R9btVector3` | 0x8042CAC8 | 356 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btClampNormal__FRC9btVector3RC9btVector3RC9btVector3fR9btVector3` | 0x8042CC2C | 1556 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btAdjustInternalEdgeContacts__FR15btManifoldPointPC17btCollisionObjectPC17btCollisionObjectiii` | 0x8042D240 | 2464 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getCollisionShape__17btCollisionObjectCFv` | 0x8042DBE0 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getRootCollisionShape__17btCollisionObjectCFv` | 0x8042DBE8 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `find__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashInt` | 0x8042DBF0 | 176 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__9btHashIntFi` | 0x8042DCA0 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getWorldTransform__17btCollisionObjectCFv` | 0x8042DCA8 | 4 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `quatRotate__FRC12btQuaternionRC9btVector3` | 0x8042DCAC | 372 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `invXform__11btTransformCFRC9btVector3` | 0x8042DE20 | 292 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `processTriangle__23btConnectivityProcessorFP9btVector3ii` | 0x8042DF44 | 1684 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__14btTriangleInfoFv` | 0x8042E5D8 | 28 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `insert__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashIntRC14btTriangleInfo` | 0x8042E5F4 | 2204 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__15btTriangleShapeFRC9btVector3RC9btVector3RC9btVector3` | 0x8042EE90 | 176 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGetHash__Fii` | 0x8042C4FC | 12 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGetAngle__FRC9btVector3RC9btVector3RC9btVector3` | 0x8042C508 | 208 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btGenerateInternalEdgeInfo__FP22btBvhTriangleMeshShapeP17btTriangleInfoMap` | 0x8042C5D8 | 1168 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getUserPointer__16btCollisionShapeCFv` | 0x8042CA68 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__dt__23btConnectivityProcessorFv` | 0x8042CA70 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btNearestPointInLineSegment__FRC9btVector3RC9btVector3RC9btVector3R9btVector3` | 0x8042CAC8 | 356 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btClampNormal__FRC9btVector3RC9btVector3RC9btVector3fR9btVector3` | 0x8042CC2C | 1556 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `btAdjustInternalEdgeContacts__FR15btManifoldPointPC17btCollisionObjectPC17btCollisionObjectiii` | 0x8042D240 | 2464 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getCollisionShape__17btCollisionObjectCFv` | 0x8042DBE0 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getRootCollisionShape__17btCollisionObjectCFv` | 0x8042DBE8 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `find__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashInt` | 0x8042DBF0 | 176 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__9btHashIntFi` | 0x8042DCA0 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `getWorldTransform__17btCollisionObjectCFv` | 0x8042DCA8 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `quatRotate__FRC12btQuaternionRC9btVector3` | 0x8042DCAC | 372 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `invXform__11btTransformCFRC9btVector3` | 0x8042DE20 | 292 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `processTriangle__23btConnectivityProcessorFP9btVector3ii` | 0x8042DF44 | 1684 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__14btTriangleInfoFv` | 0x8042E5D8 | 28 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `insert__38btHashMap<9btHashInt,14btTriangleInfo>FRC9btHashIntRC14btTriangleInfo` | 0x8042E5F4 | 2204 | matched |  |
+| `libs/bullet/src/BulletCollision/CollisionDispatch/btInternalEdgeUtility` | `__ct__15btTriangleShapeFRC9btVector3RC9btVector3RC9btVector3` | 0x8042EE90 | 176 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult` | `__ct__16btManifoldResultFP17btCollisionObjectP17btCollisionObject` | 0x8042EF40 | 288 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btManifoldResult` | `addContactPoint__16btManifoldResultFRC9btVector3RC9btVector3f` | 0x8042F060 | 2180 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btOptimizedBvh` | `__ct__14btOptimizedBvhFv` | 0x8042F8E4 | 60 | parked, 100% |  |
@@ -5256,23 +5256,23 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `getAabb__23btPolyhedralConvexShapeCFRC11btTransformR9btVector3R9btVector3` | 0x8043375C | 948 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `setLocalScaling__23btPolyhedralConvexShapeFRC9btVector3` | 0x80433B10 | 52 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionShapes/btPolyhedralConvexShape` | `recalcLocalAabb__23btPolyhedralConvexShapeFv` | 0x80433B44 | 608 | matched |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__ct__14btQuantizedBvhFv` | 0x80433DA4 | 184 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `setQuantizationValues__14btQuantizedBvhFRC9btVector3RC9btVector3f` | 0x80433E5C | 328 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__dt__14btQuantizedBvhFv` | 0x80433FA4 | 424 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `buildTree__14btQuantizedBvhFii` | 0x8043414C | 2092 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `updateSubtreeHeaders__14btQuantizedBvhFii` | 0x80434978 | 956 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `sortAndCalcSplittingIndex__14btQuantizedBvhFiii` | 0x80434D34 | 1760 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `calcSplittingAxis__14btQuantizedBvhFii` | 0x80435414 | 1456 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportAabbOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804359C4 | 2292 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTree__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804362B8 | 360 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkRecursiveQuantizedTreeAgainstQueryAabb__14btQuantizedBvhCFPC18btQuantizedBvhNodeP21btNodeOverlapCallbackPUsPUs` | 0x80436420 | 1216 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `testQuantizedAabbAgainstQuantizedAabb__FPCUsPCUsPCUsPCUs` | 0x804368E0 | 244 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x804369D4 | 1616 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x80437024 | 2592 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTree__14btQuantizedBvhCFP21btNodeOverlapCallbackPUsPUsii` | 0x80437A44 | 408 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportRayOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x80437BDC | 144 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportBoxCastOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x80437C6C | 36 | parked, 100% |  |
-| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `serialize__14btQuantizedBvhFPvUib` | 0x80437C90 | 2712 | parked, 100% |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__ct__14btQuantizedBvhFv` | 0x80433DA4 | 184 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `setQuantizationValues__14btQuantizedBvhFRC9btVector3RC9btVector3f` | 0x80433E5C | 328 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `__dt__14btQuantizedBvhFv` | 0x80433FA4 | 424 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `buildTree__14btQuantizedBvhFii` | 0x8043414C | 2092 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `updateSubtreeHeaders__14btQuantizedBvhFii` | 0x80434978 | 956 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `sortAndCalcSplittingIndex__14btQuantizedBvhFiii` | 0x80434D34 | 1760 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `calcSplittingAxis__14btQuantizedBvhFii` | 0x80435414 | 1456 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportAabbOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804359C4 | 2292 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTree__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x804362B8 | 360 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkRecursiveQuantizedTreeAgainstQueryAabb__14btQuantizedBvhCFPC18btQuantizedBvhNodeP21btNodeOverlapCallbackPUsPUs` | 0x80436420 | 1216 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `testQuantizedAabbAgainstQuantizedAabb__FPCUsPCUsPCUsPCUs` | 0x804368E0 | 244 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x804369D4 | 1616 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTreeAgainstRay__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3ii` | 0x80437024 | 2592 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `walkStacklessQuantizedTree__14btQuantizedBvhCFP21btNodeOverlapCallbackPUsPUsii` | 0x80437A44 | 408 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportRayOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3` | 0x80437BDC | 144 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `reportBoxCastOverlappingNodex__14btQuantizedBvhCFP21btNodeOverlapCallbackRC9btVector3RC9btVector3RC9btVector3RC9btVector3` | 0x80437C6C | 36 | matched |  |
+| `libs/bullet/src/BulletCollision/BroadphaseCollision/btQuantizedBvh` | `serialize__14btQuantizedBvhFPvUib` | 0x80437C90 | 2712 | matched |  |
 | `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `__ct__25btTriangleRaycastCallbackFRC9btVector3RC9btVector3Ui` | 0x80438728 | 108 | matched |  |
 | `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `processTriangle__25btTriangleRaycastCallbackFP9btVector3ii` | 0x80438794 | 1608 | matched |  |
 | `libs/bullet/src/BulletCollision/NarrowPhaseCollision/btRaycastCallback` | `__ct__28btTriangleConvexcastCallbackFPC13btConvexShapeRC11btTransformRC11btTransformRC11btTransformf` | 0x80438DDC | 608 | matched |  |
@@ -5399,97 +5399,97 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btContactConstraint` | `getVelocityInLocalPoint__11btRigidBodyCFRC9btVector3` | 0x80442F24 | 132 | matched |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btContinuousDynamicsWorld` | `updateVehicles__23btDiscreteDynamicsWorldFf` | 0x80442FA8 | 4 | matched |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btContinuousDynamicsWorld` | `setNumTasks__23btDiscreteDynamicsWorldFi` | 0x80442FAC | 4 | matched |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__ct__23btDiscreteDynamicsWorldFP12btDispatcherP21btBroadphaseInterfaceP18btConstraintSolverP24btCollisionConfiguration` | 0x80442FB0 | 368 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__23btDiscreteDynamicsWorldFv` | 0x80443120 | 336 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `saveKinematicState__23btDiscreteDynamicsWorldFf` | 0x80443270 | 168 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawWorld__23btDiscreteDynamicsWorldFv` | 0x80443318 | 2112 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `clearForces__23btDiscreteDynamicsWorldFv` | 0x80443B58 | 132 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `applyGravity__23btDiscreteDynamicsWorldFv` | 0x80443BDC | 164 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `synchronizeMotionStates__23btDiscreteDynamicsWorldFv` | 0x80443C80 | 1808 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `stepSimulation__23btDiscreteDynamicsWorldFfif` | 0x80444390 | 488 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `internalSingleStepSimulation__23btDiscreteDynamicsWorldFf` | 0x80444578 | 316 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `setGravity__23btDiscreteDynamicsWorldFRC9btVector3` | 0x804446B4 | 176 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getGravity__23btDiscreteDynamicsWorldCFv` | 0x80444764 | 36 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeRigidBody__23btDiscreteDynamicsWorldFP11btRigidBody` | 0x80444788 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addRigidBody__23btDiscreteDynamicsWorldFP11btRigidBody` | 0x8044478C | 172 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addRigidBody__23btDiscreteDynamicsWorldFP11btRigidBodyss` | 0x80444838 | 132 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `updateActions__23btDiscreteDynamicsWorldFf` | 0x804448BC | 132 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `updateActivationState__23btDiscreteDynamicsWorldFf` | 0x80444940 | 620 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addConstraint__23btDiscreteDynamicsWorldFP17btTypedConstraintb` | 0x80444BAC | 296 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyA__17btTypedConstraintFv` | 0x80444CD4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyB__17btTypedConstraintFv` | 0x80444CDC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeConstraint__23btDiscreteDynamicsWorldFP17btTypedConstraint` | 0x80444CE4 | 184 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addAction__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444D9C | 284 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeAction__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444EB8 | 124 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addVehicle__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F34 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeVehicle__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F44 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addCharacter__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F54 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeCharacter__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F64 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `solveConstraints__23btDiscreteDynamicsWorldFR19btContactSolverInfo` | 0x80444F74 | 1520 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `prepareSolve__18btConstraintSolverFii` | 0x80445564 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `allSolved__18btConstraintSolverFRC19btContactSolverInfoP12btIDebugDrawP12btStackAlloc` | 0x80445568 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `quickSortInternal<33btSortConstraintOnIslandPredicate>__42btAlignedObjectArray<P17btTypedConstraint>F33btSortConstraintOnIslandPredicateii_v` | 0x8044556C | 920 | parked, not written |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__ct__23btDiscreteDynamicsWorldFP12btDispatcherP21btBroadphaseInterfaceP18btConstraintSolverP24btCollisionConfiguration` | 0x80442FB0 | 368 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__23btDiscreteDynamicsWorldFv` | 0x80443120 | 336 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `saveKinematicState__23btDiscreteDynamicsWorldFf` | 0x80443270 | 168 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawWorld__23btDiscreteDynamicsWorldFv` | 0x80443318 | 2112 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `clearForces__23btDiscreteDynamicsWorldFv` | 0x80443B58 | 132 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `applyGravity__23btDiscreteDynamicsWorldFv` | 0x80443BDC | 164 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `synchronizeMotionStates__23btDiscreteDynamicsWorldFv` | 0x80443C80 | 1808 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `stepSimulation__23btDiscreteDynamicsWorldFfif` | 0x80444390 | 488 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `internalSingleStepSimulation__23btDiscreteDynamicsWorldFf` | 0x80444578 | 316 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `setGravity__23btDiscreteDynamicsWorldFRC9btVector3` | 0x804446B4 | 176 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getGravity__23btDiscreteDynamicsWorldCFv` | 0x80444764 | 36 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeRigidBody__23btDiscreteDynamicsWorldFP11btRigidBody` | 0x80444788 | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addRigidBody__23btDiscreteDynamicsWorldFP11btRigidBody` | 0x8044478C | 172 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addRigidBody__23btDiscreteDynamicsWorldFP11btRigidBodyss` | 0x80444838 | 132 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `updateActions__23btDiscreteDynamicsWorldFf` | 0x804448BC | 132 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `updateActivationState__23btDiscreteDynamicsWorldFf` | 0x80444940 | 620 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addConstraint__23btDiscreteDynamicsWorldFP17btTypedConstraintb` | 0x80444BAC | 296 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyA__17btTypedConstraintFv` | 0x80444CD4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyB__17btTypedConstraintFv` | 0x80444CDC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeConstraint__23btDiscreteDynamicsWorldFP17btTypedConstraint` | 0x80444CE4 | 184 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addAction__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444D9C | 284 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeAction__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444EB8 | 124 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addVehicle__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F34 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeVehicle__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F44 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addCharacter__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F54 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `removeCharacter__23btDiscreteDynamicsWorldFP17btActionInterface` | 0x80444F64 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `solveConstraints__23btDiscreteDynamicsWorldFR19btContactSolverInfo` | 0x80444F74 | 1520 | parked, 97.0% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `prepareSolve__18btConstraintSolverFii` | 0x80445564 | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `allSolved__18btConstraintSolverFRC19btContactSolverInfoP12btIDebugDrawP12btStackAlloc` | 0x80445568 | 4 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `quickSortInternal<33btSortConstraintOnIslandPredicate>__42btAlignedObjectArray<P17btTypedConstraint>F33btSortConstraintOnIslandPredicateii_v` | 0x8044556C | 920 | parked, 93.5% |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__Q223btDiscreteDynamicsWorld60InplaceSolverIslandCallback$10704btDiscreteDynamicsWorld_cppFv` | 0x80445904 | 64 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `calculateSimulationIslands__23btDiscreteDynamicsWorldFv` | 0x80445944 | 388 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `integrateTransforms__23btDiscreteDynamicsWorldFf` | 0x80445AC8 | 724 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__34btClosestNotMeConvexResultCallbackFv` | 0x80445D9C | 64 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `predictUnconstraintMotion__23btDiscreteDynamicsWorldFf` | 0x80445DDC | 196 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawSphere__23btDiscreteDynamicsWorldFfRC11btTransformRC9btVector3` | 0x80445EA0 | 2332 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawObject__23btDiscreteDynamicsWorldFRC11btTransformPC16btCollisionShapeRC9btVector3` | 0x804467BC | 4104 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getSphereCount__18btMultiSphereShapeCFv` | 0x804477C4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getSpherePosition__18btMultiSphereShapeCFi` | 0x804477CC | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getSphereRadius__18btMultiSphereShapeCFi` | 0x804477DC | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRadius__11btConeShapeCFv` | 0x804477EC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getHeight__11btConeShapeCFv` | 0x804477F4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConeUpIndex__11btConeShapeCFv` | 0x804477FC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpAxis__15btCylinderShapeCFv` | 0x80447804 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getHalfExtentsWithMargin__10btBoxShapeCFv` | 0x8044780C | 252 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__ct__17DebugDrawcallbackFP12btIDebugDrawRC11btTransformRC9btVector3` | 0x80447908 | 204 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getMeshInterface__25btConvexTriangleMeshShapeFv` | 0x804479D4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `isPolyhedral__16btCollisionShapeCFv` | 0x804479DC | 28 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__17DebugDrawcallbackFv` | 0x804479F8 | 104 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawConstraint__23btDiscreteDynamicsWorldFP17btTypedConstraint` | 0x80447A60 | 3476 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getDbgDrawSize__17btTypedConstraintFv` | 0x804487F4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraintType__17btTypedConstraintCFv` | 0x804487FC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getPivotInA__23btPoint2PointConstraintCFv` | 0x80448804 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawTransform__12btIDebugDrawFRC11btTransformf` | 0x8044880C | 832 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getPivotInB__23btPoint2PointConstraintCFv` | 0x80448B4C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyA__17btHingeConstraintFv` | 0x80448B54 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getAFrame__17btHingeConstraintFv` | 0x80448B5C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyB__17btHingeConstraintFv` | 0x80448B64 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getBFrame__17btHingeConstraintFv` | 0x80448B6C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getLowerLimit__17btHingeConstraintCFv` | 0x80448B74 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpperLimit__17btHingeConstraintCFv` | 0x80448B7C | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawArc__12btIDebugDrawFRC9btVector3RC9btVector3RC9btVector3ffffRC9btVector3bf` | 0x80448B84 | 1064 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getAFrame__21btConeTwistConstraintFv` | 0x80448FAC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getBFrame__21btConeTwistConstraintFv` | 0x80448FB4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getTwistSpan__21btConeTwistConstraintFv` | 0x80448FBC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getTwistAngle__21btConeTwistConstraintFv` | 0x80448FC4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformA__23btGeneric6DofConstraintCFv` | 0x80448FCC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformB__23btGeneric6DofConstraintCFv` | 0x80448FD4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRotationalLimitMotor__23btGeneric6DofConstraintFi` | 0x80448FDC | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawSpherePatch__12btIDebugDrawFRC9btVector3RC9btVector3RC9btVector3fffffRC9btVector3f` | 0x80448FEC | 1688 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getTranslationalLimitMotor__23btGeneric6DofConstraintFv` | 0x80449684 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawBox__12btIDebugDrawFRC9btVector3RC9btVector3RC11btTransformRC9btVector3` | 0x8044968C | 2072 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformA__18btSliderConstraintCFv` | 0x80449EA4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformB__18btSliderConstraintCFv` | 0x80449EAC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getLowerLinLimit__18btSliderConstraintFv` | 0x80449EB4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpperLinLimit__18btSliderConstraintFv` | 0x80449EBC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getLowerAngLimit__18btSliderConstraintFv` | 0x80449EC4 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpperAngLimit__18btSliderConstraintFv` | 0x80449ECC | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `setConstraintSolver__23btDiscreteDynamicsWorldFP18btConstraintSolver` | 0x80449ED4 | 84 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraintSolver__23btDiscreteDynamicsWorldFv` | 0x80449F28 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getNumConstraints__23btDiscreteDynamicsWorldCFv` | 0x80449F30 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraint__23btDiscreteDynamicsWorldFi` | 0x80449F38 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraint__23btDiscreteDynamicsWorldCFi` | 0x80449F48 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `internalProcessTriangleIndex__17DebugDrawcallbackFP9btVector3ii` | 0x80449F58 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `processTriangle__17DebugDrawcallbackFP9btVector3ii` | 0x80449F68 | 712 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `needsCollision__34btClosestNotMeConvexResultCallbackCFP17btBroadphaseProxy` | 0x8044A230 | 624 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addSingleResult__34btClosestNotMeConvexResultCallbackFRQ216btCollisionWorld17LocalConvexResultb` | 0x8044A4A0 | 568 | parked, not written |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `calculateSimulationIslands__23btDiscreteDynamicsWorldFv` | 0x80445944 | 388 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `integrateTransforms__23btDiscreteDynamicsWorldFf` | 0x80445AC8 | 724 | parked, 100% (MATCH-PENDING: R17, exceptions.md) |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__34btClosestNotMeConvexResultCallbackFv` | 0x80445D9C | 64 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `predictUnconstraintMotion__23btDiscreteDynamicsWorldFf` | 0x80445DDC | 196 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawSphere__23btDiscreteDynamicsWorldFfRC11btTransformRC9btVector3` | 0x80445EA0 | 2332 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawObject__23btDiscreteDynamicsWorldFRC11btTransformPC16btCollisionShapeRC9btVector3` | 0x804467BC | 4104 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getSphereCount__18btMultiSphereShapeCFv` | 0x804477C4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getSpherePosition__18btMultiSphereShapeCFi` | 0x804477CC | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getSphereRadius__18btMultiSphereShapeCFi` | 0x804477DC | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRadius__11btConeShapeCFv` | 0x804477EC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getHeight__11btConeShapeCFv` | 0x804477F4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConeUpIndex__11btConeShapeCFv` | 0x804477FC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpAxis__15btCylinderShapeCFv` | 0x80447804 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getHalfExtentsWithMargin__10btBoxShapeCFv` | 0x8044780C | 252 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__ct__17DebugDrawcallbackFP12btIDebugDrawRC11btTransformRC9btVector3` | 0x80447908 | 204 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getMeshInterface__25btConvexTriangleMeshShapeFv` | 0x804479D4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `isPolyhedral__16btCollisionShapeCFv` | 0x804479DC | 28 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `__dt__17DebugDrawcallbackFv` | 0x804479F8 | 104 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `debugDrawConstraint__23btDiscreteDynamicsWorldFP17btTypedConstraint` | 0x80447A60 | 3476 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getDbgDrawSize__17btTypedConstraintFv` | 0x804487F4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraintType__17btTypedConstraintCFv` | 0x804487FC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getPivotInA__23btPoint2PointConstraintCFv` | 0x80448804 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawTransform__12btIDebugDrawFRC11btTransformf` | 0x8044880C | 832 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getPivotInB__23btPoint2PointConstraintCFv` | 0x80448B4C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyA__17btHingeConstraintFv` | 0x80448B54 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getAFrame__17btHingeConstraintFv` | 0x80448B5C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRigidBodyB__17btHingeConstraintFv` | 0x80448B64 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getBFrame__17btHingeConstraintFv` | 0x80448B6C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getLowerLimit__17btHingeConstraintCFv` | 0x80448B74 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpperLimit__17btHingeConstraintCFv` | 0x80448B7C | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawArc__12btIDebugDrawFRC9btVector3RC9btVector3RC9btVector3ffffRC9btVector3bf` | 0x80448B84 | 1064 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getAFrame__21btConeTwistConstraintFv` | 0x80448FAC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getBFrame__21btConeTwistConstraintFv` | 0x80448FB4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getTwistSpan__21btConeTwistConstraintFv` | 0x80448FBC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getTwistAngle__21btConeTwistConstraintFv` | 0x80448FC4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformA__23btGeneric6DofConstraintCFv` | 0x80448FCC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformB__23btGeneric6DofConstraintCFv` | 0x80448FD4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getRotationalLimitMotor__23btGeneric6DofConstraintFi` | 0x80448FDC | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawSpherePatch__12btIDebugDrawFRC9btVector3RC9btVector3RC9btVector3fffffRC9btVector3f` | 0x80448FEC | 1688 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getTranslationalLimitMotor__23btGeneric6DofConstraintFv` | 0x80449684 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `drawBox__12btIDebugDrawFRC9btVector3RC9btVector3RC11btTransformRC9btVector3` | 0x8044968C | 2072 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformA__18btSliderConstraintCFv` | 0x80449EA4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getCalculatedTransformB__18btSliderConstraintCFv` | 0x80449EAC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getLowerLinLimit__18btSliderConstraintFv` | 0x80449EB4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpperLinLimit__18btSliderConstraintFv` | 0x80449EBC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getLowerAngLimit__18btSliderConstraintFv` | 0x80449EC4 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getUpperAngLimit__18btSliderConstraintFv` | 0x80449ECC | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `setConstraintSolver__23btDiscreteDynamicsWorldFP18btConstraintSolver` | 0x80449ED4 | 84 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraintSolver__23btDiscreteDynamicsWorldFv` | 0x80449F28 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getNumConstraints__23btDiscreteDynamicsWorldCFv` | 0x80449F30 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraint__23btDiscreteDynamicsWorldFi` | 0x80449F38 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getConstraint__23btDiscreteDynamicsWorldCFi` | 0x80449F48 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `internalProcessTriangleIndex__17DebugDrawcallbackFP9btVector3ii` | 0x80449F58 | 16 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `processTriangle__17DebugDrawcallbackFP9btVector3ii` | 0x80449F68 | 712 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `needsCollision__34btClosestNotMeConvexResultCallbackCFP17btBroadphaseProxy` | 0x8044A230 | 624 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `addSingleResult__34btClosestNotMeConvexResultCallbackFRQ216btCollisionWorld17LocalConvexResultb` | 0x8044A4A0 | 568 | parked, 100% |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `ProcessIsland__Q223btDiscreteDynamicsWorld60InplaceSolverIslandCallback$10704btDiscreteDynamicsWorld_cppFPP17btCollisionObjectiPP20btPersistentManifoldii` | 0x8044A6D8 | 352 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getWorldType__23btDiscreteDynamicsWorldCFv` | 0x8044A838 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `@4@internalProcessTriangleIndex__17DebugDrawcallbackFP9btVector3ii` | 0x8044A840 | 8 | parked, not written | compiler-generated thunk |
-| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `@4@__dt__17DebugDrawcallbackFv` | 0x8044A848 | 8 | parked, not written | compiler-generated thunk |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `getWorldType__23btDiscreteDynamicsWorldCFv` | 0x8044A838 | 8 | parked, 100% |  |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `@4@internalProcessTriangleIndex__17DebugDrawcallbackFP9btVector3ii` | 0x8044A840 | 8 | parked, 100% | compiler-generated thunk |
+| `libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld` | `@4@__dt__17DebugDrawcallbackFv` | 0x8044A848 | 8 | parked, 100% | compiler-generated thunk |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint` | `getAngle__23btGeneric6DofConstraintCFi` | 0x8044A850 | 16 | matched |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btRigidBody` | `__ct__11btRigidBodyFRCQ211btRigidBody27btRigidBodyConstructionInfo` | 0x8044A860 | 108 | matched |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btRigidBody` | `setupRigidBody__11btRigidBodyFRCQ211btRigidBody27btRigidBodyConstructionInfo` | 0x8044A8CC | 1824 | matched |  |
@@ -5536,27 +5536,27 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedAllocSetCustom__FPFUl_PvPFPv_v` | 0x80451CA4 | 52 | matched |  |
 | `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedAllocInternal__FUli` | 0x80451CD8 | 120 | matched |  |
 | `libs/bullet/src/LinearMath/btAlignedAllocator` | `btAlignedFreeInternal__FPv` | 0x80451D50 | 44 | matched |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `__ct__21BulletBinaryConverterFP20BulletObjectsHandler` | 0x80451D7C | 32 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `__dt__21BulletBinaryConverterFv` | 0x80451D9C | 64 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `loadFromMemory__21BulletBinaryConverterFPCcUl` | 0x80451DDC | 116 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readVector3__21BulletBinaryConverterFv` | 0x80451E50 | 496 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCapsuleShape__21BulletBinaryConverterFv` | 0x80452040 | 376 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readPlaneShape__21BulletBinaryConverterFv` | 0x804521B8 | 668 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCylinderShape__21BulletBinaryConverterFv` | 0x80452454 | 392 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readBoxShape__21BulletBinaryConverterFv` | 0x804525DC | 784 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readSphereShape__21BulletBinaryConverterFv` | 0x804528EC | 252 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readConvexHullShape__21BulletBinaryConverterFv` | 0x804529E8 | 692 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readTriMesh__21BulletBinaryConverterFv` | 0x80452C9C | 80 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readStridingMesh__21BulletBinaryConverterFv` | 0x80452CEC | 2460 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readInt__21BulletBinaryConverterFv` | 0x80453688 | 152 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readGimpactCompaundShape__21BulletBinaryConverterFv` | 0x80453720 | 2992 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCompaundShape__21BulletBinaryConverterFv` | 0x804542D0 | 2160 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCollisionShape__21BulletBinaryConverterFv` | 0x80454B40 | 332 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `read__21BulletBinaryConverterFPCcUl` | 0x80454C8C | 2328 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `get_primitive_triangle__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFiR19btPrimitiveTriangle` | 0x804555A4 | 4 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `get_primitive_box__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFiR6btAABB` | 0x804555A8 | 412 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `get_primitive_count__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFv` | 0x80455744 | 20 | parked, not written |  |
-| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `is_trimesh__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFv` | 0x80455758 | 8 | parked, not written |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `__ct__21BulletBinaryConverterFP20BulletObjectsHandler` | 0x80451D7C | 32 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `__dt__21BulletBinaryConverterFv` | 0x80451D9C | 64 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `loadFromMemory__21BulletBinaryConverterFPCcUl` | 0x80451DDC | 116 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readVector3__21BulletBinaryConverterFv` | 0x80451E50 | 496 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCapsuleShape__21BulletBinaryConverterFv` | 0x80452040 | 376 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readPlaneShape__21BulletBinaryConverterFv` | 0x804521B8 | 668 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCylinderShape__21BulletBinaryConverterFv` | 0x80452454 | 392 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readBoxShape__21BulletBinaryConverterFv` | 0x804525DC | 784 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readSphereShape__21BulletBinaryConverterFv` | 0x804528EC | 252 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readConvexHullShape__21BulletBinaryConverterFv` | 0x804529E8 | 692 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readTriMesh__21BulletBinaryConverterFv` | 0x80452C9C | 80 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readStridingMesh__21BulletBinaryConverterFv` | 0x80452CEC | 2460 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readInt__21BulletBinaryConverterFv` | 0x80453688 | 152 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readGimpactCompaundShape__21BulletBinaryConverterFv` | 0x80453720 | 2992 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCompaundShape__21BulletBinaryConverterFv` | 0x804542D0 | 2160 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `readCollisionShape__21BulletBinaryConverterFv` | 0x80454B40 | 332 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `read__21BulletBinaryConverterFPCcUl` | 0x80454C8C | 2328 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `get_primitive_triangle__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFiR19btPrimitiveTriangle` | 0x804555A4 | 4 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `get_primitive_box__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFiR6btAABB` | 0x804555A8 | 412 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `get_primitive_count__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFv` | 0x80455744 | 20 | matched |  |
+| `libs/bullet/Extras/BulletBinaryConverter/BinaryConverter` | `is_trimesh__Q222btGImpactCompoundShape24CompoundPrimitiveManagerCFv` | 0x80455758 | 8 | matched |  |
 | `libs/FMOD/src/fmod` | `FMOD_Memory_Initialize` | 0x80455760 | 424 | matched |  |
 | `libs/FMOD/src/fmod` | `FMOD_Memory_GetStats` | 0x80455908 | 168 | matched |  |
 | `libs/FMOD/src/fmod` | `FMOD_System_Create` | 0x804559B0 | 352 | matched |  |
