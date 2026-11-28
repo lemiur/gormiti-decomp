@@ -13,8 +13,9 @@
 extern "C" {
 #endif
 
-/* The fields of _rwDlTextureExt.flags. Name invented. */
-#define rwDLTEXTUREEXTNOTEXOBJ 0x01000000 /* the GX texture object has no sampler state of its own */
+/* The fields of _rwDlTextureExt.flags. Names invented. */
+#define rwDLTEXTUREEXTNOTEXOBJ  0x01000000 /* the GX texture object has no sampler state of its own */
+#define rwDLTEXTUREEXTPRELOADED 0x02000000 /* texture and TLUT are preloaded at fixed TMEM locations */
 
 /* The driver's data in a texture: its GX texture object. */
 typedef struct _rwDlTextureExt {
@@ -28,12 +29,21 @@ extern RwInt32 _RwGameCubeTextureExtOffset;
 #define TEXTUREEXTFROMTEXTURE(_tex) \
     ((_rwDlTextureExt*)(((RwUInt8*)(_tex)) + _RwGameCubeTextureExtOffset))
 
+/* Initializes the per-stage texture cache. */
+extern void _rwDlTextureCacheInit(void);
+
+/* Registers the driver's texture plugin extension. */
+extern void _rwDlTexturePluginAttach(void);
+
 /* Sets the texture's LOD bias, bias clamp, edge LOD and maximum anisotropy. */
 void RwGameCubeTextureSetLOD(RwTexture* texture, RwReal lodBias, RwUInt32 biasClamp,
                              RwUInt32 edgeLod, RwUInt32 maxAniso);
 
 /* Loads a texture into a GX texture map: the raster's texture object goes to the map the index names. */
 extern void _rwDlTextureSet(RwTexture* texture, RwInt32 index);
+
+/* Clears the driver's texture cache. */
+extern void _rwDlTextureCacheInit(void);
 
 #ifdef __cplusplus
 }

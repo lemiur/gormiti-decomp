@@ -46,6 +46,12 @@ RwUInt32 _rwDlRasterGetSize(RwRaster* raster);
 /* Allocates the pixels and palette of a raster created with rwRASTERDONTALLOCATE. */
 RwBool _rwDlTextureRasterCreate(RwRaster* raster, RwUInt32 numMipLevels);
 
+/* Driver standard callback for setting a texture raster. */
+RwBool _rwDlTextureSetRaster(void* pOut, void* pInOut, RwInt32 nI);
+
+/* Attaches a raster to a texture and resets the driver's texture extension flags. */
+RwBool _rwDlTextureSetRaster(void* textureIn, void* rasterIn, RwInt32 nI);
+
 #ifdef __cplusplus
 }
 #endif
