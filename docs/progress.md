@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 3465 / 24153 | 948268 / 5219548 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3466 / 24153 | 948352 / 5219548 |
-| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 79 | 8432 |
-| linked from source in total (objdiff "complete") | 3545 | 956784 |
-| `Matching` units | 376 / 1232 | |
+| **matched under the rules** (headline) | 3692 / 24152 | 1037388 / 5219464 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 3693 / 24152 | 1037472 / 5219464 |
+| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 80 | 8516 |
+| linked from source in total (objdiff "complete") | 3773 | 1045988 |
+| `Matching` units | 388 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24232 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -31,21 +31,21 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 <!-- ledger:begin status -->
 | unit | function | address | size | status | naming |
 |---|---|---|---|---|---|
-| `revolution/NdevExi2AD/DebuggerDriver` | `__DBMtrHandler` | 0x80503438 | 36 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `__DBIntrHandler` | 0x8050345C | 36 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBInitComm` | 0x80503480 | 92 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBInitInterrupts` | 0x805034DC | 84 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBQueryData` | 0x80503530 | 164 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBRead` | 0x805035D4 | 128 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBWrite` | 0x80503654 | 272 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBOpen` | 0x80503764 | 4 | parked, not written |  |
-| `revolution/NdevExi2AD/DebuggerDriver` | `DBClose` | 0x80503768 | 4 | parked, not written |  |
-| `revolution/NdevExi2AD/exi2` | `__EXI2Imm` | 0x8050376C | 744 | parked, not written |  |
-| `revolution/NdevExi2AD/exi2` | `__DBEXIInit` | 0x80503A54 | 188 | parked, not written |  |
-| `revolution/NdevExi2AD/exi2` | `__DBEXIReadReg` | 0x80503B10 | 292 | parked, not written |  |
-| `revolution/NdevExi2AD/exi2` | `__DBEXIWriteReg` | 0x80503C34 | 260 | parked, not written |  |
-| `revolution/NdevExi2AD/exi2` | `__DBEXIReadRam` | 0x80503D38 | 224 | parked, not written |  |
-| `revolution/NdevExi2AD/exi2` | `__DBEXIWriteRam` | 0x80503E18 | 224 | parked, not written |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `__DBMtrHandler` | 0x80503438 | 36 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `__DBIntrHandler` | 0x8050345C | 36 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBInitComm` | 0x80503480 | 92 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBInitInterrupts` | 0x805034DC | 84 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBQueryData` | 0x80503530 | 164 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBRead` | 0x805035D4 | 128 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBWrite` | 0x80503654 | 272 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBOpen` | 0x80503764 | 4 | matched |  |
+| `revolution/NdevExi2AD/DebuggerDriver` | `DBClose` | 0x80503768 | 4 | matched |  |
+| `revolution/NdevExi2AD/exi2` | `__EXI2Imm` | 0x8050376C | 744 | matched |  |
+| `revolution/NdevExi2AD/exi2` | `__DBEXIInit` | 0x80503A54 | 188 | matched |  |
+| `revolution/NdevExi2AD/exi2` | `__DBEXIReadReg` | 0x80503B10 | 292 | matched |  |
+| `revolution/NdevExi2AD/exi2` | `__DBEXIWriteReg` | 0x80503C34 | 260 | matched |  |
+| `revolution/NdevExi2AD/exi2` | `__DBEXIReadRam` | 0x80503D38 | 224 | matched |  |
+| `revolution/NdevExi2AD/exi2` | `__DBEXIWriteRam` | 0x80503E18 | 224 | matched |  |
 | `MSL_C/MSL_Common/Src/alloc` | `Block_subBlock` | 0x802B60C0 | 516 | parked, not written |  |
 | `MSL_C/MSL_Common/Src/alloc` | `Block_link` | 0x802B62C4 | 336 | parked, not written |  |
 | `MSL_C/MSL_Common/Src/alloc` | `SubBlock_merge_next` | 0x802B6414 | 168 | parked, not written |  |
@@ -941,233 +941,233 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/hbm/sound/seq` | `HBMSEQSetState` | 0x80374BD0 | 324 | parked, not written |  |
 | `revolution/hbm/sound/seq` | `HBMSEQGetState` | 0x80374D20 | 8 | parked, not written |  |
 | `revolution/hbm/sound/seq` | `HBMSEQSetVolume` | 0x80374D30 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadNoAlloc` | 0x80374D40 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadNoFree` | 0x80374D50 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledVSM` | 0x80374D60 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledTRN` | 0x80374D70 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledGTR` | 0x80374D80 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledDRM` | 0x80374D90 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledTKO` | 0x80374DA0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledTBL` | 0x80374DB0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsEnabledBLK` | 0x80374DC0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WBCSetupCalibration` | 0x80374DD0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WBCGetCalibrationStatus` | 0x80374DE0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WBCGetBatteryLevel` | 0x80374DF0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WBCRead` | 0x80374E00 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WBCSetZEROPoint` | 0x80374E10 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WBCGetTGCWeight` | 0x80374E20 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `OnShutdown` | 0x80374E30 | 428 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadSendDataSub` | 0x80374FE0 | 452 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCalcRadioQuality` | 0x803751B0 | 272 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadFmt2Size` | 0x803752C0 | 108 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadIsControllerDataChanged` | 0x80375330 | 3248 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCalcRecalibration` | 0x80375FE0 | 232 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCalcControllerData` | 0x803760D0 | 404 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadManageHandler` | 0x80376270 | 2632 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadManageHandler0` | 0x80376CC0 | 32 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadClearControlBlock` | 0x80376CE0 | 820 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadInitSub` | 0x80377020 | 656 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADInit` | 0x803772B0 | 112 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADStartFastSimpleSync` | 0x80377320 | 4 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADStopSimpleSync` | 0x80377330 | 4 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetSimpleSyncCallback` | 0x80377340 | 4 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADRegisterAllocator` | 0x80377350 | 4 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetStatus` | 0x80377360 | 4 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetRadioSensitivity` | 0x80377370 | 68 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetSensorBarPosition` | 0x803773C0 | 52 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadSetupConnectionCallback` | 0x80377400 | 204 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadAbortConnectionCallback` | 0x803774D0 | 232 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadInitConnectionCallback` | 0x803775C0 | 2252 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadRetrieveChannel` | 0x80377E90 | 288 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadConnectionCallback` | 0x80377FB0 | 1156 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadReceiveCallback` | 0x80378440 | 36 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetAccGravityUnit` | 0x80378470 | 212 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadDisconnectCallback` | 0x80378550 | 36 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADDisconnect` | 0x80378580 | 192 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetAutoSleepTime` | 0x80378640 | 52 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADProbe` | 0x80378680 | 140 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetSamplingCallback` | 0x80378710 | 136 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetConnectCallback` | 0x803787A0 | 136 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetExtensionCallback` | 0x80378830 | 92 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetDataFormat` | 0x80378890 | 68 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetDataFormat` | 0x803788E0 | 192 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadInfoCallback` | 0x803789A0 | 84 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetInfoAsync` | 0x80378A00 | 544 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADControlMotor` | 0x80378C20 | 204 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADEnableMotor` | 0x80378CF0 | 52 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsMotorEnabled` | 0x80378D30 | 52 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADControlLed` | 0x80378D70 | 488 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSaveConfig` | 0x80378F60 | 172 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADRead` | 0x80379010 | 152 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetAutoSamplingBuf` | 0x803790B0 | 348 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetLatestIndexInBuf` | 0x80379210 | 88 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiExcludeButton` | 0x80379270 | 284 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiCopyOut` | 0x80379390 | 252 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsSpeakerEnabled` | 0x80379490 | 68 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADControlSpeaker` | 0x803794E0 | 5628 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetSpeakerVolume` | 0x8037AAE0 | 52 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetSpeakerVolume` | 0x8037AB20 | 80 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadIsBusyStream` | 0x8037AB70 | 312 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADCanSendStreamData` | 0x8037ACB0 | 132 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSendStreamData` | 0x8037AD40 | 528 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADGetDpdSensitivity` | 0x8037AF50 | 52 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsDpdEnabled` | 0x8037AF90 | 68 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadDpdCallback` | 0x8037AFE0 | 56 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADControlDpd` | 0x8037B020 | 4224 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADControlBLC` | 0x8037C0A0 | 548 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiGetMplsStatus` | 0x8037C2D0 | 108 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadMplsCallback` | 0x8037C340 | 4452 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiControlMpls` | 0x8037D4B0 | 872 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiGetMplsCalibration` | 0x8037D820 | 212 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiSendSetReportType` | 0x8037D900 | 652 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiSendWriteDataCmd` | 0x8037DB90 | 436 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiSendWriteData` | 0x8037DD50 | 440 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiSendReadData` | 0x8037DF10 | 428 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiIsAvailableCmdQueue` | 0x8037E0C0 | 136 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADiClearQueue` | 0x8037E150 | 96 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADIsUsedCallbackByKPAD` | 0x8037E1B0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `WPADSetCallbackByKPAD` | 0x8037E1C0 | 8 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertFailed` | 0x8037E1D0 | 224 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertCalcModX` | 0x8037E2B0 | 284 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertCalcModY` | 0x8037E3D0 | 284 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertChallengeCallback` | 0x8037E4F0 | 100 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertProbeReadyCallback` | 0x8037E560 | 216 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertGetParamCallback` | 0x8037E640 | 360 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertVerifyParamY` | 0x8037E7B0 | 740 | parked, not written |  |
-| `revolution/wpad/WPAD` | `__wpadCertWork` | 0x8037EAA0 | 3332 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadAbortInitExtension` | 0x8037F7B0 | 404 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetDevConfig` | 0x8037F950 | 2656 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadCheckCalibration` | 0x803803B0 | 320 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetClConfig` | 0x803804F0 | 192 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig` | 0x803805B0 | 2096 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig2` | 0x80380DE0 | 456 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadIsExtEncryptMain` | 0x80380FB0 | 72 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetExtType` | 0x80381000 | 1708 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadGetGameInfo` | 0x803816B0 | 420 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__wpadCheckDataFormat` | 0x80381860 | 288 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `WPADiHIDParser` | 0x80381980 | 320 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_20_status_report` | 0x80381AC0 | 1088 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_21_user_data` | 0x80381F00 | 880 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_22_ack` | 0x80382270 | 264 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_dpd_data` | 0x80382380 | 1172 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_dpdex_data` | 0x80382820 | 632 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_cl_data` | 0x80382AA0 | 1356 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_bl_data` | 0x80382FF0 | 256 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_vs_data` | 0x803830F0 | 376 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_mp_data` | 0x80383270 | 2304 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__parse_ext_data` | 0x80383B70 | 1324 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_30_data_type` | 0x803840A0 | 52 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_31_data_type` | 0x803840E0 | 208 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_32_data_type` | 0x803841B0 | 68 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_33_data_type` | 0x80384200 | 268 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_34_data_type` | 0x80384310 | 68 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_35_data_type` | 0x80384360 | 224 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_36_data_type` | 0x80384440 | 168 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_37_data_type` | 0x803844F0 | 336 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_3d_data_type` | 0x80384640 | 40 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_3e_data_type` | 0x80384670 | 360 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_3f_data_type` | 0x803847E0 | 344 | parked, not written |  |
-| `revolution/wpad/WPADHIDParser` | `__a1_unused_report` | 0x80384940 | 4 | parked, not written |  |
-| `revolution/wpad/WPADEncrypt` | `WPADiCreateKey` | 0x80384950 | 1496 | parked, not written |  |
-| `revolution/wpad/WPADEncrypt` | `WPADiCreateKeyFor3rd` | 0x80384F30 | 1520 | parked, not written |  |
-| `revolution/wpad/WPADEncrypt` | `WPADiDecode` | 0x80385520 | 740 | parked, not written |  |
-| `revolution/wpad/WPADMem` | `WPADiClearMemBlock` | 0x80385810 | 44 | parked, not written |  |
-| `revolution/wpad/WPADMem` | `WPADWriteExtReg` | 0x80385840 | 212 | parked, not written |  |
-| `revolution/wpad/lint` | `LINTCmp` | 0x80385920 | 128 | parked, not written |  |
-| `revolution/wpad/lint` | `LINTLshift` | 0x803859A0 | 716 | parked, not written |  |
-| `revolution/wpad/lint` | `LINTMsb` | 0x80385C70 | 212 | parked, not written |  |
-| `revolution/wpad/lint` | `LINTSub` | 0x80385D50 | 268 | parked, not written |  |
-| `revolution/wpad/lint` | `LINTMul` | 0x80385E60 | 812 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDIsLinkedWBC` | 0x80386190 | 8 | parked, not written |  |
-| `revolution/wpad/WUD` | `App_MEMalloc` | 0x803861A0 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `App_MEMfree` | 0x803861C0 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncFlushCallback` | 0x803861E0 | 52 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncPrepareSearch` | 0x80386220 | 344 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncTryConnect` | 0x80386380 | 344 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncVirginStandard` | 0x803864E0 | 1004 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncStoredDevInfoToNand` | 0x803868D0 | 288 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudOpenWiiFitCallback` | 0x803869F0 | 108 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSeekWiiFitCallback` | 0x80386A60 | 116 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudUpdateWiiFitCallback` | 0x80386AE0 | 108 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudCloseWiiFitCallback` | 0x80386B50 | 68 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncDone` | 0x80386BA0 | 344 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncHandler` | 0x80386D00 | 2508 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSyncHandler0` | 0x803876D0 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudDeleteFlushCallback` | 0x803876F0 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudDeleteDisconnectAll` | 0x80387710 | 152 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudDeleteCleanupDatabase` | 0x803877B0 | 516 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudDeleteHandler` | 0x803879C0 | 624 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudDeleteHandler0` | 0x80387C30 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudStackCheckDeviceInfo` | 0x80387C50 | 268 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudStackHandler` | 0x80387D60 | 384 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudStackHandler0` | 0x80387EE0 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudInitFlushCallback` | 0x80387F00 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudInitDevInfo` | 0x80387F20 | 1360 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudNandResultCallback` | 0x80388470 | 128 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudNandFlushCallback` | 0x803884F0 | 24 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudGetDevInfoFromWiiFit` | 0x80388510 | 1076 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudInitHandler` | 0x80388950 | 324 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudInitHandler0` | 0x80388AA0 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudShutdownFlushCallback` | 0x80388AC0 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudShutdownHandler` | 0x80388AE0 | 180 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudShutdownHandler0` | 0x80388BA0 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudClearControlBlock` | 0x80388BC0 | 900 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDInit` | 0x80388F50 | 260 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDRegisterAllocator` | 0x80389060 | 76 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDShutdown` | 0x803890B0 | 528 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDGetStatus` | 0x803892C0 | 60 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDGetBufferStatus` | 0x80389300 | 72 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetSniffMode` | 0x80389350 | 108 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetSyncSimpleCallback` | 0x803893C0 | 76 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudStartSyncDevice` | 0x80389410 | 332 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDStartFastSyncSimple` | 0x80389560 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDCancelSyncDevice` | 0x80389580 | 144 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDStopSyncSimple` | 0x80389610 | 136 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetDisableChannel` | 0x803896A0 | 192 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetHidRecvCallback` | 0x80389760 | 76 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetHidConnCallback` | 0x803897B0 | 76 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetVisibility` | 0x80389800 | 88 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudModuleRebootCallback` | 0x80389860 | 4 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudInstallPatchCallback` | 0x80389870 | 204 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudWritePatchCallback` | 0x80389940 | 560 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudRemovePatchCallback` | 0x80389B70 | 376 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSuperPeekPokeCallback` | 0x80389CF0 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudInitSub` | 0x80389D10 | 352 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiRegisterDevice` | 0x80389E70 | 304 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiRemoveDevice` | 0x80389FA0 | 260 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiGetDevInfo` | 0x8038A0B0 | 216 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveTopSmpDevInfoPtr` | 0x8038A190 | 276 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveBottomSmpDevInfoPtr` | 0x8038A2B0 | 276 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveTopOfDisconnectedSmpDevice` | 0x8038A3D0 | 360 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveTopStdDevInfoPtr` | 0x8038A540 | 276 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveBottomStdDevInfoPtr` | 0x8038A660 | 276 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveTopOfDisconnectedStdDevice` | 0x8038A780 | 400 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiMoveTopOfUnusedStdDevice` | 0x8038A910 | 408 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDIsBusy` | 0x8038AAB0 | 116 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudCleanupStackCallback` | 0x8038AB30 | 32 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSecurityEventStackCallback` | 0x8038AB50 | 884 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudSearchEventStackCallback` | 0x8038AED0 | 324 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudVendorSpecificEventStackCallback` | 0x8038B020 | 632 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudDeviceStatusEventStackCallback` | 0x8038B2A0 | 28 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudLinkKeyEventStackCallback` | 0x8038B2C0 | 496 | parked, not written |  |
-| `revolution/wpad/WUD` | `__wudPowerMangeEventStackCallback` | 0x8038B4B0 | 156 | parked, not written |  |
-| `revolution/wpad/WUD` | `_WUDGetDevAddr` | 0x8038B550 | 84 | parked, not written |  |
-| `revolution/wpad/WUD` | `_WUDGetQueuedSize` | 0x8038B5B0 | 88 | parked, not written |  |
-| `revolution/wpad/WUD` | `_WUDGetNotAckedSize` | 0x8038B610 | 88 | parked, not written |  |
-| `revolution/wpad/WUD` | `_WUDGetLinkNumber` | 0x8038B670 | 60 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiGetDiscoverDevice` | 0x8038B6B0 | 12 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDSetDeviceHistory` | 0x8038B6C0 | 116 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDIsLatestDevice` | 0x8038B740 | 84 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDUpdateSCSetting` | 0x8038B7A0 | 76 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiSetDevAddrForHandle` | 0x8038B7F0 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiGetDevAddrForHandle` | 0x8038B810 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiSetQueueSizeForHandle` | 0x8038B830 | 20 | parked, not written |  |
-| `revolution/wpad/WUD` | `WUDiSetNotAckNumForHandle` | 0x8038B850 | 20 | parked, not written |  |
-| `revolution/wpad/WUDHidHost` | `WUDiHidHostEventCallback` | 0x8038B870 | 1040 | parked, not written |  |
-| `revolution/wpad/WUDHidHost` | `bta_hh_co_data` | 0x8038BC80 | 40 | parked, not written |  |
-| `revolution/wpad/WUDHidHost` | `bta_hh_co_open` | 0x8038BCB0 | 4 | parked, not written |  |
-| `revolution/wpad/WUDHidHost` | `bta_hh_co_close` | 0x8038BCC0 | 4 | parked, not written |  |
-| `revolution/wpad/WUDHidHost` | `bta_dm_co_get_compress_memory` | 0x8038BCD0 | 8 | parked, not written |  |
+| `revolution/wpad/WPAD` | `__wpadNoAlloc` | 0x80374D40 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadNoFree` | 0x80374D50 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledVSM` | 0x80374D60 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledTRN` | 0x80374D70 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledGTR` | 0x80374D80 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledDRM` | 0x80374D90 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledTKO` | 0x80374DA0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledTBL` | 0x80374DB0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsEnabledBLK` | 0x80374DC0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WBCSetupCalibration` | 0x80374DD0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WBCGetCalibrationStatus` | 0x80374DE0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WBCGetBatteryLevel` | 0x80374DF0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WBCRead` | 0x80374E00 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WBCSetZEROPoint` | 0x80374E10 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WBCGetTGCWeight` | 0x80374E20 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `OnShutdown` | 0x80374E30 | 428 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadSendDataSub` | 0x80374FE0 | 452 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCalcRadioQuality` | 0x803751B0 | 272 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadFmt2Size` | 0x803752C0 | 108 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadIsControllerDataChanged` | 0x80375330 | 3248 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCalcRecalibration` | 0x80375FE0 | 232 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCalcControllerData` | 0x803760D0 | 404 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadManageHandler` | 0x80376270 | 2632 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadManageHandler0` | 0x80376CC0 | 32 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadClearControlBlock` | 0x80376CE0 | 820 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadInitSub` | 0x80377020 | 656 | matched |  |
+| `revolution/wpad/WPAD` | `WPADInit` | 0x803772B0 | 112 | matched |  |
+| `revolution/wpad/WPAD` | `WPADStartFastSimpleSync` | 0x80377320 | 4 | matched |  |
+| `revolution/wpad/WPAD` | `WPADStopSimpleSync` | 0x80377330 | 4 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetSimpleSyncCallback` | 0x80377340 | 4 | matched |  |
+| `revolution/wpad/WPAD` | `WPADRegisterAllocator` | 0x80377350 | 4 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetStatus` | 0x80377360 | 4 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetRadioSensitivity` | 0x80377370 | 68 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetSensorBarPosition` | 0x803773C0 | 52 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadSetupConnectionCallback` | 0x80377400 | 204 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadAbortConnectionCallback` | 0x803774D0 | 232 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadInitConnectionCallback` | 0x803775C0 | 2252 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadRetrieveChannel` | 0x80377E90 | 288 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadConnectionCallback` | 0x80377FB0 | 1156 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadReceiveCallback` | 0x80378440 | 36 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetAccGravityUnit` | 0x80378470 | 212 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadDisconnectCallback` | 0x80378550 | 36 | matched |  |
+| `revolution/wpad/WPAD` | `WPADDisconnect` | 0x80378580 | 192 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetAutoSleepTime` | 0x80378640 | 52 | matched |  |
+| `revolution/wpad/WPAD` | `WPADProbe` | 0x80378680 | 140 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetSamplingCallback` | 0x80378710 | 136 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetConnectCallback` | 0x803787A0 | 136 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetExtensionCallback` | 0x80378830 | 92 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetDataFormat` | 0x80378890 | 68 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetDataFormat` | 0x803788E0 | 192 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadInfoCallback` | 0x803789A0 | 84 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetInfoAsync` | 0x80378A00 | 544 | matched |  |
+| `revolution/wpad/WPAD` | `WPADControlMotor` | 0x80378C20 | 204 | matched |  |
+| `revolution/wpad/WPAD` | `WPADEnableMotor` | 0x80378CF0 | 52 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsMotorEnabled` | 0x80378D30 | 52 | matched |  |
+| `revolution/wpad/WPAD` | `WPADControlLed` | 0x80378D70 | 488 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSaveConfig` | 0x80378F60 | 172 | matched |  |
+| `revolution/wpad/WPAD` | `WPADRead` | 0x80379010 | 152 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetAutoSamplingBuf` | 0x803790B0 | 348 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetLatestIndexInBuf` | 0x80379210 | 88 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiExcludeButton` | 0x80379270 | 284 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiCopyOut` | 0x80379390 | 252 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsSpeakerEnabled` | 0x80379490 | 68 | matched |  |
+| `revolution/wpad/WPAD` | `WPADControlSpeaker` | 0x803794E0 | 5628 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetSpeakerVolume` | 0x8037AAE0 | 52 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetSpeakerVolume` | 0x8037AB20 | 80 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadIsBusyStream` | 0x8037AB70 | 312 | matched |  |
+| `revolution/wpad/WPAD` | `WPADCanSendStreamData` | 0x8037ACB0 | 132 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSendStreamData` | 0x8037AD40 | 528 | matched |  |
+| `revolution/wpad/WPAD` | `WPADGetDpdSensitivity` | 0x8037AF50 | 52 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsDpdEnabled` | 0x8037AF90 | 68 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadDpdCallback` | 0x8037AFE0 | 56 | matched |  |
+| `revolution/wpad/WPAD` | `WPADControlDpd` | 0x8037B020 | 4224 | matched |  |
+| `revolution/wpad/WPAD` | `WPADControlBLC` | 0x8037C0A0 | 548 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiGetMplsStatus` | 0x8037C2D0 | 108 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadMplsCallback` | 0x8037C340 | 4452 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiControlMpls` | 0x8037D4B0 | 872 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiGetMplsCalibration` | 0x8037D820 | 212 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiSendSetReportType` | 0x8037D900 | 652 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiSendWriteDataCmd` | 0x8037DB90 | 436 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiSendWriteData` | 0x8037DD50 | 440 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiSendReadData` | 0x8037DF10 | 428 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiIsAvailableCmdQueue` | 0x8037E0C0 | 136 | matched |  |
+| `revolution/wpad/WPAD` | `WPADiClearQueue` | 0x8037E150 | 96 | matched |  |
+| `revolution/wpad/WPAD` | `WPADIsUsedCallbackByKPAD` | 0x8037E1B0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `WPADSetCallbackByKPAD` | 0x8037E1C0 | 8 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertFailed` | 0x8037E1D0 | 224 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertCalcModX` | 0x8037E2B0 | 284 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertCalcModY` | 0x8037E3D0 | 284 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertChallengeCallback` | 0x8037E4F0 | 100 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertProbeReadyCallback` | 0x8037E560 | 216 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertGetParamCallback` | 0x8037E640 | 360 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertVerifyParamY` | 0x8037E7B0 | 740 | matched |  |
+| `revolution/wpad/WPAD` | `__wpadCertWork` | 0x8037EAA0 | 3332 | matched |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadAbortInitExtension` | 0x8037F7B0 | 404 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetDevConfig` | 0x8037F950 | 2656 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadCheckCalibration` | 0x803803B0 | 320 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetClConfig` | 0x803804F0 | 192 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig` | 0x803805B0 | 2096 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetExtConfig2` | 0x80380DE0 | 456 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadIsExtEncryptMain` | 0x80380FB0 | 72 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetExtType` | 0x80381000 | 1708 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadGetGameInfo` | 0x803816B0 | 420 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__wpadCheckDataFormat` | 0x80381860 | 288 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `WPADiHIDParser` | 0x80381980 | 320 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_20_status_report` | 0x80381AC0 | 1088 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_21_user_data` | 0x80381F00 | 880 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_22_ack` | 0x80382270 | 264 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_dpd_data` | 0x80382380 | 1172 | parked, 98.1% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_dpdex_data` | 0x80382820 | 632 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_cl_data` | 0x80382AA0 | 1356 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_bl_data` | 0x80382FF0 | 256 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_vs_data` | 0x803830F0 | 376 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_mp_data` | 0x80383270 | 2304 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__parse_ext_data` | 0x80383B70 | 1324 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_30_data_type` | 0x803840A0 | 52 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_31_data_type` | 0x803840E0 | 208 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_32_data_type` | 0x803841B0 | 68 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_33_data_type` | 0x80384200 | 268 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_34_data_type` | 0x80384310 | 68 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_35_data_type` | 0x80384360 | 224 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_36_data_type` | 0x80384440 | 168 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_37_data_type` | 0x803844F0 | 336 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_3d_data_type` | 0x80384640 | 40 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_3e_data_type` | 0x80384670 | 360 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_3f_data_type` | 0x803847E0 | 344 | parked, 100% |  |
+| `revolution/wpad/WPADHIDParser` | `__a1_unused_report` | 0x80384940 | 4 | parked, 100% |  |
+| `revolution/wpad/WPADEncrypt` | `WPADiCreateKey` | 0x80384950 | 1496 | matched |  |
+| `revolution/wpad/WPADEncrypt` | `WPADiCreateKeyFor3rd` | 0x80384F30 | 1520 | matched |  |
+| `revolution/wpad/WPADEncrypt` | `WPADiDecode` | 0x80385520 | 740 | matched |  |
+| `revolution/wpad/WPADMem` | `WPADiClearMemBlock` | 0x80385810 | 44 | matched |  |
+| `revolution/wpad/WPADMem` | `WPADWriteExtReg` | 0x80385840 | 212 | matched |  |
+| `revolution/wpad/lint` | `LINTCmp` | 0x80385920 | 128 | parked, 100% |  |
+| `revolution/wpad/lint` | `LINTLshift` | 0x803859A0 | 716 | parked, 100% |  |
+| `revolution/wpad/lint` | `LINTMsb` | 0x80385C70 | 212 | parked, 100% |  |
+| `revolution/wpad/lint` | `LINTSub` | 0x80385D50 | 268 | parked, 100% |  |
+| `revolution/wpad/lint` | `LINTMul` | 0x80385E60 | 812 | parked, 96.7% |  |
+| `revolution/wpad/WUD` | `WUDIsLinkedWBC` | 0x80386190 | 8 | matched |  |
+| `revolution/wpad/WUD` | `App_MEMalloc` | 0x803861A0 | 20 | matched |  |
+| `revolution/wpad/WUD` | `App_MEMfree` | 0x803861C0 | 20 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncFlushCallback` | 0x803861E0 | 52 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncPrepareSearch` | 0x80386220 | 344 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncTryConnect` | 0x80386380 | 344 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncVirginStandard` | 0x803864E0 | 1004 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncStoredDevInfoToNand` | 0x803868D0 | 288 | matched |  |
+| `revolution/wpad/WUD` | `__wudOpenWiiFitCallback` | 0x803869F0 | 108 | matched |  |
+| `revolution/wpad/WUD` | `__wudSeekWiiFitCallback` | 0x80386A60 | 116 | matched |  |
+| `revolution/wpad/WUD` | `__wudUpdateWiiFitCallback` | 0x80386AE0 | 108 | matched |  |
+| `revolution/wpad/WUD` | `__wudCloseWiiFitCallback` | 0x80386B50 | 68 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncDone` | 0x80386BA0 | 344 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncHandler` | 0x80386D00 | 2508 | matched |  |
+| `revolution/wpad/WUD` | `__wudSyncHandler0` | 0x803876D0 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudDeleteFlushCallback` | 0x803876F0 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudDeleteDisconnectAll` | 0x80387710 | 152 | matched |  |
+| `revolution/wpad/WUD` | `__wudDeleteCleanupDatabase` | 0x803877B0 | 516 | matched |  |
+| `revolution/wpad/WUD` | `__wudDeleteHandler` | 0x803879C0 | 624 | matched |  |
+| `revolution/wpad/WUD` | `__wudDeleteHandler0` | 0x80387C30 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudStackCheckDeviceInfo` | 0x80387C50 | 268 | matched |  |
+| `revolution/wpad/WUD` | `__wudStackHandler` | 0x80387D60 | 384 | matched |  |
+| `revolution/wpad/WUD` | `__wudStackHandler0` | 0x80387EE0 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudInitFlushCallback` | 0x80387F00 | 20 | matched |  |
+| `revolution/wpad/WUD` | `__wudInitDevInfo` | 0x80387F20 | 1360 | matched |  |
+| `revolution/wpad/WUD` | `__wudNandResultCallback` | 0x80388470 | 128 | matched |  |
+| `revolution/wpad/WUD` | `__wudNandFlushCallback` | 0x803884F0 | 24 | matched |  |
+| `revolution/wpad/WUD` | `__wudGetDevInfoFromWiiFit` | 0x80388510 | 1076 | matched |  |
+| `revolution/wpad/WUD` | `__wudInitHandler` | 0x80388950 | 324 | matched |  |
+| `revolution/wpad/WUD` | `__wudInitHandler0` | 0x80388AA0 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudShutdownFlushCallback` | 0x80388AC0 | 20 | matched |  |
+| `revolution/wpad/WUD` | `__wudShutdownHandler` | 0x80388AE0 | 180 | matched |  |
+| `revolution/wpad/WUD` | `__wudShutdownHandler0` | 0x80388BA0 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudClearControlBlock` | 0x80388BC0 | 900 | matched |  |
+| `revolution/wpad/WUD` | `WUDInit` | 0x80388F50 | 260 | matched |  |
+| `revolution/wpad/WUD` | `WUDRegisterAllocator` | 0x80389060 | 76 | matched |  |
+| `revolution/wpad/WUD` | `WUDShutdown` | 0x803890B0 | 528 | matched |  |
+| `revolution/wpad/WUD` | `WUDGetStatus` | 0x803892C0 | 60 | matched |  |
+| `revolution/wpad/WUD` | `WUDGetBufferStatus` | 0x80389300 | 72 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetSniffMode` | 0x80389350 | 108 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetSyncSimpleCallback` | 0x803893C0 | 76 | matched |  |
+| `revolution/wpad/WUD` | `__wudStartSyncDevice` | 0x80389410 | 332 | matched |  |
+| `revolution/wpad/WUD` | `WUDStartFastSyncSimple` | 0x80389560 | 20 | matched |  |
+| `revolution/wpad/WUD` | `WUDCancelSyncDevice` | 0x80389580 | 144 | matched |  |
+| `revolution/wpad/WUD` | `WUDStopSyncSimple` | 0x80389610 | 136 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetDisableChannel` | 0x803896A0 | 192 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetHidRecvCallback` | 0x80389760 | 76 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetHidConnCallback` | 0x803897B0 | 76 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetVisibility` | 0x80389800 | 88 | matched |  |
+| `revolution/wpad/WUD` | `__wudModuleRebootCallback` | 0x80389860 | 4 | matched |  |
+| `revolution/wpad/WUD` | `__wudInstallPatchCallback` | 0x80389870 | 204 | matched |  |
+| `revolution/wpad/WUD` | `__wudWritePatchCallback` | 0x80389940 | 560 | matched |  |
+| `revolution/wpad/WUD` | `__wudRemovePatchCallback` | 0x80389B70 | 376 | matched |  |
+| `revolution/wpad/WUD` | `__wudSuperPeekPokeCallback` | 0x80389CF0 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudInitSub` | 0x80389D10 | 352 | matched |  |
+| `revolution/wpad/WUD` | `WUDiRegisterDevice` | 0x80389E70 | 304 | matched |  |
+| `revolution/wpad/WUD` | `WUDiRemoveDevice` | 0x80389FA0 | 260 | matched |  |
+| `revolution/wpad/WUD` | `WUDiGetDevInfo` | 0x8038A0B0 | 216 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveTopSmpDevInfoPtr` | 0x8038A190 | 276 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveBottomSmpDevInfoPtr` | 0x8038A2B0 | 276 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveTopOfDisconnectedSmpDevice` | 0x8038A3D0 | 360 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveTopStdDevInfoPtr` | 0x8038A540 | 276 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveBottomStdDevInfoPtr` | 0x8038A660 | 276 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveTopOfDisconnectedStdDevice` | 0x8038A780 | 400 | matched |  |
+| `revolution/wpad/WUD` | `WUDiMoveTopOfUnusedStdDevice` | 0x8038A910 | 408 | matched |  |
+| `revolution/wpad/WUD` | `WUDIsBusy` | 0x8038AAB0 | 116 | matched |  |
+| `revolution/wpad/WUD` | `__wudCleanupStackCallback` | 0x8038AB30 | 32 | matched |  |
+| `revolution/wpad/WUD` | `__wudSecurityEventStackCallback` | 0x8038AB50 | 884 | matched |  |
+| `revolution/wpad/WUD` | `__wudSearchEventStackCallback` | 0x8038AED0 | 324 | matched |  |
+| `revolution/wpad/WUD` | `__wudVendorSpecificEventStackCallback` | 0x8038B020 | 632 | matched |  |
+| `revolution/wpad/WUD` | `__wudDeviceStatusEventStackCallback` | 0x8038B2A0 | 28 | matched |  |
+| `revolution/wpad/WUD` | `__wudLinkKeyEventStackCallback` | 0x8038B2C0 | 496 | matched |  |
+| `revolution/wpad/WUD` | `__wudPowerMangeEventStackCallback` | 0x8038B4B0 | 156 | matched |  |
+| `revolution/wpad/WUD` | `_WUDGetDevAddr` | 0x8038B550 | 84 | matched |  |
+| `revolution/wpad/WUD` | `_WUDGetQueuedSize` | 0x8038B5B0 | 88 | matched |  |
+| `revolution/wpad/WUD` | `_WUDGetNotAckedSize` | 0x8038B610 | 88 | matched |  |
+| `revolution/wpad/WUD` | `_WUDGetLinkNumber` | 0x8038B670 | 60 | matched |  |
+| `revolution/wpad/WUD` | `WUDiGetDiscoverDevice` | 0x8038B6B0 | 12 | matched |  |
+| `revolution/wpad/WUD` | `WUDSetDeviceHistory` | 0x8038B6C0 | 116 | matched |  |
+| `revolution/wpad/WUD` | `WUDIsLatestDevice` | 0x8038B740 | 84 | matched |  |
+| `revolution/wpad/WUD` | `WUDUpdateSCSetting` | 0x8038B7A0 | 76 | matched |  |
+| `revolution/wpad/WUD` | `WUDiSetDevAddrForHandle` | 0x8038B7F0 | 20 | matched |  |
+| `revolution/wpad/WUD` | `WUDiGetDevAddrForHandle` | 0x8038B810 | 20 | matched |  |
+| `revolution/wpad/WUD` | `WUDiSetQueueSizeForHandle` | 0x8038B830 | 20 | matched |  |
+| `revolution/wpad/WUD` | `WUDiSetNotAckNumForHandle` | 0x8038B850 | 20 | matched |  |
+| `revolution/wpad/WUDHidHost` | `WUDiHidHostEventCallback` | 0x8038B870 | 1040 | matched |  |
+| `revolution/wpad/WUDHidHost` | `bta_hh_co_data` | 0x8038BC80 | 40 | matched |  |
+| `revolution/wpad/WUDHidHost` | `bta_hh_co_open` | 0x8038BCB0 | 4 | matched |  |
+| `revolution/wpad/WUDHidHost` | `bta_hh_co_close` | 0x8038BCC0 | 4 | matched |  |
+| `revolution/wpad/WUDHidHost` | `bta_dm_co_get_compress_memory` | 0x8038BCD0 | 8 | matched |  |
 | `revolution/exi/EXIBios` | `SetExiInterruptMask` | 0x8038F110 | 232 | matched |  |
 | `revolution/exi/EXIBios` | `EXIImm` | 0x8038F200 | 636 | matched |  |
 | `revolution/exi/EXIBios` | `EXIImmEx` | 0x8038F480 | 164 | matched |  |
@@ -1477,17 +1477,17 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/os/OSPlayTime` | `__OSInitPlayTime` | 0x803A0290 | 344 | matched |  |
 | `revolution/os/OSCrc` | `OSCalcCRC32` | 0x803A03F0 | 308 | matched |  |
 | `revolution/os/OSLaunch` | `__OSRelaunchTitle` | 0x803A0530 | 516 | matched |  |
-| `revolution/mtx/mtx` | `PSMTXIdentity` | 0x803A0800 | 44 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXCopy` | 0x803A0830 | 52 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXConcat` | 0x803A0870 | 204 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXInverse` | 0x803A0940 | 248 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXRotRad` | 0x803A0A40 | 124 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXRotTrig` | 0x803A0AC0 | 176 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXTrans` | 0x803A0B70 | 52 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXTransApply` | 0x803A0BB0 | 76 | parked, not written |  |
-| `revolution/mtx/mtx` | `PSMTXScale` | 0x803A0C00 | 40 | parked, not written |  |
-| `revolution/mtx/mtxvec` | `PSMTXMultVec` | 0x803A0C30 | 84 | parked, not written |  |
-| `revolution/mtx/mtx44` | `C_MTXOrtho` | 0x803A0C90 | 152 | parked, not written |  |
+| `revolution/mtx/mtx` | `PSMTXIdentity` | 0x803A0800 | 44 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
+| `revolution/mtx/mtx` | `PSMTXCopy` | 0x803A0830 | 52 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `revolution/mtx/mtx` | `PSMTXConcat` | 0x803A0870 | 204 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `revolution/mtx/mtx` | `PSMTXInverse` | 0x803A0940 | 248 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `revolution/mtx/mtx` | `PSMTXRotRad` | 0x803A0A40 | 124 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
+| `revolution/mtx/mtx` | `PSMTXRotTrig` | 0x803A0AC0 | 176 | parked, 100% |  |
+| `revolution/mtx/mtx` | `PSMTXTrans` | 0x803A0B70 | 52 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
+| `revolution/mtx/mtx` | `PSMTXTransApply` | 0x803A0BB0 | 76 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
+| `revolution/mtx/mtx` | `PSMTXScale` | 0x803A0C00 | 40 | parked, 100% (MATCH-PENDING: R18, exceptions.md) |  |
+| `revolution/mtx/mtxvec` | `PSMTXMultVec` | 0x803A0C30 | 84 | ORIGINAL-ASM |  |
+| `revolution/mtx/mtx44` | `C_MTXOrtho` | 0x803A0C90 | 152 | parked, 100% |  |
 | `revolution/dvd/dvdfs` | `__DVDFSInit` | 0x803A0D30 | 48 | matched |  |
 | `revolution/dvd/dvdfs` | `DVDConvertPathToEntrynum` | 0x803A0D60 | 776 | matched |  |
 | `revolution/dvd/dvdfs` | `DVDFastOpen` | 0x803A1070 | 104 | matched |  |
@@ -1648,8 +1648,8 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/vi/vi3in1` | `VISetRGBModeImm` | 0x803ADD70 | 16 | matched |  |
 | `revolution/vi/vi3in1` | `__VISetRGBModeImm` | 0x803ADD80 | 72 | matched |  |
 | `revolution/vi/vi3in1` | `__VISetRevolutionModeSimple` | 0x803ADDD0 | 1196 | matched |  |
-| `revolution/sp/sp` | `SPGetSoundEntry` | 0x803AE280 | 36 | parked, not written |  |
-| `revolution/sp/sp` | `SPPrepareSound` | 0x803AE2B0 | 1588 | parked, not written |  |
+| `revolution/sp/sp` | `SPGetSoundEntry` | 0x803AE280 | 36 | matched |  |
+| `revolution/sp/sp` | `SPPrepareSound` | 0x803AE2B0 | 1588 | matched |  |
 | `revolution/pad/Pad` | `__PADDisableRecalibration` | 0x803AE8F0 | 92 | matched |  |
 | `revolution/ai/ai` | `AIRegisterDMACallback` | 0x803AE950 | 68 | matched |  |
 | `revolution/ai/ai` | `AIInitDMA` | 0x803AE9A0 | 124 | matched |  |
@@ -2187,7 +2187,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/sc/scapi_prdinfo` | `__SCF1` | 0x803C8240 | 368 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `SCGetProductArea` | 0x803C83B0 | 132 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `SCGetProductGameRegion` | 0x803C8440 | 132 | matched |  |
-| `revolution/wenc/wenc` | `WENCGetEncodeData` | 0x803C84C4 | 728 | parked, not written |  |
+| `revolution/wenc/wenc` | `WENCGetEncodeData` | 0x803C84C4 | 728 | matched |  |
 | `revolution/esp/esp` | `ESP_InitLib` | 0x803C87A0 | 84 | matched |  |
 | `revolution/esp/esp` | `ESP_CloseLib` | 0x803C8800 | 72 | matched |  |
 | `revolution/esp/esp` | `ESP_LaunchTitle` | 0x803C8850 | 148 | matched |  |
@@ -2999,26 +2999,26 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/kpad/KZMplsTestSub` | `__KMPLS_make_vec_dir` | 0x803FE590 | 776 | parked, not written |  |
 | `revolution/kpad/KZMplsTestSub` | `__KMPLS_mult_dir` | 0x803FE8A0 | 436 | parked, not written |  |
 | `revolution/kpad/KZMplsTestSub` | `__KMPLS_linear_Direction` | 0x803FEA60 | 228 | parked, not written |  |
-| `revolution/mix/mix` | `__MIXSetPan` | 0x803FEB50 | 180 | parked, not written |  |
-| `revolution/mix/mix` | `__MIXGetVolume` | 0x803FEC10 | 60 | parked, not written |  |
-| `revolution/mix/mix` | `MIXInit` | 0x803FEC50 | 276 | parked, not written |  |
-| `revolution/mix/mix` | `MIXInitSpecifyMem` | 0x803FED70 | 284 | parked, not written |  |
-| `revolution/mix/mix` | `MIXQuit` | 0x803FEE90 | 20 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetSoundMode` | 0x803FEEB0 | 8 | parked, not written |  |
-| `revolution/mix/mix` | `MIXInitChannel` | 0x803FEEC0 | 5828 | parked, not written |  |
-| `revolution/mix/mix` | `MIXReleaseChannel` | 0x80400590 | 24 | parked, not written |  |
-| `revolution/mix/mix` | `MIXResetControls` | 0x804005B0 | 176 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetInput` | 0x80400660 | 36 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetAuxA` | 0x80400690 | 36 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetAuxB` | 0x804006C0 | 36 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetAuxC` | 0x804006F0 | 48 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetPan` | 0x80400720 | 108 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetSPan` | 0x80400790 | 108 | parked, not written |  |
-| `revolution/mix/mix` | `MIXSetFader` | 0x80400800 | 36 | parked, not written |  |
-| `revolution/mix/mix` | `MIXUpdateSettings` | 0x80400830 | 5780 | parked, not written |  |
-| `revolution/mix/remote` | `MIXRmtSetVolumes` | 0x80401ED0 | 76 | parked, not written |  |
-| `revolution/mix/remote` | `__MIXRmtUpdateSettings` | 0x80401F20 | 1084 | parked, not written |  |
-| `revolution/mix/remote` | `__MIXRmtResetChannel` | 0x80402360 | 88 | parked, not written |  |
+| `revolution/mix/mix` | `__MIXSetPan` | 0x803FEB50 | 180 | matched |  |
+| `revolution/mix/mix` | `__MIXGetVolume` | 0x803FEC10 | 60 | matched |  |
+| `revolution/mix/mix` | `MIXInit` | 0x803FEC50 | 276 | matched |  |
+| `revolution/mix/mix` | `MIXInitSpecifyMem` | 0x803FED70 | 284 | matched |  |
+| `revolution/mix/mix` | `MIXQuit` | 0x803FEE90 | 20 | matched |  |
+| `revolution/mix/mix` | `MIXSetSoundMode` | 0x803FEEB0 | 8 | matched |  |
+| `revolution/mix/mix` | `MIXInitChannel` | 0x803FEEC0 | 5828 | matched |  |
+| `revolution/mix/mix` | `MIXReleaseChannel` | 0x80400590 | 24 | matched |  |
+| `revolution/mix/mix` | `MIXResetControls` | 0x804005B0 | 176 | matched |  |
+| `revolution/mix/mix` | `MIXSetInput` | 0x80400660 | 36 | matched |  |
+| `revolution/mix/mix` | `MIXSetAuxA` | 0x80400690 | 36 | matched |  |
+| `revolution/mix/mix` | `MIXSetAuxB` | 0x804006C0 | 36 | matched |  |
+| `revolution/mix/mix` | `MIXSetAuxC` | 0x804006F0 | 48 | matched |  |
+| `revolution/mix/mix` | `MIXSetPan` | 0x80400720 | 108 | matched |  |
+| `revolution/mix/mix` | `MIXSetSPan` | 0x80400790 | 108 | matched |  |
+| `revolution/mix/mix` | `MIXSetFader` | 0x80400800 | 36 | matched |  |
+| `revolution/mix/mix` | `MIXUpdateSettings` | 0x80400830 | 5780 | matched |  |
+| `revolution/mix/remote` | `MIXRmtSetVolumes` | 0x80401ED0 | 76 | matched |  |
+| `revolution/mix/remote` | `__MIXRmtUpdateSettings` | 0x80401F20 | 1084 | matched |  |
+| `revolution/mix/remote` | `__MIXRmtResetChannel` | 0x80402360 | 88 | matched |  |
 | `revolution/usb/usb` | `USB_LOG` | 0x80503F00 | 168 | matched |  |
 | `revolution/usb/usb` | `USB_ERR` | 0x80503FB0 | 172 | matched |  |
 | `revolution/usb/usb` | `IUSB_OpenLib` | 0x80504060 | 248 | matched |  |
