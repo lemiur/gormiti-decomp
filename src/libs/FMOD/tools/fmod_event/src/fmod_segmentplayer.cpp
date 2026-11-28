@@ -408,9 +408,11 @@ PlaybackHelperI::delaySyncStart
 ====================
 */
 void PlaybackHelperI::delaySyncStart( unsigned long long time ) const {
-    MusicSync *sync = m_player->m_sync_target;
-    if ( sync != NULL ) {
-        sync->m_start_time += time;
+    if ( m_player->m_sync_target != NULL ) {
+        unsigned long long start_time = m_player->m_sync_target->m_start_time;
+
+        start_time += time;
+        m_player->m_sync_target->m_start_time = start_time;
     }
 } // 0x804D8148
 
