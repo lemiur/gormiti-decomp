@@ -1174,7 +1174,7 @@ config.libs = [
     RenderWareLib(
         "RtSlerp",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/tool/slerp/rtslerp.c"),
+            Object(Matching, "libs/Spirit/Graphics/tool/slerp/rtslerp.c"),
         ],
     ),
     RenderWareLib(
