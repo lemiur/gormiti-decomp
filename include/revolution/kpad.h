@@ -64,7 +64,7 @@ typedef union KPADEXStatus {
         f32 rtrigger;
     } cl; /* size 0x24 */
 
-    /* Balance Board; names invented (the layout is read from the board path of read_kpad_stick). */
+    /* Balance Board; names invented (the layout is read from the board path of read_kpad_ext). */
     struct {
         f64 weight;      /* total weight reported by the board library, corrected for temperature */
         f64 cell[4];     /* the four load cells, calibrated by the board library */
@@ -74,7 +74,19 @@ typedef union KPADEXStatus {
     } bl; /* size 0x50 */
 } KPADEXStatus;
 
-/* The sample handed to the game; 0xb0 bytes in the 2009 SDK (the Balance Board member fills the extension union). */
+typedef struct KPADMPDir {
+    Vec X;
+    Vec Y;
+    Vec Z;
+} KPADMPDir;
+
+typedef struct KPADMPStatus {
+    /* 0x00 */ Vec mpls;
+    /* 0x0C */ Vec angle;
+    /* 0x18 */ KPADMPDir dir;
+} KPADMPStatus; /* size 0x3c */
+
+/* The sample handed to the game; 0xf0 bytes in the Dec 2009 SDK. */
 typedef struct KPADStatus {
     /* 0x00 */ u32 hold;
     /* 0x04 */ u32 trig;
@@ -97,9 +109,10 @@ typedef struct KPADStatus {
     /* 0x5E */ s8 dpd_valid_fg;
     /* 0x5F */ u8 data_format;
     /* 0x60 */ KPADEXStatus ex_status;
+    /* 0xB0 */ KPADMPStatus mpls;
 } KPADStatus;
 
-/* One WPAD sample of any device type; the slots of the ring buffers are 0x38 bytes. */
+/* One WPAD sample of any device type; the slots of the ring buffers are 0x42 bytes. */
 typedef struct KPADUnifiedWpadStatus {
     union {
         WPADStatus core;
@@ -107,8 +120,10 @@ typedef struct KPADUnifiedWpadStatus {
         WPADCLStatus cl;
         WPADTRStatus tr;
         WPADBLStatus bl;
+        WPADMPStatus mpls;
+        WPADBKStatus bk;
     } u;
-    /* 0x36 */ u8 data_format; /* WPAD data format the sample was read in, stored by KPAD */
+    /* 0x40 */ u8 data_format; /* WPAD data format the sample was read in, stored by KPAD */
 } KPADUnifiedWpadStatus;
 
 typedef struct KPADObject {
@@ -122,102 +137,115 @@ typedef struct KPADObject {
 typedef void (*KPADControlDpdCallback)(s32 chan, s32 reason);
 typedef WPADCallback KPADCallback;
 
-/* Per-controller working state; inside_kpads holds one per channel. Member names that tp and ogws do not carry are
- * invented: ring_head, ring_count, acc_scale, fs_acc_scale, sampling_callback, connect_callback, dpd_enabled,
- * fs_acc_rotate, the four *_play_mode members and needs_reset, dev_changed, want_dpd, dpd_cmd_busy, dpd_cmd,
- * dpd_off_sent, dpd_on_sent, btn_per_sample, reload_acc_scale (the retail 2009 layout is larger than the
- * references'). field_0x55C, field_0x55D and field_0x570 keep their offsets: their purpose is not established. */
+/* Per-controller working state; inside_kpads holds one per channel. */
 typedef struct KPADInsideStatus {
     /* 0x000 */ KPADStatus status;
-    /* 0x0B0 */ f32 pos_play_radius;
-    /* 0x0B4 */ f32 pos_sensitivity;
-    /* 0x0B8 */ f32 hori_play_radius;
-    /* 0x0BC */ f32 hori_sensitivity;
-    /* 0x0C0 */ f32 dist_play_radius;
-    /* 0x0C4 */ f32 dist_sensitivity;
-    /* 0x0C8 */ f32 acc_play_radius;
-    /* 0x0CC */ f32 acc_sensitivity;
-    /* 0x0D0 */ f32 dist_org;
-    /* 0x0D4 */ Vec2 accXY_nrm_hori;
-    /* 0x0DC */ Vec2 sec_nrm_hori;
-    /* 0x0E4 */ Vec2 center_org;
-    /* 0x0EC */ f32 dpd2pos_scale;
-    /* 0x0F0 */ KPADObject kobj_sample[WPAD_DPD_MAX_OBJECTS];
-    /* 0x120 */ KPADObject kobj_regular[KPAD_USE_OBJECTS];
-    /* 0x138 */ s16 valid_objs;
-    /* 0x13A */ u8 ring_head;
-    /* 0x13B */ u8 ring_count;
-    /* 0x13C */ KPADUnifiedWpadStatus uniRingBuf[KPAD_RING_SAMPLES];
-    /* 0x4BC */ KPADUnifiedWpadStatus* uniRingBufExt;
-    /* 0x4C0 */ u32 uniRingBufExtLength;
-    /* 0x4C4 */ f32 sec_length;
-    /* 0x4C8 */ Vec2 sec_nrm;
-    /* 0x4D0 */ f32 sec_dist;
-    /* 0x4D4 */ f32 trust_sec_length;
-    /* 0x4D8 */ Vec hard_acc;
-    /* 0x4E4 */ Vec2 obj_horizon;
-    /* 0x4EC */ Vec2 acc_horizon;
-    /* 0x4F4 */ Vec2 ah_circle_pos;
-    /* 0x4FC */ u16 ah_circle_ct;
-    /* 0x4FE */ u8 dpd_valid2_ct;
-    /* 0x4FF */ u8 reading;
-    /* 0x500 */ u16 btn_repeat_time;
-    /* 0x502 */ u16 btn_repeat_next;
-    /* 0x504 */ u16 btn_repeat_delay;
-    /* 0x506 */ u16 btn_repeat_pulse;
-    /* 0x508 */ u16 btn_cl_repeat_time;
-    /* 0x50A */ u16 btn_cl_repeat_next;
-    /* 0x50C */ KPADControlDpdCallback dpd_ctrl_callback;
-    /* 0x510 */ Vec acc_scale; /* reciprocal of the remote's 1 G calibration per axis */
-    /* 0x51C */ Vec fs_acc_scale; /* the same for the extension's accelerometer */
-    /* 0x528 */ Vec2 kobj_frame_min;
-    /* 0x530 */ Vec2 kobj_frame_max;
-    /* 0x538 */ f32 kp_err_dist_speed_1;
-    /* 0x53C */ f32 kp_err_dist_speedM_1;
-    /* 0x540 */ f32 kp_ah_circle_radius2;
-    /* 0x544 */ f32 kp_dist_vv1;
-    /* 0x548 */ f32 kp_err_dist_min;
-    /* 0x54C */ WPADSamplingCallback sampling_callback; /* the callback WPAD held before KPAD's own */
-    /* 0x550 */ WPADConnectCallback connect_callback; /* the game's callback, chained from KPAD's own */
-    /* 0x554 */ u8 needs_reset; /* set at start-up: the first read resets the controller */
-    /* 0x555 */ u8 dev_changed; /* the device changed or was reset: the extension's buttons and state start afresh */
-    /* 0x556 */ u8 want_dpd; /* the pointer sensor is wanted (picks the second row of the format table) */
-    /* 0x557 */ u8 dpd_enabled; /* WPAD reports the pointer sensor on */
-    /* 0x558 */ u8 dpd_cmd_busy; /* a pointer sensor command is in flight */
-    /* 0x559 */ u8 dpd_cmd; /* the pointer sensor command last issued */
-    /* 0x55A */ u8 dpd_off_sent; /* the pointer sensor callback was told the sensor is going off */
-    /* 0x55B */ u8 dpd_on_sent; /* ... and that it is back on */
-    /* 0x55C */ u8 field_0x55C;
-    /* 0x55D */ u8 field_0x55D;
-    /* 0x55E */ u8 fs_acc_rotate; /* turns the extension's acceleration by the library's fixed matrix */
-    /* 0x55F */ u8 btn_per_sample; /* 1: buttons are folded sample by sample instead of once per read */
-    /* 0x560 */ KPADPlayMode pos_play_mode; /* how the dead zone of each filter behaves */
-    /* 0x564 */ KPADPlayMode hori_play_mode;
-    /* 0x568 */ KPADPlayMode dist_play_mode;
-    /* 0x56C */ KPADPlayMode acc_play_mode;
-    /* 0x570 */ u32 field_0x570;
-    /* 0x574 */ u8 reload_acc_scale; /* the accelerometer calibration must be read again */
-    /* 0x575 */ u8 field_0x575[0x578 - 0x575];
+    /* 0x0F0 */ f32 pos_play_radius;
+    /* 0x0F4 */ f32 pos_sensitivity;
+    /* 0x0F8 */ f32 hori_play_radius;
+    /* 0x0FC */ f32 hori_sensitivity;
+    /* 0x100 */ f32 dist_play_radius;
+    /* 0x104 */ f32 dist_sensitivity;
+    /* 0x108 */ f32 acc_play_radius;
+    /* 0x10C */ f32 acc_sensitivity;
+    /* 0x110 */ f32 dist_org;
+    /* 0x114 */ Vec2 accXY_nrm_hori;
+    /* 0x11C */ Vec2 sec_nrm_hori;
+    /* 0x124 */ Vec2 center_org;
+    /* 0x12C */ f32 dpd2pos_scale;
+    /* 0x130 */ KPADObject kobj_sample[WPAD_DPD_MAX_OBJECTS];
+    /* 0x160 */ KPADObject kobj_regular[KPAD_USE_OBJECTS];
+    /* 0x178 */ s16 valid_objs;
+    /* 0x17A */ u8 ring_head;
+    /* 0x17B */ u8 ring_count;
+    /* 0x17C */ KPADStatus* sampling_buf_ptr;
+    /* 0x180 */ KPADUnifiedWpadStatus uniRingBuf[KPAD_RING_SAMPLES];
+    /* 0x5A0 */ KPADUnifiedWpadStatus* uniRingBufExt;
+    /* 0x5A4 */ u32 uniRingBufExtLength;
+    /* 0x5A8 */ f32 sec_length;
+    /* 0x5AC */ Vec2 sec_nrm;
+    /* 0x5B4 */ f32 sec_dist;
+    /* 0x5B8 */ f32 trust_sec_length;
+    /* 0x5BC */ Vec hard_acc;
+    /* 0x5C8 */ Vec2 obj_horizon;
+    /* 0x5D0 */ Vec2 acc_horizon;
+    /* 0x5D8 */ Vec2 raw_pos;
+    /* 0x5E0 */ Vec2 ah_circle_pos;
+    /* 0x5E8 */ u16 ah_circle_ct;
+    /* 0x5EA */ u8 dpd_valid2_ct;
+    /* 0x5EB */ u8 reading;
+    /* 0x5EC */ u16 btn_repeat_time;
+    /* 0x5EE */ u16 btn_repeat_next;
+    /* 0x5F0 */ u16 btn_repeat_delay;
+    /* 0x5F2 */ u16 btn_repeat_pulse;
+    /* 0x5F4 */ u16 btn_cl_repeat_time;
+    /* 0x5F6 */ u16 btn_cl_repeat_next;
+    /* 0x5F8 */ KPADControlDpdCallback dpd_ctrl_callback;
+    /* 0x5FC */ Vec acc_scale; /* reciprocal of the remote's 1 G calibration per axis */
+    /* 0x608 */ Vec fs_acc_scale; /* the same for the extension's accelerometer */
+    /* 0x614 */ Vec2 kobj_frame_min;
+    /* 0x61C */ Vec2 kobj_frame_max;
+    /* 0x624 */ f32 kp_err_dist_speed_1;
+    /* 0x628 */ f32 kp_err_dist_speedM_1;
+    /* 0x62C */ f32 kp_ah_circle_radius2;
+    /* 0x630 */ f32 kp_dist_vv1;
+    /* 0x634 */ f32 kp_err_dist_min;
+    /* 0x638 */ WPADSamplingCallback sampling_callback; /* the callback WPAD held before KPAD's own */
+    /* 0x63C */ WPADConnectCallback connect_callback; /* the game's callback, chained from KPAD's own */
+    /* 0x640 */ u8 needs_reset; /* set at start-up: the first read resets the controller */
+    /* 0x641 */ u8 dev_changed; /* the device changed or was reset: the extension's buttons and state start afresh */
+    /* 0x642 */ u8 want_dpd; /* the pointer sensor is wanted (picks the second row of the format table) */
+    /* 0x643 */ u8 dpd_enabled; /* WPAD reports the pointer sensor on */
+    /* 0x644 */ u8 dpd_cmd_busy; /* a pointer sensor command is in flight */
+    /* 0x645 */ u8 dpd_cmd; /* the pointer sensor command last issued */
+    /* 0x646 */ u8 dpd_off_sent; /* the pointer sensor callback was told the sensor is going off */
+    /* 0x647 */ u8 dpd_on_sent; /* ... and that it is back on */
+    /* 0x648 */ u8 recalc_center_org;
+    /* 0x649 */ u8 aiming_mode;
+    /* 0x64A */ u8 fs_acc_rotate; /* turns the extension's acceleration by the library's fixed matrix */
+    /* 0x64B */ u8 btn_per_sample; /* 1: buttons are folded sample by sample instead of once per read */
+    /* 0x64C */ KPADPlayMode pos_play_mode; /* how the dead zone of each filter behaves */
+    /* 0x650 */ KPADPlayMode hori_play_mode;
+    /* 0x654 */ KPADPlayMode dist_play_mode;
+    /* 0x658 */ KPADPlayMode acc_play_mode;
+    /* 0x65C */ u32 dev_type;
+    /* 0x660 */ u32 ts_buf[4];
+    /* 0x670 */ u32 sample_ts;
+    /* 0x674 */ u8 read_len_buf[2];
+    /* 0x676 */ u8 mpls_cmd;
+    /* 0x677 */ u8 mpls_last_cmd;
+    /* 0x678 */ u8 mpls_status;
+    /* 0x679 */ u8 mpls_want_status;
+    /* 0x67A */ u8 mpls_cmd_busy;
+    /* 0x67B */ u8 mpls_cmd_pending;
+    /* 0x67C */ u8 mpls_off_sent;
+    /* 0x67D */ u8 mpls_wait_ct;
+    /* 0x67E */ u8 reload_acc_scale; /* the accelerometer calibration must be read again */
+    /* 0x680 */ KPADCallback mpls_ctrl_callback;
 } KPADInsideStatus;
 
 extern KPADInsideStatus inside_kpads[WPAD_MAX_CONTROLLERS];
 
-void KPADSetBtnRepeat(s32 chan, f32 delay_sec, f32 pulse_sec);
-void KPADSetObjInterval(f32 interval);
 void KPADSetPosParam(s32 chan, f32 play_radius, f32 sensitivity);
 
 s32 KPADRead(s32 chan, KPADStatus* sampling_bufs, s32 length);
-s32 KPADiRead(s32 chan, KPADStatus* sampling_bufs, s32 length, s32* error, BOOL keep_first);
 
 void KPADInit(void);
 void KPADInitEx(KPADUnifiedWpadStatus* uwp_bufs, u32 length);
 
 WPADConnectCallback KPADSetConnectCallback(s32 chan, WPADConnectCallback cb);
 
-
-/* Placeholder-named internals (purpose not yet established). */
 void KPADEnableAimingMode(s32 chan);
-void KPADSetPosPlayMode(s32 chan, KPADPlayMode mode);
+BOOL KPADIsEnableAimingMode(s32 chan);
+f32 KPADGetSensorHeight(s32 chan);
+void KPADDisableDPD(s32 chan);
+void KPADEnableDPD(s32 chan);
+void KPADGetUnifiedWpadStatus(s32 chan, KPADUnifiedWpadStatus* uwp_bufs, u32 length);
+
+BOOL KMPLSIsInit(void);
+void KMPLSSetKpadRingBuffer(s32 chan, KPADUnifiedWpadStatus* ring, KPADUnifiedWpadStatus* ext, u32 ext_len);
+void KMPLSSetSamplingCallback(void* cb);
+void KMPLSRead(s32 chan, KPADMPStatus* status, s32 ring_idx, s32 read_len, KPADStatus* kpad_status, f64 dt);
 
 #ifdef __cplusplus
 }
