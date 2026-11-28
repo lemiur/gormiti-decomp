@@ -454,8 +454,10 @@ void			btDbvt::optimizeTopDown(int bu_treshold)
 
 //
 // Open: retail reads n->parent once in the inlined sort, where this source rereads it for indexof(n)
-// (indexof reads it through a const pointer); a register/schedule wall that no compiler version or
-// inline flag closes.
+// (indexof reads it through a const pointer, and MWCC does not reuse a plain read for a const one).
+// The function is exact when sort reads p through a const pointer too, or when indexof(n) is spelt
+// p->childs[1]==n; both are levers, and the DWARF line numbers put the trunk text unchanged here.
+// No compiler version or inline/ipa flag closes it.
 // 0x8041889C
 void			btDbvt::optimizeIncremental(int passes)
 {
