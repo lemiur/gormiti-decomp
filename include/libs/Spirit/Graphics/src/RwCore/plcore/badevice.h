@@ -310,6 +310,7 @@ RwSubSystemInfo* RwEngineGetSubSystemInfo(RwSubSystemInfo* subSystemInfo, RwInt3
 RwBool RwEngineSetSubSystem(RwInt32 subSystemIndex);
 RwInt32 RwEngineGetNumVideoModes(void);
 RwVideoMode* RwEngineGetVideoModeInfo(RwVideoMode* modeinfo, RwInt32 modeIndex);
+RwInt32 RwEngineGetCurrentVideoMode(void);
 RwBool RwEngineSetVideoMode(RwInt32 modeIndex);
 RwBool RwEngineStop(void);
 RwBool RwEngineStart(void);

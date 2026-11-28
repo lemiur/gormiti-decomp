@@ -1358,7 +1358,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/bacamera.c"),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/bacamval.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/bacolor.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/badevice.c"),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/badevice.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/baerr.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baframe.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d.c", extra_cflags=["-O4,p", "-func_align 4"]),

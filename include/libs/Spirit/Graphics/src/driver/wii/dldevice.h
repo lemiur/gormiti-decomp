@@ -3,11 +3,16 @@
 #ifndef RWSDK_DRIVER_WII_DLDEVICE_H
 #define RWSDK_DRIVER_WII_DLDEVICE_H
 
+#include <libs/Spirit/Graphics/src/RwCore/plcore/badevice.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bamatrix.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* Driver device registration and handle accessors. */
+RwBool _rwDeviceRegisterPlugin(void);
+RwDevice* _rwDeviceGetHandle(void);
 
 /* The number of frames the device has begun to render (what the skin cache stamps its entries with). */
 extern int _RwSysFrameID;
