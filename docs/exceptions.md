@@ -488,7 +488,11 @@ bytes. SHSM's sdk-wpad-3 rulings carry over unless a paragraph says otherwise.
   `TRKOpenFile`, `TRKCloseFile`, `TRKPositionFile`) updated from `type:label` to `type:function size:0x8` in
   `config/GORMITI/symbols.txt`; `TRKOpenFile`, `TRKPositionFile`, and `_MetroTRK_Has_Framing` added to `force_active`
   in `config/GORMITI/config.yml`. `MetroTRK/targimpl.c` remains `NonMatching` (33/34 exact; `TRKPPCAccessFPRegister`
-  matches SHSM's 96.02% 4-row MWCC instruction scheduling wall).
+  matches SHSM's 96.02% 4-row MWCC instruction scheduling wall). `flagsweep` closes it with a 4.2 compiler:
+  under `Wii/1.0a` (4.2 build 142), `Wii/1.0RC1` (build 140) and `Wii/0x4201_127` all 34 functions are exact, and
+  every other `TRK_Hollywood_Revolution` unit stays exact under each of them; only the 4.3 builds (`Wii/1.0` and
+  later) schedule the NOP-array copy differently. Moving `TRKLib` to `Wii/1.0a` (a `configure.py` change) awaits
+  a ruling.
 
 ## Permuter uses
 

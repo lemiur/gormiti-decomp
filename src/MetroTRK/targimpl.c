@@ -1,7 +1,7 @@
 // Reference: SHSM src/MetroTRK/Processor/ppc/Generic/targimpl.c
 //
-// Parked: TRKPPCAccessFPRegister keeps parameter copies and `li r31` ahead of the first load
-// of the NOP-array copy in retail; all other 33 functions match byte for byte.
+// Parked: TRKPPCAccessFPRegister schedules its NOP-array copy differently under Wii/1.0 (4.3); every function
+// matches under the 4.2 compilers (Wii/1.0a, Wii/1.0RC1), see docs/exceptions.md.
 
 #include "TRK/dolphin_trk.h"
 #include "TRK/dsmsg.h"
