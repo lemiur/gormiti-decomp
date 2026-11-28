@@ -142,7 +142,7 @@ static BOOL Utf16ToArg(char* dstArg, u16* srcName) {
  * positions are UTF-16 names and are passed as hex strings.
  */
 // 0x80395F90
-BOOL PackInstallerArgs(void* addr, s32 argc, char* argv[]) {
+static BOOL PackInstallerArgs(void* addr, s32 argc, char* argv[]) {
     s32 numArgs;
     char* bootInfo2;
     char* ptr;
