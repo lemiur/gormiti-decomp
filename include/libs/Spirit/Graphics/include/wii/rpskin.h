@@ -175,10 +175,10 @@ extern RwMatrixWeights* RpSkinGetVertexBoneWeights(RpSkin* skin);
 extern unsigned int* RpSkinGetVertexBoneIndices(RpSkin* skin);
 extern RwMatrix* RpSkinGetSkinToBoneMatrices(RpSkin* skin);
 
-/* skingcng.c: the platform's pipelines (names: Gormiti; this build's skingcng.c is another revision than Gormiti's). */
-extern void _rpSkinPipelinesCreate(unsigned int pipes);
-extern void _rpSkinPipelinesDestroy(void);
-extern RpAtomic* _rpSkinPipelinesAttach(RpAtomic* atomic, RpSkinType type);
+/* skingcng.c: the platform's pipelines. */
+extern RwBool _rpSkinPipelinesCreate(unsigned int type);
+extern RwBool _rpSkinPipelinesDestroy(void);
+extern RpAtomic* _rpSkinPipelinesAttach(RpAtomic* atomic);
 
 /* skingcn.c: the platform data of a skinned geometry, vertex/matrix blending, and pipeline callbacks. */
 extern RpGeometry* _rpSkinInitialize(RpGeometry* geometry);
