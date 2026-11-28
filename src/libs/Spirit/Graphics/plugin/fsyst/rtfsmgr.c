@@ -1,5 +1,5 @@
 // Reference: SHSM src/rwsdk/tool/fsyst/rtfsmgr.c
-// Parked (NonMatching): RtFSManagerClose, RtFSManagerUnregister and RtFSManagerGetDefaultFileSystem have no body yet (no copy in SHSM's link).
+// Parked (NonMatching): RtFSManagerUnregister differs: retail reloads fsm's first file system for the inlined RtFSManagerGetFileSystemFromName where this source reuses prev's load (one instruction).
 // Unit name and boundary: Gormiti link map (RpFSyst.a rtfsmgr.obj)
 // Names and layout: Gormiti link map and DWARF (RpFSyst.a rtfsmgr.obj), Final and Debug builds.
 /*
@@ -64,7 +64,7 @@ void RtFSManagerClose(void) {
 }
 
 // Tests whether one more file system fits; reports NOTREGISTRABLE when it does not.
-// 0x802F4340
+// 0x802F31DC
 RwBool _rtFSManagerIsNewFSRegistrable(void) {
     if (fsm.maxNbFS > 0 && fsm.curNbFS + 1 > fsm.maxNbFS) {
         TkFSManagerTriggerErrorCallBack(RTFSM_ERROR_NOTREGISTRABLE);
@@ -75,7 +75,7 @@ RwBool _rtFSManagerIsNewFSRegistrable(void) {
 
 // Adds fs to the list unless the list is full or its name is taken.
 // The name lookup reports NOFS to the error call-back when the name is free (the original's quirk).
-// 0x802F43A4
+// 0x802F3240
 int RtFSManagerRegister(RtFileSystem *fs) {
     if (_rtFSManagerIsNewFSRegistrable()) {
         if (RtFSManagerGetFileSystemFromName(fs->name) == NULL) {
@@ -90,38 +90,12 @@ int RtFSManagerRegister(RtFileSystem *fs) {
     return FALSE;
 }
 
-// Finds a registered file system by its name; reports NOFS to the error call-back when there is none.
-// 0x802F44CC
-RtFileSystem *RtFSManagerGetFileSystemFromName(char *fsName) {
-    RtFileSystem *fs;
-
-    for (fs = (RtFileSystem *)fsm.fs.link.next; fs != NULL; fs = (RtFileSystem *)fs->next) {
-        if (rwstrcmp(fs->name, fsName) == 0) {
-            return fs;
-        }
-    }
-    TkFSManagerTriggerErrorCallBack(RTFSM_ERROR_NOFS);
-    return NULL;
-}
-
-// Tests whether a file system already has this name; reports FSNAMEINUSE when one has.
-// 0x802F4560
-RwBool _rtFSManagerIsFSNameInUse(char *fsName) {
-    if (RtFSManagerGetFileSystemFromName(fsName) != NULL) {
-        TkFSManagerTriggerErrorCallBack(RTFSM_ERROR_FSNAMEINUSE);
-        return TRUE;
-    }
-    return FALSE;
-}
-
 // Unregisters and closes fs, freeing its device name and record.
 // 0x802F3368
 void RtFSManagerUnregister(RtFileSystem *fs) {
-    RtFileSystem *prev;
-    RtFileSystem *fsys;
+    RtFileSystem *prev = (RtFileSystem *)fsm.fs.link.next;
+    RtFileSystem *fsys = (RtFileSystem *)prev->next;
 
-    prev = (RtFileSystem *)fsm.fs.link.next;
-    fsys = (RtFileSystem *)prev->next;
     if (defaultFileSystem == fs) {
         defaultFileSystem = NULL;
     }
@@ -155,8 +129,33 @@ void RtFSManagerUnregister(RtFileSystem *fs) {
     }
 }
 
+// Finds a registered file system by its name; reports NOFS to the error call-back when there is none.
+// 0x802F3550
+RtFileSystem *RtFSManagerGetFileSystemFromName(char *fsName) {
+    RtFileSystem *fs = (RtFileSystem *)fsm.fs.link.next;
+
+    while (fs != NULL) {
+        if (rwstrcmp(fs->name, fsName) == 0) {
+            return fs;
+        }
+        fs = (RtFileSystem *)fs->next;
+    }
+    TkFSManagerTriggerErrorCallBack(RTFSM_ERROR_NOFS);
+    return NULL;
+}
+
+// Tests whether a file system already has this name; reports FSNAMEINUSE when one has.
+// 0x802F35E4
+RwBool _rtFSManagerIsFSNameInUse(char *fsName) {
+    if (RtFSManagerGetFileSystemFromName(fsName) != NULL) {
+        TkFSManagerTriggerErrorCallBack(RTFSM_ERROR_FSNAMEINUSE);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 // Takes a closed file slot of fs and opens fileName in it. Returns NULL when the open fails.
-// 0x802F4624
+// 0x802F36A8
 RtFile *_rtFSManagerFOpenOnFS(RtFileSystem *fs, char *fileName, RtFileAccessFlag access,
                               void (*CallBack)(void *, unsigned int, unsigned int, RtFSFileOperation, void *),
                               void *CallBackData) {
@@ -209,7 +208,7 @@ RtFile *_rtFSManagerFOpenOnFS(RtFileSystem *fs, char *fileName, RtFileAccessFlag
 }
 
 // Finds the file system that has the given device name (the "dev:" prefix of a path).
-// 0x802F47A0
+// 0x802F3824
 RtFileSystem *_rtGetFileSystemFromDeviceName(char *deviceName) {
     RtFileSystem *fs;
 
@@ -279,7 +278,7 @@ RtFileSystem *RtFSManagerGetDefaultFileSystem(void) {
 }
 
 // fopen: reads the mode letters ("r", "w", "a", "+", "b") into access flags and opens the file.
-// 0x802F481C
+// 0x802F38A8
 void *RwFopen(const RwChar *name, const RwChar *access) {
     RtFile *file;
     RtFileAccessFlag flags = (RtFileAccessFlag)0;
@@ -318,7 +317,7 @@ void *RwFopen(const RwChar *name, const RwChar *access) {
 }
 
 // fclose: marks the file closed and has its file system close it. Always returns 0.
-// 0x802F4A14
+// 0x802F3AA0
 RwInt32 RwFclose(void *fptr) {
     RtFile *file = (RtFile *)fptr;
     RtFileSystemFileFunctionTable *fileFuncs = &file->fileSystem->fsFileFunc;
@@ -331,7 +330,7 @@ RwInt32 RwFclose(void *fptr) {
 }
 
 // fread: reads size * count bytes; returns the number of whole items.
-// 0x802F4A6C
+// 0x802F3AF8
 size_t RwFread(void *addr, size_t size, size_t count, void *fptr) {
     RtFile *file = (RtFile *)fptr;
     RtFileSystemFileFunctionTable *fileFuncs = &file->fileSystem->fsFileFunc;
@@ -342,7 +341,7 @@ size_t RwFread(void *addr, size_t size, size_t count, void *fptr) {
 }
 
 // fwrite: writes size * count bytes; returns the number of whole items.
-// 0x802F4AB4
+// 0x802F3B40
 size_t RwFwrite(const void *addr, size_t size, size_t count, void *fptr) {
     RtFile *file = (RtFile *)fptr;
     RtFileSystemFileFunctionTable *fileFuncs = &file->fileSystem->fsFileFunc;
@@ -354,7 +353,7 @@ size_t RwFwrite(const void *addr, size_t size, size_t count, void *fptr) {
 
 // fseek: sets the file position from the start, the current position or the end.
 // Returns 0, or -1 for an unknown origin.
-// 0x802F4AFC
+// 0x802F3B88
 RwInt32 RwFseek(void *fptr, long offset, RwInt32 origin) {
     RtFile *file = (RtFile *)fptr;
     RtFileSystemFileFunctionTable *fileFuncs = &file->fileSystem->fsFileFunc;
@@ -380,7 +379,7 @@ RwInt32 RwFseek(void *fptr, long offset, RwInt32 origin) {
 }
 
 // feof: asks the file system whether the file is at its end.
-// 0x802F4B9C
+// 0x802F3C28
 RwInt32 RwFeof(void *fptr) {
     RtFile *file = (RtFile *)fptr;
 
@@ -388,7 +387,7 @@ RwInt32 RwFeof(void *fptr) {
 }
 
 // Tests whether the file system a path names can find the file.
-// 0x802F4BAC
+// 0x802F3C38
 RwBool RwFexist(const RwChar *name) {
     RtFileSystem *fs = RtFSManagerGetFileSystemFromFileName(name);
 
@@ -399,7 +398,7 @@ RwBool RwFexist(const RwChar *name) {
 }
 
 // ftell: the low word of the file position.
-// 0x802F4CE4
+// 0x802F3D70
 long RwFtell(void *fptr) {
     RtFile *file = (RtFile *)fptr;
     int pos;
