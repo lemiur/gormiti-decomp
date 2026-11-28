@@ -1561,8 +1561,8 @@ static void read_kpad_ext(KPADInsideStatus* kp, KPADUnifiedWpadStatus* uwp) {
  * KPADiMplsSamplingCallback
  *
  * Stores a Motion Plus sample into the next free slot of the caller's buffer, filled from the end. The sample
- * is not const (KMPLSSamplingCallback's type): a const source makes the compiler copy it word by word where
- * retail copies it in 8-byte pairs.
+ * is not const, as KMPLSSamplingCallback declares it: with a const source the compiler orders the copy's loads and
+ * stores differently from retail.
  */
 // 0x803FA3B0
 static void KPADiMplsSamplingCallback(s32 chan, KPADMPStatus* status) {
