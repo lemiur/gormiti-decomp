@@ -380,10 +380,12 @@ def MSLLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     }
 
 
+# MetroTRK is built with Wii/1.0a (4.2 build 142), user's ruling 2026-11-28: targimpl's TRKPPCAccessFPRegister
+# matches only under the 4.2 compilers, and every other TRK unit is exact under both 4.2 and 4.3.
 def TRKLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
-        "mw_version": "Wii/1.0",
+        "mw_version": "Wii/1.0a",
         "cflags": cflags_trk,
         "progress_category": "sdk",
         "objects": objects,

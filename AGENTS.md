@@ -382,6 +382,9 @@ file>)`.
   build (`docs/toolchain.md`). Middleware may have been prebuilt with another CodeWarrior version; if a library
   resists matching with plausible source, try the neighbouring versions in `tools/compilers/Wii/` before distorting
   source (`build/tools/flagsweep.exe`).
+  **MetroTRK compiler (user's ruling, 2026-11-28).** `TRK_Hollywood_Revolution` (`TRKLib` in `configure.py`) is
+  built with `Wii/1.0a` (4.2 build 142): `targimpl`'s `TRKPPCAccessFPRegister` matches only under the 4.2
+  compilers, and every other TRK unit is exact under both 4.2 and 4.3 (`docs/exceptions.md`, Runtime & MetroTRK).
 
 ## Source rules
 

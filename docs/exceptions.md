@@ -485,15 +485,14 @@ bytes. SHSM's sdk-wpad-3 rulings carry over unless a paragraph says otherwise.
   `Gecko_ExceptionPPC.cp` remains `NonMatching` (5/12 exact: `__unregister_fragment`, `ExPPC_FindExceptionFragment`,
   `ExPPC_LongJump`, `__throw`, `__end__catch`; remaining diffs in `__register_fragment`, `ExPPC_FindExceptionRecord`,
   `ExPPC_NextAction`, `ExPPC_PopStackFrame`, `ExPPC_UnwindStack`, `__unexpected`, `ExPPC_ThrowHandler`).
-- **`TRK_Hollywood_Revolution` (`MetroTRK/`):** 25 of 26 units matched and linked. `targsupp` stubs (`TRKAccessFile`,
+- **`TRK_Hollywood_Revolution` (`MetroTRK/`):** all 26 units matched and linked. `targsupp` stubs (`TRKAccessFile`,
   `TRKOpenFile`, `TRKCloseFile`, `TRKPositionFile`) updated from `type:label` to `type:function size:0x8` in
   `config/GORMITI/symbols.txt`; `TRKOpenFile`, `TRKPositionFile`, and `_MetroTRK_Has_Framing` added to `force_active`
-  in `config/GORMITI/config.yml`. `MetroTRK/targimpl.c` remains `NonMatching` (33/34 exact; `TRKPPCAccessFPRegister`
-  matches SHSM's 96.02% 4-row MWCC instruction scheduling wall). `flagsweep` closes it with a 4.2 compiler:
-  under `Wii/1.0a` (4.2 build 142), `Wii/1.0RC1` (build 140) and `Wii/0x4201_127` all 34 functions are exact, and
-  every other `TRK_Hollywood_Revolution` unit stays exact under each of them; only the 4.3 builds (`Wii/1.0` and
-  later) schedule the NOP-array copy differently. Moving `TRKLib` to `Wii/1.0a` (a `configure.py` change) awaits
-  a ruling.
+  in `config/GORMITI/config.yml`. **Compiler (user's ruling, 2026-11-28):** `TRKLib` is built with `Wii/1.0a`
+  (4.2 build 142). Under `Wii/1.0` (4.3) `MetroTRK/targimpl.c`'s `TRKPPCAccessFPRegister` scheduled its NOP-array
+  copy differently (96.02%, SHSM's 4-row wall); `flagsweep` showed all 34 targimpl functions exact under the 4.2
+  compilers (`Wii/1.0a`, `Wii/1.0RC1` build 140, `Wii/0x4201_127`) and every other TRK unit exact under both 4.2
+  and 4.3, so the prebuilt TRK library is taken to be a 4.2 build.
 
 ## Permuter uses
 

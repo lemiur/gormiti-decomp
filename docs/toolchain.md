@@ -66,7 +66,7 @@ Base cflags (dtk-template / SHSM): `-nodefaults -proc gekko -align powerpc -enum
 | `BTELib` | `bte` | `GC/3.0a5` | `-ipa file -fp_contract off` | Confirmed: stack `GC/3.0a5`, ten glue units (gki_buffer, gki_time, gki_ppc, hcisu_h2, uusb_ppc, bte_hcisu, bte_init, bte_logmsg, bte_main, btu_task1) `Wii/1.0` per object, as in SHSM; all 731 functions match with SHSM's source unchanged (the Dec 2009 BTE has the same function list and sizes as SHSM's) |
 | `RuntimeLib` | `Runtime.PPCEABI.H` | `Wii/1.0` | `-use_lmw_stmw on -str reuse,pool,readonly -gccinc -common off -func_align 4` | SHSM |
 | `MSLLib` | `MSL_C.PPCEABI.bare.H`, `MSL_C++.PPCEABI.bare.H` | `Wii/1.0` | `-use_lmw_stmw on -str reuse -pragma "readonly_strings on" -gccinc -common off -ipa file -func_align 4 -fp_contract off` | SHSM (MSL C only; MSL C++ untested anywhere) |
-| `TRKLib` | `TRK_Hollywood_Revolution` | `Wii/1.0` | `-use_lmw_stmw on -str reuse,pool -gccinc -common off -pool off -func_align 4` | SHSM |
+| `TRKLib` | `TRK_Hollywood_Revolution` | `Wii/1.0a` (ruling 2026-11-28) | `-use_lmw_stmw on -str reuse,pool -gccinc -common off -pool off -func_align 4` | SHSM |
 | `GameLib` | plain objects (`game/`, `libs/FBXml`) | `Wii/1.0` | `-func_align 4 -fp_contract off -use_lmw_stmw on -str noreuse -O3 -ipa file` (`cflags_game`) | SHSM's Climax profile |
 | `RenderWareLib` | `RwCore RPworld RPCollis RPCrowd RPId Rp* Rt* rtanim rtdict` | `Wii/1.0` | `cflags_game` | SHSM |
 | `FMODLib` | `fmodex`, `fmod_event` | `Wii/1.0` | `cflags_game -i include/fmod` | SHSM rules its own FMOD `Wii/1.0a` (4.2), but records that `MusicSettings::MusicSettings` hoists its loop-invariant copy under `Wii/1.0` and later, "reproducing Gormiti's copy". Gormiti's FMOD is therefore taken as a 4.3 build; to confirm per unit. |
@@ -178,7 +178,7 @@ in 24,232 functions.
 | `kpad` | 31356 | 3 | 0 | RVLSDKLib | `Wii/1.0` |
 | `gx` | 30696 | 14 | 0 | RVLSDKLib | `Wii/1.0` |
 | `RpSkin2` | 26352 | 9 | 9 | RenderWareLib | `Wii/1.0` |
-| `TRK_Hollywood_Revolution` | 20796 | 26 | 0 | TRKLib | `Wii/1.0` |
+| `TRK_Hollywood_Revolution` | 20796 | 26 | 0 | TRKLib | `Wii/1.0a` |
 | `RPCollis` | 19260 | 5 | 5 | RenderWareLib | `Wii/1.0` |
 | `vi` | 18976 | 3 | 0 | RVLSDKLib | `Wii/1.0` |
 | `nand` | 15744 | 6 | 0 | RVLSDKLib | `Wii/1.1` (PROVISIONAL) |
