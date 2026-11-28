@@ -1,3 +1,4 @@
+// Reference: SHSM include/MSL_C/MSL_Common/math_float.h
 #ifndef _MSL_MATH_FLOAT_H
 #define _MSL_MATH_FLOAT_H
 
@@ -5,7 +6,7 @@
 extern "C" {
 #endif
 
-/* Classes returned by __fpclassifyd. */
+/* Classes returned by __fpclassifyd and __fpclassifyf. */
 #define FP_NAN 1
 #define FP_INFINITE 2
 #define FP_ZERO 3
@@ -16,6 +17,7 @@ extern "C" {
 #define __HI(x) (*(int*)&(x))
 #define __LO(x) (*(1 + (int*)&(x)))
 
+int __fpclassifyf(float x);
 int __signbitd(double x);
 int __fpclassifyd(double x);
 
