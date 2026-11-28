@@ -151,6 +151,8 @@ RwInt32 RpGeometryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadC
                                        RwPluginDataChunkGetSizeCallBack getSizeCB);
 RwInt32 RpGeometryGetPluginOffset(RwUInt32 pluginID);
 RpGeometry* RpGeometryStreamRead(RwStream* stream);
+RwInt32 RpGeometryStreamGetSize(const RpGeometry* geometry);
+const RpGeometry* RpGeometryStreamWrite(const RpGeometry* geometry, RwStream* stream);
 
 #ifdef __cplusplus
 }

@@ -7,6 +7,7 @@
 #include <libs/Spirit/Graphics/src/RwCore/plcore/batypes.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bamatrix.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bavector.h>
+#include <libs/Spirit/Graphics/tool/quat/rtquat.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,6 +46,18 @@ void RtSlerpDestroy(RtSlerp* spSlerp);
 
 /* Sets mpResultMat to the matrix nDelta (0 = start, 1 = end) of the way from start to end. */
 RwMatrix* RtSlerpGetMatrix(RtSlerp* spSlerp, RwMatrix* mpResultMat, RwReal nDelta);
+
+/* Cached quaternion slerp state between two unit quaternions (Gormiti DWARF). */
+typedef struct RtQuatSlerpCache RtQuatSlerpCache;
+struct RtQuatSlerpCache {
+    RtQuat raFrom;          /* 0x00 */
+    RtQuat raTo;            /* 0x10 */
+    RwReal omega;           /* 0x20 */
+    RwInt32 nearlyZeroOm;   /* 0x24 */
+};
+
+/* Prepares sCache for repeated slerps from qpFrom to qpTo. */
+void RtQuatSetupSlerpCache(RtQuat* qpFrom, RtQuat* qpTo, RtQuatSlerpCache* sCache);
 
 #ifdef __cplusplus
 }

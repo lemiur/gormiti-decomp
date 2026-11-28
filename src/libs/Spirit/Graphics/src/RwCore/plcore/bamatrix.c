@@ -202,7 +202,7 @@ static void MatrixInvertGeneric(RwMatrix* dst, const RwMatrix* src) {
  * The axis of a half-turn matrix, from its largest diagonal element: there the matrix is
  * 2 * axis * axis' - I. Name invented.
  */
-static const RwMatrix* MatrixQueryHalfTurnAxis(const RwMatrix* matrix, RwV3d* unitAxis) {
+static const RwMatrix* MatrixQueryRotateDegenerateUnitAxis(const RwMatrix* matrix, RwV3d* unitAxis) {
     RwV3d vTmp;
     RwReal recip;
 
@@ -269,7 +269,7 @@ static const RwMatrix* MatrixQueryRotate(const RwMatrix* matrix, RwV3d* unitAxis
     *angle = (((RwReal)180) / rwPI) * (RwReal)atan2(sine, cosine);
 
     if (sine <= 0.01f && cosine <= 0.0f) {
-        MatrixQueryHalfTurnAxis(matrix, unitAxis);
+        MatrixQueryRotateDegenerateUnitAxis(matrix, unitAxis);
     }
 
     /* mOneMinus = I - matrix */
@@ -403,7 +403,7 @@ RwBool RwEngineGetMatrixTolerances(RwMatrixTolerance* const tolerance) {
  * then the sum: Gormiti's line table gives the subtraction a statement of its own (lines 841, 844,
  * 847) and the DWARF puts error_x, error_y and error_z in the registers of those differences.
  */
-static RwReal _rwMatrixIdentityError(const RwMatrix* matrix) {
+RwReal _rwMatrixIdentityError(const RwMatrix* matrix) {
     RwReal result;
     const RwV3d* mx;
     const RwV3d* my;

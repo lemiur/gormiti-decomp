@@ -25,6 +25,10 @@
 #include <libs/Spirit/Graphics/src/RwCore/plcore/baresour.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/batkreg.h>
 
+/* Built with RWBUILDNUMBER 0x55 (chunk headers written by RpGeometryStreamWrite). */
+#undef RWBUILDNUMBER
+#define RWBUILDNUMBER 0x55
+
 /* The plugins registered with geometries: no plugin data yet, so a geometry is just an RpGeometry. */
 RwPluginRegistry geometryTKList = {
     sizeof(RpGeometry),
@@ -76,44 +80,45 @@ void* _rpGeometryClose(void* instance, RwInt32 offset, RwInt32 size) {
  * Returns the index of the first new morph target, or -1 when the block cannot grow.
  */
 RwInt32 RpGeometryAddMorphTargets(RpGeometry* geometry, RwInt32 mtcount) {
-    RwUInt32 morphTargetSize;
-    RwUInt32 size;
-    RpMorphTarget* morphTarget;
-    RwUInt8* vertexData;
     RwInt32 i;
+    RwUInt32 mtsize;
+    RwUInt32 bytes;
+    RpMorphTarget* morphTarget;
+    RwV3d* vertexData;
 
     if (geometry->flags & rpGEOMETRYNATIVE) {
-        morphTargetSize = sizeof(RpMorphTarget);
+        mtsize = sizeof(RpMorphTarget);
     } else {
-        morphTargetSize = sizeof(RpMorphTarget) + geometry->numVertices * sizeof(RwV3d);
+        mtsize = sizeof(RpMorphTarget) + geometry->numVertices * sizeof(RwV3d);
         if (geometry->flags & rpGEOMETRYNORMALS) {
-            morphTargetSize += geometry->numVertices * sizeof(RwV3d);
+            mtsize += geometry->numVertices * sizeof(RwV3d);
         }
     }
-    size = morphTargetSize * (geometry->numMorphTargets + mtcount);
+    bytes = mtsize * (geometry->numMorphTargets + mtcount);
 
     if (geometry->morphTarget != NULL) {
-        RwUInt8* src;
         RwUInt8* dst;
-        RwUInt32 count;
+        RwUInt8* src;
+        RwInt32 len;
 
-        morphTarget = (RpMorphTarget*)RwRealloc(geometry->morphTarget, size, rwMEMHINTDUR_EVENT | rwID_GEOMETRY);
+        morphTarget = (RpMorphTarget*)RwRealloc(geometry->morphTarget, bytes, rwMEMHINTDUR_EVENT | rwID_GEOMETRY);
         if (morphTarget == NULL) {
-            RWERROR((E_RW_NOMEM, size));
+            RWERROR((E_RW_NOMEM, bytes));
             return -1;
         }
 
         /* Move the old vertex arrays up, last byte first, past the new morph targets. */
-        src = (RwUInt8*)morphTarget + morphTargetSize * geometry->numMorphTargets - 1;
+        len = mtsize * geometry->numMorphTargets;
+        src = (RwUInt8*)morphTarget + len - 1;
         dst = src + mtcount * sizeof(RpMorphTarget);
-        count = morphTargetSize * geometry->numMorphTargets - geometry->numMorphTargets * sizeof(RpMorphTarget);
-        while (count--) {
+        len -= geometry->numMorphTargets * sizeof(RpMorphTarget);
+        while (len--) {
             *dst-- = *src--;
         }
     } else {
-        morphTarget = (RpMorphTarget*)RwMalloc(size, rwMEMHINTDUR_EVENT | rwID_GEOMETRY);
+        morphTarget = (RpMorphTarget*)RwMalloc(bytes, rwMEMHINTDUR_EVENT | rwID_GEOMETRY);
         if (morphTarget == NULL) {
-            RWERROR((E_RW_NOMEM, size));
+            RWERROR((E_RW_NOMEM, bytes));
             return -1;
         }
     }
@@ -122,30 +127,30 @@ RwInt32 RpGeometryAddMorphTargets(RpGeometry* geometry, RwInt32 mtcount) {
     geometry->numMorphTargets += mtcount;
 
     /* Point every morph target at its arrays, which follow the morph target structures. */
-    vertexData = (RwUInt8*)(morphTarget + geometry->numMorphTargets);
+    vertexData = (RwV3d*)(morphTarget + geometry->numMorphTargets);
     for (i = 0; i < geometry->numMorphTargets; i++) {
-        RpMorphTarget* target = &geometry->morphTarget[i];
+        RpMorphTarget* aMorph = &geometry->morphTarget[i];
 
-        target->verts = NULL;
-        target->normals = NULL;
+        aMorph->verts = NULL;
+        aMorph->normals = NULL;
         if (!(geometry->flags & rpGEOMETRYNATIVE) && geometry->numVertices != 0) {
-            target->verts = (RwV3d*)vertexData;
-            vertexData += geometry->numVertices * sizeof(RwV3d);
+            aMorph->verts = vertexData;
+            vertexData += geometry->numVertices;
             if (geometry->flags & rpGEOMETRYNORMALS) {
-                target->normals = (RwV3d*)vertexData;
-                vertexData += geometry->numVertices * sizeof(RwV3d);
+                aMorph->normals = vertexData;
+                vertexData += geometry->numVertices;
             }
         }
     }
 
     for (i = geometry->numMorphTargets - mtcount; i < geometry->numMorphTargets; i++) {
-        RpMorphTarget* target = &geometry->morphTarget[i];
+        RpMorphTarget* aMorph = &geometry->morphTarget[i];
 
-        target->boundingSphere.center.x = 0.0f;
-        target->boundingSphere.center.y = 0.0f;
-        target->boundingSphere.center.z = 0.0f;
-        target->boundingSphere.radius = 0.0f;
-        target->parentGeom = geometry;
+        aMorph->boundingSphere.center.x = 0.0f;
+        aMorph->boundingSphere.center.y = 0.0f;
+        aMorph->boundingSphere.center.z = 0.0f;
+        aMorph->boundingSphere.radius = 0.0f;
+        aMorph->parentGeom = geometry;
     }
 
     return geometry->numMorphTargets - mtcount;
@@ -189,7 +194,7 @@ RpGeometry* RpGeometryForAllMaterials(RpGeometry* geometry, RpMaterialCallBack f
 
 /* Locks the arrays lockMode names for changing; locking the triangles drops the meshes. */
 RpGeometry* RpGeometryLock(RpGeometry* geometry, RwInt32 lockMode) {
-    geometry->lockedSinceLastInst |= lockMode;
+    geometry->lockedSinceLastInst |= (RwUInt16)lockMode;
 
     if (lockMode & rpGEOMETRYLOCKPOLYGONS) {
         if (geometry->mesh != NULL) {
@@ -498,6 +503,157 @@ RwInt32 RpGeometryGetPluginOffset(RwUInt32 pluginID) {
 } // 0x8030C9E0
 
 /*
+ * Computes the size in bytes of a geometry's structure chunk payload.
+ */
+static RwInt32 GeometryStreamGetSizeActual(const RpGeometry* geometry) {
+    RwInt32 size = sizeof(RpGeometryChunkInfo);
+
+    if (!(geometry->flags & rpGEOMETRYNATIVE)) {
+        RwInt32 i;
+
+        if (geometry->numVertices != 0) {
+            if (geometry->flags & rpGEOMETRYPRELIT) {
+                size += geometry->numVertices * sizeof(RwRGBA);
+            }
+            size += geometry->numTexCoordSets * (geometry->numVertices * sizeof(RwTexCoords));
+            size += geometry->numTriangles * sizeof(rpBinaryTriangle);
+        }
+
+        for (i = 0; i < geometry->numMorphTargets; i++) {
+            RpMorphTarget* morphTarget = &geometry->morphTarget[i];
+
+            size += sizeof(rpBinaryMorphTarget);
+            if (morphTarget->verts != NULL) {
+                size += geometry->numVertices * sizeof(RwV3d);
+            }
+            if (morphTarget->normals != NULL) {
+                size += geometry->numVertices * sizeof(RwV3d);
+            }
+        }
+    } else {
+        size = sizeof(RpGeometryChunkInfo) + sizeof(rpBinaryMorphTarget);
+    }
+
+    return size;
+} // 0x8030C9F0
+
+/*
+ * Computes the total size in bytes of a streamed geometry chunk.
+ */
+RwInt32 RpGeometryStreamGetSize(const RpGeometry* geometry) {
+    RwInt32 size = GeometryStreamGetSizeActual(geometry) + rwCHUNKHEADERSIZE;
+
+    size += _rpMaterialListStreamGetSize(&geometry->matList) + rwCHUNKHEADERSIZE;
+    size += _rwPluginRegistryGetSize(&geometryTKList, geometry) + rwCHUNKHEADERSIZE;
+
+    return size;
+} // 0x8030CAA0
+
+/*
+ * Writes a geometry chunk to stream: structure chunk, material list chunk, and plugin data chunks.
+ */
+const RpGeometry* RpGeometryStreamWrite(const RpGeometry* geometry, RwStream* stream) {
+    RpGeometryChunkInfo geom;
+    RwInt32 i;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_GEOMETRY, RpGeometryStreamGetSize(geometry))) {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, GeometryStreamGetSizeActual(geometry))) {
+        return NULL;
+    }
+
+    geom.format = geometry->flags | ((geometry->numTexCoordSets & 0xFF) << 16);
+    geom.numTriangles = geometry->numTriangles;
+    geom.numVertices = geometry->numVertices;
+    geom.numMorphTargets = geometry->numMorphTargets;
+    RwMemLittleEndian32(&geom, sizeof(geom));
+
+    if (!RwStreamWrite(stream, &geom, sizeof(geom))) {
+        return NULL;
+    }
+
+    if (!(geometry->flags & rpGEOMETRYNATIVE) && geometry->numVertices != 0) {
+        if (geometry->flags & rpGEOMETRYPRELIT) {
+            if (!RwStreamWrite(stream, geometry->preLitLum, geometry->numVertices * sizeof(RwRGBA))) {
+                return NULL;
+            }
+        }
+
+        if (geometry->numTexCoordSets > 0) {
+            RwUInt32 sizeTC = geometry->numVertices * sizeof(RwTexCoords);
+
+            for (i = 0; i < geometry->numTexCoordSets; i++) {
+                if (!RwStreamWriteReal(stream, (RwReal*)geometry->texCoords[i], sizeTC)) {
+                    return NULL;
+                }
+            }
+        }
+
+        {
+            RwInt32 numTris = geometry->numTriangles;
+            if (numTris != 0) {
+                RpTriangle* srceTri = geometry->triangles;
+
+                while (numTris--) {
+                    rpBinaryTriangle tri;
+
+                    tri.vertex01 = ((RwUInt32)srceTri->vertIndex[0] << 16) | srceTri->vertIndex[1];
+                    tri.vertex2Mat = ((RwUInt32)srceTri->vertIndex[2] << 16) | srceTri->matIndex;
+                    srceTri++;
+                    RwMemLittleEndian32(&tri, sizeof(tri));
+                    if (!RwStreamWrite(stream, &tri, sizeof(tri))) {
+                        return NULL;
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < geometry->numMorphTargets; i++) {
+        rpBinaryMorphTarget kf;
+
+        kf.boundingSphere = geometry->morphTarget[i].boundingSphere;
+        if (geometry->flags & rpGEOMETRYNATIVE) {
+            kf.pointsPresent = FALSE;
+            kf.normalsPresent = FALSE;
+        } else {
+            kf.pointsPresent = (geometry->morphTarget[i].verts != NULL);
+            kf.normalsPresent = (geometry->morphTarget[i].normals != NULL);
+        }
+
+        RwMemLittleEndian32(&kf, sizeof(kf));
+        if (!RwStreamWrite(stream, &kf, sizeof(kf))) {
+            return NULL;
+        }
+
+        if (kf.pointsPresent) {
+            if (!RwStreamWriteReal(stream, (RwReal*)geometry->morphTarget[i].verts,
+                                   geometry->numVertices * sizeof(RwV3d))) {
+                return NULL;
+            }
+        }
+        if (kf.normalsPresent) {
+            if (!RwStreamWriteReal(stream, (RwReal*)geometry->morphTarget[i].normals,
+                                   geometry->numVertices * sizeof(RwV3d))) {
+                return NULL;
+            }
+        }
+    }
+
+    if (_rpMaterialListStreamWrite(&geometry->matList, stream) == NULL) {
+        return NULL;
+    }
+
+    if (!_rwPluginRegistryWriteDataChunks(&geometryTKList, stream, geometry)) {
+        return NULL;
+    }
+
+    return geometry;
+} // 0x8030CB00
+
+/*
  * Reads a geometry from the stream: its structure chunk (the header, then, unless the geometry is
  * native, its pre-lit colours, texture coordinates and triangles), its morph targets, its material
  * list chunk and its plugin data, then builds its meshes. NULL on a read error or a bad version.
@@ -576,7 +732,7 @@ RpGeometry* RpGeometryStreamRead(RwStream* stream) {
                 RwMemNative32(destTri, size);
 
                 /* Each triangle was read as two words: the first two vertices, then the third and the material. */
-                for (; numTris != 0; numTris--) {
+                while (numTris--) {
                     rpBinaryTriangle* srceTri = (rpBinaryTriangle*)destTri;
                     RwUInt32 vertex01 = srceTri->vertex01;
                     RwUInt32 vertex2Mat;

@@ -30,7 +30,7 @@ static void TkFSManagerTriggerErrorCallBack(RtFSManagerError err) {
 }
 
 // Starts the manager with room for maxNbFS file systems (0 or less: no limit).
-// 0x802F4310
+// 0x802F30EC
 int RtFSManagerOpen(int maxNbFS) {
     fsm.curNbFS = 0;
     fsm.maxNbFS = maxNbFS;
@@ -39,6 +39,28 @@ int RtFSManagerOpen(int maxNbFS) {
     fsm.fs.link.next = NULL;
     fsm.isOpened = 1;
     return 1;
+}
+
+// Closes every registered file system and shuts down the manager.
+// 0x802F311C
+void RtFSManagerClose(void) {
+    if (fsm.isOpened == 1) {
+        RtFileSystem *next;
+        RtFileSystem *fs;
+
+        fs = (RtFileSystem *)fsm.fs.link.next;
+        while (fs != NULL) {
+            next = (RtFileSystem *)fs->next;
+            fs->fsClose(fs);
+            RwFree(fs->deviceName);
+            fs->deviceName = NULL;
+            _rtFileSystemTriggerCallBack(fs, RTFS_CALLBACKCODE_FSUNREGISTER);
+            RwFree(fs);
+            fs = next;
+        }
+        fsm.isOpened = 0;
+        fsm.curNbFS = 0;
+    }
 }
 
 // Tests whether one more file system fits; reports NOTREGISTRABLE when it does not.
@@ -90,6 +112,47 @@ RwBool _rtFSManagerIsFSNameInUse(char *fsName) {
         return TRUE;
     }
     return FALSE;
+}
+
+// Unregisters and closes fs, freeing its device name and record.
+// 0x802F3368
+void RtFSManagerUnregister(RtFileSystem *fs) {
+    RtFileSystem *prev;
+    RtFileSystem *fsys;
+
+    prev = (RtFileSystem *)fsm.fs.link.next;
+    fsys = (RtFileSystem *)prev->next;
+    if (defaultFileSystem == fs) {
+        defaultFileSystem = NULL;
+    }
+    if (RtFSManagerGetFileSystemFromName(fs->name) != NULL) {
+        _rtFileSystemTriggerCallBack(fs, RTFS_CALLBACKCODE_FSUNREGISTER);
+        if (prev == fs) {
+            fsm.fs.link.next = prev->next;
+            RwFree(fs->deviceName);
+            fs->fsClose(fs);
+            RwFree(fs);
+            fsm.curNbFS--;
+        } else {
+            while (fsys != NULL) {
+                if (fsys == fs) {
+                    prev->next = fsys->next;
+                    RwFree(fs->deviceName);
+                    fs->fsClose(fs);
+                    RwFree(fs);
+                    break;
+                }
+                fsys = (RtFileSystem *)fsys->next;
+                prev = (RtFileSystem *)prev->next;
+            }
+            if (prev == fs) {
+                RwFree(fs->deviceName);
+                fs->fsClose(fs);
+                RwFree(fs);
+            }
+            fsm.curNbFS--;
+        }
+    }
 }
 
 // Takes a closed file slot of fs and opens fileName in it. Returns NULL when the open fails.
@@ -204,9 +267,15 @@ inline RtFileSystem *RtFSManagerGetFileSystemFromFileName(const char *fileName) 
 }
 
 // Sets the file system paths without a device prefix go to.
-// 0x802F4814
+// 0x802F3898
 void RtFSManagerSetDefaultFileSystem(RtFileSystem *fs) {
     defaultFileSystem = fs;
+}
+
+// Returns the file system paths without a device prefix go to.
+// 0x802F38A0
+RtFileSystem *RtFSManagerGetDefaultFileSystem(void) {
+    return defaultFileSystem;
 }
 
 // fopen: reads the mode letters ("r", "w", "a", "+", "b") into access flags and opens the file.

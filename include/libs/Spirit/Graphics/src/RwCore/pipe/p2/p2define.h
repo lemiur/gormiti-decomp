@@ -66,8 +66,6 @@ typedef struct P2MemoryLimits {
     RwUInt8* StalacMiteBase;            /* 0x04 */
 } P2MemoryLimits;
 
-extern P2MemoryLimits gMemoryLimits;
-
 void* StalacTiteAlloc(RwUInt32 size);
 void* StalacMiteAlloc(RwUInt32 size);
 RwUInt32 PipelineCalcNumUniqueClusters(RxPipeline* pipeline);

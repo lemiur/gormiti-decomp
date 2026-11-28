@@ -49,13 +49,16 @@ typedef struct RtFSManager {
 } RtFSManager;
 
 int RtFSManagerOpen(int maxNbFS);
+void RtFSManagerClose(void);
 int RtFSManagerRegister(RtFileSystem *fs);
+void RtFSManagerUnregister(RtFileSystem *fs);
 RtFileSystem *RtFSManagerGetFileSystemFromName(char *fsName);
 RtFile *RtFSManagerFOpen(const char *filename, RtFileAccessFlag access,
                          void (*CallBack)(void *, unsigned int, unsigned int, RtFSFileOperation, void *),
                          void *CallBackData);
 RtFileSystem *RtFSManagerGetFileSystemFromFileName(const char *fileName);
 void RtFSManagerSetDefaultFileSystem(RtFileSystem *fs);
+RtFileSystem *RtFSManagerGetDefaultFileSystem(void);
 
 #ifdef __cplusplus
 }

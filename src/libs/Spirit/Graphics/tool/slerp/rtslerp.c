@@ -12,6 +12,7 @@
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bamatrix.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bamemory.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bavector.h>
+#include <libs/Spirit/Graphics/src/RwCore/plcore/rwfdlibm.h>
 #include <libs/Spirit/Graphics/tool/slerp/rtslerp.h>
 
 #define rwPLUGIN_ID rwID_SLERPPLUGIN
@@ -161,3 +162,42 @@ RwMatrix* RtSlerpGetMatrix(RtSlerp* spSlerp, RwMatrix* mpResultMat, RwReal nDelt
 
     return mpResultMat;
 } // 0x802E97F4
+
+/*
+ * ==================== RtQuatSetupSlerpCache ====================
+ * Precomputes the shortest-arc quaternion slerp parameters between qpFrom and qpTo into sCache.
+ */
+void RtQuatSetupSlerpCache(RtQuat* qpFrom, RtQuat* qpTo, RtQuatSlerpCache* sCache) {
+    RwReal cosOm;
+    RwBool obtuseOm;
+
+    sCache->raFrom = *qpFrom;
+
+    cosOm = RwV3dDotProductMacro(&qpFrom->imag, &qpTo->imag) + qpFrom->real * qpTo->real;
+    obtuseOm = cosOm < 0.0f;
+    if (obtuseOm) {
+        cosOm = (cosOm < -1.0f) ? 1.0f : -cosOm;
+        sCache->raTo.real = -qpTo->real;
+        RwV3dNegateMacro(&sCache->raTo.imag, &qpTo->imag);
+    } else {
+        cosOm = (cosOm > 1.0f) ? 1.0f : cosOm;
+        sCache->raTo = *qpTo;
+    }
+
+    rwACosFMacro(sCache->omega, cosOm);
+
+    sCache->nearlyZeroOm = cosOm >= 0.99999f;
+    if (!sCache->nearlyZeroOm) {
+        RwReal omega;
+        RwReal cosecOm;
+
+        omega = sCache->omega;
+        rwKernelSinFMacro(cosecOm, omega);
+        cosecOm = 1.0f / cosecOm;
+
+        sCache->raFrom.real *= cosecOm;
+        RwV3dScaleMacro(&sCache->raFrom.imag, &sCache->raFrom.imag, cosecOm);
+        sCache->raTo.real *= cosecOm;
+        RwV3dScaleMacro(&sCache->raTo.imag, &sCache->raTo.imag, cosecOm);
+    }
+} // 0x802E9CD4
