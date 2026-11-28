@@ -1265,7 +1265,7 @@ config.libs = [
         "RpHAnim",
         [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/hanim/hanimopt.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/hanim/rphanim.c", extra_cflags=["-O4,p", "-func_align 4"]),
+            Object(Matching, "libs/Spirit/Graphics/plugin/hanim/rphanim.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/hanim/stdkey.c"),
         ],
     ),
@@ -1292,7 +1292,7 @@ config.libs = [
     RenderWareLib(
         "RpUserData",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/userdata/rpusrdat.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/userdata/rpusrdat.c", extra_cflags=["-O4,p", "-func_align 4"]),
         ],
     ),
     RenderWareLib(
@@ -1330,7 +1330,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instancegeom.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/instanceworld.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/instance/itools.c", extra_cflags=["-O4,p", "-func_align 4"]),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/setup.c"),
@@ -1361,7 +1361,7 @@ config.libs = [
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/badevice.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/baerr.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baframe.c", extra_cflags=["-O4,p", "-func_align 4"]),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d.c", extra_cflags=["-O4,p", "-func_align 4"]),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/baim3d.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/baimage.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/baimras.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/balist.c"),
@@ -1370,7 +1370,7 @@ config.libs = [
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/pipe/p2/bapipe.c"),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/baraster.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/baresamp.c", extra_cflags=["-O4,p", "-func_align 4"]),
-            Object(NonMatching, "libs/Spirit/Graphics/src/RwCore/plcore/baresour.c", extra_cflags=["-O4,p", "-func_align 4"]),
+            Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/baresour.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/plcore/bastream.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/basync.c", extra_cflags=["-inline noauto"]),  # retail inlines no call (docs/toolchain.md)
             Object(Matching, "libs/Spirit/Graphics/src/RwCore/batextur.c", extra_cflags=["-O4,p", "-func_align 4"]),
@@ -1409,7 +1409,7 @@ config.libs = [
         [
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/bsplit.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/instance/instanceskin.c"),
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/gcn/rescache.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/rescache.c"),
             Object(NonMatching, "libs/Spirit/Graphics/plugin/skin2/rpskin.c"),
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcn.c", extra_cflags=["-O4,p", "-func_align 4"]),
             Object(Matching, "libs/Spirit/Graphics/plugin/skin2/gcn/skingcnasm.c"),

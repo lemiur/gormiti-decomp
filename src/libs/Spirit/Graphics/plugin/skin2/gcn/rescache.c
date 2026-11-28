@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/plugin/skin2/rescache.c
-// Parked (NonMatching): _clSkinCache_UnRegisterSkinRes differs (another revision).
 // Unit name and boundary: Gormiti link map (RpSkin2.a rescache.obj; its source there is gcn/rescache.c)
 // Names, parameters, locals and statement order: Gormiti DWARF (RpSkin2.a rescache.obj), Final and Debug builds.
 /*
@@ -80,7 +79,7 @@ void _clSkinCache_UnRegisterSkinRes(RwResEntry* SkinRes) {
             }
             if (Current->Next != NULL && Current->Next->skinResEntry == SkinRes) {
                 CacheEntry = Current->Next;
-                Current->Next = Current->Next->Next;
+                Current->Next = CacheEntry->Next;
             }
         }
     }
@@ -94,10 +93,6 @@ void _clSkinCache_UnRegisterSkinRes(RwResEntry* SkinRes) {
         if (CacheEntry->Atomic != NULL) {
             skinAtomicData = RPSKINATOMICGETDATA(CacheEntry->Atomic);
             skinAtomicData->platformData.skinResEntry = NULL;
-        }
-
-        if (SkinRes->ownerRef == &CacheEntry->skinResEntry) {
-            SkinRes->ownerRef = NULL;
         }
 
         RwFree(CacheEntry);

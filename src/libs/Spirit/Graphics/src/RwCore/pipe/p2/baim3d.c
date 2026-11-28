@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/src/pipe/p2/baim3d.c
-// Parked (NonMatching): RwIm3DRenderIndexedPrimitive differs.
 // Unit name and boundary: Gormiti link map (RwCore.a baim3d)
 // Names, locals, asserts and error codes: Gormiti DWARF and Debug build (baim3d.c).
 /*
@@ -111,10 +110,6 @@ RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexIndex* i
         case rwPRIMTYPEPOLYLINE:
             RWASSERT(numIndices >= 2);
             stash->pipeline = RWIMMEDIGLOBAL(im3DRenderPipelines).polyLine;
-            break;
-        case rwPRIMTYPESPRITELIST:
-            stash->pipeline = RWIMMEDIGLOBAL(im3DRenderPipelines).spriteList;
-            stash->numIndices = numIndices - (numIndices % 2);
             break;
         default:
             RWERROR((E_RX_INVALIDPRIMTYPE, primType));

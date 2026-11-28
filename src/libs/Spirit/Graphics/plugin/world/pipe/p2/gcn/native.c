@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/world/native.c
-// Parked (NonMatching): _rpNativeWrite differs (another revision).
 // Unit name and boundary: Gormiti link map (RPworld.a native.obj; its source there is pipe/p2/gcn/native.c)
 // Names, parameters and locals: Gormiti DWARF (Final and Debug builds)
 /*

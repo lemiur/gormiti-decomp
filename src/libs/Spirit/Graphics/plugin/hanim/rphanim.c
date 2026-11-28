@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/plugin/hanim/rphanim.c
-// Parked (NonMatching): HAnimOpen differs (three rows).
 // Unit name and boundary: Gormiti link map (RpHAnim.a rphanim.obj)
 // Names, parameters, locals and statement order: Gormiti DWARF (RpHAnim.a rphanim.obj), Final and Debug builds.
 // RpHAnimFrameGetID: Gormiti Debug build (a function there; inlined into HAnimFramesLinkToHierarchy in retail).
@@ -83,7 +82,6 @@ static void* HAnimOpen(void* instance, RwInt32 offset, RwInt32 size) {
     interpInfo.keyFrameStreamWriteCB = RpHAnimKeyFrameStreamWrite;
     interpInfo.keyFrameStreamGetSizeCB = RpHAnimKeyFrameStreamGetSize;
     interpInfo.customDataSize = 0;
-    interpInfo.field_0x30 = 0;
 
     RtAnimRegisterInterpolationScheme(&interpInfo);
 

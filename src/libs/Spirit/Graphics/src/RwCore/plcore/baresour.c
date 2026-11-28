@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/src/plcore/baresour.c
-// Parked (NonMatching): ResourcesInit differs (another revision).
 // unit name unconfirmed: tgsm/pbg lists a baresour.c here in the plcore link order (no source); no
 // string evidence in this binary names the file.
 // Reference: tgsm/pbg config/GPLE9G/symbols.txt (function and module names)
@@ -16,10 +15,19 @@
 
 RwModuleInfo resourcesModule;
 
+/* Allocations at or below 4 MiB take Climax's extra memory-hint flag (name invented). */
+#define rwRESOURCES_SMALL_ARENA_LIMIT 0x400000
+#define rwMEMHINTFLAG_SMALL_ARENA     0x10000000
+
 /* Sets up the resources globals with an arena of size bytes (none for 0). */
 static rwResourcesGlobals* ResourcesInit(rwResourcesGlobals* globals, RwUInt32 size) {
     if (size != 0) {
-        globals->res.memHeap = RwMalloc(size, rwMEMHINTDUR_GLOBAL | rwID_RESOURCESMODULE);
+        if (size > rwRESOURCES_SMALL_ARENA_LIMIT) {
+            globals->res.memHeap = RwMalloc(size, rwMEMHINTDUR_GLOBAL | rwID_RESOURCESMODULE);
+        } else {
+            globals->res.memHeap =
+                RwMalloc(size, rwMEMHINTFLAG_SMALL_ARENA | rwMEMHINTDUR_GLOBAL | rwID_RESOURCESMODULE);
+        }
         if (globals->res.memHeap == NULL) {
             RWERROR((E_RW_NOMEM, size));
             return NULL;

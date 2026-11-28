@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/plugin/userdata/rpusrdat.c
-// Parked (NonMatching): UserDataCopy, UserDataObjectDestruct and UserDataObjectCopy differ (another revision).
 // Reference: bfbbdecomp/bfbb config/GQPE78/symbols.txt and splits.txt (function names, unit layout)
 /*
  * rpusrdat.c: the user data plugin. Geometries, world sectors, frames, cameras, lights, materials
