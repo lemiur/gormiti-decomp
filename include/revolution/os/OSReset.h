@@ -22,6 +22,15 @@ typedef struct OSShutdownFunctionQueue {
     OSShutdownFunctionInfo* tail;
 } OSShutdownFunctionQueue;
 
+/* Events handed to the shutdown functions (names after robojumper/sdk_2009-12-11; events 1 and 3 are unnamed). */
+#define OS_SHUTDOWN_EVENT_FATAL          0
+#define OS_SHUTDOWN_EVENT_1              1
+#define OS_SHUTDOWN_EVENT_SHUTDOWN       2
+#define OS_SHUTDOWN_EVENT_3              3
+#define OS_SHUTDOWN_EVENT_RESTART        4
+#define OS_SHUTDOWN_EVENT_RETURN_TO_MENU 5
+#define OS_SHUTDOWN_EVENT_LAUNCH_APP     6
+
 /* TRUE once the idle-mode shutdown has chosen to return to the system menu instead of standby. */
 extern BOOL __OSIsReturnToIdle;
 

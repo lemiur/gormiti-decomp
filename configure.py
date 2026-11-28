@@ -1478,8 +1478,8 @@ config.libs = [
     RVLSDKLib(
         "wpad",
         [
-            Object(NonMatching, "revolution/wpad/WPAD.c"),
-            Object(NonMatching, "revolution/wpad/WPADHIDParser.c"),
+            Object(Matching, "revolution/wpad/WPAD.c", extra_cflags=["-lang c99"]),
+            Object(NonMatching, "revolution/wpad/WPADHIDParser.c", extra_cflags=["-lang c99", "-fp_contract off"]),
             Object(Matching, "revolution/wpad/WPADEncrypt.c"),
             Object(Matching, "revolution/wpad/WPADMem.c"),
             Object(NonMatching, "revolution/wpad/lint.c"),

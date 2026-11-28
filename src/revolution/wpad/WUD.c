@@ -94,7 +94,6 @@ typedef enum
 } WUDNandState;
 
 #define WUD_WBC_SC_INDEX           14
-#define WUD_DEV_NAME_IS_WBC(NAME)  WUD_DEV_NAME_IS(NAME, "Nintendo RVL-WBC")
 #define WUD_WII_FIT_PAIRING_POS 0x4AF18
 #define WUD_WII_FIT_SAVE_SIZE      0x4B000
 #define WUD_WII_FIT_PAIRING_SIZE   128

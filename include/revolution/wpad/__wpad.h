@@ -173,6 +173,45 @@ enum WPADInterleaveBufferFlags {
 #define WM_REG_EXTENSION_EXT_TYPE_2  WM_EXT_REG_ADDR(EXTENSION, 0xF6)
 #define WM_EXTENSION_CONFIG_SIZE     0x20
 
+// WPAD.c: the lint digit `index_` (after the count word).
+#define LINTNextElement(x_, index_) ((x_) + (index_) + 1)
+
+// WPAD.c: payload fields of the output reports the command builders fill (index into WPADCommand::data).
+#define RPT10_SIZE              1
+#define RPT10_RUMBLE            0
+#define RPT11_LED               0
+#define RPT12_CONT_REPORT       0
+#define RPT12_DATA_REPORT_MODE  1
+#define RPT13_DPD_ENABLE        0
+#define RPT14_SPEAKER_ENABLE    0
+#define RPT19_SPEAKER_MUTE      0
+#define RPT1A_DPD_CSB           0
+
+// WPAD.c: extension and Motion Plus registers of the certificate check and the Motion Plus mode change.
+#define WM_REG_EXTENSION_CERT_PARAM   WM_EXT_REG_ADDR(EXTENSION, 0x50)
+#define WM_REG_EXTENSION_F2           WM_EXT_REG_ADDR(EXTENSION, 0xF2)
+#define WM_REG_EXTENSION_CERT_PROBE   WM_EXT_REG_ADDR(EXTENSION, 0xF7)
+#define WM_REG_EXTENSION_DEV_MODE     WM_EXT_REG_ADDR(EXTENSION, 0xFE)
+#define WM_REG_MPLS_F0                WM_EXT_REG_ADDR(MOTION_PLUS, 0xF0)
+#define WM_REG_MPLS_DEV_MODE          WM_EXT_REG_ADDR(MOTION_PLUS, 0xFE)
+#define WM_REG_MPLS_ID_BYTE           WM_EXT_REG_ADDR(MOTION_PLUS, 0xFF)
+// Size of a certificate parameter (X or Y) in the extension's registers 0x50..0x8F.
+#define WM_EXTENSION_CERT_PARAM_SIZE  0x40
+
+// WPAD.c: step of the Motion Plus mode change (WPADControlBlock::mplsCBState); the reference's names, which do not
+// know steps 1 and 5.
+enum WPADMplsCBState_et {
+    WPAD_STATE_MPLS_CB_START,
+    WPAD_STATE_MPLS_CB_1,
+    WPAD_STATE_MPLS_CB_CLEAR_DEV_MODE,
+    WPAD_STATE_MPLS_CB_WRITE_PENDING_MPLS_DEV_MODE,
+    WPAD_STATE_MPLS_CB_INIT_MPLS_EXT,
+    WPAD_STATE_MPLS_CB_5,
+    WPAD_STATE_MPLS_CB_GET_EXTENSION_ID,
+    WPAD_STATE_MPLS_CB_DONE,
+    WPAD_STATE_MPLS_CB_RESET
+};
+
 // Noise filters of the change detector: one pair of counters (differing / equal samples in a row) each.
 typedef enum WPADNZFilter {
     WPAD_NZFILTER_ACC,
@@ -261,11 +300,6 @@ typedef struct WPADClConfig {
     /* 0x19 */ u8 triggerR;
 } WPADClConfig;
 
-typedef union WPADExtConfig {
-    WPADFsConfig fs;
-    WPADClConfig cl;
-} WPADExtConfig;
-
 // Motion Plus calibration of one range (tp's WPADMplsCalibration).
 typedef struct WPADMplsCalibration {
     /* 0x00 */ f32 pitchZero;
@@ -278,13 +312,23 @@ typedef struct WPADMplsCalibration {
 } WPADMplsCalibration;
 
 // Motion Plus configuration read from the extension: the high- and low-speed calibrations and the block's check
-// values (tp keeps it inside its WPADExtConfig; here it is the control block member after extConf).
+// values (nested inside WPADExtConfig as in tp's SDK_AUG2010 layout, so memset(&p_wpd->extConf, 0, sizeof ...)
+// clears the full 0x5C bytes).
 typedef struct WPADMplsConfig {
     /* 0x00 */ WPADMplsCalibration high;
     /* 0x1C */ WPADMplsCalibration low;
     /* 0x38 */ u32 calibCRC;
     /* 0x3C */ u16 calibID;
 } WPADMplsConfig;
+
+typedef struct WPADExtConfig {
+    /* 0x00 */ union {
+        WPADFsConfig fs;
+        WPADClConfig cl;
+        u8 bytes[0x1C];
+    };
+    /* 0x1C */ WPADMplsConfig mpls;
+} WPADExtConfig;
 
 // Pending memory/register access of a channel (tp's WPADMEMControlBlock, kept inside the control block here).
 typedef struct WPADMemBlock {
@@ -312,7 +356,6 @@ typedef struct WPADControlBlock {
     /* 0x850 */ WPADInfo* infoOut;
     /* 0x854 */ WPADDevConfig devConf;
     /* 0x884 */ WPADExtConfig extConf;
-    /* 0x8A0 */ WPADMplsConfig mplsConf;
     /* 0x8E0 */ WPADCallback cmdBlkCallback;
     /* 0x8E4 */ WPADExtensionCallback extensionCallback;
     /* 0x8E8 */ WPADConnectCallback connectCallback;
@@ -417,15 +460,16 @@ typedef struct WPADControlBlock {
 } __attribute__((aligned(32))) WPADControlBlock;
 
 // The per-channel control blocks (WPAD.c): __rvl_p_wpadcb[chan] points at __rvl_wpadcb[chan].
-extern s8 _dev_handle_index[16];
 extern WPADControlBlock __rvl_wpadcb[WPAD_MAX_CONTROLLERS];
 extern WPADControlBlock* __rvl_p_wpadcb[WPAD_MAX_CONTROLLERS];
 
 // WPAD.c: asks a controller for its status (battery, extension, LEDs) and stores it in `info`.
 s32 WPADGetInfoAsync(s32 chan, WPADInfo* info, WPADCallback callback);
+s32 WPADGetInfo(s32 chan, WPADInfo* info);
+void WPADGetMplsCalibration(s32 chan, WPADMplsCalibration* high, WPADMplsCalibration* low);
 
 // WPAD.c: queue a write of `len` bytes to a controller address.
-BOOL WPADiSendWriteData(WPADCmdQueue* queue, void* buf, u16 len, u32 addr, WPADCallback callback);
+BOOL WPADiSendWriteData(WPADCmdQueue* queue, const void* buf, u16 len, u32 addr, WPADCallback callback);
 
 // WPAD.c: queue a write of one byte to a controller address, a read of `len` bytes from one, and the receive-side
 // helpers WPADiHIDParser runs after every parsed report.
@@ -433,6 +477,31 @@ BOOL WPADiSendWriteDataCmd(WPADCmdQueue* queue, u8 cmd, u32 addr, WPADCallback c
 BOOL WPADiSendReadData(WPADCmdQueue* queue, void* dst, u16 len, u32 addr, WPADCallback callback);
 void WPADiExcludeButton(s32 chan);
 void WPADiCopyOut(s32 chan);
+
+// WPAD.c: the other command builders (rumble, LEDs, pointer sensor, speaker, status request, audio data).
+BOOL WPADiSendSetVibrator(WPADCmdQueue* queue);
+BOOL WPADiSendSetPort(WPADCmdQueue* queue, u8 port, WPADCallback callback);
+BOOL WPADiSendEnableDPD(WPADCmdQueue* queue, BOOL enabled, WPADCallback callback);
+BOOL WPADiSendEnableSpeaker(WPADCmdQueue* queue, BOOL enabled, WPADCallback callback);
+BOOL WPADiSendGetContStat(WPADCmdQueue* queue, WPADInfo* info, WPADCallback callback);
+BOOL WPADiSendStreamData(WPADCmdQueue* queue, const void* buf, u16 len);
+BOOL WPADiSendMuteSpeaker(WPADCmdQueue* queue, BOOL muted, WPADCallback callback);
+BOOL WPADiSendDPDCSB(WPADCmdQueue* queue, BOOL enabled, WPADCallback callback);
+
+// WPAD.c: the Motion Plus mode (a WPAD_MPLS_* command) and calibration.
+u8 WPADiGetMplsStatus(s32 chan);
+s32 WPADiControlMpls(s32 chan, u8 command, WPADCallback callback);
+void WPADiGetMplsCalibration(s32 chan, WPADMplsCalibration* high, WPADMplsCalibration* low);
+void WPADiSetMplsCalibration(s32 chan, WPADMPStatus* status);
+
+// WPAD.c: dummy extensions (debug library only), the application's type and game code, the debug message switches
+// and the reconnect from the system menu.
+BOOL WPADiIsDummyExtension(s32 chan);
+u8 WPADiGetGameType(void);
+const char* WPADiGetGameCode(void);
+void _WPADEnableDebugMsgs(void);
+void _WPADDisableDebugMsgs(void);
+void __WPADReconnect(BOOL saveSimpleDevs);
 
 // WPAD.c: extension families the application enabled (sbss flags set by the WPADEnable... calls).
 BOOL WPADIsEnabledVSM(void);
@@ -450,7 +519,7 @@ BOOL WPADiIsAvailableCmdQueue(WPADCmdQueue* queue, s8 num);
 s32 WPADiHIDParser(u8 chan, u8* report);
 void WPADiRecvCallback(u8 devHandle, u8* report, u16 length);
 void WPADiClearQueue(WPADCmdQueue* queue);
-BOOL WPADiSendSetReportType(WPADCmdQueue* queue, u32 format, u8 savePower, WPADCallback callback);
+BOOL WPADiSendSetReportType(WPADCmdQueue* queue, s32 format, BOOL savePower, WPADCallback callback);
 
 // WPADEncrypt.c: extension key generation (first- and third-party) and decoding of encrypted extension data.
 void WPADiCreateKey(s32 chan);
@@ -460,9 +529,7 @@ void WPADiDecode(s32 chan, void* buf, u16 len, u16 offset);
 // WPADMem.c
 void WPADiClearMemBlock(s32 chan);
 s32 WPADWriteExtReg(s32 chan, void* buf, u16 len, u8 type, u16 addr, WPADCallback callback);
-
-// wpad_debug_msg.c: the release build keeps the call sites of the debug printer and drops its body.
-void DEBUGPrint(const char* fmt, ...);
+s32 WPADReadExtReg(s32 chan, void* buf, u16 len, u8 type, u16 addr, WPADCallback callback);
 
 // lint.c: long-integer arithmetic for the extension certificate check. A number is a u32 array: element 0 the
 // digit count, then the 32-bit digits, least significant first. Parameter names are invented. The operands are
@@ -473,13 +540,6 @@ void LINTLshift(u32* dst, u32* src, u32 shift);
 int LINTMsb(u32* a);
 void LINTSub(u32* dst, u32* a, u32* b);
 void LINTMul(u32* dst, u32* a, u32* b);
-
-// WPAD.c: default entry points of the Balance Board (WBC) hooks. Each reports its own name through DEBUGPrint and
-// returns -1 (no controller).
-// Parameters are read from the KPAD call sites (the bodies ignore them).
-s32 WBCReadDummy(WPADBLStatus* bl, f64* cells, s32 count);
-s32 WBCSetZEROPointDummy(f64* zero_point, s32 count);
-s32 WBCGetTGCWeightDummy(f64 weight, f64* tgc_weight, WPADBLStatus* bl);
 
 #ifdef __cplusplus
 }

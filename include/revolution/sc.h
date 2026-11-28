@@ -178,6 +178,7 @@ BOOL SCSetBtDeviceInfoArray(const SCBtDeviceInfoArray* array);
 void SCGetBtCmpDevInfoArray(SCBtCmpDevInfoArray* array);
 BOOL SCSetBtCmpDevInfoArray(const SCBtCmpDevInfoArray* array);
 u32 SCGetBtDpdSensibility(void);
+BOOL SCSetBtDpdSensibility(u8 sensibility);
 u8 SCGetWpadMotorMode(void);
 BOOL SCSetWpadMotorMode(u8 mode);
 u8 SCGetWpadSensorBarPosition(void);

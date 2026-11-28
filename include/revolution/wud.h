@@ -105,6 +105,15 @@ u16 _WUDGetQueuedSize(s8 dev_handle);
 u16 _WUDGetNotAckedSize(s8 dev_handle);
 u8 _WUDGetLinkNumber(void);
 
+/* Dead-stripped in this link; WPAD.c's dead-stripped wrappers call them. */
+BOOL WUDStartFastSyncDevice(void);
+int WUDGetRegisteredDevNum(void);
+int WUDGetTemporaryDevNum(void);
+WUDSyncDeviceCallback WUDSetSyncDeviceCallback(WUDSyncDeviceCallback pCallback);
+void WUDRegisterWbcBuf(void* workArea);
+BOOL WUDIsRegisteredWbc(void);
+s8 _WUDGetSyncType(s8 dev_handle);
+
 #ifdef __cplusplus
 }
 #endif

@@ -102,6 +102,8 @@ enum WPADResult_et {
 #define WPAD_CESUCCESS  (WPAD_ERR_OK + 0)
 #define WPAD_CENODEV    (WPAD_ERR_NO_CONTROLLER + 0)
 #define WPAD_CETRANSFER (WPAD_ERR_TRANSFER + 0)
+#define WPAD_CEBUSY     (WPAD_ERR_BUSY + 0)
+#define WPAD_CEINVAL    (WPAD_ERR_INVALID + 0)
 
 #define WPAD_DPD_MAX_OBJECTS 4
 #define WPAD_DPD_IMG_RESO_WX 1024
@@ -198,6 +200,22 @@ enum WPADResult_et {
 
 #define WPAD_MOTOR_STOP    0
 #define WPAD_MOTOR_RUMBLE  1
+
+/* Commands of WPADControlBLC (the Balance Board). */
+#define WPAD_BLC_DISABLE   0x00
+#define WPAD_BLC_CMD_55    0x55 /* no source names it */
+#define WPAD_BLC_ENABLE    0xAA
+
+/* Commands of WPADiControlMpls: off, or on with the extension passed through (the device modes 4, 5 and 7). */
+#define WPAD_MPLS_DISABLE  0x00
+#define WPAD_MPLS_MAIN     WPAD_DEV_MODE_MPLS_PT_MAIN
+#define WPAD_MPLS_FS       WPAD_DEV_MODE_MPLS_PT_FS
+#define WPAD_MPLS_CLASSIC  WPAD_DEV_MODE_MPLS_PT_CLASSIC
+#define WPAD_MPLS_CMD_80   0x80 /* no source names it */
+
+/* Initialiser of an extension library (the weak _wpad...Init hooks of WPAD.c). */
+typedef void (*WPADInitFunc)(void);
+typedef void (*WPADClearDeviceCallback)(s32 result);
 
 typedef void (*WPADCallback)(s32 chan, s32 result);
 typedef void (*WPADExtensionCallback)(s32 chan, s32 devType);
@@ -379,12 +397,71 @@ s32 WPADControlLed(s32 chan, u8 flags, WPADCallback cb);
 void WPADSetAutoSamplingBuf(s32 chan, void* buf, u32 len);
 s32 WPADControlSpeaker(s32 chan, u32 command, WPADCallback cb);
 s32 WPADSendStreamData(s32 chan, void* data, u16 len);
-s32 WPADControlBLC(s32 chan, s32 command, WPADCallback cb);
+s32 WPADControlBLC(s32 chan, u8 command, WPADCallback cb);
+
+/* Bluetooth address of a controller. */
+typedef u8 WPADAddress[6];
+
+BOOL WPADIsEnabledWBC(void);
+void WPADSetDisableChannelImm(u8 afhChannel);
+void WPADShutdown(void);
+void WPADReconnect(void);
+void WPADClearPortMapTable(void);
+BOOL WPADSetDisableChannel(void);
+BOOL WPADStartSyncDevice(void);
+BOOL WPADStartFastSyncDevice(void);
+BOOL WPADCancelSyncDevice(void);
+BOOL WPADStartClearDevice(void);
+int WPADGetRegisteredDevNum(void);
+int WPADGetTemporaryDevNum(void);
+WPADSyncDeviceCallback WPADSetSyncDeviceCallback(WPADSyncDeviceCallback callback);
+WPADClearDeviceCallback WPADSetClearDeviceCallback(WPADClearDeviceCallback callback);
+u32 WPADGetWorkMemorySize(void);
+void WPADGetAddress(s32 chan, WPADAddress addr);
+void WPADGetCalibratedDPDObject(DPDObject* dst, const DPDObject* src);
+BOOL WPADSetAcceptConnection(BOOL accept);
+BOOL WPADGetAcceptConnection(void);
+void WPADGetCLTriggerThreshold(s32 chan, u8* left, u8* right);
+void WPADResetAutoSleepTimeCount(s32 chan);
+u32 WPADGetAutoSleepTimeCount(s32 chan);
+s32 WPADGetSyncType(s32 chan, u8* type);
+int WPADGetLatestIndexInBuf(s32 chan);
+void WPADSetDpdSensitivity(u8 sensitivity);
+BOOL WPADSaveDpdSensitivity(WPADSaveCallback callback);
+BOOL WPADSetSensorBarPower(BOOL enabled);
+void WPADGetDpdCornerPoints(s32 chan, DPDObject* points);
+s32 WPADControlExtGimmick(s32 chan, s32 value, WPADCallback cb);
+s32 WPADSetBLReg(s32 chan, u8 data, u16 addr, WPADCallback cb);
+s32 WPADGetBLReg(s32 chan, u8* data, u16 addr, WPADCallback cb);
+s32 WPADGetBLCalibration(s32 chan, void* data, u16 addr, u16 len, WPADCallback cb);
+void WPADRegisterBLCWorkarea(void* workArea);
+s32 WPADSetVSMLEDDrivePWMDuty(s32 chan, u8 duty, WPADCallback cb);
+s32 WPADGetVSMLEDDrivePWMDuty(s32 chan, u8* duty, WPADCallback cb);
+s32 WPADSetVSMPOT1State(s32 chan, u8 state, WPADCallback cb);
+s32 WPADGetVSMPOT1State(s32 chan, u8* state, WPADCallback cb);
+s32 WPADSetVSMPOT2State(s32 chan, u8 state, WPADCallback cb);
+s32 WPADGetVSMPOT2State(s32 chan, u8* state, WPADCallback cb);
+s32 WPADSetVSMInputSource(s32 chan, u8 source, WPADCallback cb);
+s32 WPADGetVSMInputSource(s32 chan, u8* source, WPADCallback cb);
+s32 WPADGetVSMCalibration(s32 chan, void* data, u16 addr, u16 len, WPADCallback cb);
+u8 WPADGetMplsStatus(s32 chan);
+s32 WPADControlMpls(s32 chan, u8 status, WPADCallback cb);
+void WPADSetMplsCalibration(s32 chan, WPADStatus* status);
+void WPADRecalibrate(s32 chan);
+BOOL WPADAttachDummyExtension(s32 chan, WPADDeviceType devType);
+BOOL WPADDetachDummyExtension(s32 chan);
+BOOL WPADIsRegisteredBLC(void);
+void WPADSetPowerSaveMode(s32 chan, BOOL enabled);
+BOOL WPADGetPowerSaveMode(s32 chan);
+BOOL WPADIsUsedCallbackByKPAD(void);
 
 /* Balance Board library hooks (weak in WPAD.c). */
 s32 WBCSetupCalibration(void);
 s32 WBCGetCalibrationStatus(void);
-s32 WBCGetBatteryLevel(u8 chan);
+s32 WBCGetBatteryLevel(u8 battery);
+s32 WBCRead(WPADBLStatus* status, f64* weight, s32 size);
+s32 WBCSetZEROPoint(f64* zero, s32 size);
+s32 WBCGetTGCWeight(f64 weight, f64* tgcWeight, WPADBLStatus* status);
 
 #ifdef __cplusplus
 }

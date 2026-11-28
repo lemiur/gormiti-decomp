@@ -774,7 +774,7 @@ static void __wpadGetClConfig(WPADChannel chan, u8* config) {
 static void __wpadGetMpConfig(WPADChannel chan, u8* config, MplsConfigDataType type) {
     WPADControlBlock* cb = __rvl_p_wpadcb[chan];
 
-    WPADMplsCalibration* calib = type == MPLS_CALIB_TYPE_HIGH ? &cb->mplsConf.high : &cb->mplsConf.low;
+    WPADMplsCalibration* calib = type == MPLS_CALIB_TYPE_HIGH ? &cb->extConf.mpls.high : &cb->extConf.mpls.low;
 
     calib->pitchZero = MAKE_MP_CONFIG_ZERO_VALUE(config[4], config[5]);
     calib->yawZero = MAKE_MP_CONFIG_ZERO_VALUE(config[0], config[1]);
@@ -846,16 +846,16 @@ static void __wpadGetExtConfig(WPADChannel chan, WPADResult result) {
                cb->devType == WPAD_DEV_MPLS_PT_CLASSIC || cb->devType == WPAD_DEV_MPLS_PT_FUTURE) {
         cb->noParseMplsCount = 5;
 
-        cb->mplsConf.high.pitchZero = cb->mplsConf.high.yawZero = cb->mplsConf.high.rollZero = 8192.0f;
-        cb->mplsConf.high.pitchScale = cb->mplsConf.high.yawScale = cb->mplsConf.high.rollScale = 5333.0f;
-        cb->mplsConf.high.degrees = 1200;
+        cb->extConf.mpls.high.pitchZero = cb->extConf.mpls.high.yawZero = cb->extConf.mpls.high.rollZero = 8192.0f;
+        cb->extConf.mpls.high.pitchScale = cb->extConf.mpls.high.yawScale = cb->extConf.mpls.high.rollScale = 5333.0f;
+        cb->extConf.mpls.high.degrees = 1200;
 
-        cb->mplsConf.low.pitchZero = cb->mplsConf.low.yawZero = cb->mplsConf.low.rollZero = 8192.0f;
-        cb->mplsConf.low.pitchScale = cb->mplsConf.low.yawScale = cb->mplsConf.low.rollScale = 5400.0f;
-        cb->mplsConf.low.degrees = 270;
+        cb->extConf.mpls.low.pitchZero = cb->extConf.mpls.low.yawZero = cb->extConf.mpls.low.rollZero = 8192.0f;
+        cb->extConf.mpls.low.pitchScale = cb->extConf.mpls.low.yawScale = cb->extConf.mpls.low.rollScale = 5400.0f;
+        cb->extConf.mpls.low.degrees = 270;
 
-        cb->mplsConf.calibID = -1;
-        cb->mplsConf.calibCRC = -1;
+        cb->extConf.mpls.calibID = -1;
+        cb->extConf.mpls.calibCRC = -1;
 
         u8 saveCRC[sizeof(u16)];
         saveCRC[0] = data[14];
@@ -870,14 +870,14 @@ static void __wpadGetExtConfig(WPADChannel chan, WPADResult result) {
             __wpadGetMpConfig(chan, &data[0], MPLS_CALIB_TYPE_HIGH);
             __wpadGetMpConfig(chan, &data[14], MPLS_CALIB_TYPE_LOW);
 
-            cb->mplsConf.calibID = MAKE_MPLS_CONFIG_ID(data[13], data[27]);
+            cb->extConf.mpls.calibID = MAKE_MPLS_CONFIG_ID(data[13], data[27]);
 
-            cb->mplsConf.calibCRC = OSCalcCRC32(data, 28);
+            cb->extConf.mpls.calibCRC = OSCalcCRC32(data, 28);
         }
 
         cb->certState = WPAD_STATE_CERT_PROBE_X;
 
-        if (cb->lastMplsCalibID == cb->mplsConf.calibID && cb->lastMplsCalibCRC == cb->mplsConf.calibCRC) {
+        if (cb->lastMplsCalibID == cb->extConf.mpls.calibID && cb->lastMplsCalibCRC == cb->extConf.mpls.calibCRC) {
             if (cb->certMayVerifyByCalibBlock == TRUE) {
                 cb->certValidityStatus = WPAD_CERT_VALID;
                 cb->certState = WPAD_STATE_CERT_SUCCESS;
@@ -890,8 +890,8 @@ static void __wpadGetExtConfig(WPADChannel chan, WPADResult result) {
             cb->devType = _wpadDevType[chan] = WPAD_DEV_NOT_SUPPORTED;
         }
 
-        cb->lastMplsCalibID = cb->mplsConf.calibID;
-        cb->lastMplsCalibCRC = cb->mplsConf.calibCRC;
+        cb->lastMplsCalibID = cb->extConf.mpls.calibID;
+        cb->lastMplsCalibCRC = cb->extConf.mpls.calibCRC;
     } else if (cb->devType == WPAD_DEV_BALANCE_CHECKER) {
         if (cb->wmReadLength == 1)
             return;

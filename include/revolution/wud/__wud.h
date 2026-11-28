@@ -24,6 +24,9 @@ extern "C" {
 
 #define WUD_DEV_NAME_IS_CNT_01(NAME)                                           \
     WUD_DEV_NAME_IS(NAME, "Nintendo RVL-CNT-01")
+
+#define WUD_DEV_NAME_IS_WBC(NAME)                                              \
+    WUD_DEV_NAME_IS(NAME, "Nintendo RVL-WBC")
 // clang-format on
 
 typedef enum {
