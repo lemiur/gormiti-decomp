@@ -1045,7 +1045,7 @@ config.libs = [
             Object(Matching, "MetroTRK/msgbuf.c"),
             Object(Matching, "MetroTRK/msghndlr.c"),
             Object(Matching, "MetroTRK/mslsupp.c"),
-            Object(NonMatching, "MetroTRK/targimpl.c"),
+            Object(Matching, "MetroTRK/targimpl.c"),
             Object(Matching, "MetroTRK/target_options.c"),
             Object(Matching, "MetroTRK/__exception.s"),
         ],
