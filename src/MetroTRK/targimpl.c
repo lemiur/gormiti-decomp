@@ -1,4 +1,5 @@
 // Reference: SHSM src/MetroTRK/Processor/ppc/Generic/targimpl.c
+// Reference: xbret/xenoblade libs/PowerPC_EABI_Support/src/MetroTRK/targimpl.c (data order, TRKStepStatus)
 
 #include "TRK/dolphin_trk.h"
 #include "TRK/dsmsg.h"
@@ -54,21 +55,27 @@ typedef struct TRKStepStatus {
     u32 count;                  /* 0x08 */
     u32 rangeStart;             /* 0x0C */
     u32 rangeEnd;               /* 0x10 */
+    u32 unk_14;                 /* 0x14: not read in this unit; the Final ELF gives gTRKStepStatus 0x18 bytes */
 } TRKStepStatus;
+
+typedef unsigned char u128[16];
+
+/* Definition order as in the Wii MetroTRK (xenoblade): MWCC emits the uninitialised
+   definitions after the zero-initialised ones and in reverse order, which gives the
+   retail .bss order gTRKSaveState, TRKvalue128_temp, gTRKState, gTRKCPUState. */
+ProcessorState_PPC gTRKCPUState;
 
 ProcessorRestoreFlags_PPC gTRKRestoreFlags = {FALSE, FALSE};
 
+TRKState gTRKState;
+
 static TRKExceptionStatus gTRKExceptionStatus = {{0, 0, 0}, TRUE, 0};
 
-static TRKStepStatus gTRKStepStatus = {FALSE, DSSTEP_IntoCount, 0, 0};
+static TRKStepStatus gTRKStepStatus = {FALSE, DSSTEP_IntoCount, 0, 0, 0};
 
-static u16 TRK_saved_exceptionID = 0;
-
-typedef unsigned char u128[16];
-Default_PPC gTRKSaveState;
 u128 TRKvalue128_temp;
-TRKState gTRKState;
-ProcessorState_PPC gTRKCPUState;
+static u16 TRK_saved_exceptionID = 0;
+Default_PPC gTRKSaveState;
 
 #define SPR_GQR0 912
 #define SPR_HID2 920
