@@ -1719,7 +1719,7 @@ config.libs = [
         "sc",
         [
             Object(Matching, "revolution/sc/scsystem.c"),
-            Object(NonMatching, "revolution/sc/scapi.c"),
+            Object(Matching, "revolution/sc/scapi.c"),
             Object(Matching, "revolution/sc/scapi_prdinfo.c"),
         ],
     ),
