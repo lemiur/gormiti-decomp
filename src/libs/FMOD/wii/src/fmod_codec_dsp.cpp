@@ -157,7 +157,9 @@ FMOD_RESULT F_CALLBACK CodecDSP::readCallback( FMOD_CODEC_STATE *codec_state, vo
 // 0x80480E2C
 FMOD_RESULT F_CALLBACK CodecDSP::setPositionCallback( FMOD_CODEC_STATE *codec_state, int subsound, unsigned int position, unsigned int postype )
 {
-    return static_cast<CodecDSP *>( codec_state )->setPositionInternal( subsound, position, postype );
+    CodecDSP *pRsAdpcm = static_cast<CodecDSP *>( codec_state );
+
+    return pRsAdpcm->setPositionInternal( subsound, position, postype );
 }
 
 // 0x80480FEC
