@@ -1442,8 +1442,8 @@ config.libs = [
         [
             Object(Matching, "revolution/hbm/HBMFrameController.cpp"),
             Object(Matching, "revolution/hbm/HBMAnmController.cpp"),
-            Object(NonMatching, "revolution/hbm/HBMGUIManager.cpp"),
-            Object(NonMatching, "revolution/hbm/HBMController.cpp"),
+            Object(Matching, "revolution/hbm/HBMGUIManager.cpp"),
+            Object(Matching, "revolution/hbm/HBMController.cpp"),
             Object(Matching, "revolution/hbm/HBMRemoteSpk.cpp"),
             Object(Matching, "revolution/hbm/HBMAxSound.cpp"),
             Object(Matching, "revolution/hbm/HBMCommon.cpp"),
