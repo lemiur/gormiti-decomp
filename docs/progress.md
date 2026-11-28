@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 4946 / 24127 | 1392616 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4953 / 24127 | 1395216 / 5207700 |
+| **matched under the rules** (headline) | 4985 / 24127 | 1401460 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4992 / 24127 | 1404060 / 5207700 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 5061 | 1415496 |
-| `Matching` units | 563 / 1232 | |
+| linked from source in total (objdiff "complete") | 5100 | 1424340 |
+| `Matching` units | 564 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -5638,39 +5638,39 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_channel_realmanual3d` | `alloc__Q24FMOD19ChannelRealManual3DFv` | 0x80458034 | 12 | matched |  |
 | `libs/FMOD/src/fmod_channel_realmanual3d` | `set2DFreqVolumePanFor3D__Q24FMOD19ChannelRealManual3DFv` | 0x80458040 | 5140 | matched |  |
 | `libs/FMOD/src/fmod_channel_realmanual3d` | `__dt__Q24FMOD19ChannelRealManual3DFv` | 0x80459454 | 64 | matched |  |
-| `libs/FMOD/src/fmod_channel_software` | `__ct__Q24FMOD15ChannelSoftwareFv` | 0x80459494 | 136 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `init__Q24FMOD15ChannelSoftwareFiPQ24FMOD7SystemIPQ24FMOD6OutputPQ24FMOD4DSPI` | 0x8045951C | 500 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `close__Q24FMOD15ChannelSoftwareFv` | 0x80459710 | 272 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setupDSPCodec__Q24FMOD15ChannelSoftwareFPQ24FMOD4DSPI` | 0x80459820 | 700 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `alloc__Q24FMOD15ChannelSoftwareFv` | 0x80459ADC | 1412 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `alloc__Q24FMOD15ChannelSoftwareFPQ24FMOD4DSPI` | 0x8045A060 | 876 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `start__Q24FMOD15ChannelSoftwareFv` | 0x8045A3CC | 168 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `stop__Q24FMOD15ChannelSoftwareFv` | 0x8045A474 | 676 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setPaused__Q24FMOD15ChannelSoftwareFb` | 0x8045A718 | 300 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `getPaused__Q24FMOD15ChannelSoftwareFPb` | 0x8045A844 | 216 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setReverbProperties__Q24FMOD15ChannelSoftwareFPC29FMOD_REVERB_CHANNELPROPERTIES` | 0x8045A91C | 1108 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `updateDirectMix__Q24FMOD15ChannelSoftwareFf` | 0x8045AD70 | 552 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `updateReverbMix__Q24FMOD15ChannelSoftwareFPQ24FMOD7ReverbIf` | 0x8045AF98 | 568 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `getReverbProperties__Q24FMOD15ChannelSoftwareFP29FMOD_REVERB_CHANNELPROPERTIES` | 0x8045B1D0 | 160 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setLowPassGain__Q24FMOD15ChannelSoftwareFf` | 0x8045B270 | 24 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `set3DOcclusion__Q24FMOD15ChannelSoftwareFff` | 0x8045B288 | 96 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setVolume__Q24FMOD15ChannelSoftwareFf` | 0x8045B2E8 | 140 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setFrequency__Q24FMOD15ChannelSoftwareFf` | 0x8045B374 | 260 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setPan__Q24FMOD15ChannelSoftwareFff` | 0x8045B478 | 388 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setDSPClockDelay__Q24FMOD15ChannelSoftwareFv` | 0x8045B5FC | 228 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setSpeakerMix__Q24FMOD15ChannelSoftwareFffffffff` | 0x8045B6E0 | 860 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setSpeakerLevels__Q24FMOD15ChannelSoftwareFiPfi` | 0x8045BA3C | 660 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setPosition__Q24FMOD15ChannelSoftwareFUiUi` | 0x8045BCD0 | 836 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `getPosition__Q24FMOD15ChannelSoftwareFPUiUi` | 0x8045C014 | 1004 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setLoopPoints__Q24FMOD15ChannelSoftwareFUiUi` | 0x8045C400 | 100 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setLoopCount__Q24FMOD15ChannelSoftwareFi` | 0x8045C464 | 104 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `setMode__Q24FMOD15ChannelSoftwareFUi` | 0x8045C4CC | 84 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `isPlaying__Q24FMOD15ChannelSoftwareFPbb` | 0x8045C520 | 276 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `getSpectrum__Q24FMOD15ChannelSoftwareFPfii19FMOD_DSP_FFT_WINDOW` | 0x8045C634 | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `getWaveData__Q24FMOD15ChannelSoftwareFPfii` | 0x8045C63C | 320 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `getDSPHead__Q24FMOD15ChannelSoftwareFPPQ24FMOD4DSPI` | 0x8045C77C | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `moveChannelGroup__Q24FMOD15ChannelSoftwareFPQ24FMOD13ChannelGroupIPQ24FMOD13ChannelGroupIb` | 0x8045C78C | 164 | parked, not written |  |
-| `libs/FMOD/src/fmod_channel_software` | `__dt__Q24FMOD15ChannelSoftwareFv` | 0x8045C830 | 64 | parked, not written |  |
+| `libs/FMOD/src/fmod_channel_software` | `__ct__Q24FMOD15ChannelSoftwareFv` | 0x80459494 | 136 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `init__Q24FMOD15ChannelSoftwareFiPQ24FMOD7SystemIPQ24FMOD6OutputPQ24FMOD4DSPI` | 0x8045951C | 500 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `close__Q24FMOD15ChannelSoftwareFv` | 0x80459710 | 272 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setupDSPCodec__Q24FMOD15ChannelSoftwareFPQ24FMOD4DSPI` | 0x80459820 | 700 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `alloc__Q24FMOD15ChannelSoftwareFv` | 0x80459ADC | 1412 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `alloc__Q24FMOD15ChannelSoftwareFPQ24FMOD4DSPI` | 0x8045A060 | 876 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `start__Q24FMOD15ChannelSoftwareFv` | 0x8045A3CC | 168 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `stop__Q24FMOD15ChannelSoftwareFv` | 0x8045A474 | 676 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setPaused__Q24FMOD15ChannelSoftwareFb` | 0x8045A718 | 300 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `getPaused__Q24FMOD15ChannelSoftwareFPb` | 0x8045A844 | 216 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setReverbProperties__Q24FMOD15ChannelSoftwareFPC29FMOD_REVERB_CHANNELPROPERTIES` | 0x8045A91C | 1108 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `updateDirectMix__Q24FMOD15ChannelSoftwareFf` | 0x8045AD70 | 552 | parked, 98.8% |  |
+| `libs/FMOD/src/fmod_channel_software` | `updateReverbMix__Q24FMOD15ChannelSoftwareFPQ24FMOD7ReverbIf` | 0x8045AF98 | 568 | parked, 96.4% |  |
+| `libs/FMOD/src/fmod_channel_software` | `getReverbProperties__Q24FMOD15ChannelSoftwareFP29FMOD_REVERB_CHANNELPROPERTIES` | 0x8045B1D0 | 160 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setLowPassGain__Q24FMOD15ChannelSoftwareFf` | 0x8045B270 | 24 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `set3DOcclusion__Q24FMOD15ChannelSoftwareFff` | 0x8045B288 | 96 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setVolume__Q24FMOD15ChannelSoftwareFf` | 0x8045B2E8 | 140 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setFrequency__Q24FMOD15ChannelSoftwareFf` | 0x8045B374 | 260 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setPan__Q24FMOD15ChannelSoftwareFff` | 0x8045B478 | 388 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setDSPClockDelay__Q24FMOD15ChannelSoftwareFv` | 0x8045B5FC | 228 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setSpeakerMix__Q24FMOD15ChannelSoftwareFffffffff` | 0x8045B6E0 | 860 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setSpeakerLevels__Q24FMOD15ChannelSoftwareFiPfi` | 0x8045BA3C | 660 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setPosition__Q24FMOD15ChannelSoftwareFUiUi` | 0x8045BCD0 | 836 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `getPosition__Q24FMOD15ChannelSoftwareFPUiUi` | 0x8045C014 | 1004 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setLoopPoints__Q24FMOD15ChannelSoftwareFUiUi` | 0x8045C400 | 100 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setLoopCount__Q24FMOD15ChannelSoftwareFi` | 0x8045C464 | 104 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `setMode__Q24FMOD15ChannelSoftwareFUi` | 0x8045C4CC | 84 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `isPlaying__Q24FMOD15ChannelSoftwareFPbb` | 0x8045C520 | 276 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `getSpectrum__Q24FMOD15ChannelSoftwareFPfii19FMOD_DSP_FFT_WINDOW` | 0x8045C634 | 8 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `getWaveData__Q24FMOD15ChannelSoftwareFPfii` | 0x8045C63C | 320 | parked, 96.2% |  |
+| `libs/FMOD/src/fmod_channel_software` | `getDSPHead__Q24FMOD15ChannelSoftwareFPPQ24FMOD4DSPI` | 0x8045C77C | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `moveChannelGroup__Q24FMOD15ChannelSoftwareFPQ24FMOD13ChannelGroupIPQ24FMOD13ChannelGroupIb` | 0x8045C78C | 164 | parked, 100% |  |
+| `libs/FMOD/src/fmod_channel_software` | `__dt__Q24FMOD15ChannelSoftwareFv` | 0x8045C830 | 64 | parked, 100% |  |
 | `libs/FMOD/src/fmod_channel_stream` | `__ct__Q24FMOD13ChannelStreamFv` | 0x8045C870 | 176 | matched |  |
 | `libs/FMOD/src/fmod_channel_stream` | `set2DFreqVolumePanFor3D__Q24FMOD13ChannelStreamFv` | 0x8045C920 | 112 | matched |  |
 | `libs/FMOD/src/fmod_channel_stream` | `moveChannelGroup__Q24FMOD13ChannelStreamFPQ24FMOD13ChannelGroupIPQ24FMOD13ChannelGroupIb` | 0x8045C990 | 120 | matched |  |
@@ -6123,45 +6123,45 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/wii/src/fmod_os_misc` | `FMOD_OS_CheckDriverList__FPb` | 0x80482754 | 8 | matched |  |
 | `libs/FMOD/wii/src/fmod_os_output` | `FMOD_OS_Output_Register__FPQ24FMOD13PluginFactory` | 0x8048275C | 80 | matched |  |
 | `libs/FMOD/wii/src/fmod_os_output` | `FMOD_OS_Output_GetDefault__FP15FMOD_OUTPUTTYPE` | 0x804827AC | 32 | matched |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `getDescriptionEx__Q24FMOD16OutputRevolutionFv` | 0x804827CC | 276 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_AXFXAlloc_Callback__4FMODFUl` | 0x804828E0 | 36 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_AXFXFree_Callback__4FMODFPv` | 0x80482904 | 32 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerCallback__Q24FMOD16OutputRevolutionFll` | 0x80482924 | 232 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerOffCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A0C | 80 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerMuteCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A5C | 4 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerUnmuteCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A60 | 4 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerUpdateThreadCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482A64 | 4 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `updateController__Q24FMOD16OutputRevolutionFv` | 0x80482A68 | 248 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `outputCallback__Q24FMOD16OutputRevolutionFv` | 0x80482B60 | 172 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `droppedVoiceLeftCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482C0C | 12 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `droppedVoiceRightCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482C18 | 12 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `initex__Q24FMOD16OutputRevolutionFiUiPiiP17FMOD_SOUND_FORMATP16FMOD_SPEAKERMODEiiiiPv` | 0x80482C24 | 1012 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `close__Q24FMOD16OutputRevolutionFv` | 0x80483018 | 248 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `update__Q24FMOD16OutputRevolutionFv` | 0x80483110 | 368 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `createSample__Q24FMOD16OutputRevolutionFUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample` | 0x80483280 | 736 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `shutdownEffect__Q24FMOD16OutputRevolutionFi` | 0x80483560 | 408 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `setReverbProperties__Q24FMOD16OutputRevolutionFPC22FMOD_REVERB_PROPERTIES` | 0x804836F8 | 2152 | parked, 99.8% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `start__Q24FMOD16OutputRevolutionFv` | 0x80483F60 | 1172 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `stop__Q24FMOD16OutputRevolutionFv` | 0x804843F4 | 432 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `lock__Q24FMOD16OutputRevolutionFUiUiPPvPPvPUiPUi` | 0x804845A4 | 172 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `unlock__Q24FMOD16OutputRevolutionFPvPvUiUi` | 0x80484650 | 376 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `getNumDriversCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPi` | 0x804847C8 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `getDriverNameCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEiPci` | 0x804847D8 | 104 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `initexCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEiUiPiiP17FMOD_SOUND_FORMATP16FMOD_SPEAKERMODEiiiiPv` | 0x80484840 | 84 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `closeCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x80484894 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `startCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x804848A4 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `stopCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x804848B4 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `updateCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x804848C4 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `createSampleCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample` | 0x804848D4 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `getHandleCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPPv` | 0x804848E4 | 8 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `setReverbPropertiesCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPC22FMOD_REVERB_PROPERTIES` | 0x804848EC | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `getSoundRAMCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPiPiPi` | 0x804848FC | 8 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `getPositionCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPUi` | 0x80484904 | 64 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `lockCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEUiUiPPvPPvPUiPUi` | 0x80484944 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `unlockCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPvPvUiUi` | 0x80484954 | 16 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_Wii_Controller_SpeakerOnCallback__Fll` | 0x80484964 | 28 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_Wii_Controller_Command` | 0x80484980 | 184 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `__sinit_\fmod_output_revolution_cpp` | 0x80484A38 | 32 | parked, 100% | placeholder (compiler-generated name) |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `getDescriptionEx__Q24FMOD16OutputRevolutionFv` | 0x804827CC | 276 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_AXFXAlloc_Callback__4FMODFUl` | 0x804828E0 | 36 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_AXFXFree_Callback__4FMODFPv` | 0x80482904 | 32 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerCallback__Q24FMOD16OutputRevolutionFll` | 0x80482924 | 232 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerOffCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A0C | 80 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerMuteCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A5C | 4 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerUnmuteCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A60 | 4 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerUpdateThreadCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482A64 | 4 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `updateController__Q24FMOD16OutputRevolutionFv` | 0x80482A68 | 248 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `outputCallback__Q24FMOD16OutputRevolutionFv` | 0x80482B60 | 172 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `droppedVoiceLeftCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482C0C | 12 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `droppedVoiceRightCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482C18 | 12 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `initex__Q24FMOD16OutputRevolutionFiUiPiiP17FMOD_SOUND_FORMATP16FMOD_SPEAKERMODEiiiiPv` | 0x80482C24 | 1012 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `close__Q24FMOD16OutputRevolutionFv` | 0x80483018 | 248 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `update__Q24FMOD16OutputRevolutionFv` | 0x80483110 | 368 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `createSample__Q24FMOD16OutputRevolutionFUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample` | 0x80483280 | 736 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `shutdownEffect__Q24FMOD16OutputRevolutionFi` | 0x80483560 | 408 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `setReverbProperties__Q24FMOD16OutputRevolutionFPC22FMOD_REVERB_PROPERTIES` | 0x804836F8 | 2152 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `start__Q24FMOD16OutputRevolutionFv` | 0x80483F60 | 1172 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `stop__Q24FMOD16OutputRevolutionFv` | 0x804843F4 | 432 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `lock__Q24FMOD16OutputRevolutionFUiUiPPvPPvPUiPUi` | 0x804845A4 | 172 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `unlock__Q24FMOD16OutputRevolutionFPvPvUiUi` | 0x80484650 | 376 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `getNumDriversCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPi` | 0x804847C8 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `getDriverNameCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEiPci` | 0x804847D8 | 104 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `initexCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEiUiPiiP17FMOD_SOUND_FORMATP16FMOD_SPEAKERMODEiiiiPv` | 0x80484840 | 84 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `closeCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x80484894 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `startCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x804848A4 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `stopCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x804848B4 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `updateCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATE` | 0x804848C4 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `createSampleCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample` | 0x804848D4 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `getHandleCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPPv` | 0x804848E4 | 8 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `setReverbPropertiesCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPC22FMOD_REVERB_PROPERTIES` | 0x804848EC | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `getSoundRAMCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPiPiPi` | 0x804848FC | 8 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `getPositionCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPUi` | 0x80484904 | 64 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `lockCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEUiUiPPvPPvPUiPUi` | 0x80484944 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `unlockCallback__Q24FMOD16OutputRevolutionFP17FMOD_OUTPUT_STATEPvPvUiUi` | 0x80484954 | 16 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_Wii_Controller_SpeakerOnCallback__Fll` | 0x80484964 | 28 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_Wii_Controller_Command` | 0x80484980 | 184 | matched |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `__sinit_\fmod_output_revolution_cpp` | 0x80484A38 | 32 | matched | placeholder (compiler-generated name) |
 | `libs/FMOD/wii/src/fmod_sample_revolution` | `__ct__Q24FMOD16SampleRevolutionFv` | 0x80484A58 | 84 | matched |  |
 | `libs/FMOD/wii/src/fmod_sample_revolution` | `release__Q24FMOD16SampleRevolutionFb` | 0x80484AAC | 244 | matched |  |
 | `libs/FMOD/wii/src/fmod_sample_revolution` | `lockInternal__Q24FMOD16SampleRevolutionFUiUiPPvPPvPUiPUi` | 0x80484BA0 | 572 | matched |  |
@@ -7340,53 +7340,53 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/tools/fmod_event/src/fmod_musicsystemi` | `getMemoryInfo__Q24FMOD12MusicSystemIFUiUiPUiPUi` | 0x804D7894 | 8 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicsystemi` | `__dt__Q24FMOD9CuePromptFv` | 0x804D789C | 64 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_musicsystemi` | `__dt__Q24FMOD12MusicSystemIFv` | 0x804D78DC | 64 | matched |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `__ct__Q24FMOD15PlaybackHelperIFv` | 0x804D791C | 96 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `init__Q24FMOD15PlaybackHelperIFPQ24FMOD13SegmentPlayerPQ24FMOD13MusicSettings` | 0x804D797C | 300 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setFadeout__Q24FMOD15PlaybackHelperIFb` | 0x804D7AA8 | 44 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setFadein__Q24FMOD15PlaybackHelperIFb` | 0x804D7AD4 | 44 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `updateFadeState__Q24FMOD15PlaybackHelperIFv` | 0x804D7B00 | 1076 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `fireSegmentStart__Q24FMOD15PlaybackHelperICFUi` | 0x804D7F34 | 76 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `fireSegmentEnd__Q24FMOD15PlaybackHelperICFUi` | 0x804D7F80 | 76 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `firePositionChange__Q24FMOD15PlaybackHelperICFUiUi` | 0x804D7FCC | 76 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getLookAheadTime__Q24FMOD15PlaybackHelperICFv` | 0x804D8018 | 68 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getCacheTime__Q24FMOD15PlaybackHelperICFv` | 0x804D805C | 24 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `calcSamples__Q24FMOD15PlaybackHelperICFf` | 0x804D8074 | 72 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `calcSeconds__Q24FMOD15PlaybackHelperICFUx` | 0x804D80BC | 84 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadeEnd__Q24FMOD15PlaybackHelperICFv` | 0x804D8110 | 28 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `startFade__Q24FMOD15PlaybackHelperICFUx` | 0x804D812C | 28 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `delaySyncStart__Q24FMOD15PlaybackHelperICFUx` | 0x804D8148 | 44 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `updateSync__Q24FMOD15PlaybackHelperICFUxPCQ24FMOD7Segmentb` | 0x804D8174 | 332 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getNextSyncTime__Q24FMOD15PlaybackHelperICFUx` | 0x804D82C0 | 36 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getDSPClock__Q24FMOD15PlaybackHelperICFPUx` | 0x804D82E4 | 108 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `playSound__Q24FMOD15PlaybackHelperICFPQ24FMOD5SoundPPQ24FMOD7Channel` | 0x804D8350 | 164 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `allows__Q24FMOD16SimpleLinkFilterCFPCQ24FMOD4Link` | 0x804D83F4 | 80 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `cacheNextSegment__Q24FMOD13SegmentBufferFv` | 0x804D8444 | 1372 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `__dt__Q24FMOD16SimpleLinkFilterFv` | 0x804D89A0 | 64 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `update__Q24FMOD13SegmentBufferFv` | 0x804D89E0 | 1444 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getCurrentTime__Q24FMOD15PlaybackHelperICFv` | 0x804D8F84 | 16 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getPaused__Q24FMOD15PlaybackHelperICFv` | 0x804D8F94 | 8 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setPaused__Q24FMOD13SegmentBufferFb` | 0x804D8F9C | 452 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getMinimumDelay__Q24FMOD15PlaybackHelperICFv` | 0x804D9160 | 8 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getPauseTime__Q24FMOD15PlaybackHelperICFv` | 0x804D9168 | 16 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setPosition__Q24FMOD13SegmentBufferFUi` | 0x804D9178 | 844 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getPosition__Q24FMOD13SegmentBufferCFPUi` | 0x804D94C4 | 340 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `isPlaying__Q24FMOD13SegmentBufferCFv` | 0x804D9618 | 40 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getStarving__Q24FMOD13SegmentBufferCFPb` | 0x804D9640 | 216 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getStartSegment__Q24FMOD13SegmentBufferCFv` | 0x804D9718 | 80 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `__ct__Q24FMOD13SegmentPlayerFv` | 0x804D9768 | 404 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `init__Q24FMOD13SegmentPlayerFPQ24FMOD6SystemPQ24FMOD12ChannelGroupiPQ24FMOD13MusicSettings` | 0x804D98FC | 372 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `release__Q24FMOD13SegmentPlayerFv` | 0x804D9A70 | 308 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `start__Q24FMOD13SegmentPlayerFv` | 0x804D9BA4 | 16 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `stop__Q24FMOD13SegmentPlayerFv` | 0x804D9BB4 | 352 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `update__Q24FMOD13SegmentPlayerFv` | 0x804D9D14 | 552 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `isEmpty__Q24FMOD13SegmentPlayerCFv` | 0x804D9F3C | 72 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `addSegment__Q24FMOD13SegmentPlayerFUi` | 0x804D9F84 | 164 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `clearQueue__Q24FMOD13SegmentPlayerFv` | 0x804DA028 | 92 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getNextSegment__Q24FMOD13SegmentPlayerFPPQ24FMOD7SegmentRCQ24FMOD10LinkFilter` | 0x804DA084 | 956 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadeStart__Q24FMOD15PlaybackHelperICFv` | 0x804DA440 | 16 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadeout__Q24FMOD15PlaybackHelperICFv` | 0x804DA450 | 8 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadein__Q24FMOD15PlaybackHelperICFv` | 0x804DA458 | 8 | parked, not written |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getOutputRate__Q24FMOD15PlaybackHelperICFv` | 0x804DA460 | 8 | parked, not written |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `__ct__Q24FMOD15PlaybackHelperIFv` | 0x804D791C | 96 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `init__Q24FMOD15PlaybackHelperIFPQ24FMOD13SegmentPlayerPQ24FMOD13MusicSettings` | 0x804D797C | 300 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setFadeout__Q24FMOD15PlaybackHelperIFb` | 0x804D7AA8 | 44 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setFadein__Q24FMOD15PlaybackHelperIFb` | 0x804D7AD4 | 44 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `updateFadeState__Q24FMOD15PlaybackHelperIFv` | 0x804D7B00 | 1076 | parked, 99.8% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `fireSegmentStart__Q24FMOD15PlaybackHelperICFUi` | 0x804D7F34 | 76 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `fireSegmentEnd__Q24FMOD15PlaybackHelperICFUi` | 0x804D7F80 | 76 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `firePositionChange__Q24FMOD15PlaybackHelperICFUiUi` | 0x804D7FCC | 76 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getLookAheadTime__Q24FMOD15PlaybackHelperICFv` | 0x804D8018 | 68 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getCacheTime__Q24FMOD15PlaybackHelperICFv` | 0x804D805C | 24 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `calcSamples__Q24FMOD15PlaybackHelperICFf` | 0x804D8074 | 72 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `calcSeconds__Q24FMOD15PlaybackHelperICFUx` | 0x804D80BC | 84 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadeEnd__Q24FMOD15PlaybackHelperICFv` | 0x804D8110 | 28 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `startFade__Q24FMOD15PlaybackHelperICFUx` | 0x804D812C | 28 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `delaySyncStart__Q24FMOD15PlaybackHelperICFUx` | 0x804D8148 | 44 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `updateSync__Q24FMOD15PlaybackHelperICFUxPCQ24FMOD7Segmentb` | 0x804D8174 | 332 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getNextSyncTime__Q24FMOD15PlaybackHelperICFUx` | 0x804D82C0 | 36 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getDSPClock__Q24FMOD15PlaybackHelperICFPUx` | 0x804D82E4 | 108 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `playSound__Q24FMOD15PlaybackHelperICFPQ24FMOD5SoundPPQ24FMOD7Channel` | 0x804D8350 | 164 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `allows__Q24FMOD16SimpleLinkFilterCFPCQ24FMOD4Link` | 0x804D83F4 | 80 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `cacheNextSegment__Q24FMOD13SegmentBufferFv` | 0x804D8444 | 1372 | parked, 99.1% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `__dt__Q24FMOD16SimpleLinkFilterFv` | 0x804D89A0 | 64 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `update__Q24FMOD13SegmentBufferFv` | 0x804D89E0 | 1444 | parked, 96.5% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getCurrentTime__Q24FMOD15PlaybackHelperICFv` | 0x804D8F84 | 16 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getPaused__Q24FMOD15PlaybackHelperICFv` | 0x804D8F94 | 8 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setPaused__Q24FMOD13SegmentBufferFb` | 0x804D8F9C | 452 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getMinimumDelay__Q24FMOD15PlaybackHelperICFv` | 0x804D9160 | 8 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getPauseTime__Q24FMOD15PlaybackHelperICFv` | 0x804D9168 | 16 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `setPosition__Q24FMOD13SegmentBufferFUi` | 0x804D9178 | 844 | parked, 94.9% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getPosition__Q24FMOD13SegmentBufferCFPUi` | 0x804D94C4 | 340 | parked, 89.8% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `isPlaying__Q24FMOD13SegmentBufferCFv` | 0x804D9618 | 40 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getStarving__Q24FMOD13SegmentBufferCFPb` | 0x804D9640 | 216 | parked, 98.5% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getStartSegment__Q24FMOD13SegmentBufferCFv` | 0x804D9718 | 80 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `__ct__Q24FMOD13SegmentPlayerFv` | 0x804D9768 | 404 | parked, 41.9% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `init__Q24FMOD13SegmentPlayerFPQ24FMOD6SystemPQ24FMOD12ChannelGroupiPQ24FMOD13MusicSettings` | 0x804D98FC | 372 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `release__Q24FMOD13SegmentPlayerFv` | 0x804D9A70 | 308 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `start__Q24FMOD13SegmentPlayerFv` | 0x804D9BA4 | 16 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `stop__Q24FMOD13SegmentPlayerFv` | 0x804D9BB4 | 352 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `update__Q24FMOD13SegmentPlayerFv` | 0x804D9D14 | 552 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `isEmpty__Q24FMOD13SegmentPlayerCFv` | 0x804D9F3C | 72 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `addSegment__Q24FMOD13SegmentPlayerFUi` | 0x804D9F84 | 164 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `clearQueue__Q24FMOD13SegmentPlayerFv` | 0x804DA028 | 92 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getNextSegment__Q24FMOD13SegmentPlayerFPPQ24FMOD7SegmentRCQ24FMOD10LinkFilter` | 0x804DA084 | 956 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadeStart__Q24FMOD15PlaybackHelperICFv` | 0x804DA440 | 16 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadeout__Q24FMOD15PlaybackHelperICFv` | 0x804DA450 | 8 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getFadein__Q24FMOD15PlaybackHelperICFv` | 0x804DA458 | 8 | parked, 100% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_segmentplayer` | `getOutputRate__Q24FMOD15PlaybackHelperICFv` | 0x804DA460 | 8 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_simplemempool` | `__ct__Q24FMOD13SimpleMemPoolFv` | 0x804DA468 | 20 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_simplemempool` | `release__Q24FMOD13SimpleMemPoolFv` | 0x804DA47C | 112 | matched |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_simplemempool` | `init__Q24FMOD13SimpleMemPoolFiPv` | 0x804DA4EC | 120 | matched |  |
