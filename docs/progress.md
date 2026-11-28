@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 5077 / 24127 | 1434832 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 5084 / 24127 | 1437432 / 5207700 |
-| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 5192 | 1457712 |
-| `Matching` units | 570 / 1232 | |
+| **matched under the rules** (headline) | 5103 / 24119 | 1440084 / 5206772 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 5110 / 24119 | 1442684 / 5206772 |
+| `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 116 | 21208 |
+| linked from source in total (objdiff "complete") | 5226 | 1463892 |
+| `Matching` units | 571 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -365,40 +365,40 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `MetroTRK/mslsupp` | `__write_file` | 0x802B4768 | 8 | matched |  |
 | `MetroTRK/mslsupp` | `__close_file` | 0x802B4770 | 112 | matched |  |
 | `MetroTRK/mslsupp` | `__access_file` | 0x802B47E0 | 172 | matched |  |
-| `MetroTRK/targimpl` | `__TRK_get_MSR` | 0x802B488C | 8 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `__TRK_set_MSR` | 0x802B4894 | 8 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `TRKValidMemory32` | 0x802B489C | 248 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRK_ppc_memcpy` | 0x802B4994 | 204 | parked, 100% (C with an inline-asm block; listed helper when linked) |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessMemory` | 0x802B4A60 | 336 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessDefault` | 0x802B4BB0 | 248 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessFP` | 0x802B4CA8 | 316 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessExtended1` | 0x802B4DE4 | 356 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetAccessExtended2` | 0x802B4F48 | 368 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRK_InterruptHandler` | 0x802B50B8 | 404 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `TRKExceptionHandler` | 0x802B524C | 156 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `TRKPostInterruptEvent` | 0x802B52E8 | 184 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKSwapAndGo` | 0x802B53A0 | 196 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `TRKInterruptHandlerEnableInterrupts` | 0x802B5464 | 84 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `TRKTargetInterrupt` | 0x802B54B8 | 92 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetAddStopInfo` | 0x802B5514 | 512 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetAddExceptionInfo` | 0x802B5714 | 156 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetCheckStep` | 0x802B57B0 | 292 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetSingleStep` | 0x802B58D4 | 136 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetStepOutOfRange` | 0x802B595C | 116 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetGetPC` | 0x802B59D0 | 16 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetSupportRequest` | 0x802B59E0 | 500 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetStopped` | 0x802B5BD4 | 16 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetSetStopped` | 0x802B5BE4 | 16 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetStop` | 0x802B5BF4 | 24 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessSPR` | 0x802B5C0C | 220 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessPairedSingleRegister` | 0x802B5CE8 | 168 | parked, 100% |  |
-| `MetroTRK/targimpl` | `ReadFPSCR` | 0x802B5D90 | 36 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `WriteFPSCR` | 0x802B5DB4 | 36 | parked, 100% (ORIGINAL-ASM when linked; not counted) |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessFPRegister` | 0x802B5DD8 | 456 | parked, 96.0% |  |
-| `MetroTRK/targimpl` | `TRKPPCAccessSpecialReg` | 0x802B5FA0 | 104 | parked, 100% |  |
-| `MetroTRK/targimpl` | `TRKTargetSetInputPendingPtr` | 0x802B6008 | 16 | parked, 100% |  |
-| `MetroTRK/targimpl` | `ConvertAddress` | 0x802B6018 | 8 | parked, 100% |  |
-| `MetroTRK/targimpl` | `GetThreadInfo` | 0x802B6020 | 144 | parked, 100% |  |
+| `MetroTRK/targimpl` | `__TRK_get_MSR` | 0x802B488C | 8 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `__TRK_set_MSR` | 0x802B4894 | 8 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `TRKValidMemory32` | 0x802B489C | 248 | matched |  |
+| `MetroTRK/targimpl` | `TRK_ppc_memcpy` | 0x802B4994 | 204 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessMemory` | 0x802B4A60 | 336 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessDefault` | 0x802B4BB0 | 248 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessFP` | 0x802B4CA8 | 316 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessExtended1` | 0x802B4DE4 | 356 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAccessExtended2` | 0x802B4F48 | 368 | matched |  |
+| `MetroTRK/targimpl` | `TRK_InterruptHandler` | 0x802B50B8 | 404 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `TRKExceptionHandler` | 0x802B524C | 156 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `TRKPostInterruptEvent` | 0x802B52E8 | 184 | matched |  |
+| `MetroTRK/targimpl` | `TRKSwapAndGo` | 0x802B53A0 | 196 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `TRKInterruptHandlerEnableInterrupts` | 0x802B5464 | 84 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `TRKTargetInterrupt` | 0x802B54B8 | 92 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAddStopInfo` | 0x802B5514 | 512 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetAddExceptionInfo` | 0x802B5714 | 156 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetCheckStep` | 0x802B57B0 | 292 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetSingleStep` | 0x802B58D4 | 136 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetStepOutOfRange` | 0x802B595C | 116 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetGetPC` | 0x802B59D0 | 16 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetSupportRequest` | 0x802B59E0 | 500 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetStopped` | 0x802B5BD4 | 16 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetSetStopped` | 0x802B5BE4 | 16 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetStop` | 0x802B5BF4 | 24 | matched |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessSPR` | 0x802B5C0C | 220 | matched |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessPairedSingleRegister` | 0x802B5CE8 | 168 | matched |  |
+| `MetroTRK/targimpl` | `ReadFPSCR` | 0x802B5D90 | 36 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `WriteFPSCR` | 0x802B5DB4 | 36 | ORIGINAL-ASM |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessFPRegister` | 0x802B5DD8 | 456 | matched |  |
+| `MetroTRK/targimpl` | `TRKPPCAccessSpecialReg` | 0x802B5FA0 | 104 | matched |  |
+| `MetroTRK/targimpl` | `TRKTargetSetInputPendingPtr` | 0x802B6008 | 16 | matched |  |
+| `MetroTRK/targimpl` | `ConvertAddress` | 0x802B6018 | 8 | matched |  |
+| `MetroTRK/targimpl` | `GetThreadInfo` | 0x802B6020 | 144 | matched |  |
 | `MetroTRK/target_options` | `SetUseSerialIO` | 0x802B60B0 | 8 | matched |  |
 | `MetroTRK/target_options` | `GetUseSerialIO` | 0x802B60B8 | 8 | matched |  |
 | `revolution/os/__start` | `__check_pad3` | 0x80006020 | 40 | matched |  |
