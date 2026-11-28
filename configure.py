@@ -1629,7 +1629,7 @@ config.libs = [
             Object(Matching, "revolution/ax/AXCL.c"),
             Object(Matching, "revolution/ax/AXOut.c"),
             Object(Matching, "revolution/ax/AXSPB.c"),
-            Object(NonMatching, "revolution/ax/AXVPB.c", extra_cflags=["-fp_contract off"]),
+            Object(Matching, "revolution/ax/AXVPB.c", extra_cflags=["-fp_contract off"]),
             Object(Matching, "revolution/ax/AXComp.c"),
             Object(Matching, "revolution/ax/DSPCode.c"),
             Object(Matching, "revolution/ax/AXProf.c"),
