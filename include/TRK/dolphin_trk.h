@@ -5,6 +5,7 @@
 #define TRK_DOLPHIN_TRK_H
 
 #include <revolution/types.h>
+#include "TRK/dserror.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,7 +17,7 @@ extern u8 _db_stack_addr[];
 void InitMetroTRK(void);
 void InitMetroTRK_BBA(void);
 void EnableMetroTRKInterrupts(void);
-void __TRK_reset(void);
+void __TRKreset(void);
 void __TRK_copy_vectors(void);
 u32 TRKTargetTranslate(u32 addr);
 

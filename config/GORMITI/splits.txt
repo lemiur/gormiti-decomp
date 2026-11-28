@@ -4173,7 +4173,7 @@ MetroTRK/__exception.s:
 	.init       start:0x80004000 end:0x80005F34
 
 Runtime.PPCEABI.H/__mem.c:
-	.init       start:0x80005F34 end:0x80006020
+	.init       start:0x80005F34 end:0x80006018
 	.text       start:0x802D1270 end:0x802D128C
 
 Runtime.PPCEABI.H/__va_arg.c:

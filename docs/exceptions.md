@@ -21,6 +21,7 @@ list from this file, and `build/tools/ledger.exe exceptions-check` checks it aga
 | `src/libs/Spirit/Graphics/tool/dict/rtdict.c` (`RtDictFindNamedEntry`) | R30 | `entry` is declared at function scope before `getNameCB`; the Debug build's DWARF declares the entry (`ptrDictEntry`) in the loop body after `getNameCB`, and the Final DWARF records it nowhere. Declared there it gets the target's register numbering; a pure declaration move (user's ruling, 2026-11-15, "Locals against the DWARF"). Counted. |
 | `src/libs/FMOD/src/fmod_stringw.cpp` (`FMOD_strncpyW`) | R35 | `while ( count-- && ( *dest++ = *src++ ) )`: the C string-copy idiom, with the assignment in the loop condition; the bytes test the copied character there. Ported unchanged from SHSM. Counted. |
 | `src/libs/Spirit/Graphics/plugin/skin2/gcn/skinstream.c` (`_rpSkinGeometryNativeWrite`) | R30 | `maxWeights` is declared before `numVertices` and `size`; Gormiti's DWARF lists it last. Declared first, the target's register numbering of `maxWeights` and `numVertices` follows; a pure declaration move (user's ruling, 2026-11-15, "Locals against the DWARF"). Counted. |
+| `include/TRK/trk_glue.h` (`OSReport`) | R6/R25 | Old-style unprototyped declaration (`void OSReport();`) so the portable MetroTRK units compile calls at both 1 and 2 arguments without `crclr` (matching SHSM's ruling and zeldaret/tp's `usr_put.c`). |
 
 ## ORIGINAL-ASM
 
@@ -47,6 +48,14 @@ MetroTRK's `__exception.s`). Listed apart and left out of both counts and totals
 | `revolution/os/__start` | `__start`, `__init_registers`, `__my_flush_cache` (3 functions, 572 bytes, in .init) | the entry point runs before there is a stack or small-data registers: `__init_registers` clears the GPRs and loads r1/r2/r13 from `_stack_addr`, `_SDA2_BASE_`, `_SDA_BASE_`; `__start` builds the first frame by hand and keeps argc/argv in r14/r15 (xbret/xenoblade's and zeldaret/tp's `asm` text, with this SDK's call order). `__my_flush_cache` (no public reference; rebuilt from the bytes) is a `nofralloc` leaf: a `dcbf` loop over `ctr` and an HID0[ICFI] pulse through `mfspr`/`mtspr`. |
 | `revolution/mtx/mtx` (unit parked) | `PSMTXCopy`, `PSMTXConcat`, `PSMTXInverse`, `PSMTXTransApply` (4 functions, 580 bytes) | paired-single matrix copy, product, inverse and translate (`psq_l`/`psq_st`, `ps_madds0`/`ps_madds1`, `PSMTXConcat`'s hand-made frame saving f14, f15, f31 and reading `Unit01`); `asm` functions in zeldaret/tp `mtx.c` (the RVL SDK `mtx.c`). Source marker at each. The dead-stripped `PSMTXInvXpose` and `PSMTXScaleApply` are `asm` functions too (no copy in this link). |
 | `revolution/mtx/mtxvec` | `PSMTXMultVec` (84 bytes) | the paired-single matrix-vector product; an `asm` function in zeldaret/tp `mtxvec.c`. The dead-stripped `PSMTXMultVecArray`, `PSMTXMultVecSR`, `PSMTXMultVecArraySR` (and mtx44's `PSMTX44Copy`, `PSMTX44Concat`, `PSMTX44Transpose`) are `asm` functions with no copy in this link. |
+| `Runtime.PPCEABI.H/ptmf` | `__ptmf_scall`, `__ptmf_scall4` (2 functions, 80 bytes) | Pointer-to-member-function call thunks: adjust `this`, load direct target or vtable slot from the PTMF record in r12, and branch through `ctr`; `asm` functions with `nofralloc` in zeldaret/tp `ptmf.c` (ported from SHSM). |
+| `Runtime.PPCEABI.H/runtime` | `__cvt_fp2unsigned`, `__save_fpr`, `__restore_fpr`, `__save_gpr`, `__restore_gpr`, `__div2u`, `__div2i`, `__mod2u`, `__mod2i`, `__shl2i`, `__cvt_sll_dbl`, `__cvt_sll_flt`, `__cvt_ull_flt`, `__cvt_dbl_usll`, `__cvt_dbl_ull` (15 functions, 2364 bytes) | Compiler runtime prolog/epilog register save/restore helpers and 64-bit integer/float conversion and division primitives; `asm` functions with `nofralloc` in zeldaret/tp and SHSM `runtime.c`. |
+| `MetroTRK/__exception` | `pad_00_80004000_init` (1 function, 7988 bytes, in .init) | MetroTRK's exception vector table (`gTRKInterruptVectorTable`..`gTRKInterruptVectorTableEnd`), an assembly file in the original (`__exception.s`) assembled here with binutils `as`. Each 0x100-byte slot branches to `__TRKreset` (0x100) or enters `TRK_InterruptHandler` via `rfi` with the vector number in r3. Assembly source unit is ORIGINAL-ASM throughout (user's ruling, 2026-11-14). |
+| `MetroTRK/targsupp` | `TRKAccessFile`, `TRKOpenFile`, `TRKCloseFile`, `TRKPositionFile` (4 functions, 32 bytes) | `twi 31, r0, 0; blr` debugger trap stubs (`twui` in assembly references); `asm` functions with `nofralloc` in `targsupp.c` (ported from SHSM). `TRKOpenFile` and `TRKPositionFile` are listed under `force_active` in `config/GORMITI/config.yml`. |
+| `MetroTRK/flush_cache` | `TRK_flush_cache` (1 function, 56 bytes) | Cache-line flush loop (`dcbst`/`dcbf`/`sync`/`icbi`); an `asm` function with `nofralloc` in zeldaret/tp and SHSM `flush_cache.c`. |
+| `MetroTRK/dolphin_trk` | `InitMetroTRK`, `InitMetroTRK_BBA` (2 functions, 300 bytes) | Debugger entry points saving GPRs via `stmw r0`, clearing IABR/DABR, switching to `_db_stack_addr`, and jumping to `TRK_main`; `asm` functions with `nofralloc` in tp, xenoblade, and SHSM `dolphin_trk.c`. |
+| `MetroTRK/dolphin_trk_glue` | `TRKLoadContext` (1 function, 136 bytes) | Restores an `OSContext`'s registers and branches to `TRK_InterruptHandler` with the vector in r3; an `asm` function with `nofralloc` in tp, xenoblade, and SHSM `dolphin_trk_glue.c`. |
+| `MetroTRK/mpc_7xx_603e` | `TRKSaveExtended1Block`, `TRKRestoreExtended1Block` (2 functions, 808 bytes) | Bulk SPR/SR/BAT/GQR reads and writes into/from `gTRKCPUState` (`mfsr`/`mtsr`, `mfibat`/`mfdbat`, `stmw`/`lmw`); `asm` functions with `nofralloc` in tp and SHSM `mpc_7xx_603e.c`. |
 
 ### Header-level asm inlines (ORIGINAL-ASM)
 
@@ -72,6 +81,7 @@ open, and their callers are not R18 findings.
 | `revolution/gx/GXTransform` | `GXLoadTexMtxImm` | `static void WriteMTXPS4x2(const register f32 mtx[2][4], register volatile f32* dest)` | tp's and ogws's helper. |
 | `revolution/gx/GXLight` | `GXLoadLightObjImm` | `static inline void PushLight(const register GXLightObj* lt_obj, register volatile void* dest)` | tp's text (`static inline`, register locals, three zero words, the colour, six paired singles) written as plain `asm`. ogws's equivalent `WriteLightObj` hard-codes r6 and is marked a fake match there; this version names every register. |
 | `revolution/gx/GXInit` | `IsWriteGatherBufferEmpty` | `asm BOOL IsWriteGatherBufferEmpty(void)` | tp's whole `asm` function verbatim (`sync`, `mfspr r3, WPAR`, `andi.`); WPAR has no C spelling. Dead-stripped in retail: no address, counted nowhere (it would be ORIGINAL-ASM if a copy existed). Source marker `// ASM-HELPER` at the function. |
+| `Runtime.PPCEABI.H/__init_cpp_exceptions` | `__init_cpp_exceptions` | `static inline char* GetR2(void)` | Reads the small-data base register `r2` via `asm { mr toc, r2 }`; C cannot name `r2`. Called only in `__init_cpp_exceptions`; ported from SHSM. Counted. |
 
 ## Review rulings (counted)
 
@@ -458,6 +468,21 @@ bytes. SHSM's sdk-wpad-3 rulings carry over unless a paragraph says otherwise.
   code (R36).
 - **Open items.** `_dev_handle_index` (declared in `__wpad.h`) has no symbol in this link, and `__wpad.h`/`__wud.h`
   still declare `DEBUGPrint`/`WUD_DEBUGPrint`; the WPAD.c worker should settle them.
+
+## Runtime & MetroTRK rulings (lane 8a)
+
+- **`Runtime.PPCEABI.H`:** 8 of 9 units matched and linked (`__mem`, `__va_arg`, `global_destructor_chain`,
+  `NMWException`, `ptmf`, `runtime`, `__init_cpp_exceptions`, `GCN_mem_alloc`). `__mem.c` `.init` split end
+  adjusted from `0x80006020` to `0x80006018` in `config/GORMITI/splits.txt` (8-byte alignment padding before
+  `__start.c`). `NMWException.cp` and `Gecko_ExceptionPPC.cp` carry `extra_cflags=["-Cpp_exceptions on"]`.
+  `Gecko_ExceptionPPC.cp` remains `NonMatching` (5/12 exact: `__unregister_fragment`, `ExPPC_FindExceptionFragment`,
+  `ExPPC_LongJump`, `__throw`, `__end__catch`; remaining diffs in `__register_fragment`, `ExPPC_FindExceptionRecord`,
+  `ExPPC_NextAction`, `ExPPC_PopStackFrame`, `ExPPC_UnwindStack`, `__unexpected`, `ExPPC_ThrowHandler`).
+- **`TRK_Hollywood_Revolution` (`MetroTRK/`):** 25 of 26 units matched and linked. `targsupp` stubs (`TRKAccessFile`,
+  `TRKOpenFile`, `TRKCloseFile`, `TRKPositionFile`) updated from `type:label` to `type:function size:0x8` in
+  `config/GORMITI/symbols.txt`; `TRKOpenFile`, `TRKPositionFile`, and `_MetroTRK_Has_Framing` added to `force_active`
+  in `config/GORMITI/config.yml`. `MetroTRK/targimpl.c` remains `NonMatching` (33/34 exact; `TRKPPCAccessFPRegister`
+  matches SHSM's 96.02% 4-row MWCC instruction scheduling wall).
 
 ## Permuter uses
 

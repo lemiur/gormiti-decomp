@@ -31,6 +31,10 @@ force_active:
   - __init_cpp_exceptions_reference
   - __destroy_global_chain_reference
   - __fini_cpp_exceptions_reference
+  # MetroTRK targsupp trap stubs and framing flag nothing references directly.
+  - TRKOpenFile
+  - TRKPositionFile
+  - _MetroTRK_Has_Framing
 
 # zlib inflate: fixedtables() (inlined) addresses lenfix through a spilled high half
 # (lis r0 / stw / lwz / addi), which dtk's analysis does not pair.
