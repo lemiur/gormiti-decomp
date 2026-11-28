@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 5063 / 24127 | 1428504 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 5070 / 24127 | 1431104 / 5207700 |
+| **matched under the rules** (headline) | 5077 / 24127 | 1434832 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 5084 / 24127 | 1437432 / 5207700 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 5178 | 1451384 |
-| `Matching` units | 567 / 1232 | |
+| linked from source in total (objdiff "complete") | 5192 | 1457712 |
+| `Matching` units | 570 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -3355,11 +3355,11 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/YanAI/GeometryTests/GTPolyCube` | `polygon_contains_point_3d__FiPA3_CfPCfPf` | 0x802E8E00 | 608 | parked, not written |  |
 | `libs/YanAI/GeometryTests/GTPolyCube` | `segment_intersects_cube__FPCfPCf` | 0x802E9060 | 616 | parked, not written |  |
 | `libs/YanAI/GeometryTests/GTPolyCube` | `polygon_intersects_cube__FiPA3_CfPCfii` | 0x802E92C8 | 528 | parked, not written |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpCreate` | 0x802E94D8 | 204 | parked, 100% |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpInitialize` | 0x802E95A4 | 492 | parked, 100% |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpDestroy` | 0x802E9790 | 100 | parked, 100% |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpGetMatrix` | 0x802E97F4 | 1248 | parked, 100% |  |
-| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtQuatSetupSlerpCache` | 0x802E9CD4 | 1192 | parked, not written |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpCreate` | 0x802E94D8 | 204 | matched |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpInitialize` | 0x802E95A4 | 492 | matched |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpDestroy` | 0x802E9790 | 100 | matched |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtSlerpGetMatrix` | 0x802E97F4 | 1248 | matched |  |
+| `libs/Spirit/Graphics/tool/slerp/rtslerp` | `RtQuatSetupSlerpCache` | 0x802E9CD4 | 1192 | matched |  |
 | `libs/Spirit/Graphics/tool/intsec/rtintsec` | `RtIntersectionSphereTriangle` | 0x802EA17C | 2084 | parked, not written |  |
 | `libs/Spirit/Graphics/tool/intsec/rtintsec` | `RtIntersectionBBoxTriangle` | 0x802EA9A0 | 5036 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/collis/colldata` | `CollisionOpen` | 0x802EBD4C | 32 | matched |  |
@@ -3432,16 +3432,16 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `TkGcnDVDFSFileExists` | 0x802F2DBC | 4 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/fsyst/wii/rtfsgdvd` | `RtGcnDVDFSystemInit` | 0x802F2DC0 | 812 | parked, not written |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerOpen` | 0x802F30EC | 48 | parked, 100% |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerClose` | 0x802F311C | 192 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerClose` | 0x802F311C | 192 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerIsNewFSRegistrable` | 0x802F31DC | 100 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerRegister` | 0x802F3240 | 296 | parked, 100% |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerUnregister` | 0x802F3368 | 488 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerUnregister` | 0x802F3368 | 488 | parked, 95.4% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerGetFileSystemFromName` | 0x802F3550 | 148 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerIsFSNameInUse` | 0x802F35E4 | 196 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtFSManagerFOpenOnFS` | 0x802F36A8 | 380 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `_rtGetFileSystemFromDeviceName` | 0x802F3824 | 116 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerSetDefaultFileSystem` | 0x802F3898 | 8 | parked, 100% |  |
-| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerGetDefaultFileSystem` | 0x802F38A0 | 8 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RtFSManagerGetDefaultFileSystem` | 0x802F38A0 | 8 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFopen` | 0x802F38A8 | 504 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFclose` | 0x802F3AA0 | 88 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/fsyst/rtfsmgr` | `RwFread` | 0x802F3AF8 | 72 | parked, 100% |  |
@@ -3777,7 +3777,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryAddMorphTargets` | 0x8030BDB0 | 676 | parked, 97.8% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryTriangleSetMaterial` | 0x8030C054 | 144 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryForAllMaterials` | 0x8030C0E4 | 124 | parked, 100% |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryLock` | 0x8030C160 | 92 | parked, 95.0% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryLock` | 0x8030C160 | 92 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryUnlock` | 0x8030C1BC | 664 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryForAllMeshes` | 0x8030C454 | 80 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryCreate` | 0x8030C4A4 | 1000 | parked, 100% |  |
@@ -3786,9 +3786,9 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryRegisterPlugin` | 0x8030C988 | 48 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryRegisterPluginStream` | 0x8030C9B8 | 40 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryGetPluginOffset` | 0x8030C9E0 | 16 | parked, 100% |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `GeometryStreamGetSizeActual` | 0x8030C9F0 | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamGetSize` | 0x8030CAA0 | 96 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamWrite` | 0x8030CB00 | 892 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `GeometryStreamGetSizeActual` | 0x8030C9F0 | 176 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamGetSize` | 0x8030CAA0 | 96 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamWrite` | 0x8030CB00 | 892 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/bageomet` | `RpGeometryStreamRead` | 0x8030CE7C | 3348 | parked, 100% |  |
 | `libs/Spirit/Graphics/plugin/world/balight` | `LightTidyDestroyLight` | 0x8030DB90 | 92 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/balight` | `LightSync` | 0x8030DBEC | 4 | matched |  |
@@ -3962,8 +3962,8 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtDest` | 0x80316F4C | 4 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `rwDlLightExtCopy` | 0x80316F50 | 4 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gclights` | `_rpDlLightPluginAttach` | 0x80316F54 | 76 | matched |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rxGCInstanceMorphUpdate` | 0x80316FA0 | 440 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rwDlV3dInterp` | 0x80317158 | 4 | parked, 100% |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rxGCInstanceMorphUpdate` | 0x80316FA0 | 440 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcmorph` | `_rwDlV3dInterp` | 0x80317158 | 4 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGCResEntryWaitDone` | 0x8031715C | 136 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGCDefaultRenderCallback` | 0x803171E4 | 932 | MATCH-PENDING (R17) |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/gcpipe` | `_rxGameCubeAllInOneSetInstanceCallBack` | 0x80317588 | 12 | matched |  |
@@ -4019,13 +4019,13 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeSize` | 0x803209DC | 84 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeWrite` | 0x80320A30 | 96 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/native` | `_rpWorldSectorNativeRead` | 0x80320A90 | 16 | matched |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rpDlAtomicPipelineCreate` | 0x80320AA0 | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultLightingCallback` | 0x80320B54 | 588 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCDefaultReinstance` | 0x80320DA0 | 632 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultReinstanceCallback` | 0x80321018 | 364 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultInstanceCallback` | 0x80321184 | 176 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicAllInOneNode` | 0x80321234 | 648 | parked, not written |  |
-| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicAllInOnePipelineInit` | 0x803214BC | 60 | parked, not written |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rpDlAtomicPipelineCreate` | 0x80320AA0 | 180 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultLightingCallback` | 0x80320B54 | 588 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCDefaultReinstance` | 0x80320DA0 | 632 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultReinstanceCallback` | 0x80321018 | 364 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicDefaultInstanceCallback` | 0x80321184 | 176 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicAllInOneNode` | 0x80321234 | 648 | matched |  |
+| `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeAtomicAllInOne` | `_rxGCAtomicAllInOnePipelineInit` | 0x803214BC | 60 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rpDlSectorPipelineCreate` | 0x803214F8 | 180 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCSectorDefaultLightingCallback` | 0x803215AC | 340 | matched |  |
 | `libs/Spirit/Graphics/plugin/world/pipe/p2/gcn/nodeGameCubeWorldSectorAllInOne` | `_rxGCSectorDefaultInstanceCallback` | 0x80321700 | 156 | matched |  |
@@ -4247,12 +4247,12 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixMultiply` | 0x8032D400 | 736 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixOrthoNormalize` | 0x8032D6E0 | 1216 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixInvertGeneric` | 0x8032DBA0 | 560 | parked, 100% |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixQueryRotateDegenerateUnitAxis` | 0x8032DDD0 | 372 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixQueryRotateDegenerateUnitAxis` | 0x8032DDD0 | 372 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `MatrixQueryRotate` | 0x8032DF44 | 704 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixDeterminant` | 0x8032E204 | 116 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixOrthogonalError` | 0x8032E278 | 140 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixNormalError` | 0x8032E304 | 156 | parked, 100% |  |
-| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixIdentityError` | 0x8032E3A0 | 160 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixIdentityError` | 0x8032E3A0 | 160 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixClose` | 0x8032E440 | 100 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `_rwMatrixOpen` | 0x8032E4A4 | 228 | parked, 62.4% |  |
 | `libs/Spirit/Graphics/src/RwCore/plcore/bamatrix` | `RwEngineGetMatrixTolerances` | 0x8032E588 | 44 | parked, 100% |  |
@@ -4440,9 +4440,9 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/driver/wii/dlconvrt` | `_rwDlRasterSetFromImage` | 0x803393F8 | 408 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlconvrt` | `_rwDlImageFindFormat` | 0x80339590 | 300 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlconvrt` | `_rwDlImageFindRasterFormat` | 0x803396BC | 336 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlddstex` | `_rwDlDXT1HasAlpha` | 0x8033980C | 188 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlddstex` | `_rwDlDXTTextureRead` | 0x803398C8 | 1736 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlddstex` | `RwGameCubeDDSTextureRead` | 0x80339F90 | 428 | parked, not written |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlddstex` | `_rwDlDXT1HasAlpha` | 0x8033980C | 188 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlddstex` | `_rwDlDXTTextureRead` | 0x803398C8 | 1736 | parked, 99.5% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlddstex` | `RwGameCubeDDSTextureRead` | 0x80339F90 | 428 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/driver/wii/dldevice` | `RwClimaxRVLGetXFB` | 0x8033A13C | 40 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dldevice` | `_rwDlBreakNext` | 0x8033A164 | 188 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dldevice` | `_rwDlBreakPtCallback` | 0x8033A220 | 48 | parked, not written |  |
@@ -4480,14 +4480,14 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/driver/wii/dlraster` | `_rwDlRasterDestroy` | 0x8033D454 | 332 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlraster` | `_rwDlTextureSetRaster` | 0x8033D5A0 | 28 | parked, not written |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlraster` | `_rwDlRasterSubRaster` | 0x8033D5BC | 48 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateOpen` | 0x8033D5EC | 696 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateClose` | 0x8033D8A4 | 76 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlGetRenderState` | 0x8033D8F0 | 500 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateFogEnable` | 0x8033DAE4 | 320 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateSetZCompLoc` | 0x8033DC24 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlTextureRasterFlush` | 0x8033DCB0 | 192 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlSetRenderStateSrcDestBlend` | 0x8033DD70 | 40 | parked, not written |  |
-| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlSetRenderState` | 0x8033DD98 | 1368 | parked, not written |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateOpen` | 0x8033D5EC | 696 | parked, 85.4% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateClose` | 0x8033D8A4 | 76 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlGetRenderState` | 0x8033D8F0 | 500 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateFogEnable` | 0x8033DAE4 | 320 | parked, 82.0% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlRenderStateSetZCompLoc` | 0x8033DC24 | 140 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlTextureRasterFlush` | 0x8033DCB0 | 192 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlSetRenderStateSrcDestBlend` | 0x8033DD70 | 40 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/driver/wii/dlrendst` | `_rwDlSetRenderState` | 0x8033DD98 | 1368 | parked, 94.2% |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlsprite` | `_rwDlRasterRenderQuadInit` | 0x8033E2F0 | 888 | matched |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlsprite` | `_rwDlRasterRenderQuad` | 0x8033E668 | 1332 | matched |  |
 | `libs/Spirit/Graphics/src/driver/wii/dlsprite` | `_rwDlRasterRenderGeneric` | 0x8033EB9C | 344 | matched |  |
@@ -4529,38 +4529,38 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxPipelineExecute` | 0x803415A8 | 240 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `RxPipelineCreate` | 0x80341698 | 152 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2core` | `_rxPipelineDestroy` | 0x80341730 | 188 | matched |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `StalacTiteAlloc` | 0x803417EC | 112 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `StalacMiteAlloc` | 0x8034185C | 120 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineCalcNumUniqueClusters` | 0x803418D4 | 140 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `ReallocAndFixupSuperBlock` | 0x80341960 | 408 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `LockPipelineExpandData` | 0x80341AF8 | 536 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `_NodeCreate` | 0x80341D10 | 408 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineTallyInputs` | 0x80341EA8 | 180 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineTopSort` | 0x80341F5C | 996 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineUnlockTopSort` | 0x80342340 | 348 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxLockedPipeUnlock` | 0x8034249C | 1500 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxPipelineLock` | 0x80342A78 | 404 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxPipelineFindNodeByName` | 0x80342C0C | 256 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxLockedPipeAddFragment` | 0x80342D0C | 808 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ReqAddEntry` | 0x80343034 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_PropDownElimPath` | 0x803430DC | 456 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ScopeTraceMerge` | 0x803432A4 | 112 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_PropagateDependenciesAndKillDeadPaths` | 0x80343314 | 996 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields` | 0x803436F8 | 620 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_TraceClusterScopes` | 0x80343964 | 552 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_AssignClusterSlots` | 0x80343B8C | 188 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `StalacTiteAlloc` | 0x803417EC | 112 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `StalacMiteAlloc` | 0x8034185C | 120 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineCalcNumUniqueClusters` | 0x803418D4 | 140 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `ReallocAndFixupSuperBlock` | 0x80341960 | 408 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `LockPipelineExpandData` | 0x80341AF8 | 536 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `_NodeCreate` | 0x80341D10 | 408 | parked, 99.6% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineTallyInputs` | 0x80341EA8 | 180 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineTopSort` | 0x80341F5C | 996 | parked, 94.3% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `PipelineUnlockTopSort` | 0x80342340 | 348 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxLockedPipeUnlock` | 0x8034249C | 1500 | parked, 96.7% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxPipelineLock` | 0x80342A78 | 404 | parked, 99.7% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxPipelineFindNodeByName` | 0x80342C0C | 256 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2define` | `RxLockedPipeAddFragment` | 0x80342D0C | 808 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ReqAddEntry` | 0x80343034 | 168 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_PropDownElimPath` | 0x803430DC | 456 | parked, 99.2% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ScopeTraceMerge` | 0x803432A4 | 112 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_PropagateDependenciesAndKillDeadPaths` | 0x80343314 | 996 | parked, 99.2% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields` | 0x803436F8 | 620 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_TraceClusterScopes` | 0x80343964 | 552 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_AssignClusterSlots` | 0x80343B8C | 188 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_EnumPipelineClusters` | 0x80343C48 | 168 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_WriteHeadNodeRqdsAndOpts2PipelineRequirements` | 0x80343CF0 | 156 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_MyEnumPipelineClustersCallBack` | 0x80343D8C | 88 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ForAllNodesWriteClusterAllocations` | 0x80343DE4 | 780 | parked, not written |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_rxChaseDependencies` | 0x803440F0 | 128 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_WriteHeadNodeRqdsAndOpts2PipelineRequirements` | 0x80343CF0 | 156 | parked, 94.1% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_MyEnumPipelineClustersCallBack` | 0x80343D8C | 88 | parked, 100% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_ForAllNodesWriteClusterAllocations` | 0x80343DE4 | 780 | parked, 72.4% |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2dep` | `_rxChaseDependencies` | 0x803440F0 | 128 | parked, 100% |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `HeapFreeBlocksNewEntry` | 0x80344170 | 268 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `HeapSuperBlockReset` | 0x8034427C | 252 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapFree` | 0x80344378 | 472 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `_rxHeapReset` | 0x80344550 | 204 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapDestroy` | 0x8034461C | 160 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2heap` | `RxHeapCreate` | 0x803446BC | 316 | matched |  |
-| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2renderstate` | `RxRenderStateVectorSetDefaultRenderStateVector` | 0x803447F8 | 384 | parked, not written |  |
+| `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2renderstate` | `RxRenderStateVectorSetDefaultRenderStateVector` | 0x803447F8 | 384 | parked, 83.7% |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_repartition` | 0x80344978 | 496 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_insertionsort` | 0x80344B68 | 388 | matched |  |
 | `libs/Spirit/Graphics/src/RwCore/pipe/p2/p2resort` | `_rx_rxRadixExchangeSort` | 0x80344CEC | 580 | matched |  |
@@ -5650,7 +5650,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_channel_software` | `getPaused__Q24FMOD15ChannelSoftwareFPb` | 0x8045A844 | 216 | parked, 100% |  |
 | `libs/FMOD/src/fmod_channel_software` | `setReverbProperties__Q24FMOD15ChannelSoftwareFPC29FMOD_REVERB_CHANNELPROPERTIES` | 0x8045A91C | 1108 | parked, 100% |  |
 | `libs/FMOD/src/fmod_channel_software` | `updateDirectMix__Q24FMOD15ChannelSoftwareFf` | 0x8045AD70 | 552 | parked, 98.8% |  |
-| `libs/FMOD/src/fmod_channel_software` | `updateReverbMix__Q24FMOD15ChannelSoftwareFPQ24FMOD7ReverbIf` | 0x8045AF98 | 568 | parked, 96.4% |  |
+| `libs/FMOD/src/fmod_channel_software` | `updateReverbMix__Q24FMOD15ChannelSoftwareFPQ24FMOD7ReverbIf` | 0x8045AF98 | 568 | parked, 100% |  |
 | `libs/FMOD/src/fmod_channel_software` | `getReverbProperties__Q24FMOD15ChannelSoftwareFP29FMOD_REVERB_CHANNELPROPERTIES` | 0x8045B1D0 | 160 | parked, 100% |  |
 | `libs/FMOD/src/fmod_channel_software` | `setLowPassGain__Q24FMOD15ChannelSoftwareFf` | 0x8045B270 | 24 | parked, 100% |  |
 | `libs/FMOD/src/fmod_channel_software` | `set3DOcclusion__Q24FMOD15ChannelSoftwareFff` | 0x8045B288 | 96 | parked, 100% |  |
@@ -7083,7 +7083,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `__ct__Q24FMOD15EventParameterIFv` | 0x804C81D0 | 80 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `init__Q24FMOD15EventParameterIFPQ24FMOD17EventParameterDef` | 0x804C8220 | 216 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `release__Q24FMOD15EventParameterIFv` | 0x804C82F8 | 308 | parked, 100% |  |
-| `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `update__Q24FMOD15EventParameterIFUi` | 0x804C842C | 3380 | parked, 99.6% |  |
+| `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `update__Q24FMOD15EventParameterIFUi` | 0x804C842C | 3380 | parked, 99.9% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `checkSustainPoints__Q24FMOD15EventParameterIFPb` | 0x804C9160 | 528 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `valueOnInterval__Q24FMOD15EventParameterIFfff` | 0x804C9370 | 84 | parked, 100% |  |
 | `libs/FMOD/tools/fmod_event/src/fmod_eventparameteri` | `onInterval__Q24FMOD15EventParameterIFffPb` | 0x804C93C4 | 124 | parked, 100% |  |
