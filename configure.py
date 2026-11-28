@@ -1245,7 +1245,7 @@ config.libs = [
     RenderWareLib(
         "RpLodatm",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/plugin/lodatm/rplodatm.c"),
+            Object(Matching, "libs/Spirit/Graphics/plugin/lodatm/rplodatm.c"),
         ],
     ),
     RenderWareLib(
