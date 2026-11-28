@@ -1,5 +1,7 @@
 // Reference: SHSM src/rwsdk/tool/slerp/rtslerp.c
-// Parked (NonMatching): RtQuatSetupSlerpCache has no body yet (no copy in SHSM's link).
+// Parked (NonMatching): RtQuatSetupSlerpCache differs in rwACosFMacro by register allocation only. Declaring the
+// macro's floats in the order the DWARF records them (z, p, q, r, w, s, c, df) makes it exact, but drops the
+// Matching hanim stdkey (RpHAnimKeyFrameInterpolate, RpHAnimKeyFrameBlend) to 95%: stdkey differs elsewhere.
 // Unit name and boundary: Gormiti link map (RtSlerp.a rtslerp.obj)
 // Names, locals and statement order: Gormiti link map and DWARF (RtSlerp.a rtslerp.obj).
 /*
