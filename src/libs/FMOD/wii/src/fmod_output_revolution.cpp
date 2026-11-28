@@ -1,4 +1,3 @@
-// Parked (NonMatching): 38/39 exact; setReverbProperties 99.47%: register/schedule (the first block's float registers; retail loads the 0.5 after DecayTime).
 /*
  * fmod_output_revolution.cpp: FMOD::OutputRevolution, the Wii (Revolution) output. FMOD mixes into a
  * polled ring buffer that two AX voices (left and right) play; the AX aux buses carry the reverb effects,
@@ -740,8 +739,6 @@ Sets the reverb of one aux bus (the properties' Instance, 0 to 2; 0 and 1 in Dol
 EAX-style properties are mapped onto AXFX's parameters and clamped to their ranges; the flags choose the
 effect: the high-quality DPL2 reverb (Dolby Pro Logic II only), the high-quality reverb, or the standard
 one. A Room of -10000 (off) leaves the bus without a reverb.
-Not matched (99.47%): register/schedule in the block that maps the properties (retail's float registers
-differ and it loads the 0.5 after DecayTime); statement order, operand order and clamp forms tried.
 ====================
 */
 FMOD_RESULT OutputRevolution::setReverbProperties( const FMOD_REVERB_PROPERTIES *prop ) {
@@ -762,7 +759,7 @@ FMOD_RESULT OutputRevolution::setReverbProperties( const FMOD_REVERB_PROPERTIES 
         return FMOD_ERR_INVALID_PARAM;
     }
 
-    time       = 0.5f * prop->DecayTime;
+    time       = prop->DecayTime / 2.0f;
     predelay   = prop->ReverbDelay;
     damping    = prop->ModulationDepth;
     coloration = (float)prop->Reflections;
