@@ -16,7 +16,7 @@ static void KPADiControlDpdCallback(s32 chan, s32 result);
 static void KPADiControlMplsCallback(s32 chan, s32 result);
 static void KPADiSamplingCallback(s32 chan);
 static void KPADiConnectCallback(s32 chan, s32 result);
-static void KPADiMplsSamplingCallback(s32 chan, const KPADMPStatus* status);
+static void KPADiMplsSamplingCallback(s32 chan, KPADMPStatus* status);
 static s32 KPADiRead(s32 chan, KPADStatus* sampling_bufs, s32 length, s32* error, BOOL keep_first);
 
 static const char* __KPADVersion = "<< RVL_SDK - KPAD \trelease build: Dec 11 2009 15:58:25 (0x4302_145) >>";
@@ -1559,9 +1559,13 @@ static void read_kpad_ext(KPADInsideStatus* kp, KPADUnifiedWpadStatus* uwp) {
 
 /*
  * KPADiMplsSamplingCallback
+ *
+ * Stores a Motion Plus sample into the next free slot of the caller's buffer, filled from the end. The sample
+ * is not const (KMPLSSamplingCallback's type): a const source makes the compiler copy it word by word where
+ * retail copies it in 8-byte pairs.
  */
 // 0x803FA3B0
-static void KPADiMplsSamplingCallback(s32 chan, const KPADMPStatus* status) {
+static void KPADiMplsSamplingCallback(s32 chan, KPADMPStatus* status) {
     KPADInsideStatus* kp = &inside_kpads[chan];
 
     if (kp->sampling_buf_ptr != NULL) {
