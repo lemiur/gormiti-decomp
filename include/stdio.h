@@ -32,6 +32,7 @@ int __ungetc(int c, FILE* file);
 int __get_char(FILE* file);
 
 int printf(const char* format, ...);
+int fprintf(FILE* file, const char* format, ...);
 int vprintf(const char* format, va_list arg);
 int vsprintf(char* buffer, const char* format, va_list arg);
 int vsnprintf(char* buffer, size_t n, const char* format, va_list arg);

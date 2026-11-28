@@ -16,6 +16,7 @@ void abort(void);
 int atexit(void (*func)(void));
 void exit(int status);
 char* getenv(const char* name);
+double atof(const char* str);
 double strtod(const char* str, char** end);
 long strtol(const char* str, char** end, int base);
 unsigned long strtoul(const char* str, char** end, int base);

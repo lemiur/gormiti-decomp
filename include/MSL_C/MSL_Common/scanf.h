@@ -20,7 +20,6 @@ typedef struct {
     int NullCharDetected;
 } __InStrCtrl;
 
-int __sformatter(__ReadProc read_proc, void* read_arg, const char* format, va_list arg, int is_secure);
 int __StringRead(void* read_arg, int ch, int action);
 
 #ifdef __cplusplus
