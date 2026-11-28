@@ -1,6 +1,7 @@
 // Reference: SHSM src/revolution/kpad/KPAD.c
 // Reference: zeldaret/tp libs/revolution/src/kpad/KPAD.c
 // Reference: yannicksuter/mscharged-decomp src/RVL_SDK/kpad/R4QK01/KPAD.c
+// Reference: robojumper/sdk_2009-12-11 source/kpad/KPAD.c (KPADiMplsSamplingCallback's non-const sample)
 //
 // Retail is the Dec 2009 SDK (0x4302_145), with Motion Plus (KMPLS), Guitar/Drum/Taiko/Turntable extensions,
 // and real WBC calibration.
@@ -1601,6 +1602,10 @@ static inline KPADUnifiedWpadStatus* ring_slot(KPADInsideStatus* kp, s32 idx) {
 
 /*
  * KPADiRead
+ *
+ * Open (98.49%): retail allocates one more callee-saved register from entry on (every parameter copy sits one
+ * register lower). robojumper/sdk_2009-12-11's text, which reproduces it, keeps an output cursor copied from the
+ * buffer parameter at entry and reuses it for both copy loops; merging dst into cur here does not reproduce it.
  */
 // 0x803FA460
 static s32 KPADiRead(s32 chan, KPADStatus* sampling_bufs, s32 length, s32* error, BOOL keep_first) {
