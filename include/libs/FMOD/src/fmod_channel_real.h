@@ -32,6 +32,8 @@ class ChannelGroupI;
 #define CHANNELREAL_FLAG_0x80       0x00000080
 // Set by ChannelPool::allocateChannel with CHANNELREAL_FLAG_0x10; cleared when a stream stops its channels.
 #define CHANNELREAL_FLAG_0x100      0x00000100
+// Set on channels created for music codecs (fmod_codec_xm).
+#define CHANNELREAL_FLAG_0x800      0x00000800
 // Tested by ChannelStream::setPaused, which then leaves the real channels alone (meaning unknown).
 #define CHANNELREAL_FLAG_0x4000     0x00004000
 

@@ -6,6 +6,9 @@
 #ifndef _FMOD_TYPES_H
 #define _FMOD_TYPES_H
 
+#define FMOD_SWAPENDIAN_WORD( _x ) \
+    ( ( ( ( _x ) & 0x00FF ) << 8 ) | ( ( ( _x ) & 0xFF00 ) >> 8 ) )
+
 #define FMOD_SWAPENDIAN_DWORD( _x ) \
     ( ( ( ( _x ) & 0x000000FF ) << 24 ) | ( ( ( _x ) & 0x0000FF00 ) << 8 ) | ( ( ( _x ) & 0x00FF0000 ) >> 8 ) | ( ( ( _x ) & 0xFF000000 ) >> 24 ) )
 

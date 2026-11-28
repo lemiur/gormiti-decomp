@@ -508,6 +508,9 @@ struct FMOD_REVERB_PROPERTIES {
 
 typedef struct FMOD_SOUNDGROUP FMOD_SOUNDGROUP;
 
+/* FMOD_MODE bits: only open headers / compute accurate duration. */
+#define FMOD_OPENONLY              0x00002000
+#define FMOD_ACCURATETIME          0x00004000
 /* FMOD_MODE bits: the name argument of createSound points at the data in memory. */
 #define FMOD_OPENMEMORY            0x00000800
 #define FMOD_OPENMEMORY_POINT      0x10000000

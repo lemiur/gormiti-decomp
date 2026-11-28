@@ -164,6 +164,7 @@ public:
     FMOD_RESULT seek( int subsound, unsigned int position );
     FMOD_RESULT clear( unsigned int position, unsigned int length );
     FMOD_RESULT updateSubSound( int index, bool updateinfoonly );
+    FMOD_RESULT syncPointFixIndicies();
 
     static FMOD_RESULT getBitsFromFormat( FMOD_SOUND_FORMAT format, int *bits ) {
         switch ( format ) {
