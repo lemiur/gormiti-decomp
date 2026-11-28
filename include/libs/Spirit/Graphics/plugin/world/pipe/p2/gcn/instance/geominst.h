@@ -22,6 +22,11 @@ extern RwUInt32 rwGCNTexGetSize(rwVertexDescriptor* vtxDesc, RwUInt8 index);
 extern unsigned int _rwGCNVtxFmtInstPos3D(void* mem, RwV3d* srcPosition, unsigned int fmt, float scale, int numVerts,
                                   unsigned int stride, RwV3d* offset);
 extern unsigned int _rwGCNVtxFmtInstNrm(void* mem, RwV3d* srcNormal, unsigned int fmt, int numVerts, unsigned int stride);
+extern unsigned int _rwGCNVtxFmtInstNrmCmp(void* mem, RwV3d* srcNormal, unsigned int fmt, int numVerts,
+                                           unsigned int stride);
+extern unsigned int _rwGCNVtxFmtInstNBT(void* mem, RwV3d* srcNormal, unsigned int fmt, int numVerts, unsigned int stride);
+extern unsigned int _rwGCNVtxFmtInstNBTCmp(void* mem, RwV3d* srcNormal, unsigned int fmt, int numVerts,
+                                           unsigned int stride);
 extern unsigned int _rwGCNVtxFmtInstClr(void* mem, RwRGBA* srcColor, unsigned int fmt, int numVerts, unsigned int stride);
 extern unsigned int _rwGCNVtxFmtInstTex(void* mem, RwTexCoords* srcTexCoord, unsigned int fmt, float scale, int numVerts,
                                 unsigned int stride);
