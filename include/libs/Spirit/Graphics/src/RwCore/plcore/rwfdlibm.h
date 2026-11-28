@@ -1,8 +1,8 @@
 // Reference: SHSM include/rwsdk/plcore/rwfdlibm.h ("retail" in this file's comments is SHSM's retail build)
 // Name, locals and evidence: Gormiti link map and DWARF (RpHAnim.a stdkey.obj): _rwIEEEFloatShapeType,
 // the GET_FLOAT_WORD/SET_FLOAT_WORD blocks gf_u and sf_u, and the locals of the expanded bodies
+// (all at the line of their use: the bodies are macros).
 // Reference: fdlibm e_acosf.c and k_sinf.c (the constants, the steps and the arc cosine's locals, in the order the DWARF lists them)
-// Reference: fdlibm e_acosf.c and k_sinf.c (the constants and steps)
 // Header and macro names invented: the SDK header this code came from is not known.
 #ifndef RWSDK_PLCORE_RWFDLIBM_H
 #define RWSDK_PLCORE_RWFDLIBM_H
