@@ -32,7 +32,10 @@ static void _rxGCDefaultReinstance(RpGeometry* geometry, RxGameCubeVertexBuffer*
 static RwBool _rxGCAtomicAllInOneNode(RxPipelineNode* self, const RxPipelineNodeParam* params);
 static RwBool _rxGCAtomicAllInOnePipelineInit(RxPipelineNode* node);
 
-/* The definition of the atomic all-in-one node. */
+/*
+ * The definition of the atomic all-in-one node. Inlined into _rpDlAtomicPipelineCreate; the map
+ * lists the out-of-line copy UNUSED in this object, and the node definition it owns is in .data.
+ */
 RxNodeDefinition* RxNodeDefinitionGetGameCubeAtomicAllInOne(void) {
     static RxNodeDefinition nodeGameCubeAtomicAllInOneCSL = {
         "GameCubeAtomicAllInOne.csl",
