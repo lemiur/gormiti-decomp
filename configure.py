@@ -1421,7 +1421,7 @@ config.libs = [
     RenderWareLib(
         "RtQuat",
         [
-            Object(NonMatching, "libs/Spirit/Graphics/tool/quat/rtquat.c"),
+            Object(Matching, "libs/Spirit/Graphics/tool/quat/rtquat.c"),
         ],
     ),
     RenderWareLib(
