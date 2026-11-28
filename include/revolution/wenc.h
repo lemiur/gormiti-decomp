@@ -26,7 +26,7 @@ typedef struct WENCInfo {
     /* 0x0C */ s32 dn;  /* the residue of the last difference */
     /* 0x10 */ s32 dlh; /* the step halved */
     /* 0x14 */ s32 dlq; /* the step quartered */
-    /* 0x18 */ u8 padding[8];
+    /* 0x18 */ u8 padding[8]; // pad: doldecomp/ogws WENCInfo
 } WENCInfo;
 
 s32 WENCGetEncodeData(WENCInfo* info, u32 flag, const s16* pcmData, s32 samples, u8* adpcmData);
