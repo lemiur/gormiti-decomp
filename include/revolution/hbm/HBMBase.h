@@ -224,8 +224,7 @@ private:
     /* 0x0B4 */ char* mpAnmName;
     /* 0x0B8 */ HBMSelectBtnNum mSelectBtnNum;
     /* 0x0BC */ wchar_t* mpText[10][6];
-    /* 0x1AC */ WPADInfo mWpadInfo[WPAD_MAX_CONTROLLERS];
-    /* 0x20C */ WPADSyncDeviceCallback mSimpleSyncCallback;
+    /* 0x1AC */ WPADSyncDeviceCallback mSimpleSyncCallback;
     /* 0x210 */ f32 mOnPaneVibFrame[4];
     /* 0x220 */ f32 mOnPaneVibWaitFrame[4];
     /* 0x230 */ int mWaitStopMotorCount;
@@ -248,8 +247,9 @@ private:
     /* 0x618 */ int iVISetBlackFlag;
     /* 0x61C */ int iReConnectTime;
     /* 0x620 */ int iReConnectTime2;
-    /* 0x624 */ u16 mAppVolume[3];
-    /* 0x62C */ AXFXAllocHook mAxFxAlloc;
+    /* 0x5C4 */ u16 mAppVolume[3];
+    /* 0x5CA */ u16 mPadUpdateFlag;
+    /* 0x5CC */ AXFXAllocHook mAxFxAlloc;
     /* 0x630 */ AXFXFreeHook mAxFxFree;
     /* 0x634 */ AXFX_REVERBHI mAxFxReverb;
     /* 0x794 */ AXAuxCallback mAuxCallback;
@@ -274,6 +274,7 @@ private:
 
     static HomeButton* spHomeButtonObj;
     static OSMutex sMutex;
+    static WPADInfo sWpadInfo[WPAD_MAX_CONTROLLERS];
 
     static const char* scCursorLytName[WPAD_MAX_CONTROLLERS];
     static const char* scCursorPaneName;

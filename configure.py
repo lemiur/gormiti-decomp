@@ -1447,7 +1447,7 @@ config.libs = [
             Object(Matching, "revolution/hbm/HBMRemoteSpk.cpp"),
             Object(Matching, "revolution/hbm/HBMAxSound.cpp"),
             Object(Matching, "revolution/hbm/HBMCommon.cpp"),
-            Object(NonMatching, "revolution/hbm/HBMBase.cpp"),
+            Object(Matching, "revolution/hbm/HBMBase.cpp"),
             Object(Matching, "revolution/hbm/nw4hbm/lyt/lyt_animation.cpp"),
             Object(Matching, "revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp"),
             Object(Matching, "revolution/hbm/nw4hbm/lyt/lyt_bounding.cpp"),
@@ -1825,9 +1825,9 @@ config.libs = [
     RVLSDKLib(
         "kpad",
         [
-            Object(NonMatching, "revolution/kpad/KPAD.c"),
-            Object(NonMatching, "revolution/kpad/KMPLS.c"),
-            Object(NonMatching, "revolution/kpad/KZMplsTestSub.c"),
+            Object(NonMatching, "revolution/kpad/KPAD.c", extra_cflags=["-fp_contract off"]),
+            Object(NonMatching, "revolution/kpad/KMPLS.c", extra_cflags=["-fp_contract off"]),
+            Object(NonMatching, "revolution/kpad/KZMplsTestSub.c", extra_cflags=["-fp_contract off"]),
         ],
     ),
     RVLSDKLib(
