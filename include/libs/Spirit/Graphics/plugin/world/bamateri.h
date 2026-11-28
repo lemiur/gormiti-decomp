@@ -107,6 +107,8 @@ RwInt32 RpMaterialRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadC
                                        RwPluginDataChunkGetSizeCallBack getSizeCB);
 RwInt32 RpMaterialGetPluginOffset(RwUInt32 pluginID);
 RpMaterial* RpMaterialStreamRead(RwStream* stream);
+RwUInt32 RpMaterialStreamGetSize(const RpMaterial* material);
+const RpMaterial* RpMaterialStreamWrite(const RpMaterial* material, RwStream* stream);
 
 #ifdef __cplusplus
 }

@@ -22,6 +22,8 @@ RpMaterialList* _rpMaterialListInitialize(RpMaterialList* matList);
 RpMaterial* _rpMaterialListGetMaterial(const RpMaterialList* matList, RwInt32 matIndex);
 RwInt32 _rpMaterialListAppendMaterial(RpMaterialList* matList, RpMaterial* material);
 RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList* matList, const RpMaterial* material);
+RwUInt32 _rpMaterialListStreamGetSize(const RpMaterialList* matList);
+const RpMaterialList* _rpMaterialListStreamWrite(const RpMaterialList* matList, RwStream* stream);
 RpMaterialList* _rpMaterialListStreamRead(RwStream* stream, RpMaterialList* matList);
 
 #ifdef __cplusplus

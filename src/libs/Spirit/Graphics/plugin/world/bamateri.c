@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/world/bamateri.c
-// Parked (NonMatching): RpMaterialStreamGetSize and RpMaterialStreamWrite have no body yet (no copy in SHSM's link).
 // Reference: bfbbdecomp/bfbb config/GQPE78/symbols.txt and splits.txt (function names, unit layout)
 // Reference: bfbbdecomp/bfbb include/rwsdk/rpworld.h (material macros)
 // Reference: aap/librw src/geometry.cpp (the material chunk's fields)
@@ -19,6 +18,10 @@
 #include <libs/Spirit/Graphics/src/RwCore/plcore/batkreg.h>
 #include <libs/Spirit/Graphics/plugin/world/bamateri.h>
 #include <string.h>
+
+/* RPworld was built with RWBUILDNUMBER 0x55 (the core's is 0x65). */
+#undef RWBUILDNUMBER
+#define RWBUILDNUMBER 0x55
 
 /* The free list of materials; RwFreeListCreateAndPreallocateSpace builds it in place here. */
 static RwFreeList _rpMaterialFreeList;
@@ -323,3 +326,55 @@ RpMaterial* RpMaterialStreamRead(RwStream* stream) {
     RWERROR((E_RW_BADVERSION));
     return NULL;
 } // 0x8030EA10
+
+/* The bytes the material takes in a stream, its chunk header included. */
+RwUInt32 RpMaterialStreamGetSize(const RpMaterial* material) {
+    RwUInt32 size = sizeof(RpMaterialChunkInfo) + rwCHUNKHEADERSIZE;
+
+    if (material->texture != NULL) {
+        size += RwTextureStreamGetSize(material->texture) + rwCHUNKHEADERSIZE;
+    }
+
+    size += _rwPluginRegistryGetSize(&materialTKList, material) + rwCHUNKHEADERSIZE;
+
+    return size;
+} // 0x8030EDA0
+
+/* Writes the material (its structure chunk, texture, and plugin data) to the stream. */
+const RpMaterial* RpMaterialStreamWrite(const RpMaterial* material, RwStream* stream) {
+    RpMaterialChunkInfo mat;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_MATERIAL, RpMaterialStreamGetSize(material))) {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(RpMaterialChunkInfo))) {
+        return NULL;
+    }
+
+    mat.flags = 0;
+    if (material->texture != NULL) {
+        mat.textured = TRUE;
+    } else {
+        mat.textured = FALSE;
+    }
+    mat.surfaceProps = material->surfaceProps;
+    RwMemLittleEndian32(&mat, sizeof(mat));
+    mat.color = material->color;
+
+    if (!RwStreamWrite(stream, &mat, sizeof(mat))) {
+        return NULL;
+    }
+
+    if (material->texture != NULL) {
+        if (!RwTextureStreamWrite(material->texture, stream)) {
+            return NULL;
+        }
+    }
+
+    if (!_rwPluginRegistryWriteDataChunks(&materialTKList, stream, material)) {
+        return NULL;
+    }
+
+    return material;
+} // 0x8030EE04

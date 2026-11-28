@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/world/bamatlst.c
-// Parked (NonMatching): _rpMaterialListStreamGetSize and _rpMaterialListStreamWrite have no body yet (no copy in SHSM's link).
 // Reference: bfbbdecomp/bfbb config/GQPE78/symbols.txt and splits.txt (function names, unit layout)
 /*
  * bamatlst.c: RenderWare material lists, the materials of a geometry or a world. The list holds
@@ -14,6 +13,10 @@
 #include <libs/Spirit/Graphics/include/wii/rpdbgerr.h>
 #include <libs/Spirit/Graphics/src/RwCore/plcore/bamemory.h>
 #include <libs/Spirit/Graphics/plugin/world/bamatlst.h>
+
+/* RPworld was built with RWBUILDNUMBER 0x55 (the core's is 0x65). */
+#undef RWBUILDNUMBER
+#define RWBUILDNUMBER 0x55
 
 /* The number of entries a full material list grows by. Name invented. */
 #define rpMATERIALLISTGRANULARITY 20
@@ -129,6 +132,79 @@ RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList* matList, const Rp
 
     return matIndex;
 } // 0x8030F16C
+
+/* The bytes the material list takes in a stream, its chunk header included. */
+RwUInt32 _rpMaterialListStreamGetSize(const RpMaterialList* matList) {
+    RwUInt32 size;
+    RwInt32 i;
+
+    size = sizeof(RwInt32) + matList->numMaterials * sizeof(RwInt32) + rwCHUNKHEADERSIZE;
+
+    for (i = 0; i < matList->numMaterials; i++) {
+        RwInt32 j = i;
+
+        while (j-- != 0) {
+            if (matList->materials[j] == matList->materials[i]) {
+                break;
+            }
+        }
+
+        if (j < 0) {
+            size += RpMaterialStreamGetSize(matList->materials[i]) + rwCHUNKHEADERSIZE;
+        }
+    }
+
+    return size;
+} // 0x8030F1A0
+
+/* Writes the material list (its material index table and unique materials) to the stream. */
+const RpMaterialList* _rpMaterialListStreamWrite(const RpMaterialList* matList, RwStream* stream) {
+    RwInt32 i;
+    RwInt32 j;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_MATLIST, _rpMaterialListStreamGetSize(matList))) {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT,
+                                  matList->numMaterials * sizeof(RwInt32) + sizeof(RwInt32))) {
+        return NULL;
+    }
+
+    if (!RwStreamWriteInt32(stream, &matList->numMaterials, sizeof(RwInt32))) {
+        return NULL;
+    }
+
+    for (i = 0; i < matList->numMaterials; i++) {
+        j = i;
+        while (j-- != 0) {
+            if (matList->materials[j] == matList->materials[i]) {
+                break;
+            }
+        }
+
+        if (!RwStreamWriteInt32(stream, &j, sizeof(RwInt32))) {
+            return NULL;
+        }
+    }
+
+    for (i = 0; i < matList->numMaterials; i++) {
+        j = i;
+        while (j-- != 0) {
+            if (matList->materials[j] == matList->materials[i]) {
+                break;
+            }
+        }
+
+        if (j < 0) {
+            if (!RpMaterialStreamWrite(matList->materials[i], stream)) {
+                return NULL;
+            }
+        }
+    }
+
+    return matList;
+} // 0x8030F25C
 
 /*
  * Reads a material list from the stream: its size, then per entry either the index of an earlier

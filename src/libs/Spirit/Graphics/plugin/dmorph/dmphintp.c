@@ -1,5 +1,4 @@
 // Reference: SHSM src/rwsdk/plugin/dmorph/dmphintp.c
-// Parked (NonMatching): DMorphAtomicLinearBuild differs in the schedule of one accumulation loop (two instructions).
 // Unit name and boundary: Gormiti link map (RpDMorph.a dmphintp.obj)
 // Names, parameters, locals and statement order: Gormiti DWARF (RpDMorph.a dmphintp.obj), Final and Debug builds.
 // DMorphAtomicCreateDMorphValues, DMorphAtomicCreateInterpolator: Gormiti Debug build (functions there; inlined in retail).
@@ -92,11 +91,12 @@ static RpAtomic* DMorphAtomicLinearBuild(RpAtomic* atomic) {
                 if (dMorphTarget->flags & rpGEOMETRYNORMALS) {
                     for (j = 0, k = 0; j < rle->numCodeElements; j++) {
                         if (rle->code[j] & 0x80) {
-                            for (l = 0; l < (rle->code[j] & 0x7F); l++, k++) {
+                            for (l = 0; l < (rle->code[j] & 0x7F); l++) {
                                 baseNormals[k].x += dDelta * normals->x;
                                 baseNormals[k].y += dDelta * normals->y;
                                 baseNormals[k].z += dDelta * normals->z;
                                 normals++;
+                                k++;
                             }
                         } else {
                             k += rle->code[j] & 0x7F;
