@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 4574 / 24127 | 1286656 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4577 / 24127 | 1287168 / 5207700 |
+| **matched under the rules** (headline) | 4667 / 24127 | 1321040 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4671 / 24127 | 1322280 / 5207700 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 4685 | 1307448 |
-| `Matching` units | 536 / 1232 | |
+| linked from source in total (objdiff "complete") | 4779 | 1342560 |
+| `Matching` units | 539 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -2190,7 +2190,7 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/sc/scapi_prdinfo` | `__SCF1` | 0x803C8240 | 368 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `SCGetProductArea` | 0x803C83B0 | 132 | matched |  |
 | `revolution/sc/scapi_prdinfo` | `SCGetProductGameRegion` | 0x803C8440 | 132 | matched |  |
-| `revolution/wenc/wenc` | `WENCGetEncodeData` | 0x803C84C4 | 728 | matched |  |
+| `revolution/wenc/wenc` | `WENCGetEncodeData` | 0x803C84C4 | 728 | MATCH-PENDING (R1) |  |
 | `revolution/esp/esp` | `ESP_InitLib` | 0x803C87A0 | 84 | matched |  |
 | `revolution/esp/esp` | `ESP_CloseLib` | 0x803C8800 | 72 | matched |  |
 | `revolution/esp/esp` | `ESP_LaunchTitle` | 0x803C8850 | 148 | matched |  |
@@ -5086,47 +5086,47 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject` | `__vc__42btAlignedObjectArray<P17btCollisionObject>CFi` | 0x8041D9A0 | 16 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject` | `AabbExpand__FR9btVector3R9btVector3RC9btVector3RC9btVector3` | 0x8041D9B0 | 184 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject` | `btRayAabb__FRC9btVector3RC9btVector3RC9btVector3RC9btVector3RfR9btVector3` | 0x8041DA68 | 1076 | matched |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__27btGImpactCollisionAlgorithmFv` | 0x8041DE9C | 228 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `shape_vs_shape_collision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP16btCollisionShapeP16btCollisionShape` | 0x8041DF80 | 276 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `convex_vs_convex_collision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP16btCollisionShapeP16btCollisionShape` | 0x8041E094 | 248 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_gimpact_find_pairs__27btGImpactCollisionAlgorithmFRC11btTransformRC11btTransformP23btGImpactShapeInterfaceP23btGImpactShapeInterfaceR9btPairSet` | 0x8041E18C | 612 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildAabb__23btGImpactShapeInterfaceCFiRC11btTransformR9btVector3R9btVector3` | 0x8041E3F0 | 1024 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `size__31btAlignedObjectArray<8GIM_PAIR>CFv` | 0x8041E7F0 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_shape_find_pairs__27btGImpactCollisionAlgorithmFRC11btTransformRC11btTransformP23btGImpactShapeInterfaceP16btCollisionShapeR23btAlignedObjectArray<i>` | 0x8041E7F8 | 1488 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__17btTriangleShapeExFv` | 0x8041EDC8 | 100 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `collide_sat_triangles__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP22btGImpactMeshShapePartP22btGImpactMeshShapePartPCii` | 0x8041EE2C | 2848 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_gimpact__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP23btGImpactShapeInterface` | 0x8041F94C | 964 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getMeshPartCount__18btGImpactMeshShapeCFv` | 0x8041FD10 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getMeshPart__18btGImpactMeshShapeFi` | 0x8041FD18 | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__ct__9btPairSetFv` | 0x8041FD28 | 224 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `lockChildShapes__23btGImpactShapeInterfaceCFv` | 0x8041FE08 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__ct__18GIM_ShapeRetrieverFP23btGImpactShapeInterface` | 0x8041FE0C | 440 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__16btBU_Simplex1to4Fv` | 0x8041FFC4 | 96 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__20btTetrahedronShapeExFv` | 0x80420024 | 100 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__18GIM_ShapeRetrieverFi` | 0x80420088 | 20 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__Q218GIM_ShapeRetriever19ChildShapeRetrieverFi` | 0x8042009C | 24 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `unlockChildShapes__23btGImpactShapeInterfaceCFv` | 0x804200B4 | 4 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__9btPairSetFv` | 0x804200B8 | 148 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__vc__31btAlignedObjectArray<8GIM_PAIR>Fi` | 0x8042014C | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__18GIM_ShapeRetrieverFv` | 0x8042015C | 136 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_shape__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP16btCollisionShapeb` | 0x804201E4 | 792 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__vc__23btAlignedObjectArray<i>Fi` | 0x804204FC | 16 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_compoundshape__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP15btCompoundShapeb` | 0x8042050C | 1392 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpacttrimeshpart_vs_plane_collision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP22btGImpactMeshShapePartP18btStaticPlaneShapeb` | 0x80420A7C | 1840 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getAabb__23btGImpactShapeInterfaceCFRC11btTransformR9btVector3R9btVector3` | 0x804211AC | 896 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_concave__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP14btConcaveShapeb` | 0x8042152C | 1428 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__25btGImpactTriangleCallbackFv` | 0x80421AC0 | 88 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `processCollision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80421B18 | 316 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `calculateTimeOfImpact__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80421C54 | 8 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__Q227btGImpactCollisionAlgorithm10CreateFuncFv` | 0x80421C5C | 64 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `processTriangle__25btGImpactTriangleCallbackFP9btVector3ii` | 0x80421C9C | 332 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__Q218GIM_ShapeRetriever19TetraShapeRetrieverFi` | 0x80421DE8 | 76 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__Q218GIM_ShapeRetriever22TriangleShapeRetrieverFi` | 0x80421E34 | 76 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getAllContactManifolds__27btGImpactCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80421E80 | 300 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getName__16btBU_Simplex1to4CFv` | 0x80421FAC | 12 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getAabb__17btTriangleShapeExCFRC11btTransformR9btVector3R9btVector3` | 0x80421FB8 | 1132 | parked, not written |  |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__sinit_\btGImpactCollisionAlgorithm_cpp` | 0x80422424 | 28 | parked, not written | placeholder (compiler-generated name) |
-| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `CreateCollisionAlgorithm__Q227btGImpactCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x80422440 | 152 | parked, not written |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__27btGImpactCollisionAlgorithmFv` | 0x8041DE9C | 228 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `shape_vs_shape_collision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP16btCollisionShapeP16btCollisionShape` | 0x8041DF80 | 276 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `convex_vs_convex_collision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP16btCollisionShapeP16btCollisionShape` | 0x8041E094 | 248 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_gimpact_find_pairs__27btGImpactCollisionAlgorithmFRC11btTransformRC11btTransformP23btGImpactShapeInterfaceP23btGImpactShapeInterfaceR9btPairSet` | 0x8041E18C | 612 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildAabb__23btGImpactShapeInterfaceCFiRC11btTransformR9btVector3R9btVector3` | 0x8041E3F0 | 1024 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `size__31btAlignedObjectArray<8GIM_PAIR>CFv` | 0x8041E7F0 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_shape_find_pairs__27btGImpactCollisionAlgorithmFRC11btTransformRC11btTransformP23btGImpactShapeInterfaceP16btCollisionShapeR23btAlignedObjectArray<i>` | 0x8041E7F8 | 1488 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__17btTriangleShapeExFv` | 0x8041EDC8 | 100 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `collide_sat_triangles__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP22btGImpactMeshShapePartP22btGImpactMeshShapePartPCii` | 0x8041EE2C | 2848 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_gimpact__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP23btGImpactShapeInterface` | 0x8041F94C | 964 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getMeshPartCount__18btGImpactMeshShapeCFv` | 0x8041FD10 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getMeshPart__18btGImpactMeshShapeFi` | 0x8041FD18 | 16 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__ct__9btPairSetFv` | 0x8041FD28 | 224 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `lockChildShapes__23btGImpactShapeInterfaceCFv` | 0x8041FE08 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__ct__18GIM_ShapeRetrieverFP23btGImpactShapeInterface` | 0x8041FE0C | 440 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__16btBU_Simplex1to4Fv` | 0x8041FFC4 | 96 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__20btTetrahedronShapeExFv` | 0x80420024 | 100 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__18GIM_ShapeRetrieverFi` | 0x80420088 | 20 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__Q218GIM_ShapeRetriever19ChildShapeRetrieverFi` | 0x8042009C | 24 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `unlockChildShapes__23btGImpactShapeInterfaceCFv` | 0x804200B4 | 4 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__9btPairSetFv` | 0x804200B8 | 148 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__vc__31btAlignedObjectArray<8GIM_PAIR>Fi` | 0x8042014C | 16 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__18GIM_ShapeRetrieverFv` | 0x8042015C | 136 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_shape__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP16btCollisionShapeb` | 0x804201E4 | 792 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__vc__23btAlignedObjectArray<i>Fi` | 0x804204FC | 16 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_compoundshape__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP15btCompoundShapeb` | 0x8042050C | 1392 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpacttrimeshpart_vs_plane_collision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP22btGImpactMeshShapePartP18btStaticPlaneShapeb` | 0x80420A7C | 1840 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getAabb__23btGImpactShapeInterfaceCFRC11btTransformR9btVector3R9btVector3` | 0x804211AC | 896 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `gimpact_vs_concave__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectP23btGImpactShapeInterfaceP14btConcaveShapeb` | 0x8042152C | 1428 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__25btGImpactTriangleCallbackFv` | 0x80421AC0 | 88 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `processCollision__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80421B18 | 316 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `calculateTimeOfImpact__27btGImpactCollisionAlgorithmFP17btCollisionObjectP17btCollisionObjectRC16btDispatcherInfoP16btManifoldResult` | 0x80421C54 | 8 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__dt__Q227btGImpactCollisionAlgorithm10CreateFuncFv` | 0x80421C5C | 64 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `processTriangle__25btGImpactTriangleCallbackFP9btVector3ii` | 0x80421C9C | 332 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__Q218GIM_ShapeRetriever19TetraShapeRetrieverFi` | 0x80421DE8 | 76 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getChildShape__Q218GIM_ShapeRetriever22TriangleShapeRetrieverFi` | 0x80421E34 | 76 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getAllContactManifolds__27btGImpactCollisionAlgorithmFR45btAlignedObjectArray<P20btPersistentManifold>` | 0x80421E80 | 300 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getName__16btBU_Simplex1to4CFv` | 0x80421FAC | 12 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `getAabb__17btTriangleShapeExCFRC11btTransformR9btVector3R9btVector3` | 0x80421FB8 | 1132 | matched |  |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `__sinit_\btGImpactCollisionAlgorithm_cpp` | 0x80422424 | 28 | matched | placeholder (compiler-generated name) |
+| `libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm` | `CreateCollisionAlgorithm__Q227btGImpactCollisionAlgorithm10CreateFuncFR36btCollisionAlgorithmConstructionInfoP17btCollisionObjectP17btCollisionObject` | 0x80422440 | 152 | matched |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btGImpactQuantizedBvh` | `_calc_splitting_axis__18btQuantizedBvhTreeFR18GIM_BVH_DATA_ARRAYii` | 0x804224D8 | 1004 | matched |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btGImpactQuantizedBvh` | `_sort_and_calc_splitting_index__18btQuantizedBvhTreeFR18GIM_BVH_DATA_ARRAYiii` | 0x804228C4 | 992 | matched |  |
 | `libs/bullet/src/BulletCollision/Gimpact/btGImpactQuantizedBvh` | `_build_sub_tree__18btQuantizedBvhTreeFR18GIM_BVH_DATA_ARRAYii` | 0x80422CA4 | 1904 | matched |  |
@@ -5387,18 +5387,18 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `collide__22SphereTriangleDetectorFRC9btVector3R9btVector3R9btVector3RfRff` | 0x80441FC4 | 1888 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `pointInTriangle__22SphereTriangleDetectorFPC9btVector3RC9btVector3P9btVector3` | 0x80442724 | 776 | matched |  |
 | `libs/bullet/src/BulletCollision/CollisionDispatch/SphereTriangleDetector` | `__dt__22SphereTriangleDetectorFv` | 0x80442A2C | 64 | matched |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getCenterOfMassTransform__11btRigidBodyCFv` | 0x80442A6C | 4 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getColumn__11btMatrix3x3CFi` | 0x80442A70 | 44 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getInvMass__11btRigidBodyCFv` | 0x80442A9C | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getAngularVelocity__11btRigidBodyCFv` | 0x80442AA4 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `applyImpulse__12btSolverBodyFRC9btVector3RC9btVector3f` | 0x80442AAC | 176 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getInvInertiaTensorWorld__11btRigidBodyCFv` | 0x80442B5C | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `btSin__Ff` | 0x80442B64 | 36 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `btCos__Ff` | 0x80442B88 | 36 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getRigidBodyA__21btConeTwistConstraintCFv` | 0x80442BAC | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getRigidBodyB__21btConeTwistConstraintCFv` | 0x80442BB4 | 8 | parked, 100% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `GetPointForAngle__21btConeTwistConstraintCFff` | 0x80442BBC | 828 | parked, 99.2% |  |
-| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `__sinit_\btConeTwistConstraint_cpp` | 0x80442EF8 | 44 | parked, 100% | placeholder (compiler-generated name) |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getCenterOfMassTransform__11btRigidBodyCFv` | 0x80442A6C | 4 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getColumn__11btMatrix3x3CFi` | 0x80442A70 | 44 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getInvMass__11btRigidBodyCFv` | 0x80442A9C | 8 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getAngularVelocity__11btRigidBodyCFv` | 0x80442AA4 | 8 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `applyImpulse__12btSolverBodyFRC9btVector3RC9btVector3f` | 0x80442AAC | 176 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getInvInertiaTensorWorld__11btRigidBodyCFv` | 0x80442B5C | 8 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `btSin__Ff` | 0x80442B64 | 36 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `btCos__Ff` | 0x80442B88 | 36 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getRigidBodyA__21btConeTwistConstraintCFv` | 0x80442BAC | 8 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `getRigidBodyB__21btConeTwistConstraintCFv` | 0x80442BB4 | 8 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `GetPointForAngle__21btConeTwistConstraintCFff` | 0x80442BBC | 828 | matched |  |
+| `libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint` | `__sinit_\btConeTwistConstraint_cpp` | 0x80442EF8 | 44 | matched | placeholder (compiler-generated name) |
 | `libs/bullet/src/BulletDynamics/ConstraintSolver/btContactConstraint` | `getVelocityInLocalPoint__11btRigidBodyCFRC9btVector3` | 0x80442F24 | 132 | matched |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btContinuousDynamicsWorld` | `updateVehicles__23btDiscreteDynamicsWorldFf` | 0x80442FA8 | 4 | matched |  |
 | `libs/bullet/src/BulletDynamics/Dynamics/btContinuousDynamicsWorld` | `setNumTasks__23btDiscreteDynamicsWorldFi` | 0x80442FAC | 4 | matched |  |
@@ -6126,16 +6126,16 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/wii/src/fmod_output_revolution` | `getDescriptionEx__Q24FMOD16OutputRevolutionFv` | 0x804827CC | 276 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_AXFXAlloc_Callback__4FMODFUl` | 0x804828E0 | 36 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `FMOD_AXFXFree_Callback__4FMODFPv` | 0x80482904 | 32 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerCallback__Q24FMOD16OutputRevolutionFll` | 0x80482924 | 232 | parked, 99.9% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerOffCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A0C | 80 | parked, 99.9% |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerCallback__Q24FMOD16OutputRevolutionFll` | 0x80482924 | 232 | parked, 100% |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerOffCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A0C | 80 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerMuteCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A5C | 4 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `controllerSpeakerUnmuteCallback__Q24FMOD16OutputRevolutionFll` | 0x80482A60 | 4 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `controllerUpdateThreadCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482A64 | 4 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `updateController__Q24FMOD16OutputRevolutionFv` | 0x80482A68 | 248 | parked, 99.9% |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `updateController__Q24FMOD16OutputRevolutionFv` | 0x80482A68 | 248 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `outputCallback__Q24FMOD16OutputRevolutionFv` | 0x80482B60 | 172 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `droppedVoiceLeftCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482C0C | 12 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `droppedVoiceRightCallback__Q24FMOD16OutputRevolutionFPv` | 0x80482C18 | 12 | parked, 100% |  |
-| `libs/FMOD/wii/src/fmod_output_revolution` | `initex__Q24FMOD16OutputRevolutionFiUiPiiP17FMOD_SOUND_FORMATP16FMOD_SPEAKERMODEiiiiPv` | 0x80482C24 | 1012 | parked, 99.9% |  |
+| `libs/FMOD/wii/src/fmod_output_revolution` | `initex__Q24FMOD16OutputRevolutionFiUiPiiP17FMOD_SOUND_FORMATP16FMOD_SPEAKERMODEiiiiPv` | 0x80482C24 | 1012 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `close__Q24FMOD16OutputRevolutionFv` | 0x80483018 | 248 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `update__Q24FMOD16OutputRevolutionFv` | 0x80483110 | 368 | parked, 100% |  |
 | `libs/FMOD/wii/src/fmod_output_revolution` | `createSample__Q24FMOD16OutputRevolutionFUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample` | 0x80483280 | 736 | parked, 100% |  |
@@ -6216,47 +6216,47 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_dsp_wavetable` | `setParameterCallback__Q24FMOD12DSPWaveTableFP14FMOD_DSP_STATEif` | 0x8048F800 | 8 | matched |  |
 | `libs/FMOD/src/fmod_dsp_wavetable` | `getParameterCallback__Q24FMOD12DSPWaveTableFP14FMOD_DSP_STATEiPfPc` | 0x8048F808 | 8 | matched |  |
 | `libs/FMOD/src/fmod_dsp_wavetable` | `resetCallback__Q24FMOD12DSPWaveTableFP14FMOD_DSP_STATE` | 0x8048F810 | 28 | matched |  |
-| `libs/FMOD/src/fmod_dspi` | `doesUnitExist__Q24FMOD4DSPIFPQ24FMOD4DSPIb` | 0x8048F82C | 220 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `alloc__Q24FMOD4DSPIFPQ24FMOD23FMOD_DSP_DESCRIPTION_EX` | 0x8048F908 | 252 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getInput__Q24FMOD4DSPIFiPPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionIb` | 0x8048FA04 | 444 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getOutput__Q24FMOD4DSPIFiPPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionIb` | 0x8048FBC0 | 444 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `execute__Q24FMOD4DSPIFPfPPfPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048FD7C | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `execute__Q24FMOD4DSPIFPvPPvPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048FD84 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `validate__Q24FMOD4DSPIFPQ24FMOD3DSPPPQ24FMOD4DSPI` | 0x8048FD94 | 44 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `setPosition__Q24FMOD4DSPIFUib` | 0x8048FDC0 | 236 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `calculateSpeakerLevels__Q24FMOD4DSPIFffffffff16FMOD_SPEAKERMODEi19FMOD_SPEAKERMAPTYPEPfPi` | 0x8048FEAC | 6460 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `__ct__Q24FMOD4DSPIFv` | 0x804917E8 | 168 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `release__Q24FMOD4DSPIFb` | 0x80491890 | 336 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getSystemObject__Q24FMOD4DSPIFPPQ24FMOD6System` | 0x804919E0 | 32 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `updateTreeLevel__Q24FMOD4DSPIFi` | 0x80491A00 | 440 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `updateDSPTick__Q24FMOD4DSPIFUi` | 0x80491BB8 | 196 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `addInputInternal__Q24FMOD4DSPIFPQ24FMOD4DSPIbPQ24FMOD14DSPConnectionIPPQ24FMOD14DSPConnectionIb` | 0x80491C7C | 1080 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `addInput__Q24FMOD4DSPIFPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionI` | 0x804920B4 | 36 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `addInputQueued__Q24FMOD4DSPIFPQ24FMOD4DSPIbPQ24FMOD14DSPConnectionIPPQ24FMOD14DSPConnectionI` | 0x804920D8 | 420 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `disconnectFromInternal__Q24FMOD4DSPIFPQ24FMOD4DSPIPQ24FMOD14DSPConnectionIb` | 0x8049227C | 1400 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `disconnectFrom__Q24FMOD4DSPIFPQ24FMOD4DSPIPQ24FMOD14DSPConnectionI` | 0x804927F4 | 304 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `disconnectAllInternal__Q24FMOD4DSPIFbbb` | 0x80492924 | 372 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `disconnectAll__Q24FMOD4DSPIFbb` | 0x80492A98 | 360 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `insertInputBetween__Q24FMOD4DSPIFPQ24FMOD4DSPIiPPQ24FMOD14DSPConnectionI` | 0x80492C00 | 336 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `insertInputBetweenInternal__Q24FMOD4DSPIFPQ24FMOD4DSPIiPQ24FMOD14DSPConnectionIb` | 0x80492D50 | 288 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `remove__Q24FMOD4DSPIFv` | 0x80492E70 | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `removeInternal__Q24FMOD4DSPIFb` | 0x80492E78 | 484 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getNumInputs__Q24FMOD4DSPIFPib` | 0x8049305C | 144 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getNumOutputs__Q24FMOD4DSPIFPib` | 0x804930EC | 144 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `reset__Q24FMOD4DSPIFv` | 0x8049317C | 60 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `setParameter__Q24FMOD4DSPIFif` | 0x804931B8 | 172 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getParameter__Q24FMOD4DSPIFiPfPci` | 0x80493264 | 224 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getNumParameters__Q24FMOD4DSPIFPi` | 0x80493344 | 32 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getParameterInfo__Q24FMOD4DSPIFiPcPcPciPfPf` | 0x80493364 | 284 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `showConfigDialog__Q24FMOD4DSPIFPvb` | 0x80493480 | 60 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getInfo__Q24FMOD4DSPIFPcPUiPiPiPi` | 0x804934BC | 148 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getType__Q24FMOD4DSPIFP13FMOD_DSP_TYPE` | 0x80493550 | 24 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `setDefaults__Q24FMOD4DSPIFfffi` | 0x80493568 | 112 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getDefaults__Q24FMOD4DSPIFPfPfPfPi` | 0x804935D8 | 72 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `setUserData__Q24FMOD4DSPIFPv` | 0x80493620 | 12 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `setTargetFrequency__Q24FMOD4DSPIFi` | 0x8049362C | 12 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `getTargetFrequency__Q24FMOD4DSPIFPi` | 0x80493638 | 32 | parked, not written |  |
-| `libs/FMOD/src/fmod_dspi` | `stopBuffering__Q24FMOD4DSPIFv` | 0x80493658 | 8 | parked, not written |  |
+| `libs/FMOD/src/fmod_dspi` | `doesUnitExist__Q24FMOD4DSPIFPQ24FMOD4DSPIb` | 0x8048F82C | 220 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `alloc__Q24FMOD4DSPIFPQ24FMOD23FMOD_DSP_DESCRIPTION_EX` | 0x8048F908 | 252 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getInput__Q24FMOD4DSPIFiPPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionIb` | 0x8048FA04 | 444 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getOutput__Q24FMOD4DSPIFiPPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionIb` | 0x8048FBC0 | 444 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `execute__Q24FMOD4DSPIFPfPPfPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048FD7C | 8 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `execute__Q24FMOD4DSPIFPvPPvPUiiPi16FMOD_SPEAKERMODEUi` | 0x8048FD84 | 16 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `validate__Q24FMOD4DSPIFPQ24FMOD3DSPPPQ24FMOD4DSPI` | 0x8048FD94 | 44 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `setPosition__Q24FMOD4DSPIFUib` | 0x8048FDC0 | 236 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `calculateSpeakerLevels__Q24FMOD4DSPIFffffffff16FMOD_SPEAKERMODEi19FMOD_SPEAKERMAPTYPEPfPi` | 0x8048FEAC | 6460 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `__ct__Q24FMOD4DSPIFv` | 0x804917E8 | 168 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `release__Q24FMOD4DSPIFb` | 0x80491890 | 336 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getSystemObject__Q24FMOD4DSPIFPPQ24FMOD6System` | 0x804919E0 | 32 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `updateTreeLevel__Q24FMOD4DSPIFi` | 0x80491A00 | 440 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `updateDSPTick__Q24FMOD4DSPIFUi` | 0x80491BB8 | 196 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `addInputInternal__Q24FMOD4DSPIFPQ24FMOD4DSPIbPQ24FMOD14DSPConnectionIPPQ24FMOD14DSPConnectionIb` | 0x80491C7C | 1080 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `addInput__Q24FMOD4DSPIFPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionI` | 0x804920B4 | 36 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `addInputQueued__Q24FMOD4DSPIFPQ24FMOD4DSPIbPQ24FMOD14DSPConnectionIPPQ24FMOD14DSPConnectionI` | 0x804920D8 | 420 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `disconnectFromInternal__Q24FMOD4DSPIFPQ24FMOD4DSPIPQ24FMOD14DSPConnectionIb` | 0x8049227C | 1400 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `disconnectFrom__Q24FMOD4DSPIFPQ24FMOD4DSPIPQ24FMOD14DSPConnectionI` | 0x804927F4 | 304 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `disconnectAllInternal__Q24FMOD4DSPIFbbb` | 0x80492924 | 372 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `disconnectAll__Q24FMOD4DSPIFbb` | 0x80492A98 | 360 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `insertInputBetween__Q24FMOD4DSPIFPQ24FMOD4DSPIiPPQ24FMOD14DSPConnectionI` | 0x80492C00 | 336 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `insertInputBetweenInternal__Q24FMOD4DSPIFPQ24FMOD4DSPIiPQ24FMOD14DSPConnectionIb` | 0x80492D50 | 288 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `remove__Q24FMOD4DSPIFv` | 0x80492E70 | 8 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `removeInternal__Q24FMOD4DSPIFb` | 0x80492E78 | 484 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getNumInputs__Q24FMOD4DSPIFPib` | 0x8049305C | 144 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getNumOutputs__Q24FMOD4DSPIFPib` | 0x804930EC | 144 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `reset__Q24FMOD4DSPIFv` | 0x8049317C | 60 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `setParameter__Q24FMOD4DSPIFif` | 0x804931B8 | 172 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getParameter__Q24FMOD4DSPIFiPfPci` | 0x80493264 | 224 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getNumParameters__Q24FMOD4DSPIFPi` | 0x80493344 | 32 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getParameterInfo__Q24FMOD4DSPIFiPcPcPciPfPf` | 0x80493364 | 284 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `showConfigDialog__Q24FMOD4DSPIFPvb` | 0x80493480 | 60 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getInfo__Q24FMOD4DSPIFPcPUiPiPiPi` | 0x804934BC | 148 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getType__Q24FMOD4DSPIFP13FMOD_DSP_TYPE` | 0x80493550 | 24 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `setDefaults__Q24FMOD4DSPIFfffi` | 0x80493568 | 112 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getDefaults__Q24FMOD4DSPIFPfPfPfPi` | 0x804935D8 | 72 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `setUserData__Q24FMOD4DSPIFPv` | 0x80493620 | 12 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `setTargetFrequency__Q24FMOD4DSPIFi` | 0x8049362C | 12 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `getTargetFrequency__Q24FMOD4DSPIFPi` | 0x80493638 | 32 | matched |  |
+| `libs/FMOD/src/fmod_dspi` | `stopBuffering__Q24FMOD4DSPIFv` | 0x80493658 | 8 | matched |  |
 | `libs/FMOD/src/fmod_codec` | `release__Q24FMOD5CodecFv` | 0x80493660 | 228 | matched |  |
 | `libs/FMOD/src/fmod_codec` | `read__Q24FMOD5CodecFPvUiPUi` | 0x80493744 | 568 | matched |  |
 | `libs/FMOD/src/fmod_codec` | `getMetadataFromFile__Q24FMOD5CodecFv` | 0x8049397C | 228 | matched |  |
@@ -6265,24 +6265,24 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `libs/FMOD/src/fmod_codec` | `setPosition__Q24FMOD5CodecFiUiUi` | 0x80493B28 | 1840 | matched |  |
 | `libs/FMOD/src/fmod_codec` | `getPosition__Q24FMOD5CodecFPUiUi` | 0x80494258 | 228 | matched |  |
 | `libs/FMOD/src/fmod_codec` | `metaData__Q24FMOD5CodecF12FMOD_TAGTYPEPCcPvUi16FMOD_TAGDATATYPEb` | 0x8049433C | 232 | matched |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `getDescriptionEx__Q24FMOD8CodecFSBFv` | 0x80494424 | 216 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `openInternal__Q24FMOD8CodecFSBFUiP22FMOD_CREATESOUNDEXINFO` | 0x804944FC | 5124 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `closeInternal__Q24FMOD8CodecFSBFv` | 0x80495900 | 888 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `readInternal__Q24FMOD8CodecFSBFPvUiPUi` | 0x80495C78 | 1552 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `setPositionInternal__Q24FMOD8CodecFSBFiUiUi` | 0x80496288 | 612 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `getPositionInternal__Q24FMOD8CodecFSBFPUiUi` | 0x804964EC | 480 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `soundcreateInternal__Q24FMOD8CodecFSBFiP10FMOD_SOUND` | 0x804966CC | 640 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `getWaveFormatInternal__Q24FMOD8CodecFSBFiP21FMOD_CODEC_WAVEFORMAT` | 0x8049694C | 1724 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `openCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEUiP22FMOD_CREATESOUNDEXINFO` | 0x80497008 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `closeCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE` | 0x80497018 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `readCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPvUiPUi` | 0x80497028 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `setPositionCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiUiUi` | 0x80497038 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `getPositionCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPUiUi` | 0x80497048 | 496 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `soundcreateCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiP10FMOD_SOUND` | 0x80497238 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `getWaveFormatCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiP21FMOD_CODEC_WAVEFORMAT` | 0x80497248 | 16 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `resetCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE` | 0x80497258 | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `canPointCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE` | 0x80497260 | 8 | parked, not written |  |
-| `libs/FMOD/src/fmod_codec_fsb` | `__sinit_\fmod_codec_fsb_cpp` | 0x80497268 | 60 | parked, not written | placeholder (compiler-generated name) |
+| `libs/FMOD/src/fmod_codec_fsb` | `getDescriptionEx__Q24FMOD8CodecFSBFv` | 0x80494424 | 216 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `openInternal__Q24FMOD8CodecFSBFUiP22FMOD_CREATESOUNDEXINFO` | 0x804944FC | 5124 | parked, 81.8% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `closeInternal__Q24FMOD8CodecFSBFv` | 0x80495900 | 888 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `readInternal__Q24FMOD8CodecFSBFPvUiPUi` | 0x80495C78 | 1552 | parked, 99.5% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `setPositionInternal__Q24FMOD8CodecFSBFiUiUi` | 0x80496288 | 612 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `getPositionInternal__Q24FMOD8CodecFSBFPUiUi` | 0x804964EC | 480 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `soundcreateInternal__Q24FMOD8CodecFSBFiP10FMOD_SOUND` | 0x804966CC | 640 | parked, 86.7% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `getWaveFormatInternal__Q24FMOD8CodecFSBFiP21FMOD_CODEC_WAVEFORMAT` | 0x8049694C | 1724 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `openCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEUiP22FMOD_CREATESOUNDEXINFO` | 0x80497008 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `closeCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE` | 0x80497018 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `readCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPvUiPUi` | 0x80497028 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `setPositionCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiUiUi` | 0x80497038 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `getPositionCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPUiUi` | 0x80497048 | 496 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `soundcreateCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiP10FMOD_SOUND` | 0x80497238 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `getWaveFormatCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiP21FMOD_CODEC_WAVEFORMAT` | 0x80497248 | 16 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `resetCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE` | 0x80497258 | 8 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `canPointCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE` | 0x80497260 | 8 | parked, 100% |  |
+| `libs/FMOD/src/fmod_codec_fsb` | `__sinit_\fmod_codec_fsb_cpp` | 0x80497268 | 60 | parked, 100% | placeholder (compiler-generated name) |
 | `libs/FMOD/src/fmod_codec_raw` | `getDescriptionEx__Q24FMOD8CodecRawFv` | 0x804972A4 | 168 | matched |  |
 | `libs/FMOD/src/fmod_codec_raw` | `openInternal__Q24FMOD8CodecRawFUiP22FMOD_CREATESOUNDEXINFO` | 0x8049734C | 612 | matched |  |
 | `libs/FMOD/src/fmod_codec_raw` | `openCallback__Q24FMOD8CodecRawFP16FMOD_CODEC_STATEUiP22FMOD_CREATESOUNDEXINFO` | 0x804975B0 | 16 | matched |  |
