@@ -1,5 +1,5 @@
 // Reference: SHSM src/rwsdk/world/bageomet.c
-// Parked (NonMatching): GeometryStreamGetSizeActual, RpGeometryStreamGetSize and RpGeometryStreamWrite have no body yet; RpGeometryAddMorphTargets and RpGeometryLock differ.
+// Parked (NonMatching): GeometryStreamGetSizeActual, RpGeometryStreamGetSize and RpGeometryStreamWrite have no body yet; RpGeometryAddMorphTargets (register allocation only: the numVertices/flags pair and the shuffle's src/len registers; statement shape follows the Debug build) and RpGeometryLock differ.
 // Reference: bfbbdecomp/bfbb include/rwsdk/rpworld.h (function names and signatures)
 // Reference: bfbbdecomp/bfbb config/GQPE78/symbols.txt (geometryTKList, geometryModule)
 // Unit name and boundary: Gormiti link map (RPworld.a bageomet)
@@ -97,8 +97,8 @@ RwInt32 RpGeometryAddMorphTargets(RpGeometry* geometry, RwInt32 mtcount) {
     bytes = mtsize * (geometry->numMorphTargets + mtcount);
 
     if (geometry->morphTarget != NULL) {
-        RwUInt8* dst;
         RwUInt8* src;
+        RwUInt8* dst;
         RwInt32 len;
 
         morphTarget = (RpMorphTarget*)RwRealloc(geometry->morphTarget, bytes, rwMEMHINTDUR_EVENT | rwID_GEOMETRY);
@@ -108,10 +108,9 @@ RwInt32 RpGeometryAddMorphTargets(RpGeometry* geometry, RwInt32 mtcount) {
         }
 
         /* Move the old vertex arrays up, last byte first, past the new morph targets. */
-        len = mtsize * geometry->numMorphTargets;
-        src = (RwUInt8*)morphTarget + len - 1;
+        src = (RwUInt8*)morphTarget + mtsize * geometry->numMorphTargets - 1;
         dst = src + mtcount * sizeof(RpMorphTarget);
-        len -= geometry->numMorphTargets * sizeof(RpMorphTarget);
+        len = mtsize * geometry->numMorphTargets - geometry->numMorphTargets * sizeof(RpMorphTarget);
         while (len--) {
             *dst-- = *src--;
         }
