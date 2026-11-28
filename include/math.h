@@ -69,6 +69,7 @@ extern unsigned long __double_huge[];
 
 #ifdef __cplusplus
 }
+#include <cmath>
 #endif
 
 #endif

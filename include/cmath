@@ -1,0 +1,19 @@
+// Reference: MSL C++ <cmath>
+/*
+ * cmath: MSL C++'s mathematics overloads. Minimal: only what this project's units use so far.
+ */
+#ifndef _MSL_CMATH
+#define _MSL_CMATH
+
+#ifdef __cplusplus
+
+namespace std {
+inline float fabs(float x) { return ::fabsf(x); }
+inline long double fabs(long double x) { return __fabs(x); }
+} // namespace std
+
+using std::fabs;
+
+#endif
+
+#endif

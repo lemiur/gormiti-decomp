@@ -1874,7 +1874,7 @@ config.libs = [
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/CollisionDispatch/btGhostObject.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletCollision/Gimpact/btGImpactBvh.cpp"),  # empty: every function UNUSED in the map, no .text; no source
-            Object(NonMatching, "libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm.cpp"),
+            Object(Matching, "libs/bullet/src/BulletCollision/Gimpact/btGImpactCollisionAlgorithm.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/Gimpact/btGImpactQuantizedBvh.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/Gimpact/btGImpactShape.cpp"),
             Object(Matching, "libs/bullet/src/BulletCollision/NarrowPhaseCollision/btGjkConvexCast.cpp"),
@@ -1910,7 +1910,7 @@ config.libs = [
     BulletLib(
         "libbulletdynamics",
         [
-            Object(NonMatching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint.cpp"),  # parked: GetPointForAngle needs MSL C++ std::fabs(float) (cmath)
+            Object(Matching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint.cpp"),
             Object(Matching, "libs/bullet/src/BulletDynamics/ConstraintSolver/btContactConstraint.cpp"),
             Object(Matching, "libs/bullet/src/BulletDynamics/Dynamics/btContinuousDynamicsWorld.cpp"),
             Object(NonMatching, "libs/bullet/src/BulletDynamics/Dynamics/btDiscreteDynamicsWorld.cpp"),  # parked: quickSortInternal register wall; local-class unique-ID names

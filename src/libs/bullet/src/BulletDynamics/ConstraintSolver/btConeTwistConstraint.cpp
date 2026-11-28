@@ -602,8 +602,6 @@ void btConeTwistConstraint::calcAngleInfo2()
 	}
 } // btConeTwistConstraint::calcAngleInfo2(), no copy in retail (dead-stripped)
 
-// Not matched: retail compares fabs(xEllipse) in single precision, through MSL C++'s float overload
-// std::fabs(float) from <cmath> (this unit's DWARF file table lists cmath); include/math.h lacks it.
 // 0x80442BBC
 btVector3 btConeTwistConstraint::GetPointForAngle(btScalar fAngleInRadians, btScalar fLength) const
 {
