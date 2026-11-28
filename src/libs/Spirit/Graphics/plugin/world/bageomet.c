@@ -1,5 +1,5 @@
 // Reference: SHSM src/rwsdk/world/bageomet.c
-// Parked (NonMatching): GeometryStreamGetSizeActual, RpGeometryStreamGetSize and RpGeometryStreamWrite have no body yet; RpGeometryAddMorphTargets (register allocation only: the numVertices/flags pair and the shuffle's src/len registers; statement shape follows the Debug build) and RpGeometryLock differ.
+// Parked (NonMatching): RpGeometryAddMorphTargets differs by register allocation only (the numVertices/flags pair and the shuffle's src/len registers; statement shape follows the Debug build).
 // Reference: bfbbdecomp/bfbb include/rwsdk/rpworld.h (function names and signatures)
 // Reference: bfbbdecomp/bfbb config/GQPE78/symbols.txt (geometryTKList, geometryModule)
 // Unit name and boundary: Gormiti link map (RPworld.a bageomet)
