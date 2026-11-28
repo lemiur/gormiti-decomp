@@ -1,11 +1,13 @@
 // Reference: SHSM src/revolution/sc/scapi.c
 // Reference: zeldaret/tp libs/revolution/src/sc/scapi.c
 // Reference: doldecomp/ogws src/revolution/SC/scapi.c
+// Reference: freeqaz/rb3 src/sdk/RVL_SDK/src/sc/scapi.c (SCGetSimpleAddressRegionIdHi and SCGetSimpleAddressID)
 //
 // Retail keeps only the accessors the game links: the setters of the reference (SCSetEuRgb60Mode, SCSetProgressiveMode)
 // are absent. SCGet/SetBtDeviceInfoArray and SCGet/SetBtCmpDevInfoArray are not in tp and SCGetBtDpdSensibility and the
 // Wii Remote setting accessors are empty stubs there; their names and signatures follow ogws and this link's map.
-// SCGetSimpleAddressRegionIdHi has no reference text and is reconstructed from the target.
+// SCGetSimpleAddressRegionIdHi is not in tp, ogws or SHSM; it is reconstructed from the target, its checks agreeing
+// with rb3 (the shared check is the inline helper SCGetSimpleAddress, an invented name).
 #include <revolution/os.h>
 #include <revolution/sc.h>
 
@@ -344,17 +346,17 @@ typedef struct SCSimpleAddress {
 static SCSimpleAddress TempSimpleAddress;
 
 /*
- * SCGetSimpleAddressRegionIdHi
+ * SCGetSimpleAddress (invented name; inlined, no retail copy)
  *
- * Reads the simple address item and returns the high byte of its id; fails when the item is missing or its id is
- * unset (all ones, or an all-ones byte).
- * Open: `id` and `enabled` swap callee-saved registers (r29/r30) against the target (register allocation only).
+ * Reads the simple address item into TempSimpleAddress; fails when the item is missing or its id is unset (all
+ * ones, or an all-ones byte). An id without a sub-region byte clears the address data, keeping the id. The target
+ * shows the helper's boundary: its TRUE/FALSE result is materialised and tested again, and the caller reloads
+ * TempSimpleAddress from a fresh base. rb3's scapi.c reconstructs the same check in SCGetSimpleAddressID, so the
+ * SDK's simple address accessors share it.
  */
-// 0x803C8150
-BOOL SCGetSimpleAddressRegionIdHi(u8* regionIdHi) {
+static BOOL SCGetSimpleAddress(void) {
     u32 id;
     BOOL enabled;
-    BOOL valid;
 
     if (SCFindByteArrayItem(&TempSimpleAddress, sizeof(TempSimpleAddress), SC_ITEM_ID_IPL_SIMPLE_ADDRESS) &&
         TempSimpleAddress.id != 0xFFFFFFFF && (TempSimpleAddress.id & 0xFF000000) != 0 &&
@@ -369,12 +371,20 @@ BOOL SCGetSimpleAddressRegionIdHi(u8* regionIdHi) {
         }
 
         OSRestoreInterrupts(enabled);
-        valid = TRUE;
-    } else {
-        valid = FALSE;
+        return TRUE;
     }
 
-    if (valid) {
+    return FALSE;
+}
+
+/*
+ * SCGetSimpleAddressRegionIdHi
+ *
+ * Returns the high byte of the simple address id (the region id) through regionIdHi.
+ */
+// 0x803C8150
+BOOL SCGetSimpleAddressRegionIdHi(u8* regionIdHi) {
+    if (SCGetSimpleAddress()) {
         *regionIdHi = TempSimpleAddress.id >> 24;
         return TRUE;
     }
