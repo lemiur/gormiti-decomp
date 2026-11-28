@@ -6,6 +6,7 @@
 #ifndef MSL_MATH_H
 #define MSL_MATH_H
 
+#include <errno.h>
 #include <MSL_C/MSL_Common/math_float.h>
 
 #ifdef __cplusplus
