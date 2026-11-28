@@ -1,6 +1,6 @@
 // Unit name and boundary: Gormiti link map (RwCore.a dlddstex); path: Gormiti DWARF (src/driver/wii/dlddstex.c)
 // Names, parameters, locals and layouts: Gormiti DWARF (dlddstex.c)
-// Parked (NonMatching): _rwDlDXTTextureRead differs by one Pass 1/Pass 2 instruction pair swap in the pixel-index loop (or r3, r4, r3 vs sth r0, 0x4(r17); proved equivalent by wall.exe).
+// Parked (NonMatching): _rwDlDXTTextureRead differs by one scheduling tie in the pixel-index loop (retail issues short2's last or before the sth of the swapped short1; wall.exe: register/schedule, proved equivalent). Statement shape follows the Debug build (stores, then in-place byte swaps).
 /*
  * dlddstex.c: reads a DXT1 DDS file into a GameCube/Wii CMPR raster and wraps it in an
  * RwTexture. Swizzles the 4x4 DXT1 blocks into 8x8 CMPR tiles, converts the 16-bit RGB565
@@ -67,10 +67,10 @@ typedef struct _rwDlDXTColBlock {
 /* Swaps bytes of every 16-bit element spaced 8 bytes apart (one field per CMPR block). */
 #define SWAP_CMPR_ENDPOINTS(_ptr, _count)               \
     {                                                   \
-        int _i;                                         \
         unsigned short* _mem = (unsigned short*)(_ptr); \
-        for (_i = (_count); _i != 0; _i--) {            \
-            *_mem = (*_mem << 8) | (*_mem >> 8);        \
+        int _i = (_count);                              \
+        while (_i--) {                                  \
+            *_mem = (*_mem >> 8) | (*_mem << 8);        \
             _mem += 4;                                  \
         }                                               \
     }
@@ -131,7 +131,8 @@ static RwTexture* _rwDlDXTTextureRead(char* name, char* fullPathName) {
         return NULL;
     }
 
-    if (RwStreamRead(stream, magic, sizeof(magic)) != sizeof(magic)) {
+    size = sizeof(magic);
+    if (RwStreamRead(stream, magic, size) != size) {
         RwStreamClose(stream, NULL);
         return NULL;
     }
@@ -141,7 +142,8 @@ static RwTexture* _rwDlDXTTextureRead(char* name, char* fullPathName) {
         return NULL;
     }
 
-    if (!RwStreamReadInt32(stream, (RwInt32*)&header, sizeof(header))) {
+    size = sizeof(header);
+    if (!RwStreamReadInt32(stream, (RwInt32*)&header, size)) {
         RwStreamClose(stream, NULL);
         return NULL;
     }
@@ -174,7 +176,7 @@ static RwTexture* _rwDlDXTTextureRead(char* name, char* fullPathName) {
     }
 
     if ((header.dwHeaderFlags & DDSD_MIPMAPCOUNT) && header.dwMipMapCount) {
-        if (!_rwDlTextureRasterCreate(raster, (RwUInt8)header.dwMipMapCount)) {
+        if (!_rwDlTextureRasterCreate(raster, header.dwMipMapCount)) {
             RwRasterDestroy(raster);
             RwStreamClose(stream, NULL);
             return NULL;
@@ -277,20 +279,25 @@ static RwTexture* _rwDlDXTTextureRead(char* name, char* fullPathName) {
             unsigned short short2;
 
             short1 = *(unsigned short*)(pixels + 4);
-            /* Reverse the 2-bit pixel indices within each byte, then swap the two row bytes. */
+            /* Reverse the 2-bit pixel indices within each byte. */
             short1 = ((short1 << 14) & CMPR_PIX7_MASK) | ((short1 << 10) & CMPR_PIX6_MASK) |
                      ((short1 << 6) & CMPR_PIX5_MASK) | ((short1 << 2) & CMPR_PIX4_MASK) |
                      ((short1 >> 2) & CMPR_PIX3_MASK) | ((short1 >> 6) & CMPR_PIX2_MASK) |
                      ((short1 >> 10) & CMPR_PIX1_MASK) | ((short1 >> 14) & CMPR_PIX0_MASK);
+            *(unsigned short*)(pixels + 4) = short1;
 
             short2 = *(unsigned short*)(pixels + 6);
             short2 = ((short2 << 14) & CMPR_PIX7_MASK) | ((short2 << 10) & CMPR_PIX6_MASK) |
                      ((short2 << 6) & CMPR_PIX5_MASK) | ((short2 << 2) & CMPR_PIX4_MASK) |
                      ((short2 >> 2) & CMPR_PIX3_MASK) | ((short2 >> 6) & CMPR_PIX2_MASK) |
                      ((short2 >> 10) & CMPR_PIX1_MASK) | ((short2 >> 14) & CMPR_PIX0_MASK);
+            *(unsigned short*)(pixels + 6) = short2;
 
-            *(unsigned short*)(pixels + 4) = (short1 << 8) | (short1 >> 8);
-            *(unsigned short*)(pixels + 6) = (short2 << 8) | (short2 >> 8);
+            /* Then swap the two row bytes of each word in place. */
+            *(unsigned short*)(pixels + 4) = (*(unsigned short*)(pixels + 4) >> 8) |
+                                             (*(unsigned short*)(pixels + 4) << 8);
+            *(unsigned short*)(pixels + 6) = (*(unsigned short*)(pixels + 6) >> 8) |
+                                             (*(unsigned short*)(pixels + 6) << 8);
 
             pixels += 8;
             size -= 8;

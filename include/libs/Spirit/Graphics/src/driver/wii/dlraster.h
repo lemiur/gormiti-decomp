@@ -44,7 +44,7 @@ extern RwInt32 _RwGameCubeRasterExtOffset;
 RwUInt32 _rwDlRasterGetSize(RwRaster* raster);
 
 /* Allocates the pixels and palette of a raster created with rwRASTERDONTALLOCATE. */
-RwBool _rwDlTextureRasterCreate(RwRaster* raster, RwUInt32 numMipLevels);
+RwBool _rwDlTextureRasterCreate(RwRaster* raster, RwUInt8 numLods);
 
 /* Driver standard callback for setting a texture raster. */
 RwBool _rwDlTextureSetRaster(void* pOut, void* pInOut, RwInt32 nI);
