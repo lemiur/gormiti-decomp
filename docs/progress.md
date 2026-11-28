@@ -13,11 +13,11 @@ Counts cover functions linked from source (units marked `Matching` in `configure
 <!-- ledger:begin numbers -->
 | measure | functions | code bytes |
 |---|---|---|
-| **matched under the rules** (headline) | 4045 / 24127 | 1144836 / 5207700 |
-| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4046 / 24127 | 1144920 / 5207700 |
+| **matched under the rules** (headline) | 4574 / 24127 | 1286656 / 5207700 |
+| bytes matched (linked from source, excluding `ORIGINAL-ASM`) | 4577 / 24127 | 1287168 / 5207700 |
 | `ORIGINAL-ASM` (linked, listed apart, outside both counts and totals) | 108 | 20280 |
-| linked from source in total (objdiff "complete") | 4154 | 1165200 |
-| `Matching` units | 495 / 1232 | |
+| linked from source in total (objdiff "complete") | 4685 | 1307448 |
+| `Matching` units | 536 / 1232 | |
 <!-- ledger:end numbers -->
 
 Totals exclude the `ORIGINAL-ASM` functions (<!-- ledger:begin gross -->24235 functions and 5227980 code bytes<!-- ledger:end gross --> in all).
@@ -413,537 +413,537 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/os/__ppc_eabi_init` | `__init_cpp` | 0x803A0760 | 72 | matched |  |
 | `revolution/os/__ppc_eabi_init` | `__flush_cache` | 0x800063B0 | 52 | ORIGINAL-ASM |  |
 | `revolution/os/__ppc_eabi_init` | `exit` | 0x803A07B0 | 76 | matched |  |
-| `revolution/hbm/HBMFrameController` | `init__Q210homebutton15FrameControllerFifff` | 0x80351550 | 56 | parked, not written |  |
-| `revolution/hbm/HBMFrameController` | `initFrame__Q210homebutton15FrameControllerFv` | 0x80351590 | 32 | parked, not written |  |
-| `revolution/hbm/HBMFrameController` | `calc__Q210homebutton15FrameControllerFv` | 0x803515B0 | 332 | parked, not written |  |
-| `revolution/hbm/HBMAnmController` | `__ct__Q210homebutton18GroupAnmControllerFv` | 0x80351700 | 28 | parked, not written |  |
-| `revolution/hbm/HBMAnmController` | `__dt__Q210homebutton18GroupAnmControllerFv` | 0x80351720 | 64 | parked, not written |  |
-| `revolution/hbm/HBMAnmController` | `do_calc__Q210homebutton18GroupAnmControllerFv` | 0x80351760 | 176 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `drawLine___Q210homebutton3guiFfffffUcR8_GXColor` | 0x80351810 | 452 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui9ComponentFiffUlUlUlPv` | 0x803519E0 | 520 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `isVisible__Q310homebutton3gui9ComponentFv` | 0x80351BF0 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `isPointed__Q310homebutton3gui9ComponentFi` | 0x80351C00 | 12 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `onMove__Q310homebutton3gui9ComponentFff` | 0x80351C10 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `onEvent__Q310homebutton3gui7ManagerFUlUlPv` | 0x80351C20 | 32 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `onEvent__Q310homebutton3gui12EventHandlerFUlUlPv` | 0x80351C40 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `getID__Q310homebutton3gui9ComponentFv` | 0x80351C50 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setPointed__Q310homebutton3gui9ComponentFib` | 0x80351C60 | 12 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `onPoint__Q310homebutton3gui9ComponentFv` | 0x80351C70 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `offPoint__Q310homebutton3gui9ComponentFv` | 0x80351C80 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui7ManagerFv` | 0x80351C90 | 188 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `init__Q310homebutton3gui7ManagerFv` | 0x80351D50 | 104 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `init__Q310homebutton3gui9ComponentFv` | 0x80351DC0 | 44 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component` | 0x80351DF0 | 196 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager` | 0x80351EC0 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component` | 0x80351ED0 | 160 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `getComponent__Q310homebutton3gui7ManagerFUl` | 0x80351F70 | 44 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui7ManagerFiffUlUlUlPv` | 0x80351FA0 | 420 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `isTriggerTarger__Q310homebutton3gui9ComponentFv` | 0x80352150 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `onTrig__Q310homebutton3gui9ComponentFUlR3Vec` | 0x80352160 | 48 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `calc__Q310homebutton3gui7ManagerFv` | 0x80352190 | 104 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `calc__Q310homebutton3gui9InterfaceFv` | 0x80352200 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui7ManagerFv` | 0x80352210 | 104 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui9InterfaceFv` | 0x80352280 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb` | 0x80352290 | 120 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setTriggerTarget__Q310homebutton3gui9ComponentFb` | 0x80352310 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui11PaneManagerFv` | 0x80352320 | 340 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui13PaneComponentFv` | 0x80352480 | 64 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui9ComponentFv` | 0x803524C0 | 64 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout` | 0x80352500 | 36 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout` | 0x80352530 | 24 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `walkInChildren__Q310homebutton3gui11PaneManagerFRQ36nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>` | 0x80352550 | 664 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane` | 0x803527F0 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv` | 0x80352800 | 12 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout` | 0x80352810 | 24 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `walkInChildrenDel__Q310homebutton3gui11PaneManagerFRQ36nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>` | 0x80352830 | 284 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane` | 0x80352950 | 120 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb` | 0x803529D0 | 208 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `contain__Q310homebutton3gui13PaneComponentFff` | 0x80352AA0 | 300 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `getDrawInfo__Q310homebutton3gui11PaneManagerFv` | 0x80352BD0 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui13PaneComponentFv` | 0x80352BE0 | 388 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane` | 0x80352D70 | 256 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `IsVisible__Q36nw4hbm3lyt4PaneCFv` | 0x80352E70 | 12 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `GetParent__Q36nw4hbm3lyt4PaneCFv` | 0x80352E80 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `isVisible__Q310homebutton3gui13PaneComponentFv` | 0x80352E90 | 212 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui9InterfaceFRA3_A4_f` | 0x80352F70 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `create__Q310homebutton3gui9InterfaceFv` | 0x80352F80 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv` | 0x80352F90 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setDraggingButton__Q310homebutton3gui9ComponentFUl` | 0x80352FA0 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `onDrag__Q310homebutton3gui9ComponentFff` | 0x80352FB0 | 4 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `getPane__Q310homebutton3gui13PaneComponentFv` | 0x80352FC0 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler` | 0x80352FD0 | 44 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager` | 0x80353000 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv` | 0x80353010 | 8 | parked, not written |  |
-| `revolution/hbm/HBMGUIManager` | `setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo` | 0x80353020 | 8 | parked, not written |  |
-| `revolution/hbm/HBMController` | `wpadConnectCallback__Q210homebutton10ControllerFll` | 0x80353030 | 252 | parked, not written |  |
-| `revolution/hbm/HBMController` | `wpadExtensionCallback__Q210homebutton10ControllerFll` | 0x80353130 | 248 | parked, not written |  |
-| `revolution/hbm/HBMController` | `soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext` | 0x80353230 | 108 | parked, not written |  |
-| `revolution/hbm/HBMController` | `__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk` | 0x803532A0 | 180 | parked, not written |  |
-| `revolution/hbm/HBMController` | `initCallback__Q210homebutton10ControllerFv` | 0x80353360 | 168 | parked, not written |  |
-| `revolution/hbm/HBMController` | `clearCallback__Q210homebutton10ControllerFv` | 0x80353410 | 96 | parked, not written |  |
-| `revolution/hbm/HBMController` | `setKpad__Q210homebutton10ControllerFPC11HBMKPadDatab` | 0x80353470 | 388 | parked, not written |  |
-| `revolution/hbm/HBMController` | `clrKpadButton__Q210homebutton10ControllerFv` | 0x80353600 | 20 | parked, not written |  |
-| `revolution/hbm/HBMController` | `setInValidPos__Q210homebutton10ControllerFv` | 0x80353620 | 28 | parked, not written |  |
-| `revolution/hbm/HBMController` | `connect__Q210homebutton10ControllerFv` | 0x80353640 | 16 | parked, not written |  |
-| `revolution/hbm/HBMController` | `disconnect__Q210homebutton10ControllerFv` | 0x80353650 | 4 | parked, not written |  |
-| `revolution/hbm/HBMController` | `setSpeakerVol__Q210homebutton10ControllerFf` | 0x80353660 | 8 | parked, not written |  |
-| `revolution/hbm/HBMController` | `playSound__Q210homebutton10ControllerFi` | 0x80353670 | 156 | parked, not written |  |
-| `revolution/hbm/HBMController` | `isPlayingSoundId__Q210homebutton10ControllerCFi` | 0x80353710 | 96 | parked, not written |  |
-| `revolution/hbm/HBMController` | `initSound__Q210homebutton10ControllerFv` | 0x80353770 | 16 | parked, not written |  |
-| `revolution/hbm/HBMController` | `updateSound__Q210homebutton10ControllerFv` | 0x80353780 | 568 | parked, not written |  |
-| `revolution/hbm/HBMController` | `isPlayReady__Q210homebutton10ControllerCFv` | 0x803539C0 | 16 | parked, not written |  |
-| `revolution/hbm/HBMController` | `getController__Q210homebutton10ControllerFv` | 0x803539D0 | 4 | parked, not written |  |
-| `revolution/hbm/HBMController` | `startMotor__Q210homebutton10ControllerFv` | 0x803539E0 | 100 | parked, not written |  |
-| `revolution/hbm/HBMController` | `stopMotor__Q210homebutton10ControllerFv` | 0x80353A50 | 48 | parked, not written |  |
-| `revolution/hbm/HBMController` | `getInfoAsync__Q210homebutton10ControllerFP8WPADInfo` | 0x80353A80 | 160 | parked, not written |  |
-| `revolution/hbm/HBMController` | `ControllerCallback__Q210homebutton10ControllerFll` | 0x80353B20 | 60 | parked, not written |  |
-| `revolution/hbm/HBMController` | `getBatteryFlag__Q210homebutton10ControllerCFv` | 0x80353B60 | 36 | parked, not written |  |
-| `revolution/hbm/HBMController` | `clrBatteryFlag__Q210homebutton10ControllerFv` | 0x80353B90 | 32 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext` | 0x80353BB0 | 620 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `ClearPcm__Q210homebutton9RemoteSpkFv` | 0x80353E20 | 44 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `__ct__Q210homebutton9RemoteSpkFPv` | 0x80353E50 | 188 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `__dt__Q210homebutton9RemoteSpkFv` | 0x80353F10 | 164 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `Start__Q210homebutton9RemoteSpkFv` | 0x80353FC0 | 212 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `Stop__Q210homebutton9RemoteSpkFv` | 0x803540A0 | 84 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext` | 0x80354100 | 48 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `SpeakerOnCallback__Q210homebutton9RemoteSpkFll` | 0x80354130 | 216 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext` | 0x80354210 | 48 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `SpeakerPlayCallback__Q210homebutton9RemoteSpkFll` | 0x80354240 | 228 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `Connect__Q210homebutton9RemoteSpkFl` | 0x80354330 | 140 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `Play__Q210homebutton9RemoteSpkFliSc` | 0x803543C0 | 152 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `isPlaying__Q210homebutton9RemoteSpkCFl` | 0x80354460 | 28 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `isPlayingId__Q210homebutton9RemoteSpkCFli` | 0x80354480 | 48 | parked, not written |  |
-| `revolution/hbm/HBMRemoteSpk` | `isPlayReady__Q210homebutton9RemoteSpkCFl` | 0x803544B0 | 28 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `GetFreePlayer__24@unnamed@HBMAxSound_cpp@Fi` | 0x803544D0 | 408 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `AudioFrameCallback__24@unnamed@HBMAxSound_cpp@Fv` | 0x80354670 | 100 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `AudioSoundThreadProc__24@unnamed@HBMAxSound_cpp@FPv` | 0x803546E0 | 576 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `PlaySeq__10homebuttonFi` | 0x80354920 | 316 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `InitAxSound__10homebuttonFPCvPvUl` | 0x80354A60 | 500 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `AxSoundMain__10homebuttonFv` | 0x80354C60 | 4 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `StopAllSeq__10homebuttonFv` | 0x80354C70 | 452 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `SetVolumeAllSeq__10homebuttonFf` | 0x80354E40 | 288 | parked, not written |  |
-| `revolution/hbm/HBMAxSound` | `SetSoundMode__10homebuttonFUl` | 0x80354F60 | 4 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMAllocMem__FUl` | 0x80354F70 | 16 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMFreeMem__FPv` | 0x80354F80 | 16 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMCreate` | 0x80354F90 | 288 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMInit` | 0x803550B0 | 48 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMCalc` | 0x803550E0 | 60 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMDraw` | 0x80355120 | 36 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMGetSelectBtnNum` | 0x80355150 | 36 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMSetAdjustFlag` | 0x80355180 | 52 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMCreateSound` | 0x803551C0 | 84 | parked, not written |  |
-| `revolution/hbm/HBMCommon` | `HBMUpdateSound` | 0x80355220 | 36 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `initgx__10homebuttonFv` | 0x80355250 | 440 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo` | 0x80355410 | 268 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv` | 0x80355520 | 108 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo` | 0x80355590 | 76 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `getInstance__Q210homebutton10HomeButtonFv` | 0x803555E0 | 12 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `create__Q210homebutton10HomeButtonFv` | 0x803555F0 | 2312 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `set_config__Q210homebutton10HomeButtonFv` | 0x80355F00 | 368 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `set_text__Q210homebutton10HomeButtonFv` | 0x80356070 | 132 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `init__Q210homebutton10HomeButtonFv` | 0x80356100 | 1284 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `init_volume__Q210homebutton10HomeButtonFv` | 0x80356610 | 512 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `init_sound__Q210homebutton10HomeButtonFv` | 0x80356810 | 304 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData` | 0x80356940 | 620 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `calc__Q210homebutton10HomeButtonFPC17HBMControllerData` | 0x80356BB0 | 7488 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `calc_battery__Q210homebutton10HomeButtonFi` | 0x803588F0 | 524 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `draw__Q210homebutton10HomeButtonFv` | 0x80358B00 | 668 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext` | 0x80358DA0 | 228 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `MotorCallback__10homebuttonFP7OSAlarmP9OSContext` | 0x80358E90 | 36 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext` | 0x80358EC0 | 204 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `SimpleSyncCallback__10homebuttonFll` | 0x80358F90 | 56 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `update__Q210homebutton10HomeButtonFPC17HBMControllerData` | 0x80358FD0 | 2388 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `update_controller__Q210homebutton10HomeButtonFi` | 0x80359930 | 2260 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `updateTrigPane__Q210homebutton10HomeButtonFv` | 0x8035A210 | 700 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv` | 0x8035A4D0 | 3660 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane` | 0x8035B320 | 2764 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane` | 0x8035BDF0 | 4736 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `reset_btn__Q210homebutton10HomeButtonFv` | 0x8035D070 | 620 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane` | 0x8035D2E0 | 176 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `getSelectBtnNum__Q210homebutton10HomeButtonFv` | 0x8035D390 | 28 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `setAdjustFlag__Q210homebutton10HomeButtonFi` | 0x8035D3B0 | 292 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv` | 0x8035D4E0 | 184 | parked, not written |  |
-| `revolution/hbm/HBMBase` | `update_sound__Q210homebutton10HomeButtonFv` | 0x8035D5A0 | 80 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `GetStepCurveValue__27@unnamed@lyt_animation_cpp@FfPCQ46nw4hbm3lyt3res7StepKeyUl` | 0x8035D5F0 | 240 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `GetHermiteCurveValue__27@unnamed@lyt_animation_cpp@FfPCQ46nw4hbm3lyt3res10HermiteKeyUl` | 0x8035D6E0 | 452 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv` | 0x8035D8B0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `__ct__Q36nw4hbm3lyt18AnimTransformBasicFv` | 0x8035D8C0 | 56 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `__dt__Q36nw4hbm3lyt18AnimTransformBasicFv` | 0x8035D900 | 140 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `SetResource__Q36nw4hbm3lyt18AnimTransformBasicFPCQ46nw4hbm3lyt3res14AnimationBlockPQ36nw4hbm3lyt16ResourceAccessor` | 0x8035D990 | 328 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt4Paneb` | 0x8035DAE0 | 256 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material` | 0x8035DBE0 | 188 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Animate__Q36nw4hbm3lyt18AnimTransformBasicFUlPQ36nw4hbm3lyt4Pane` | 0x8035DCA0 | 480 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Animate__Q36nw4hbm3lyt18AnimTransformBasicFUlPQ36nw4hbm3lyt8Material` | 0x8035DE80 | 728 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `FindAnimationLink__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut40LinkList<Q36nw4hbm3lyt13AnimationLink,0>PQ36nw4hbm3lyt13AnimTransform` | 0x8035E160 | 56 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `FindNameResource__37@unnamed@lyt_arcResourceAccessor_cpp@FP9ARCHandlePCc` | 0x8035E1A0 | 220 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `GetResourceSub__37@unnamed@lyt_arcResourceAccessor_cpp@FP9ARCHandlePCcUlPCcPUl` | 0x8035E280 | 328 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv` | 0x8035E3D0 | 84 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc` | 0x8035E430 | 124 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl` | 0x8035E4B0 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc` | 0x8035E4D0 | 112 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet` | 0x8035E540 | 60 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__dt__Q36nw4hbm3lyt8BoundingFv` | 0x8035E580 | 88 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo` | 0x8035E5E0 | 112 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__dt__Q36nw4hbm2ut5ColorFv` | 0x8035E650 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv` | 0x8035E690 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__sinit_\lyt_bounding_cpp` | 0x8035E6A0 | 20 | parked, not written | placeholder (compiler-generated name) |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc` | 0x8035E6C0 | 44 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc` | 0x8035E6F0 | 44 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader` | 0x8035E720 | 40 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeaderUl` | 0x8035E750 | 52 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `__ct__Q46nw4hbm3lyt6detail11TexCoordAryFv` | 0x8035E790 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `Free__Q46nw4hbm3lyt6detail11TexCoordAryFv` | 0x8035E7B0 | 80 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc` | 0x8035E800 | 136 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc` | 0x8035E890 | 248 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc` | 0x8035E990 | 148 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc` | 0x8035EA30 | 104 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc` | 0x8035EAA0 | 60 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `SetVertexFormat__Q36nw4hbm3lyt6detailFbUc` | 0x8035EAE0 | 228 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5Color` | 0x8035EBD0 | 1376 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc` | 0x8035F130 | 304 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color` | 0x8035F260 | 408 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_common` | `InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl` | 0x8035F400 | 320 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_drawInfo` | `__ct__Q36nw4hbm3lyt8DrawInfoFv` | 0x8035F540 | 124 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_drawInfo` | `__dt__Q36nw4hbm3lyt8DrawInfoFv` | 0x8035F5C0 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_group` | `__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane` | 0x8035F600 | 260 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_group` | `__dt__Q36nw4hbm3lyt5GroupFv` | 0x8035F710 | 168 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_group` | `__dt__Q36nw4hbm3lyt14GroupContainerFv` | 0x8035F7C0 | 200 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_group` | `AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group` | 0x8035F890 | 52 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_group` | `FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc` | 0x8035F8D0 | 124 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `SetTagProcessorImpl__24@unnamed@lyt_layout_cpp@FPQ36nw4hbm3lyt4PanePQ36nw4hbm2ut19TagProcessorBase<w>` | 0x8035F950 | 416 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `__ct__Q36nw4hbm3lyt6LayoutFv` | 0x8035FAF0 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `__dt__Q36nw4hbm3lyt6LayoutFv` | 0x8035FB30 | 296 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `Build__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16ResourceAccessor` | 0x8035FC60 | 772 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `CreateAnimTransform__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16ResourceAccessor` | 0x8035FF70 | 328 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `BindAnimation__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm3lyt13AnimTransform` | 0x803600C0 | 36 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `UnbindAnimation__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm3lyt13AnimTransform` | 0x803600F0 | 36 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `UnbindAllAnimation__Q36nw4hbm3lyt6LayoutFv` | 0x80360120 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `SetAnimationEnable__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm3lyt13AnimTransformb` | 0x80360140 | 36 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `CalculateMtx__Q36nw4hbm3lyt6LayoutFRCQ36nw4hbm3lyt8DrawInfo` | 0x80360170 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `Draw__Q36nw4hbm3lyt6LayoutFRCQ36nw4hbm3lyt8DrawInfo` | 0x80360190 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `Animate__Q36nw4hbm3lyt6LayoutFUl` | 0x803601B0 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv` | 0x803601D0 | 108 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `SetTagProcessor__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm2ut19TagProcessorBase<w>` | 0x80360240 | 424 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `BuildPaneObj__Q36nw4hbm3lyt6LayoutFlPCvRCQ36nw4hbm3lyt11ResBlockSet` | 0x803603F0 | 508 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `CalcTextureMtx__26@unnamed@lyt_material_cpp@FPQ36nw4hbm4math5MTX34RCQ36nw4hbm3lyt6TexSRT` | 0x803605F0 | 280 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetIndTexMtx__26@unnamed@lyt_material_cpp@F14_GXIndTexMtxIDPA3_Cf` | 0x80360710 | 520 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `__ct__Q36nw4hbm2ut5ColorFv` | 0x80360920 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet` | 0x80360930 | 4496 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `__dt__Q36nw4hbm3lyt8MaterialFv` | 0x80361AC0 | 176 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `ReserveGXMem__Q36nw4hbm3lyt8MaterialFUcUcUcUcbUcUcbbbb` | 0x80361B70 | 1688 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetTexSRTAry__Q36nw4hbm3lyt8MaterialFv` | 0x80362210 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetTexCoordGenAry__Q36nw4hbm3lyt8MaterialFv` | 0x80362230 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetIndTexSRTAry__Q36nw4hbm3lyt8MaterialFv` | 0x80362250 | 88 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTextureNum__Q36nw4hbm3lyt8MaterialFUc` | 0x803622B0 | 144 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTexCoordGenNum__Q36nw4hbm3lyt8MaterialFUc` | 0x80362340 | 340 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTextureNoWrap__Q36nw4hbm3lyt8MaterialFUcP10TPLPalette` | 0x803624A0 | 132 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTexture__Q36nw4hbm3lyt8MaterialFUcRC9_GXTexObj` | 0x80362530 | 84 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetColorElement__Q36nw4hbm3lyt8MaterialFUls` | 0x80362590 | 436 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetupGX__Q36nw4hbm3lyt8MaterialFbUc` | 0x80362750 | 3612 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `BindAnimation__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform` | 0x80363570 | 28 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `UnbindAnimation__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform` | 0x80363590 | 128 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `UnbindAllAnimation__Q36nw4hbm3lyt8MaterialFv` | 0x80363610 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `Animate__Q36nw4hbm3lyt8MaterialFv` | 0x80363630 | 120 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink` | 0x803636B0 | 52 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `FindAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform` | 0x803636F0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetAnimationEnable__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransformb` | 0x80363700 | 76 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc` | 0x80363750 | 272 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane` | 0x80363860 | 280 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `__dt__Q36nw4hbm3lyt4PaneFv` | 0x80363980 | 308 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane` | 0x80363AC0 | 80 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo` | 0x80363B10 | 348 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetVtxColor__Q36nw4hbm3lyt4PaneCFUl` | 0x80363C70 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color` | 0x80363C80 | 4 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetColorElement__Q36nw4hbm3lyt4PaneCFUl` | 0x80363C90 | 36 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetColorElement__Q36nw4hbm3lyt4PaneFUlUc` | 0x80363CC0 | 36 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl` | 0x80363CF0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc` | 0x80363D00 | 4 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb` | 0x80363D10 | 172 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb` | 0x80363DC0 | 184 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `CalculateMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x80363E80 | 768 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x80364180 | 132 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `DrawSelf__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x80364210 | 328 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `Animate__Q36nw4hbm3lyt4PaneFUl` | 0x80364360 | 140 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `AnimateSelf__Q36nw4hbm3lyt4PaneFUl` | 0x803643F0 | 180 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb` | 0x803644B0 | 28 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb` | 0x803644D0 | 144 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb` | 0x80364560 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform` | 0x80364580 | 160 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `AddAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimationLink` | 0x80364620 | 52 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform` | 0x80364660 | 120 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb` | 0x803646E0 | 184 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `LoadMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x803647A0 | 264 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetVtxPos__Q36nw4hbm3lyt4PaneCFv` | 0x803648B0 | 224 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetMaterial__Q36nw4hbm3lyt4PaneCFv` | 0x80364990 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `__sinit_\lyt_pane_cpp` | 0x803649A0 | 16 | parked, not written | placeholder (compiler-generated name) |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `__ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4hbm3lyt11ResBlockSet` | 0x803649B0 | 296 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `__dt__Q36nw4hbm3lyt7PictureFv` | 0x80364AE0 | 208 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `Append__Q36nw4hbm3lyt7PictureFP10TPLPalette` | 0x80364BB0 | 76 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `Append__Q36nw4hbm3lyt7PictureFRC9_GXTexObj` | 0x80364C00 | 368 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `GetVtxColor__Q36nw4hbm3lyt7PictureCFUl` | 0x80364D70 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `SetVtxColor__Q36nw4hbm3lyt7PictureFUlQ36nw4hbm2ut5Color` | 0x80364D90 | 44 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl` | 0x80364DC0 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `SetVtxColorElement__Q36nw4hbm3lyt7PictureFUlUc` | 0x80364DE0 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `DrawSelf__Q36nw4hbm3lyt7PictureFRCQ36nw4hbm3lyt8DrawInfo` | 0x80364E00 | 220 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt7PictureCFv` | 0x80364EE0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `__sinit_\lyt_picture_cpp` | 0x80364EF0 | 20 | parked, not written | placeholder (compiler-generated name) |
-| `revolution/hbm/nw4hbm/lyt/lyt_resourceAccessor` | `__dt__Q36nw4hbm3lyt16ResourceAccessorFv` | 0x80364F10 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_resourceAccessor` | `__ct__Q36nw4hbm3lyt16ResourceAccessorFv` | 0x80364F50 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_resourceAccessor` | `GetFont__Q36nw4hbm3lyt16ResourceAccessorFPCc` | 0x80364F60 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet` | 0x80364F70 | 692 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__dt__Q36nw4hbm3lyt7TextBoxFv` | 0x80365230 | 400 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl` | 0x803653C0 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color` | 0x803653E0 | 60 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl` | 0x80365420 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc` | 0x80365440 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `DrawSelf__Q36nw4hbm3lyt7TextBoxFRCQ36nw4hbm3lyt8DrawInfo` | 0x80365460 | 1812 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `CalcLineRectImpl<w>__25@unnamed@lyt_textBox_cpp@FPQ36nw4hbm2ut4RectPQ36nw4hbm2ut17TextWriterBase<w>PCwifPb_i` | 0x80365B80 | 1092 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs` | 0x80365FD0 | 124 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv` | 0x80366050 | 76 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetString__Q36nw4hbm3lyt7TextBoxFPCwUs` | 0x803660A0 | 104 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs` | 0x80366110 | 200 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__dt__Q36nw4hbm2ut4FontFv` | 0x803661E0 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `CalcStringRectImpl<w>__25@unnamed@lyt_textBox_cpp@FPQ36nw4hbm2ut4RectPQ36nw4hbm2ut17TextWriterBase<w>PCwif_v` | 0x80366220 | 360 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt7TextBoxCFv` | 0x80366390 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__sinit_\lyt_textBox_cpp` | 0x803663A0 | 20 | parked, not written | placeholder (compiler-generated name) |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet` | 0x803663C0 | 528 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `__dt__Q36nw4hbm3lyt6WindowFv` | 0x803665D0 | 324 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `FindMaterialByName__Q36nw4hbm3lyt6WindowFPCcb` | 0x80366720 | 252 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `FindAnimationLink__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransform` | 0x80366820 | 164 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `SetAnimationEnable__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransformbb` | 0x803668D0 | 148 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetVtxColor__Q36nw4hbm3lyt6WindowCFUl` | 0x80366970 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `SetVtxColor__Q36nw4hbm3lyt6WindowFUlQ36nw4hbm2ut5Color` | 0x80366990 | 44 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetVtxColorElement__Q36nw4hbm3lyt6WindowCFUl` | 0x803669C0 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `SetVtxColorElement__Q36nw4hbm3lyt6WindowFUlUc` | 0x803669E0 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawSelf__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm3lyt8DrawInfo` | 0x80366A00 | 472 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `AnimateSelf__Q36nw4hbm3lyt6WindowFUl` | 0x80366BE0 | 144 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `UnbindAnimationSelf__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransform` | 0x80366C70 | 144 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawContent__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80366D00 | 268 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawFrame__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80366E10 | 1572 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80367440 | 1832 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawFrame8__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80367B70 | 3600 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl` | 0x80368980 | 40 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetContentMaterial__Q36nw4hbm3lyt6WindowCFv` | 0x803689B0 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt6WindowCFv` | 0x803689C0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/lyt/lyt_window` | `__sinit_\lyt_window_cpp` | 0x803689D0 | 20 | parked, not written | placeholder (compiler-generated name) |
-| `revolution/hbm/nw4hbm/math/math_triangular` | `SinFIdx__Q26nw4hbm4mathFf` | 0x803689F0 | 128 | parked, not written |  |
-| `revolution/hbm/nw4hbm/math/math_triangular` | `CosFIdx__Q26nw4hbm4mathFf` | 0x80368A70 | 108 | parked, not written |  |
-| `revolution/hbm/nw4hbm/math/math_triangular` | `Atan2FIdx__Q26nw4hbm4mathFff` | 0x80368AE0 | 448 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_binaryFileFormat` | `IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs` | 0x80368CA0 | 116 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368D20 | 120 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368DA0 | 28 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368DC0 | 28 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368DE0 | 96 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `__ct__Q36nw4hbm2ut10CharWriterFv` | 0x80368E40 | 908 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `__dt__Q36nw4hbm2ut10CharWriterFv` | 0x803691D0 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font` | 0x80369210 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFont__Q36nw4hbm2ut10CharWriterCFv` | 0x80369220 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetupGX__Q36nw4hbm2ut10CharWriterFv` | 0x80369230 | 2384 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color` | 0x80369B80 | 68 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetGradationMode__Q36nw4hbm2ut10CharWriterFQ46nw4hbm2ut10CharWriter13GradationMode` | 0x80369BD0 | 336 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color` | 0x80369D20 | 384 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetScaleH__Q36nw4hbm2ut10CharWriterCFv` | 0x80369EA0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetScaleV__Q36nw4hbm2ut10CharWriterCFv` | 0x80369EB0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetFontSize__Q36nw4hbm2ut10CharWriterFff` | 0x80369EC0 | 208 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFontWidth__Q36nw4hbm2ut10CharWriterCFv` | 0x80369F90 | 100 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFontHeight__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A000 | 100 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFontAscent__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A070 | 100 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A0E0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A0F0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `Print__Q36nw4hbm2ut10CharWriterFUs` | 0x8036A100 | 316 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetCursor__Q36nw4hbm2ut10CharWriterFff` | 0x8036A240 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetCursorX__Q36nw4hbm2ut10CharWriterFf` | 0x8036A250 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetCursorY__Q36nw4hbm2ut10CharWriterFf` | 0x8036A260 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `MoveCursorX__Q36nw4hbm2ut10CharWriterFf` | 0x8036A270 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `MoveCursorY__Q36nw4hbm2ut10CharWriterFf` | 0x8036A280 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetCursorX__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A290 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetCursorY__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A2A0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `PrintGlyph__Q36nw4hbm2ut10CharWriterFfffRCQ36nw4hbm2ut5Glyph` | 0x8036A2B0 | 644 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color` | 0x8036A540 | 764 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_Font` | `InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding` | 0x8036A840 | 164 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_LinkList` | `__dt__Q46nw4hbm2ut6detail12LinkListImplFv` | 0x8036A8F0 | 132 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_LinkList` | `Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator` | 0x8036A980 | 72 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_LinkList` | `Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode` | 0x8036A9D0 | 44 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_list` | `List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs` | 0x8036AA00 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_list` | `List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv` | 0x8036AA20 | 112 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_list` | `List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv` | 0x8036AA90 | 108 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_list` | `List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv` | 0x8036AB00 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_list` | `List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs` | 0x8036AB20 | 80 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `__ct__Q36nw4hbm2ut7ResFontFv` | 0x8036AB70 | 60 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `__dt__Q36nw4hbm2ut7ResFontFv` | 0x8036ABB0 | 88 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `SetResource__Q36nw4hbm2ut7ResFontFPv` | 0x8036AC10 | 328 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader` | 0x8036AD60 | 268 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `__ct__Q46nw4hbm2ut6detail11ResFontBaseFv` | 0x8036AE70 | 68 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `__dt__Q46nw4hbm2ut6detail11ResFontBaseFv` | 0x8036AEC0 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetResourceBuffer__Q46nw4hbm2ut6detail11ResFontBaseFPvPQ36nw4hbm2ut15FontInformation` | 0x8036AF00 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF10 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF20 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetAscent__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF30 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetDescent__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF40 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetBaselinePos__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF60 | 20 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCellHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF80 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCellWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF90 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetMaxCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFA0 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetType__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFB0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetTextureFormat__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFC0 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFD0 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFE0 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseFRCQ36nw4hbm2ut10CharWidths` | 0x8036B000 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetAlternateChar__Q46nw4hbm2ut6detail11ResFontBaseFUs` | 0x8036B020 | 156 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseFi` | 0x8036B0C0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFUs` | 0x8036B0D0 | 68 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFUs` | 0x8036B120 | 244 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetGlyph__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs` | 0x8036B220 | 164 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetEncoding__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036B2D0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs` | 0x8036B2E0 | 204 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetGlyphFromIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs` | 0x8036B3B0 | 264 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__ct__Q36nw4hbm2ut19TagProcessorBase<c>Fv` | 0x8036B4C0 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__dt__Q36nw4hbm2ut19TagProcessorBase<c>Fv` | 0x8036B4D0 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `Process__Q36nw4hbm2ut19TagProcessorBase<c>FUsPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B510 | 348 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `CalcRect__Q36nw4hbm2ut19TagProcessorBase<c>FPQ36nw4hbm2ut4RectUsPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B670 | 564 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessLinefeed__Q36nw4hbm2ut19TagProcessorBase<c>FPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B8B0 | 112 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessTab__Q36nw4hbm2ut19TagProcessorBase<c>FPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B920 | 248 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__ct__Q36nw4hbm2ut19TagProcessorBase<w>Fv` | 0x8036BA20 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__dt__Q36nw4hbm2ut19TagProcessorBase<w>Fv` | 0x8036BA30 | 64 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `Process__Q36nw4hbm2ut19TagProcessorBase<w>FUsPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BA70 | 348 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `CalcRect__Q36nw4hbm2ut19TagProcessorBase<w>FPQ36nw4hbm2ut4RectUsPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BBD0 | 564 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessLinefeed__Q36nw4hbm2ut19TagProcessorBase<w>FPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BE10 | 112 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessTab__Q36nw4hbm2ut19TagProcessorBase<w>FPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BE80 | 248 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__ct__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036BF80 | 92 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__dt__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036BFE0 | 88 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineHeight__Q36nw4hbm2ut17TextWriterBase<c>Ff` | 0x8036C040 | 160 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineHeight__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C0E0 | 140 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineSpace__Q36nw4hbm2ut17TextWriterBase<c>Ff` | 0x8036C170 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetCharSpace__Q36nw4hbm2ut17TextWriterBase<c>Ff` | 0x8036C180 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineSpace__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C190 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetCharSpace__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C1A0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTabWidth__Q36nw4hbm2ut17TextWriterBase<c>Fi` | 0x8036C1B0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTabWidth__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C1C0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetDrawFlag__Q36nw4hbm2ut17TextWriterBase<c>FUl` | 0x8036C1D0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetDrawFlag__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C1E0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTagProcessor__Q36nw4hbm2ut17TextWriterBase<c>FPQ36nw4hbm2ut19TagProcessorBase<c>` | 0x8036C1F0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `ResetTagProcessor__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036C200 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTagProcessor__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C210 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringWidth__Q36nw4hbm2ut17TextWriterBase<c>CFPCce` | 0x8036C220 | 504 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringHeight__Q36nw4hbm2ut17TextWriterBase<c>CFPCce` | 0x8036C420 | 504 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCce` | 0x8036C620 | 464 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcVStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCcP16__va_list_struct` | 0x8036C7F0 | 368 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<c>CFPCci` | 0x8036C960 | 320 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<c>CFPCc` | 0x8036CAA0 | 336 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<c>CFPCci` | 0x8036CBF0 | 320 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<c>CFPCc` | 0x8036CD30 | 336 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCci` | 0x8036CE80 | 272 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCc` | 0x8036CF90 | 304 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Printf__Q36nw4hbm2ut17TextWriterBase<c>FPCce` | 0x8036D0C0 | 552 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VPrintf__Q36nw4hbm2ut17TextWriterBase<c>FPCcP16__va_list_struct` | 0x8036D2F0 | 452 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<c>FPCci` | 0x8036D4C0 | 340 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<c>FPCc` | 0x8036D620 | 368 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<c>FPcUl` | 0x8036D790 | 28 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<c>FUl` | 0x8036D7B0 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBufferSize__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036D7D0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBuffer__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036D7E0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VSNPrintf__Q36nw4hbm2ut17TextWriterBase<c>FPcUlPCcP16__va_list_struct` | 0x8036D7F0 | 4 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `StrLen__Q36nw4hbm2ut17TextWriterBase<c>FPCc` | 0x8036D800 | 4 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineWidth__Q36nw4hbm2ut17TextWriterBase<c>FPCci` | 0x8036D810 | 360 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineRectImpl__Q36nw4hbm2ut17TextWriterBase<c>FPQ36nw4hbm2ut4RectPCci` | 0x8036D980 | 988 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRectImpl__Q36nw4hbm2ut17TextWriterBase<c>FPQ36nw4hbm2ut4RectPCci` | 0x8036DD60 | 276 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `PrintImpl__Q36nw4hbm2ut17TextWriterBase<c>FPCci` | 0x8036DE80 | 1452 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `AdjustCursor__Q36nw4hbm2ut17TextWriterBase<c>FPfPfPCci` | 0x8036E430 | 1260 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `IsDrawFlagSet__Q36nw4hbm2ut17TextWriterBase<c>CFUlUl` | 0x8036E920 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__ct__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x8036E940 | 92 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__dt__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x8036E9A0 | 88 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineHeight__Q36nw4hbm2ut17TextWriterBase<w>Ff` | 0x8036EA00 | 160 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineHeight__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EAA0 | 140 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineSpace__Q36nw4hbm2ut17TextWriterBase<w>Ff` | 0x8036EB30 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetCharSpace__Q36nw4hbm2ut17TextWriterBase<w>Ff` | 0x8036EB40 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineSpace__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EB50 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetCharSpace__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EB60 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTabWidth__Q36nw4hbm2ut17TextWriterBase<w>Fi` | 0x8036EB70 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTabWidth__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EB80 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetDrawFlag__Q36nw4hbm2ut17TextWriterBase<w>FUl` | 0x8036EB90 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetDrawFlag__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EBA0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut19TagProcessorBase<w>` | 0x8036EBB0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `ResetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x8036EBC0 | 16 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EBD0 | 8 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringWidth__Q36nw4hbm2ut17TextWriterBase<w>CFPCwe` | 0x8036EBE0 | 504 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringHeight__Q36nw4hbm2ut17TextWriterBase<w>CFPCwe` | 0x8036EDE0 | 504 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCwe` | 0x8036EFE0 | 464 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcVStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCwP16__va_list_struct` | 0x8036F1B0 | 368 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<w>CFPCwi` | 0x8036F320 | 320 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<w>CFPCw` | 0x8036F460 | 336 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<w>CFPCwi` | 0x8036F5B0 | 320 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<w>CFPCw` | 0x8036F6F0 | 336 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCwi` | 0x8036F840 | 272 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCw` | 0x8036F950 | 304 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Printf__Q36nw4hbm2ut17TextWriterBase<w>FPCwe` | 0x8036FA80 | 552 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VPrintf__Q36nw4hbm2ut17TextWriterBase<w>FPCwP16__va_list_struct` | 0x8036FCB0 | 452 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<w>FPCwi` | 0x8036FE80 | 340 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<w>FPCw` | 0x8036FFE0 | 368 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<w>FPwUl` | 0x80370150 | 28 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<w>FUl` | 0x80370170 | 32 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBufferSize__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x80370190 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBuffer__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x803701A0 | 12 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VSNPrintf__Q36nw4hbm2ut17TextWriterBase<w>FPwUlPCwP16__va_list_struct` | 0x803701B0 | 4 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `StrLen__Q36nw4hbm2ut17TextWriterBase<w>FPCw` | 0x803701C0 | 4 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineWidth__Q36nw4hbm2ut17TextWriterBase<w>FPCwi` | 0x803701D0 | 360 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineRectImpl__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut4RectPCwi` | 0x80370340 | 1012 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRectImpl__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut4RectPCwi` | 0x80370740 | 280 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `PrintImpl__Q36nw4hbm2ut17TextWriterBase<w>FPCwi` | 0x80370860 | 1488 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `AdjustCursor__Q36nw4hbm2ut17TextWriterBase<w>FPfPfPCwi` | 0x80370E30 | 1260 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `IsDrawFlagSet__Q36nw4hbm2ut17TextWriterBase<w>CFUlUl` | 0x80371320 | 24 | parked, not written |  |
-| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__sinit_\ut_TextWriterBase_cpp` | 0x80371340 | 164 | parked, not written | placeholder (compiler-generated name) |
-| `revolution/hbm/sound/mix` | `__HBMMIXSetPan__FP13HBMMIXChannel` | 0x803713F0 | 160 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXInit` | 0x80371490 | 512 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXSetSoundMode` | 0x80371690 | 12 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXInitChannel` | 0x803716A0 | 2376 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXReleaseChannel` | 0x80371FF0 | 44 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXSetInput` | 0x80372020 | 56 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXSetAuxA` | 0x80372060 | 56 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXSetPan` | 0x803720A0 | 128 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXSetFader` | 0x80372120 | 56 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMMIXUpdateSettings` | 0x80372160 | 2808 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMAllocIndex` | 0x80372C60 | 88 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMGetIndex` | 0x80372CC0 | 20 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMFreeIndex` | 0x80372CE0 | 40 | parked, not written |  |
-| `revolution/hbm/sound/mix` | `HBMFreeIndexByKey` | 0x80372D10 | 44 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `__HBMSYNRemoveSynthFromList__FP11HBMSYNSYNTH` | 0x80372D40 | 144 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `HBMSYNInit` | 0x80372DD0 | 216 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `HBMSYNRunAudioFrame` | 0x80372EB0 | 108 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `HBMSYNInitSynth` | 0x80372F20 | 392 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `HBMSYNQuitSynth` | 0x803730B0 | 168 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `HBMSYNMidiInput` | 0x80373160 | 80 | parked, not written |  |
-| `revolution/hbm/sound/syn` | `HBMSYNSetMasterVolume` | 0x803731B0 | 12 | parked, not written |  |
-| `revolution/hbm/sound/synctrl` | `__HBMSYNResetAllControllers` | 0x803731C0 | 220 | parked, not written |  |
-| `revolution/hbm/sound/synctrl` | `__HBMSYNNoteOn__FP11HBMSYNSYNTHUcUcUc` | 0x803732A0 | 556 | parked, not written |  |
-| `revolution/hbm/sound/synctrl` | `__HBMSYNMidiIn__FP11HBMSYNSYNTHPUc` | 0x803734D0 | 284 | parked, not written |  |
-| `revolution/hbm/sound/synctrl` | `__HBMSYNRunInputBufferEvents` | 0x803735F0 | 104 | parked, not written |  |
-| `revolution/hbm/sound/synenv` | `__HBMSYNSetupVolumeEnvelope` | 0x80373660 | 716 | parked, not written |  |
-| `revolution/hbm/sound/synenv` | `__HBMSYNRunVolumeEnvelope` | 0x80373930 | 268 | parked, not written |  |
-| `revolution/hbm/sound/synmix` | `__HBMSYNSetupVolume` | 0x80373A40 | 40 | parked, not written |  |
-| `revolution/hbm/sound/synmix` | `__HBMSYNSetupPan` | 0x80373A70 | 24 | parked, not written |  |
-| `revolution/hbm/sound/synmix` | `__HBMSYNGetVoiceInput` | 0x80373A90 | 20 | parked, not written |  |
-| `revolution/hbm/sound/synmix` | `__HBMSYNGetVoiceFader` | 0x80373AB0 | 36 | parked, not written |  |
-| `revolution/hbm/sound/synmix` | `__HBMSYNUpdateMix` | 0x80373AE0 | 160 | parked, not written |  |
-| `revolution/hbm/sound/synpitch` | `__HBMSYNGetRelativePitch` | 0x80373B80 | 272 | parked, not written |  |
-| `revolution/hbm/sound/synpitch` | `__HBMSYNSetupPitch` | 0x80373C90 | 104 | parked, not written |  |
-| `revolution/hbm/sound/synpitch` | `__HBMSYNSetupSrc` | 0x80373D00 | 156 | parked, not written |  |
-| `revolution/hbm/sound/synpitch` | `__HBMSYNUpdateSrc` | 0x80373DA0 | 92 | parked, not written |  |
-| `revolution/hbm/sound/synsample` | `__HBMSYNSetupAdpcm__FP11HBMSYNVOICE` | 0x80373E00 | 532 | parked, not written |  |
-| `revolution/hbm/sound/synsample` | `__HBMSYNSetupPcm16__FP11HBMSYNVOICE` | 0x80374020 | 272 | parked, not written |  |
-| `revolution/hbm/sound/synsample` | `__HBMSYNSetupPcm8__FP11HBMSYNVOICE` | 0x80374130 | 272 | parked, not written |  |
-| `revolution/hbm/sound/synsample` | `__HBMSYNSetupSample` | 0x80374240 | 52 | parked, not written |  |
-| `revolution/hbm/sound/synvoice` | `__HBMSYNClearVoiceReferences` | 0x80374280 | 164 | parked, not written |  |
-| `revolution/hbm/sound/synvoice` | `__HBMSYNSetVoiceToRelease` | 0x80374330 | 12 | parked, not written |  |
-| `revolution/hbm/sound/synvoice` | `__HBMSYNServiceVoice` | 0x80374340 | 240 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `__HBMSEQInitTracks__FP15_HBMSEQSEQUENCEPUci` | 0x80374430 | 284 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `__HBMSEQReadHeader__FP15_HBMSEQSEQUENCEPUc` | 0x80374550 | 136 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQInit` | 0x803745E0 | 40 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQRunAudioFrame` | 0x80374610 | 1168 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQAddSequence` | 0x80374AA0 | 144 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQRemoveSequence` | 0x80374B30 | 152 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQSetState` | 0x80374BD0 | 324 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQGetState` | 0x80374D20 | 8 | parked, not written |  |
-| `revolution/hbm/sound/seq` | `HBMSEQSetVolume` | 0x80374D30 | 8 | parked, not written |  |
+| `revolution/hbm/HBMFrameController` | `init__Q210homebutton15FrameControllerFifff` | 0x80351550 | 56 | matched |  |
+| `revolution/hbm/HBMFrameController` | `initFrame__Q210homebutton15FrameControllerFv` | 0x80351590 | 32 | matched |  |
+| `revolution/hbm/HBMFrameController` | `calc__Q210homebutton15FrameControllerFv` | 0x803515B0 | 332 | matched |  |
+| `revolution/hbm/HBMAnmController` | `__ct__Q210homebutton18GroupAnmControllerFv` | 0x80351700 | 28 | matched |  |
+| `revolution/hbm/HBMAnmController` | `__dt__Q210homebutton18GroupAnmControllerFv` | 0x80351720 | 64 | matched |  |
+| `revolution/hbm/HBMAnmController` | `do_calc__Q210homebutton18GroupAnmControllerFv` | 0x80351760 | 176 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `drawLine___Q210homebutton3guiFfffffUcR8_GXColor` | 0x80351810 | 452 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui9ComponentFiffUlUlUlPv` | 0x803519E0 | 520 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `isVisible__Q310homebutton3gui9ComponentFv` | 0x80351BF0 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `isPointed__Q310homebutton3gui9ComponentFi` | 0x80351C00 | 12 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `onMove__Q310homebutton3gui9ComponentFff` | 0x80351C10 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `onEvent__Q310homebutton3gui7ManagerFUlUlPv` | 0x80351C20 | 32 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `onEvent__Q310homebutton3gui12EventHandlerFUlUlPv` | 0x80351C40 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `getID__Q310homebutton3gui9ComponentFv` | 0x80351C50 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setPointed__Q310homebutton3gui9ComponentFib` | 0x80351C60 | 12 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `onPoint__Q310homebutton3gui9ComponentFv` | 0x80351C70 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `offPoint__Q310homebutton3gui9ComponentFv` | 0x80351C80 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui7ManagerFv` | 0x80351C90 | 188 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `init__Q310homebutton3gui7ManagerFv` | 0x80351D50 | 104 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `init__Q310homebutton3gui9ComponentFv` | 0x80351DC0 | 44 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component` | 0x80351DF0 | 196 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager` | 0x80351EC0 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component` | 0x80351ED0 | 160 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `getComponent__Q310homebutton3gui7ManagerFUl` | 0x80351F70 | 44 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui7ManagerFiffUlUlUlPv` | 0x80351FA0 | 420 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `isTriggerTarger__Q310homebutton3gui9ComponentFv` | 0x80352150 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `onTrig__Q310homebutton3gui9ComponentFUlR3Vec` | 0x80352160 | 48 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `calc__Q310homebutton3gui7ManagerFv` | 0x80352190 | 104 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `calc__Q310homebutton3gui9InterfaceFv` | 0x80352200 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui7ManagerFv` | 0x80352210 | 104 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui9InterfaceFv` | 0x80352280 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb` | 0x80352290 | 120 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setTriggerTarget__Q310homebutton3gui9ComponentFb` | 0x80352310 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui11PaneManagerFv` | 0x80352320 | 340 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui13PaneComponentFv` | 0x80352480 | 64 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `__dt__Q310homebutton3gui9ComponentFv` | 0x803524C0 | 64 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout` | 0x80352500 | 36 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout` | 0x80352530 | 24 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `walkInChildren__Q310homebutton3gui11PaneManagerFRQ36nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>` | 0x80352550 | 664 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane` | 0x803527F0 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv` | 0x80352800 | 12 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout` | 0x80352810 | 24 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `walkInChildrenDel__Q310homebutton3gui11PaneManagerFRQ36nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>` | 0x80352830 | 284 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane` | 0x80352950 | 120 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb` | 0x803529D0 | 208 | MATCH-PENDING (R17) |  |
+| `revolution/hbm/HBMGUIManager` | `contain__Q310homebutton3gui13PaneComponentFff` | 0x80352AA0 | 300 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `getDrawInfo__Q310homebutton3gui11PaneManagerFv` | 0x80352BD0 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui13PaneComponentFv` | 0x80352BE0 | 388 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane` | 0x80352D70 | 256 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `IsVisible__Q36nw4hbm3lyt4PaneCFv` | 0x80352E70 | 12 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `GetParent__Q36nw4hbm3lyt4PaneCFv` | 0x80352E80 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `isVisible__Q310homebutton3gui13PaneComponentFv` | 0x80352E90 | 212 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `draw__Q310homebutton3gui9InterfaceFRA3_A4_f` | 0x80352F70 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `create__Q310homebutton3gui9InterfaceFv` | 0x80352F80 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv` | 0x80352F90 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setDraggingButton__Q310homebutton3gui9ComponentFUl` | 0x80352FA0 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `onDrag__Q310homebutton3gui9ComponentFff` | 0x80352FB0 | 4 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `getPane__Q310homebutton3gui13PaneComponentFv` | 0x80352FC0 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler` | 0x80352FD0 | 44 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager` | 0x80353000 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv` | 0x80353010 | 8 | matched |  |
+| `revolution/hbm/HBMGUIManager` | `setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo` | 0x80353020 | 8 | matched |  |
+| `revolution/hbm/HBMController` | `wpadConnectCallback__Q210homebutton10ControllerFll` | 0x80353030 | 252 | matched |  |
+| `revolution/hbm/HBMController` | `wpadExtensionCallback__Q210homebutton10ControllerFll` | 0x80353130 | 248 | matched |  |
+| `revolution/hbm/HBMController` | `soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext` | 0x80353230 | 108 | matched |  |
+| `revolution/hbm/HBMController` | `__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk` | 0x803532A0 | 180 | matched |  |
+| `revolution/hbm/HBMController` | `initCallback__Q210homebutton10ControllerFv` | 0x80353360 | 168 | matched |  |
+| `revolution/hbm/HBMController` | `clearCallback__Q210homebutton10ControllerFv` | 0x80353410 | 96 | matched |  |
+| `revolution/hbm/HBMController` | `setKpad__Q210homebutton10ControllerFPC11HBMKPadDatab` | 0x80353470 | 388 | matched |  |
+| `revolution/hbm/HBMController` | `clrKpadButton__Q210homebutton10ControllerFv` | 0x80353600 | 20 | matched |  |
+| `revolution/hbm/HBMController` | `setInValidPos__Q210homebutton10ControllerFv` | 0x80353620 | 28 | matched |  |
+| `revolution/hbm/HBMController` | `connect__Q210homebutton10ControllerFv` | 0x80353640 | 16 | matched |  |
+| `revolution/hbm/HBMController` | `disconnect__Q210homebutton10ControllerFv` | 0x80353650 | 4 | matched |  |
+| `revolution/hbm/HBMController` | `setSpeakerVol__Q210homebutton10ControllerFf` | 0x80353660 | 8 | matched |  |
+| `revolution/hbm/HBMController` | `playSound__Q210homebutton10ControllerFi` | 0x80353670 | 156 | matched |  |
+| `revolution/hbm/HBMController` | `isPlayingSoundId__Q210homebutton10ControllerCFi` | 0x80353710 | 96 | matched |  |
+| `revolution/hbm/HBMController` | `initSound__Q210homebutton10ControllerFv` | 0x80353770 | 16 | matched |  |
+| `revolution/hbm/HBMController` | `updateSound__Q210homebutton10ControllerFv` | 0x80353780 | 568 | matched |  |
+| `revolution/hbm/HBMController` | `isPlayReady__Q210homebutton10ControllerCFv` | 0x803539C0 | 16 | matched |  |
+| `revolution/hbm/HBMController` | `getController__Q210homebutton10ControllerFv` | 0x803539D0 | 4 | matched |  |
+| `revolution/hbm/HBMController` | `startMotor__Q210homebutton10ControllerFv` | 0x803539E0 | 100 | matched |  |
+| `revolution/hbm/HBMController` | `stopMotor__Q210homebutton10ControllerFv` | 0x80353A50 | 48 | matched |  |
+| `revolution/hbm/HBMController` | `getInfoAsync__Q210homebutton10ControllerFP8WPADInfo` | 0x80353A80 | 160 | matched |  |
+| `revolution/hbm/HBMController` | `ControllerCallback__Q210homebutton10ControllerFll` | 0x80353B20 | 60 | matched |  |
+| `revolution/hbm/HBMController` | `getBatteryFlag__Q210homebutton10ControllerCFv` | 0x80353B60 | 36 | matched |  |
+| `revolution/hbm/HBMController` | `clrBatteryFlag__Q210homebutton10ControllerFv` | 0x80353B90 | 32 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext` | 0x80353BB0 | 620 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `ClearPcm__Q210homebutton9RemoteSpkFv` | 0x80353E20 | 44 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `__ct__Q210homebutton9RemoteSpkFPv` | 0x80353E50 | 188 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `__dt__Q210homebutton9RemoteSpkFv` | 0x80353F10 | 164 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `Start__Q210homebutton9RemoteSpkFv` | 0x80353FC0 | 212 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `Stop__Q210homebutton9RemoteSpkFv` | 0x803540A0 | 84 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext` | 0x80354100 | 48 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `SpeakerOnCallback__Q210homebutton9RemoteSpkFll` | 0x80354130 | 216 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext` | 0x80354210 | 48 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `SpeakerPlayCallback__Q210homebutton9RemoteSpkFll` | 0x80354240 | 228 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `Connect__Q210homebutton9RemoteSpkFl` | 0x80354330 | 140 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `Play__Q210homebutton9RemoteSpkFliSc` | 0x803543C0 | 152 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `isPlaying__Q210homebutton9RemoteSpkCFl` | 0x80354460 | 28 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `isPlayingId__Q210homebutton9RemoteSpkCFli` | 0x80354480 | 48 | matched |  |
+| `revolution/hbm/HBMRemoteSpk` | `isPlayReady__Q210homebutton9RemoteSpkCFl` | 0x803544B0 | 28 | matched |  |
+| `revolution/hbm/HBMAxSound` | `GetFreePlayer__24@unnamed@HBMAxSound_cpp@Fi` | 0x803544D0 | 408 | matched |  |
+| `revolution/hbm/HBMAxSound` | `AudioFrameCallback__24@unnamed@HBMAxSound_cpp@Fv` | 0x80354670 | 100 | matched |  |
+| `revolution/hbm/HBMAxSound` | `AudioSoundThreadProc__24@unnamed@HBMAxSound_cpp@FPv` | 0x803546E0 | 576 | matched |  |
+| `revolution/hbm/HBMAxSound` | `PlaySeq__10homebuttonFi` | 0x80354920 | 316 | matched |  |
+| `revolution/hbm/HBMAxSound` | `InitAxSound__10homebuttonFPCvPvUl` | 0x80354A60 | 500 | matched |  |
+| `revolution/hbm/HBMAxSound` | `AxSoundMain__10homebuttonFv` | 0x80354C60 | 4 | matched |  |
+| `revolution/hbm/HBMAxSound` | `StopAllSeq__10homebuttonFv` | 0x80354C70 | 452 | matched |  |
+| `revolution/hbm/HBMAxSound` | `SetVolumeAllSeq__10homebuttonFf` | 0x80354E40 | 288 | matched |  |
+| `revolution/hbm/HBMAxSound` | `SetSoundMode__10homebuttonFUl` | 0x80354F60 | 4 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMAllocMem__FUl` | 0x80354F70 | 16 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMFreeMem__FPv` | 0x80354F80 | 16 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMCreate` | 0x80354F90 | 288 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMInit` | 0x803550B0 | 48 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMCalc` | 0x803550E0 | 60 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMDraw` | 0x80355120 | 36 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMGetSelectBtnNum` | 0x80355150 | 36 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMSetAdjustFlag` | 0x80355180 | 52 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMCreateSound` | 0x803551C0 | 84 | matched |  |
+| `revolution/hbm/HBMCommon` | `HBMUpdateSound` | 0x80355220 | 36 | matched |  |
+| `revolution/hbm/HBMBase` | `initgx__10homebuttonFv` | 0x80355250 | 440 | matched |  |
+| `revolution/hbm/HBMBase` | `__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo` | 0x80355410 | 268 | matched |  |
+| `revolution/hbm/HBMBase` | `__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv` | 0x80355520 | 108 | matched |  |
+| `revolution/hbm/HBMBase` | `createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo` | 0x80355590 | 76 | matched |  |
+| `revolution/hbm/HBMBase` | `getInstance__Q210homebutton10HomeButtonFv` | 0x803555E0 | 12 | matched |  |
+| `revolution/hbm/HBMBase` | `create__Q210homebutton10HomeButtonFv` | 0x803555F0 | 2312 | matched |  |
+| `revolution/hbm/HBMBase` | `set_config__Q210homebutton10HomeButtonFv` | 0x80355F00 | 368 | matched |  |
+| `revolution/hbm/HBMBase` | `set_text__Q210homebutton10HomeButtonFv` | 0x80356070 | 132 | matched |  |
+| `revolution/hbm/HBMBase` | `init__Q210homebutton10HomeButtonFv` | 0x80356100 | 1284 | matched |  |
+| `revolution/hbm/HBMBase` | `init_volume__Q210homebutton10HomeButtonFv` | 0x80356610 | 512 | matched |  |
+| `revolution/hbm/HBMBase` | `init_sound__Q210homebutton10HomeButtonFv` | 0x80356810 | 304 | matched |  |
+| `revolution/hbm/HBMBase` | `init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData` | 0x80356940 | 620 | matched |  |
+| `revolution/hbm/HBMBase` | `calc__Q210homebutton10HomeButtonFPC17HBMControllerData` | 0x80356BB0 | 7488 | matched |  |
+| `revolution/hbm/HBMBase` | `calc_battery__Q210homebutton10HomeButtonFi` | 0x803588F0 | 524 | matched |  |
+| `revolution/hbm/HBMBase` | `draw__Q210homebutton10HomeButtonFv` | 0x80358B00 | 668 | matched |  |
+| `revolution/hbm/HBMBase` | `SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext` | 0x80358DA0 | 228 | matched |  |
+| `revolution/hbm/HBMBase` | `MotorCallback__10homebuttonFP7OSAlarmP9OSContext` | 0x80358E90 | 36 | matched |  |
+| `revolution/hbm/HBMBase` | `RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext` | 0x80358EC0 | 204 | matched |  |
+| `revolution/hbm/HBMBase` | `SimpleSyncCallback__10homebuttonFll` | 0x80358F90 | 56 | matched |  |
+| `revolution/hbm/HBMBase` | `update__Q210homebutton10HomeButtonFPC17HBMControllerData` | 0x80358FD0 | 2388 | matched |  |
+| `revolution/hbm/HBMBase` | `update_controller__Q210homebutton10HomeButtonFi` | 0x80359930 | 2260 | matched |  |
+| `revolution/hbm/HBMBase` | `updateTrigPane__Q210homebutton10HomeButtonFv` | 0x8035A210 | 700 | matched |  |
+| `revolution/hbm/HBMBase` | `startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv` | 0x8035A4D0 | 3660 | matched |  |
+| `revolution/hbm/HBMBase` | `startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane` | 0x8035B320 | 2764 | matched |  |
+| `revolution/hbm/HBMBase` | `startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane` | 0x8035BDF0 | 4736 | matched |  |
+| `revolution/hbm/HBMBase` | `reset_btn__Q210homebutton10HomeButtonFv` | 0x8035D070 | 620 | matched |  |
+| `revolution/hbm/HBMBase` | `getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane` | 0x8035D2E0 | 176 | matched |  |
+| `revolution/hbm/HBMBase` | `getSelectBtnNum__Q210homebutton10HomeButtonFv` | 0x8035D390 | 28 | matched |  |
+| `revolution/hbm/HBMBase` | `setAdjustFlag__Q210homebutton10HomeButtonFi` | 0x8035D3B0 | 292 | matched |  |
+| `revolution/hbm/HBMBase` | `onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv` | 0x8035D4E0 | 184 | matched |  |
+| `revolution/hbm/HBMBase` | `update_sound__Q210homebutton10HomeButtonFv` | 0x8035D5A0 | 80 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `GetStepCurveValue__27@unnamed@lyt_animation_cpp@FfPCQ46nw4hbm3lyt3res7StepKeyUl` | 0x8035D5F0 | 240 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `GetHermiteCurveValue__27@unnamed@lyt_animation_cpp@FfPCQ46nw4hbm3lyt3res10HermiteKeyUl` | 0x8035D6E0 | 452 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv` | 0x8035D8B0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `__ct__Q36nw4hbm3lyt18AnimTransformBasicFv` | 0x8035D8C0 | 56 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `__dt__Q36nw4hbm3lyt18AnimTransformBasicFv` | 0x8035D900 | 140 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `SetResource__Q36nw4hbm3lyt18AnimTransformBasicFPCQ46nw4hbm3lyt3res14AnimationBlockPQ36nw4hbm3lyt16ResourceAccessor` | 0x8035D990 | 328 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt4Paneb` | 0x8035DAE0 | 256 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material` | 0x8035DBE0 | 188 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Animate__Q36nw4hbm3lyt18AnimTransformBasicFUlPQ36nw4hbm3lyt4Pane` | 0x8035DCA0 | 480 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `Animate__Q36nw4hbm3lyt18AnimTransformBasicFUlPQ36nw4hbm3lyt8Material` | 0x8035DE80 | 728 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_animation` | `FindAnimationLink__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut40LinkList<Q36nw4hbm3lyt13AnimationLink,0>PQ36nw4hbm3lyt13AnimTransform` | 0x8035E160 | 56 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `FindNameResource__37@unnamed@lyt_arcResourceAccessor_cpp@FP9ARCHandlePCc` | 0x8035E1A0 | 220 | MATCH-PENDING (R17) |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `GetResourceSub__37@unnamed@lyt_arcResourceAccessor_cpp@FP9ARCHandlePCcUlPCcPUl` | 0x8035E280 | 328 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv` | 0x8035E3D0 | 84 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc` | 0x8035E430 | 124 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl` | 0x8035E4B0 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor` | `GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc` | 0x8035E4D0 | 112 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet` | 0x8035E540 | 60 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__dt__Q36nw4hbm3lyt8BoundingFv` | 0x8035E580 | 88 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo` | 0x8035E5E0 | 112 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__dt__Q36nw4hbm2ut5ColorFv` | 0x8035E650 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv` | 0x8035E690 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_bounding` | `__sinit_\lyt_bounding_cpp` | 0x8035E6A0 | 20 | matched | placeholder (compiler-generated name) |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc` | 0x8035E6C0 | 44 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc` | 0x8035E6F0 | 44 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader` | 0x8035E720 | 40 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeaderUl` | 0x8035E750 | 52 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `__ct__Q46nw4hbm3lyt6detail11TexCoordAryFv` | 0x8035E790 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `Free__Q46nw4hbm3lyt6detail11TexCoordAryFv` | 0x8035E7B0 | 80 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc` | 0x8035E800 | 136 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc` | 0x8035E890 | 248 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc` | 0x8035E990 | 148 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc` | 0x8035EA30 | 104 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc` | 0x8035EAA0 | 60 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `SetVertexFormat__Q36nw4hbm3lyt6detailFbUc` | 0x8035EAE0 | 228 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5Color` | 0x8035EBD0 | 1376 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc` | 0x8035F130 | 304 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color` | 0x8035F260 | 408 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_common` | `InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl` | 0x8035F400 | 320 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_drawInfo` | `__ct__Q36nw4hbm3lyt8DrawInfoFv` | 0x8035F540 | 124 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_drawInfo` | `__dt__Q36nw4hbm3lyt8DrawInfoFv` | 0x8035F5C0 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_group` | `__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane` | 0x8035F600 | 260 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_group` | `__dt__Q36nw4hbm3lyt5GroupFv` | 0x8035F710 | 168 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_group` | `__dt__Q36nw4hbm3lyt14GroupContainerFv` | 0x8035F7C0 | 200 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_group` | `AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group` | 0x8035F890 | 52 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_group` | `FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc` | 0x8035F8D0 | 124 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `SetTagProcessorImpl__24@unnamed@lyt_layout_cpp@FPQ36nw4hbm3lyt4PanePQ36nw4hbm2ut19TagProcessorBase<w>` | 0x8035F950 | 416 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `__ct__Q36nw4hbm3lyt6LayoutFv` | 0x8035FAF0 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `__dt__Q36nw4hbm3lyt6LayoutFv` | 0x8035FB30 | 296 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `Build__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16ResourceAccessor` | 0x8035FC60 | 772 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `CreateAnimTransform__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16ResourceAccessor` | 0x8035FF70 | 328 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `BindAnimation__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm3lyt13AnimTransform` | 0x803600C0 | 36 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `UnbindAnimation__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm3lyt13AnimTransform` | 0x803600F0 | 36 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `UnbindAllAnimation__Q36nw4hbm3lyt6LayoutFv` | 0x80360120 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `SetAnimationEnable__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm3lyt13AnimTransformb` | 0x80360140 | 36 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `CalculateMtx__Q36nw4hbm3lyt6LayoutFRCQ36nw4hbm3lyt8DrawInfo` | 0x80360170 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `Draw__Q36nw4hbm3lyt6LayoutFRCQ36nw4hbm3lyt8DrawInfo` | 0x80360190 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `Animate__Q36nw4hbm3lyt6LayoutFUl` | 0x803601B0 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv` | 0x803601D0 | 108 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `SetTagProcessor__Q36nw4hbm3lyt6LayoutFPQ36nw4hbm2ut19TagProcessorBase<w>` | 0x80360240 | 424 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_layout` | `BuildPaneObj__Q36nw4hbm3lyt6LayoutFlPCvRCQ36nw4hbm3lyt11ResBlockSet` | 0x803603F0 | 508 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `CalcTextureMtx__26@unnamed@lyt_material_cpp@FPQ36nw4hbm4math5MTX34RCQ36nw4hbm3lyt6TexSRT` | 0x803605F0 | 280 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetIndTexMtx__26@unnamed@lyt_material_cpp@F14_GXIndTexMtxIDPA3_Cf` | 0x80360710 | 520 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `__ct__Q36nw4hbm2ut5ColorFv` | 0x80360920 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet` | 0x80360930 | 4496 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `__dt__Q36nw4hbm3lyt8MaterialFv` | 0x80361AC0 | 176 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `ReserveGXMem__Q36nw4hbm3lyt8MaterialFUcUcUcUcbUcUcbbbb` | 0x80361B70 | 1688 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetTexSRTAry__Q36nw4hbm3lyt8MaterialFv` | 0x80362210 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetTexCoordGenAry__Q36nw4hbm3lyt8MaterialFv` | 0x80362230 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetIndTexSRTAry__Q36nw4hbm3lyt8MaterialFv` | 0x80362250 | 88 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTextureNum__Q36nw4hbm3lyt8MaterialFUc` | 0x803622B0 | 144 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTexCoordGenNum__Q36nw4hbm3lyt8MaterialFUc` | 0x80362340 | 340 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTextureNoWrap__Q36nw4hbm3lyt8MaterialFUcP10TPLPalette` | 0x803624A0 | 132 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetTexture__Q36nw4hbm3lyt8MaterialFUcRC9_GXTexObj` | 0x80362530 | 84 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetColorElement__Q36nw4hbm3lyt8MaterialFUls` | 0x80362590 | 436 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetupGX__Q36nw4hbm3lyt8MaterialFbUc` | 0x80362750 | 3612 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `BindAnimation__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform` | 0x80363570 | 28 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `UnbindAnimation__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform` | 0x80363590 | 128 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `UnbindAllAnimation__Q36nw4hbm3lyt8MaterialFv` | 0x80363610 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `Animate__Q36nw4hbm3lyt8MaterialFv` | 0x80363630 | 120 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink` | 0x803636B0 | 52 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `FindAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform` | 0x803636F0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `SetAnimationEnable__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransformb` | 0x80363700 | 76 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_material` | `GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc` | 0x80363750 | 272 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane` | 0x80363860 | 280 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `__dt__Q36nw4hbm3lyt4PaneFv` | 0x80363980 | 308 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane` | 0x80363AC0 | 80 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo` | 0x80363B10 | 348 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetVtxColor__Q36nw4hbm3lyt4PaneCFUl` | 0x80363C70 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color` | 0x80363C80 | 4 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetColorElement__Q36nw4hbm3lyt4PaneCFUl` | 0x80363C90 | 36 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetColorElement__Q36nw4hbm3lyt4PaneFUlUc` | 0x80363CC0 | 36 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl` | 0x80363CF0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc` | 0x80363D00 | 4 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb` | 0x80363D10 | 172 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb` | 0x80363DC0 | 184 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `CalculateMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x80363E80 | 768 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x80364180 | 132 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `DrawSelf__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x80364210 | 328 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `Animate__Q36nw4hbm3lyt4PaneFUl` | 0x80364360 | 140 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `AnimateSelf__Q36nw4hbm3lyt4PaneFUl` | 0x803643F0 | 180 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb` | 0x803644B0 | 28 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb` | 0x803644D0 | 144 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb` | 0x80364560 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform` | 0x80364580 | 160 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `AddAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimationLink` | 0x80364620 | 52 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform` | 0x80364660 | 120 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb` | 0x803646E0 | 184 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `LoadMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo` | 0x803647A0 | 264 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetVtxPos__Q36nw4hbm3lyt4PaneCFv` | 0x803648B0 | 224 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `GetMaterial__Q36nw4hbm3lyt4PaneCFv` | 0x80364990 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_pane` | `__sinit_\lyt_pane_cpp` | 0x803649A0 | 16 | matched | placeholder (compiler-generated name) |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `__ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4hbm3lyt11ResBlockSet` | 0x803649B0 | 296 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `__dt__Q36nw4hbm3lyt7PictureFv` | 0x80364AE0 | 208 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `Append__Q36nw4hbm3lyt7PictureFP10TPLPalette` | 0x80364BB0 | 76 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `Append__Q36nw4hbm3lyt7PictureFRC9_GXTexObj` | 0x80364C00 | 368 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `GetVtxColor__Q36nw4hbm3lyt7PictureCFUl` | 0x80364D70 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `SetVtxColor__Q36nw4hbm3lyt7PictureFUlQ36nw4hbm2ut5Color` | 0x80364D90 | 44 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl` | 0x80364DC0 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `SetVtxColorElement__Q36nw4hbm3lyt7PictureFUlUc` | 0x80364DE0 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `DrawSelf__Q36nw4hbm3lyt7PictureFRCQ36nw4hbm3lyt8DrawInfo` | 0x80364E00 | 220 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt7PictureCFv` | 0x80364EE0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_picture` | `__sinit_\lyt_picture_cpp` | 0x80364EF0 | 20 | matched | placeholder (compiler-generated name) |
+| `revolution/hbm/nw4hbm/lyt/lyt_resourceAccessor` | `__dt__Q36nw4hbm3lyt16ResourceAccessorFv` | 0x80364F10 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_resourceAccessor` | `__ct__Q36nw4hbm3lyt16ResourceAccessorFv` | 0x80364F50 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_resourceAccessor` | `GetFont__Q36nw4hbm3lyt16ResourceAccessorFPCc` | 0x80364F60 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet` | 0x80364F70 | 692 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__dt__Q36nw4hbm3lyt7TextBoxFv` | 0x80365230 | 400 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl` | 0x803653C0 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color` | 0x803653E0 | 60 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl` | 0x80365420 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc` | 0x80365440 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `DrawSelf__Q36nw4hbm3lyt7TextBoxFRCQ36nw4hbm3lyt8DrawInfo` | 0x80365460 | 1812 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `CalcLineRectImpl<w>__25@unnamed@lyt_textBox_cpp@FPQ36nw4hbm2ut4RectPQ36nw4hbm2ut17TextWriterBase<w>PCwifPb_i` | 0x80365B80 | 1092 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs` | 0x80365FD0 | 124 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv` | 0x80366050 | 76 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetString__Q36nw4hbm3lyt7TextBoxFPCwUs` | 0x803660A0 | 104 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs` | 0x80366110 | 200 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__dt__Q36nw4hbm2ut4FontFv` | 0x803661E0 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `CalcStringRectImpl<w>__25@unnamed@lyt_textBox_cpp@FPQ36nw4hbm2ut4RectPQ36nw4hbm2ut17TextWriterBase<w>PCwif_v` | 0x80366220 | 360 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt7TextBoxCFv` | 0x80366390 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_textBox` | `__sinit_\lyt_textBox_cpp` | 0x803663A0 | 20 | matched | placeholder (compiler-generated name) |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet` | 0x803663C0 | 528 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `__dt__Q36nw4hbm3lyt6WindowFv` | 0x803665D0 | 324 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `FindMaterialByName__Q36nw4hbm3lyt6WindowFPCcb` | 0x80366720 | 252 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `FindAnimationLink__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransform` | 0x80366820 | 164 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `SetAnimationEnable__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransformbb` | 0x803668D0 | 148 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetVtxColor__Q36nw4hbm3lyt6WindowCFUl` | 0x80366970 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `SetVtxColor__Q36nw4hbm3lyt6WindowFUlQ36nw4hbm2ut5Color` | 0x80366990 | 44 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetVtxColorElement__Q36nw4hbm3lyt6WindowCFUl` | 0x803669C0 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `SetVtxColorElement__Q36nw4hbm3lyt6WindowFUlUc` | 0x803669E0 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawSelf__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm3lyt8DrawInfo` | 0x80366A00 | 472 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `AnimateSelf__Q36nw4hbm3lyt6WindowFUl` | 0x80366BE0 | 144 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `UnbindAnimationSelf__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransform` | 0x80366C70 | 144 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawContent__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80366D00 | 268 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawFrame__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80366E10 | 1572 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80367440 | 1832 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `DrawFrame8__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc` | 0x80367B70 | 3600 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl` | 0x80368980 | 40 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetContentMaterial__Q36nw4hbm3lyt6WindowCFv` | 0x803689B0 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `GetRuntimeTypeInfo__Q36nw4hbm3lyt6WindowCFv` | 0x803689C0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/lyt/lyt_window` | `__sinit_\lyt_window_cpp` | 0x803689D0 | 20 | matched | placeholder (compiler-generated name) |
+| `revolution/hbm/nw4hbm/math/math_triangular` | `SinFIdx__Q26nw4hbm4mathFf` | 0x803689F0 | 128 | matched |  |
+| `revolution/hbm/nw4hbm/math/math_triangular` | `CosFIdx__Q26nw4hbm4mathFf` | 0x80368A70 | 108 | matched |  |
+| `revolution/hbm/nw4hbm/math/math_triangular` | `Atan2FIdx__Q26nw4hbm4mathFff` | 0x80368AE0 | 448 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_binaryFileFormat` | `IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs` | 0x80368CA0 | 116 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368D20 | 120 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368DA0 | 28 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368DC0 | 28 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharStrmReader` | `ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv` | 0x80368DE0 | 96 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `__ct__Q36nw4hbm2ut10CharWriterFv` | 0x80368E40 | 908 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `__dt__Q36nw4hbm2ut10CharWriterFv` | 0x803691D0 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font` | 0x80369210 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFont__Q36nw4hbm2ut10CharWriterCFv` | 0x80369220 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetupGX__Q36nw4hbm2ut10CharWriterFv` | 0x80369230 | 2384 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color` | 0x80369B80 | 68 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetGradationMode__Q36nw4hbm2ut10CharWriterFQ46nw4hbm2ut10CharWriter13GradationMode` | 0x80369BD0 | 336 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color` | 0x80369D20 | 384 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetScaleH__Q36nw4hbm2ut10CharWriterCFv` | 0x80369EA0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetScaleV__Q36nw4hbm2ut10CharWriterCFv` | 0x80369EB0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetFontSize__Q36nw4hbm2ut10CharWriterFff` | 0x80369EC0 | 208 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFontWidth__Q36nw4hbm2ut10CharWriterCFv` | 0x80369F90 | 100 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFontHeight__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A000 | 100 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFontAscent__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A070 | 100 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A0E0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A0F0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `Print__Q36nw4hbm2ut10CharWriterFUs` | 0x8036A100 | 316 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetCursor__Q36nw4hbm2ut10CharWriterFff` | 0x8036A240 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetCursorX__Q36nw4hbm2ut10CharWriterFf` | 0x8036A250 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetCursorY__Q36nw4hbm2ut10CharWriterFf` | 0x8036A260 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `MoveCursorX__Q36nw4hbm2ut10CharWriterFf` | 0x8036A270 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `MoveCursorY__Q36nw4hbm2ut10CharWriterFf` | 0x8036A280 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetCursorX__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A290 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `GetCursorY__Q36nw4hbm2ut10CharWriterCFv` | 0x8036A2A0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `PrintGlyph__Q36nw4hbm2ut10CharWriterFfffRCQ36nw4hbm2ut5Glyph` | 0x8036A2B0 | 644 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_CharWriter` | `SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color` | 0x8036A540 | 764 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_Font` | `InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding` | 0x8036A840 | 164 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_LinkList` | `__dt__Q46nw4hbm2ut6detail12LinkListImplFv` | 0x8036A8F0 | 132 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_LinkList` | `Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator` | 0x8036A980 | 72 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_LinkList` | `Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode` | 0x8036A9D0 | 44 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_list` | `List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs` | 0x8036AA00 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_list` | `List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv` | 0x8036AA20 | 112 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_list` | `List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv` | 0x8036AA90 | 108 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_list` | `List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv` | 0x8036AB00 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_list` | `List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs` | 0x8036AB20 | 80 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `__ct__Q36nw4hbm2ut7ResFontFv` | 0x8036AB70 | 60 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `__dt__Q36nw4hbm2ut7ResFontFv` | 0x8036ABB0 | 88 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `SetResource__Q36nw4hbm2ut7ResFontFPv` | 0x8036AC10 | 328 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFont` | `Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader` | 0x8036AD60 | 268 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `__ct__Q46nw4hbm2ut6detail11ResFontBaseFv` | 0x8036AE70 | 68 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `__dt__Q46nw4hbm2ut6detail11ResFontBaseFv` | 0x8036AEC0 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetResourceBuffer__Q46nw4hbm2ut6detail11ResFontBaseFPvPQ36nw4hbm2ut15FontInformation` | 0x8036AF00 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF10 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF20 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetAscent__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF30 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetDescent__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF40 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetBaselinePos__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF60 | 20 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCellHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF80 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCellWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AF90 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetMaxCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFA0 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetType__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFB0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetTextureFormat__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFC0 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFD0 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036AFE0 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseFRCQ36nw4hbm2ut10CharWidths` | 0x8036B000 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetAlternateChar__Q46nw4hbm2ut6detail11ResFontBaseFUs` | 0x8036B020 | 156 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `SetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseFi` | 0x8036B0C0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFUs` | 0x8036B0D0 | 68 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFUs` | 0x8036B120 | 244 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetGlyph__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs` | 0x8036B220 | 164 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetEncoding__Q46nw4hbm2ut6detail11ResFontBaseCFv` | 0x8036B2D0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs` | 0x8036B2E0 | 204 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_ResFontBase` | `GetGlyphFromIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs` | 0x8036B3B0 | 264 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__ct__Q36nw4hbm2ut19TagProcessorBase<c>Fv` | 0x8036B4C0 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__dt__Q36nw4hbm2ut19TagProcessorBase<c>Fv` | 0x8036B4D0 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `Process__Q36nw4hbm2ut19TagProcessorBase<c>FUsPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B510 | 348 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `CalcRect__Q36nw4hbm2ut19TagProcessorBase<c>FPQ36nw4hbm2ut4RectUsPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B670 | 564 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessLinefeed__Q36nw4hbm2ut19TagProcessorBase<c>FPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B8B0 | 112 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessTab__Q36nw4hbm2ut19TagProcessorBase<c>FPQ36nw4hbm2ut15PrintContext<c>` | 0x8036B920 | 248 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__ct__Q36nw4hbm2ut19TagProcessorBase<w>Fv` | 0x8036BA20 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `__dt__Q36nw4hbm2ut19TagProcessorBase<w>Fv` | 0x8036BA30 | 64 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `Process__Q36nw4hbm2ut19TagProcessorBase<w>FUsPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BA70 | 348 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `CalcRect__Q36nw4hbm2ut19TagProcessorBase<w>FPQ36nw4hbm2ut4RectUsPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BBD0 | 564 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessLinefeed__Q36nw4hbm2ut19TagProcessorBase<w>FPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BE10 | 112 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TagProcessorBase` | `ProcessTab__Q36nw4hbm2ut19TagProcessorBase<w>FPQ36nw4hbm2ut15PrintContext<w>` | 0x8036BE80 | 248 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__ct__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036BF80 | 92 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__dt__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036BFE0 | 88 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineHeight__Q36nw4hbm2ut17TextWriterBase<c>Ff` | 0x8036C040 | 160 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineHeight__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C0E0 | 140 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineSpace__Q36nw4hbm2ut17TextWriterBase<c>Ff` | 0x8036C170 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetCharSpace__Q36nw4hbm2ut17TextWriterBase<c>Ff` | 0x8036C180 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineSpace__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C190 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetCharSpace__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C1A0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTabWidth__Q36nw4hbm2ut17TextWriterBase<c>Fi` | 0x8036C1B0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTabWidth__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C1C0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetDrawFlag__Q36nw4hbm2ut17TextWriterBase<c>FUl` | 0x8036C1D0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetDrawFlag__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C1E0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTagProcessor__Q36nw4hbm2ut17TextWriterBase<c>FPQ36nw4hbm2ut19TagProcessorBase<c>` | 0x8036C1F0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `ResetTagProcessor__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036C200 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTagProcessor__Q36nw4hbm2ut17TextWriterBase<c>CFv` | 0x8036C210 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringWidth__Q36nw4hbm2ut17TextWriterBase<c>CFPCce` | 0x8036C220 | 504 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringHeight__Q36nw4hbm2ut17TextWriterBase<c>CFPCce` | 0x8036C420 | 504 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCce` | 0x8036C620 | 464 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcVStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCcP16__va_list_struct` | 0x8036C7F0 | 368 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<c>CFPCci` | 0x8036C960 | 320 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<c>CFPCc` | 0x8036CAA0 | 336 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<c>CFPCci` | 0x8036CBF0 | 320 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<c>CFPCc` | 0x8036CD30 | 336 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCci` | 0x8036CE80 | 272 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<c>CFPQ36nw4hbm2ut4RectPCc` | 0x8036CF90 | 304 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Printf__Q36nw4hbm2ut17TextWriterBase<c>FPCce` | 0x8036D0C0 | 552 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VPrintf__Q36nw4hbm2ut17TextWriterBase<c>FPCcP16__va_list_struct` | 0x8036D2F0 | 452 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<c>FPCci` | 0x8036D4C0 | 340 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<c>FPCc` | 0x8036D620 | 368 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<c>FPcUl` | 0x8036D790 | 28 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<c>FUl` | 0x8036D7B0 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBufferSize__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036D7D0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBuffer__Q36nw4hbm2ut17TextWriterBase<c>Fv` | 0x8036D7E0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VSNPrintf__Q36nw4hbm2ut17TextWriterBase<c>FPcUlPCcP16__va_list_struct` | 0x8036D7F0 | 4 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `StrLen__Q36nw4hbm2ut17TextWriterBase<c>FPCc` | 0x8036D800 | 4 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineWidth__Q36nw4hbm2ut17TextWriterBase<c>FPCci` | 0x8036D810 | 360 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineRectImpl__Q36nw4hbm2ut17TextWriterBase<c>FPQ36nw4hbm2ut4RectPCci` | 0x8036D980 | 988 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRectImpl__Q36nw4hbm2ut17TextWriterBase<c>FPQ36nw4hbm2ut4RectPCci` | 0x8036DD60 | 276 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `PrintImpl__Q36nw4hbm2ut17TextWriterBase<c>FPCci` | 0x8036DE80 | 1452 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `AdjustCursor__Q36nw4hbm2ut17TextWriterBase<c>FPfPfPCci` | 0x8036E430 | 1260 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `IsDrawFlagSet__Q36nw4hbm2ut17TextWriterBase<c>CFUlUl` | 0x8036E920 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__ct__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x8036E940 | 92 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__dt__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x8036E9A0 | 88 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineHeight__Q36nw4hbm2ut17TextWriterBase<w>Ff` | 0x8036EA00 | 160 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineHeight__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EAA0 | 140 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetLineSpace__Q36nw4hbm2ut17TextWriterBase<w>Ff` | 0x8036EB30 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetCharSpace__Q36nw4hbm2ut17TextWriterBase<w>Ff` | 0x8036EB40 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetLineSpace__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EB50 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetCharSpace__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EB60 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTabWidth__Q36nw4hbm2ut17TextWriterBase<w>Fi` | 0x8036EB70 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTabWidth__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EB80 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetDrawFlag__Q36nw4hbm2ut17TextWriterBase<w>FUl` | 0x8036EB90 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetDrawFlag__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EBA0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut19TagProcessorBase<w>` | 0x8036EBB0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `ResetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x8036EBC0 | 16 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>CFv` | 0x8036EBD0 | 8 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringWidth__Q36nw4hbm2ut17TextWriterBase<w>CFPCwe` | 0x8036EBE0 | 504 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringHeight__Q36nw4hbm2ut17TextWriterBase<w>CFPCwe` | 0x8036EDE0 | 504 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcFormatStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCwe` | 0x8036EFE0 | 464 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcVStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCwP16__va_list_struct` | 0x8036F1B0 | 368 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<w>CFPCwi` | 0x8036F320 | 320 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringWidth__Q36nw4hbm2ut17TextWriterBase<w>CFPCw` | 0x8036F460 | 336 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<w>CFPCwi` | 0x8036F5B0 | 320 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringHeight__Q36nw4hbm2ut17TextWriterBase<w>CFPCw` | 0x8036F6F0 | 336 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCwi` | 0x8036F840 | 272 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRect__Q36nw4hbm2ut17TextWriterBase<w>CFPQ36nw4hbm2ut4RectPCw` | 0x8036F950 | 304 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Printf__Q36nw4hbm2ut17TextWriterBase<w>FPCwe` | 0x8036FA80 | 552 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VPrintf__Q36nw4hbm2ut17TextWriterBase<w>FPCwP16__va_list_struct` | 0x8036FCB0 | 452 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<w>FPCwi` | 0x8036FE80 | 340 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `Print__Q36nw4hbm2ut17TextWriterBase<w>FPCw` | 0x8036FFE0 | 368 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<w>FPwUl` | 0x80370150 | 28 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `SetBuffer__Q36nw4hbm2ut17TextWriterBase<w>FUl` | 0x80370170 | 32 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBufferSize__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x80370190 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `GetBuffer__Q36nw4hbm2ut17TextWriterBase<w>Fv` | 0x803701A0 | 12 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `VSNPrintf__Q36nw4hbm2ut17TextWriterBase<w>FPwUlPCwP16__va_list_struct` | 0x803701B0 | 4 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `StrLen__Q36nw4hbm2ut17TextWriterBase<w>FPCw` | 0x803701C0 | 4 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineWidth__Q36nw4hbm2ut17TextWriterBase<w>FPCwi` | 0x803701D0 | 360 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcLineRectImpl__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut4RectPCwi` | 0x80370340 | 1012 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `CalcStringRectImpl__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut4RectPCwi` | 0x80370740 | 280 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `PrintImpl__Q36nw4hbm2ut17TextWriterBase<w>FPCwi` | 0x80370860 | 1488 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `AdjustCursor__Q36nw4hbm2ut17TextWriterBase<w>FPfPfPCwi` | 0x80370E30 | 1260 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `IsDrawFlagSet__Q36nw4hbm2ut17TextWriterBase<w>CFUlUl` | 0x80371320 | 24 | matched |  |
+| `revolution/hbm/nw4hbm/ut/ut_TextWriterBase` | `__sinit_\ut_TextWriterBase_cpp` | 0x80371340 | 164 | matched | placeholder (compiler-generated name) |
+| `revolution/hbm/sound/mix` | `__HBMMIXSetPan__FP13HBMMIXChannel` | 0x803713F0 | 160 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXInit` | 0x80371490 | 512 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXSetSoundMode` | 0x80371690 | 12 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXInitChannel` | 0x803716A0 | 2376 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXReleaseChannel` | 0x80371FF0 | 44 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXSetInput` | 0x80372020 | 56 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXSetAuxA` | 0x80372060 | 56 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXSetPan` | 0x803720A0 | 128 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXSetFader` | 0x80372120 | 56 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMMIXUpdateSettings` | 0x80372160 | 2808 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMAllocIndex` | 0x80372C60 | 88 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMGetIndex` | 0x80372CC0 | 20 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMFreeIndex` | 0x80372CE0 | 40 | matched |  |
+| `revolution/hbm/sound/mix` | `HBMFreeIndexByKey` | 0x80372D10 | 44 | matched |  |
+| `revolution/hbm/sound/syn` | `__HBMSYNRemoveSynthFromList__FP11HBMSYNSYNTH` | 0x80372D40 | 144 | matched |  |
+| `revolution/hbm/sound/syn` | `HBMSYNInit` | 0x80372DD0 | 216 | matched |  |
+| `revolution/hbm/sound/syn` | `HBMSYNRunAudioFrame` | 0x80372EB0 | 108 | matched |  |
+| `revolution/hbm/sound/syn` | `HBMSYNInitSynth` | 0x80372F20 | 392 | matched |  |
+| `revolution/hbm/sound/syn` | `HBMSYNQuitSynth` | 0x803730B0 | 168 | matched |  |
+| `revolution/hbm/sound/syn` | `HBMSYNMidiInput` | 0x80373160 | 80 | matched |  |
+| `revolution/hbm/sound/syn` | `HBMSYNSetMasterVolume` | 0x803731B0 | 12 | matched |  |
+| `revolution/hbm/sound/synctrl` | `__HBMSYNResetAllControllers` | 0x803731C0 | 220 | matched |  |
+| `revolution/hbm/sound/synctrl` | `__HBMSYNNoteOn__FP11HBMSYNSYNTHUcUcUc` | 0x803732A0 | 556 | matched |  |
+| `revolution/hbm/sound/synctrl` | `__HBMSYNMidiIn__FP11HBMSYNSYNTHPUc` | 0x803734D0 | 284 | matched |  |
+| `revolution/hbm/sound/synctrl` | `__HBMSYNRunInputBufferEvents` | 0x803735F0 | 104 | matched |  |
+| `revolution/hbm/sound/synenv` | `__HBMSYNSetupVolumeEnvelope` | 0x80373660 | 716 | matched |  |
+| `revolution/hbm/sound/synenv` | `__HBMSYNRunVolumeEnvelope` | 0x80373930 | 268 | matched |  |
+| `revolution/hbm/sound/synmix` | `__HBMSYNSetupVolume` | 0x80373A40 | 40 | matched |  |
+| `revolution/hbm/sound/synmix` | `__HBMSYNSetupPan` | 0x80373A70 | 24 | matched |  |
+| `revolution/hbm/sound/synmix` | `__HBMSYNGetVoiceInput` | 0x80373A90 | 20 | matched |  |
+| `revolution/hbm/sound/synmix` | `__HBMSYNGetVoiceFader` | 0x80373AB0 | 36 | matched |  |
+| `revolution/hbm/sound/synmix` | `__HBMSYNUpdateMix` | 0x80373AE0 | 160 | matched |  |
+| `revolution/hbm/sound/synpitch` | `__HBMSYNGetRelativePitch` | 0x80373B80 | 272 | matched |  |
+| `revolution/hbm/sound/synpitch` | `__HBMSYNSetupPitch` | 0x80373C90 | 104 | matched |  |
+| `revolution/hbm/sound/synpitch` | `__HBMSYNSetupSrc` | 0x80373D00 | 156 | matched |  |
+| `revolution/hbm/sound/synpitch` | `__HBMSYNUpdateSrc` | 0x80373DA0 | 92 | matched |  |
+| `revolution/hbm/sound/synsample` | `__HBMSYNSetupAdpcm__FP11HBMSYNVOICE` | 0x80373E00 | 532 | matched |  |
+| `revolution/hbm/sound/synsample` | `__HBMSYNSetupPcm16__FP11HBMSYNVOICE` | 0x80374020 | 272 | matched |  |
+| `revolution/hbm/sound/synsample` | `__HBMSYNSetupPcm8__FP11HBMSYNVOICE` | 0x80374130 | 272 | matched |  |
+| `revolution/hbm/sound/synsample` | `__HBMSYNSetupSample` | 0x80374240 | 52 | matched |  |
+| `revolution/hbm/sound/synvoice` | `__HBMSYNClearVoiceReferences` | 0x80374280 | 164 | matched |  |
+| `revolution/hbm/sound/synvoice` | `__HBMSYNSetVoiceToRelease` | 0x80374330 | 12 | matched |  |
+| `revolution/hbm/sound/synvoice` | `__HBMSYNServiceVoice` | 0x80374340 | 240 | matched |  |
+| `revolution/hbm/sound/seq` | `__HBMSEQInitTracks__FP15_HBMSEQSEQUENCEPUci` | 0x80374430 | 284 | matched |  |
+| `revolution/hbm/sound/seq` | `__HBMSEQReadHeader__FP15_HBMSEQSEQUENCEPUc` | 0x80374550 | 136 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQInit` | 0x803745E0 | 40 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQRunAudioFrame` | 0x80374610 | 1168 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQAddSequence` | 0x80374AA0 | 144 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQRemoveSequence` | 0x80374B30 | 152 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQSetState` | 0x80374BD0 | 324 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQGetState` | 0x80374D20 | 8 | matched |  |
+| `revolution/hbm/sound/seq` | `HBMSEQSetVolume` | 0x80374D30 | 8 | matched |  |
 | `revolution/wpad/WPAD` | `__wpadNoAlloc` | 0x80374D40 | 8 | matched |  |
 | `revolution/wpad/WPAD` | `__wpadNoFree` | 0x80374D50 | 8 | matched |  |
 | `revolution/wpad/WPAD` | `WPADIsEnabledVSM` | 0x80374D60 | 8 | matched |  |
@@ -2945,63 +2945,63 @@ Naming lists placeholder names (R7), which are open work and do not affect the s
 | `revolution/bte/sdp_utils` | `sdpu_sort_attr_list` | 0x803F6F14 | 80 | matched |  |
 | `revolution/tpl/TPL` | `TPLBind` | 0x803F6F70 | 280 | matched |  |
 | `revolution/tpl/TPL` | `TPLGet` | 0x803F7090 | 32 | matched |  |
-| `revolution/kpad/KPAD` | `KPADSetPosParam` | 0x803F70B0 | 28 | parked, not written |  |
-| `revolution/kpad/KPAD` | `reset_kpad` | 0x803F70D0 | 436 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADEnableAimingMode` | 0x803F7290 | 32 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADIsEnableAimingMode` | 0x803F72B0 | 24 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADGetSensorHeight` | 0x803F72D0 | 24 | parked, not written |  |
-| `revolution/kpad/KPAD` | `calc_button_repeat` | 0x803F72F0 | 424 | parked, not written |  |
-| `revolution/kpad/KPAD` | `read_kpad_button` | 0x803F74A0 | 180 | parked, not written |  |
-| `revolution/kpad/KPAD` | `calc_acc` | 0x803F7560 | 180 | parked, not written |  |
-| `revolution/kpad/KPAD` | `calc_acc_horizon` | 0x803F7620 | 404 | parked, not written |  |
-| `revolution/kpad/KPAD` | `calc_acc_vertical` | 0x803F77C0 | 292 | parked, not written |  |
-| `revolution/kpad/KPAD` | `read_kpad_acc` | 0x803F78F0 | 1416 | parked, not written |  |
-| `revolution/kpad/KPAD` | `select_2obj_first` | 0x803F7E80 | 488 | parked, not written |  |
-| `revolution/kpad/KPAD` | `select_2obj_continue` | 0x803F8070 | 552 | parked, not written |  |
-| `revolution/kpad/KPAD` | `select_1obj_first` | 0x803F82A0 | 436 | parked, not written |  |
-| `revolution/kpad/KPAD` | `select_1obj_continue` | 0x803F8460 | 372 | parked, not written |  |
-| `revolution/kpad/KPAD` | `calc_dpd_variable` | 0x803F85E0 | 1492 | parked, not written |  |
-| `revolution/kpad/KPAD` | `read_kpad_dpd` | 0x803F8BC0 | 1212 | parked, not written |  |
-| `revolution/kpad/KPAD` | `clamp_stick_circle` | 0x803F9080 | 296 | parked, not written |  |
-| `revolution/kpad/KPAD` | `clamp_stick_cross` | 0x803F91B0 | 548 | parked, not written |  |
-| `revolution/kpad/KPAD` | `read_kpad_ext` | 0x803F93E0 | 4040 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiMplsSamplingCallback` | 0x803FA3B0 | 160 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADRead` | 0x803FA450 | 12 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiRead` | 0x803FA460 | 2056 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADInit` | 0x803FAC70 | 12 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADInitEx` | 0x803FAC80 | 1128 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiConnectCallback` | 0x803FB0F0 | 500 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADSetConnectCallback` | 0x803FB2F0 | 88 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiControlWbcCallback` | 0x803FB350 | 28 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiUpdateTempWbcCallback` | 0x803FB370 | 44 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADDisableDPD` | 0x803FB3A0 | 28 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADEnableDPD` | 0x803FB3C0 | 28 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiControlDpdCallback` | 0x803FB3E0 | 148 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiControlMplsCallback` | 0x803FB480 | 220 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADiSamplingCallback` | 0x803FB560 | 2500 | parked, not written |  |
-| `revolution/kpad/KPAD` | `KPADGetUnifiedWpadStatus` | 0x803FBF30 | 228 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `wpad_callback_func` | 0x803FC020 | 52 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `work_calibration` | 0x803FC060 | 308 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `KMPLSIsInit` | 0x803FC1A0 | 20 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `dpd_revise_scale` | 0x803FC1C0 | 284 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `move_mpls_orient` | 0x803FC2E0 | 432 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `revise_dir_acc` | 0x803FC490 | 684 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `revise_dir_dpd` | 0x803FC740 | 908 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `calc_mpls_dir` | 0x803FCAD0 | 704 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `get_mpls_data_x` | 0x803FCD90 | 232 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `get_mpls_data_y` | 0x803FCE80 | 232 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `get_mpls_data_z` | 0x803FCF70 | 232 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `read_mpls` | 0x803FD060 | 2752 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `set_calibration_data` | 0x803FDB20 | 416 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `KMPLSSetKpadRingBuffer` | 0x803FDCC0 | 36 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `KMPLSRead` | 0x803FDCF0 | 1068 | parked, not written |  |
-| `revolution/kpad/KMPLS` | `KMPLSSetSamplingCallback` | 0x803FE120 | 20 | parked, not written |  |
-| `revolution/kpad/KZMplsTestSub` | `__KMPLS_f2i` | 0x803FE140 | 68 | parked, not written |  |
-| `revolution/kpad/KZMplsTestSub` | `__KMPLS_normalize_Fxyz` | 0x803FE190 | 136 | parked, not written |  |
-| `revolution/kpad/KZMplsTestSub` | `__KMPLS_normalize_directionXYZ` | 0x803FE220 | 876 | parked, not written |  |
-| `revolution/kpad/KZMplsTestSub` | `__KMPLS_make_vec_dir` | 0x803FE590 | 776 | parked, not written |  |
-| `revolution/kpad/KZMplsTestSub` | `__KMPLS_mult_dir` | 0x803FE8A0 | 436 | parked, not written |  |
-| `revolution/kpad/KZMplsTestSub` | `__KMPLS_linear_Direction` | 0x803FEA60 | 228 | parked, not written |  |
+| `revolution/kpad/KPAD` | `KPADSetPosParam` | 0x803F70B0 | 28 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `reset_kpad` | 0x803F70D0 | 436 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADEnableAimingMode` | 0x803F7290 | 32 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADIsEnableAimingMode` | 0x803F72B0 | 24 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADGetSensorHeight` | 0x803F72D0 | 24 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `calc_button_repeat` | 0x803F72F0 | 424 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `read_kpad_button` | 0x803F74A0 | 180 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `calc_acc` | 0x803F7560 | 180 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `calc_acc_horizon` | 0x803F7620 | 404 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `calc_acc_vertical` | 0x803F77C0 | 292 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `read_kpad_acc` | 0x803F78F0 | 1416 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `select_2obj_first` | 0x803F7E80 | 488 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `select_2obj_continue` | 0x803F8070 | 552 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `select_1obj_first` | 0x803F82A0 | 436 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `select_1obj_continue` | 0x803F8460 | 372 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `calc_dpd_variable` | 0x803F85E0 | 1492 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `read_kpad_dpd` | 0x803F8BC0 | 1212 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `clamp_stick_circle` | 0x803F9080 | 296 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `clamp_stick_cross` | 0x803F91B0 | 548 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `read_kpad_ext` | 0x803F93E0 | 4040 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiMplsSamplingCallback` | 0x803FA3B0 | 160 | parked, 60.9% |  |
+| `revolution/kpad/KPAD` | `KPADRead` | 0x803FA450 | 12 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiRead` | 0x803FA460 | 2056 | parked, 98.5% |  |
+| `revolution/kpad/KPAD` | `KPADInit` | 0x803FAC70 | 12 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADInitEx` | 0x803FAC80 | 1128 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiConnectCallback` | 0x803FB0F0 | 500 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADSetConnectCallback` | 0x803FB2F0 | 88 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiControlWbcCallback` | 0x803FB350 | 28 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiUpdateTempWbcCallback` | 0x803FB370 | 44 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADDisableDPD` | 0x803FB3A0 | 28 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADEnableDPD` | 0x803FB3C0 | 28 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiControlDpdCallback` | 0x803FB3E0 | 148 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiControlMplsCallback` | 0x803FB480 | 220 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADiSamplingCallback` | 0x803FB560 | 2500 | parked, 100% |  |
+| `revolution/kpad/KPAD` | `KPADGetUnifiedWpadStatus` | 0x803FBF30 | 228 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `wpad_callback_func` | 0x803FC020 | 52 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `work_calibration` | 0x803FC060 | 308 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `KMPLSIsInit` | 0x803FC1A0 | 20 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `dpd_revise_scale` | 0x803FC1C0 | 284 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `move_mpls_orient` | 0x803FC2E0 | 432 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `revise_dir_acc` | 0x803FC490 | 684 | parked, 99.5% |  |
+| `revolution/kpad/KMPLS` | `revise_dir_dpd` | 0x803FC740 | 908 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `calc_mpls_dir` | 0x803FCAD0 | 704 | parked, 55.5% |  |
+| `revolution/kpad/KMPLS` | `get_mpls_data_x` | 0x803FCD90 | 232 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `get_mpls_data_y` | 0x803FCE80 | 232 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `get_mpls_data_z` | 0x803FCF70 | 232 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `read_mpls` | 0x803FD060 | 2752 | parked, 92.8% |  |
+| `revolution/kpad/KMPLS` | `set_calibration_data` | 0x803FDB20 | 416 | parked, 98.4% |  |
+| `revolution/kpad/KMPLS` | `KMPLSSetKpadRingBuffer` | 0x803FDCC0 | 36 | parked, 100% |  |
+| `revolution/kpad/KMPLS` | `KMPLSRead` | 0x803FDCF0 | 1068 | parked, 99.8% |  |
+| `revolution/kpad/KMPLS` | `KMPLSSetSamplingCallback` | 0x803FE120 | 20 | parked, 100% |  |
+| `revolution/kpad/KZMplsTestSub` | `__KMPLS_f2i` | 0x803FE140 | 68 | parked, 100% |  |
+| `revolution/kpad/KZMplsTestSub` | `__KMPLS_normalize_Fxyz` | 0x803FE190 | 136 | parked, 100% |  |
+| `revolution/kpad/KZMplsTestSub` | `__KMPLS_normalize_directionXYZ` | 0x803FE220 | 876 | parked, 95.6% |  |
+| `revolution/kpad/KZMplsTestSub` | `__KMPLS_make_vec_dir` | 0x803FE590 | 776 | parked, 79.0% |  |
+| `revolution/kpad/KZMplsTestSub` | `__KMPLS_mult_dir` | 0x803FE8A0 | 436 | parked, 100% |  |
+| `revolution/kpad/KZMplsTestSub` | `__KMPLS_linear_Direction` | 0x803FEA60 | 228 | parked, 100% |  |
 | `revolution/mix/mix` | `__MIXSetPan` | 0x803FEB50 | 180 | matched |  |
 | `revolution/mix/mix` | `__MIXGetVolume` | 0x803FEC10 | 60 | matched |  |
 | `revolution/mix/mix` | `MIXInit` | 0x803FEC50 | 276 | matched |  |
