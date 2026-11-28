@@ -507,7 +507,11 @@ FMOD_RESULT ChannelSoftware::getPaused( bool *paused ) {
     FMOD_RESULT result;
     bool active;
 
-    mDSPHead->getActive( &active );
+    result = mDSPHead->getActive( &active );
+    if ( result != FMOD_OK ) {
+        return result;
+    }
+
     if ( !active ) {
         *paused = true;
         return FMOD_OK;
@@ -825,7 +829,7 @@ FMOD_RESULT ChannelSoftware::setFrequency( float frequency ) {
 // 0x8045B478
 FMOD_RESULT ChannelSoftware::setPan( float panval, float fbpan ) {
     int numchannels;
-    float pan = 0.5f * ( 1.0f + panval );
+    float pan = ( 1.0f + panval ) / 2.0f;
     float l, r;
     unsigned int channelmask = 0;
 
