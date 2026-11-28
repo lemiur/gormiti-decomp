@@ -10,6 +10,9 @@ extern "C" {
 /* Sets whether Z buffering occurs before or after texturing. */
 extern void _rwDlRenderStateSetZCompLoc(int zBeforeTex);
 
+/* Flushes pending texture raster state to GX. */
+extern void _rwDlTextureRasterFlush(void);
+
 #ifdef __cplusplus
 }
 #endif
