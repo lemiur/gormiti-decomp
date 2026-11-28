@@ -100,7 +100,7 @@ void __HBMSYNResetAllControllers(HBMSYNSYNTH* synth) {
         __HBMSYNProgramChange(synth, midiChannel, 0);
         __HBMSYNResetController(synth, midiChannel);
     }
-} // no copy in retail
+} // 0x803731C0
 
 /*
  * __HBMSYNNoteOff
@@ -183,7 +183,7 @@ static void __HBMSYNNoteOn(HBMSYNSYNTH* synth, u8 midiChannel, u8 keyNum,
     else {
         __HBMSYNNoteOff(synth, midiChannel, keyNum);
     }
-} // no copy in retail
+} // 0x803732A0
 
 /*
  * __HBMSYNMidiIn
@@ -226,7 +226,7 @@ static void __HBMSYNMidiIn(HBMSYNSYNTH* synth, u8* input) {
         __HBMSYNProgramChange(synth, midiChannel, _2ndByte);
         break;
     }
-} // no copy in retail
+} // 0x803734D0
 
 /*
  * __HBMSYNRunInputBufferEvents
@@ -240,7 +240,7 @@ void __HBMSYNRunInputBufferEvents(HBMSYNSYNTH* synth) {
     }
 
     synth->inputPosition = *synth->input;
-} // no copy in retail
+} // 0x803735F0
 
 /*
  * __HBMSYNGetWavetableData

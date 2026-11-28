@@ -294,7 +294,7 @@ static void __HBMSEQInitTracks(HBMSEQSEQUENCE* sequence, u8* read, int tracks) {
             goto next_chunk;
         }
     }
-} // no copy in retail
+} // 0x80374430
 
 /*
  * __HBMSEQReadHeader
@@ -340,7 +340,7 @@ static void __HBMSEQReadHeader(HBMSEQSEQUENCE* sequence, u8* midiStream) {
     }
 
     sequence->tracksRunning = sequence->nTracks;
-} // no copy in retail
+} // 0x80374550
 
 /*
  * HBMSEQInit

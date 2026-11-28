@@ -17,7 +17,7 @@ bool Controller::sSetInfoAsync[WPAD_MAX_CONTROLLERS];
  * getChan
  *
  * The channel the controller was created for. Every caller in the unit expands
- * it, so the object has no out-of-line copy (0x803B66F0 has none).
+ * it, so the object has no out-of-line copy (retail has none).
  */
 inline int Controller::getChan() const {
     return mHBController.chan;

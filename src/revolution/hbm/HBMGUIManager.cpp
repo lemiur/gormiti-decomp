@@ -28,7 +28,7 @@ static bool is_visible(nw4hbm::lyt::Pane* pPane);
  * pane) line in the menu's own vertex format.
  */
 static void drawLine_(f32 x0, f32 y0, f32 x1, f32 y1, f32 z, u8 uWidth, GXColor& rColor) {
-    // R36: an unused static const in the reference; its storage is retail's 1.0f at .rodata 0x803DE934.
+    // R36: an unused static const in the reference; its storage is retail's 1.0f at .rodata 0x8050F4DC.
     static const f32 cubeScale = 1.0f;
 
     GXClearVtxDesc();
@@ -60,7 +60,7 @@ static void drawLine_(f32 x0, f32 y0, f32 x1, f32 y1, f32 z, u8 uWidth, GXColor&
     GXPosition3f32(x1, y1, z);
     GXColor1u32(*reinterpret_cast<u32*>(&rColor));
     GXEnd();
-} // no copy in retail
+} // 0x80351810
 
 /*
  * Component::update

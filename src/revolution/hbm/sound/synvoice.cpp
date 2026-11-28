@@ -36,7 +36,7 @@ void __HBMSYNClearVoiceReferences(void* p) {
 
     voice->synth = NULL;
     synth->notes--;
-} // no copy in retail
+} // 0x80374280
 
 /*
  * __HBMSYNSetVoiceToRelease
@@ -45,7 +45,7 @@ void __HBMSYNSetVoiceToRelease(HBMSYNVOICE* voice) {
     assert(voice);
 
     voice->veState = VolEnvState_Release;
-} // no copy in retail
+} // 0x80374330
 
 /*
  * __HBMSYNServiceVoice
@@ -79,4 +79,4 @@ void __HBMSYNServiceVoice(int i) {
         __HBMSYNUpdateMix(voice);
         __HBMSYNUpdateSrc(voice);
     }
-} // no copy in retail
+} // 0x80374340

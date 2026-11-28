@@ -200,7 +200,7 @@ int CalcLineRectImpl(ut::Rect* pRect, ut::TextWriterBase<CharT>* pTextWriter, co
     } else {
         return static_cast<const CharT*>(reader.GetCurrentPos()) - str;
     }
-} // no copy in retail
+} // 0x80365B80
 
 /*
  * CalcStringRect
@@ -251,7 +251,7 @@ void CalcStringRectImpl(ut::Rect* pRect, ut::TextWriterBase<CharT>* pTextWriter,
         pRect->right = ut::Max(pRect->right, rect.right);
         pRect->bottom = ut::Max(pRect->bottom, rect.bottom);
     } while (remain > 0);
-} // no copy in retail
+} // 0x80366220
 
 } // namespace
 

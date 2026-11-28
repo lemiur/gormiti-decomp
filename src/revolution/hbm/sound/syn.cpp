@@ -65,7 +65,7 @@ static void __HBMSYNRemoveSynthFromList(HBMSYNSYNTH* synth) {
     __HBMSYNSynthList = tempHead;
 
     OSRestoreInterrupts(intrStatus);
-} // no copy in retail
+} // 0x80372D40
 
 /*
  * HBMSYNInit

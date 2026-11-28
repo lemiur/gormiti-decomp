@@ -171,7 +171,7 @@ static void __HBMSYNSetupAdpcm(HBMSYNVOICE* voice) {
 
         axvpb->sync |= AX_PBSYNC_ADDR | AX_PBSYNC_ADPCM;
     }
-} // no copy in retail
+} // 0x80373E00
 
 /*
  * __HBMSYNSetupPcm16
@@ -271,7 +271,7 @@ static void __HBMSYNSetupPcm16(HBMSYNVOICE* voice) {
         | AX_PBSYNC_END_ADDR | AX_PBSYNC_CURR_ADDR);
 
     axvpb->sync |= AX_PBSYNC_ADDR | AX_PBSYNC_ADPCM;
-} // no copy in retail
+} // 0x80374020
 
 /*
  * __HBMSYNSetupPcm8
@@ -371,7 +371,7 @@ static void __HBMSYNSetupPcm8(HBMSYNVOICE* voice) {
         | AX_PBSYNC_END_ADDR | AX_PBSYNC_CURR_ADDR);
 
     axvpb->sync |= AX_PBSYNC_ADDR | AX_PBSYNC_ADPCM;
-} // no copy in retail
+} // 0x80374130
 
 /*
  * __HBMSYNSetupSample
@@ -396,4 +396,4 @@ void __HBMSYNSetupSample(HBMSYNVOICE* voice) {
         assert(FALSE && "unknown sample format");
         break;
     }
-} // no copy in retail
+} // 0x80374240

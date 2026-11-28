@@ -22,7 +22,7 @@ void __HBMSYNSetupVolume(HBMSYNVOICE* voice) {
     assert(voice);
 
     voice->attn = voice->region->attn + __HBMSYNVolumeAttenuation[voice->keyVel];
-} // no copy in retail
+} // 0x80373A40
 
 /*
  * __HBMSYNSetupPan
@@ -31,14 +31,14 @@ void __HBMSYNSetupPan(HBMSYNVOICE* voice) {
     assert(voice);
 
     voice->pan = voice->synth->pan[voice->midiChannel];
-} // no copy in retail
+} // 0x80373A70
 
 /*
  * __HBMSYNGetVoiceInput
  */
 s32 __HBMSYNGetVoiceInput(HBMSYNVOICE* voice) {
     return (voice->attn + voice->veAttn) >> 16;
-} // no copy in retail
+} // 0x80373A90
 
 /*
  * __HBMSYNGetVoiceFader
@@ -47,7 +47,7 @@ s32 __HBMSYNGetVoiceFader(HBMSYNVOICE* voice) {
     return (voice->synth->masterVolume
                + voice->synth->volAttn[voice->midiChannel])
         >> 16;
-} // no copy in retail
+} // 0x80373AB0
 
 /*
  * __HBMSYNUpdateMix
@@ -58,4 +58,4 @@ void __HBMSYNUpdateMix(HBMSYNVOICE* voice) {
         voice->synth->auxAAttn[voice->midiChannel] >> 16);
     HBMMIXSetFader(voice->axvpb, __HBMSYNGetVoiceFader(voice));
     HBMMIXSetPan(voice->axvpb, voice->synth->pan[voice->midiChannel]);
-} // no copy in retail
+} // 0x80373AE0

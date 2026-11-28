@@ -201,7 +201,7 @@ f32 __HBMSYNGetRelativePitch(HBMSYNVOICE* voice) {
     else {
         return 1.0f;
     }
-} // no copy in retail
+} // 0x80373B80
 
 /*
  * __HBMSYNSetupPitch
@@ -212,7 +212,7 @@ void __HBMSYNSetupPitch(HBMSYNVOICE* voice) {
     voice->cents = (voice->keyNum - voice->region->unityNote) * 100;
     voice->cents += voice->region->fineTune;
     voice->cents <<= 16;
-} // no copy in retail
+} // 0x80373C90
 
 /*
  * __HBMSYNSetupSrc
@@ -236,7 +236,7 @@ void __HBMSYNSetupSrc(HBMSYNVOICE* voice) {
 
     voice->axvpb->sync &= ~AX_PBSYNC_SRC_RATIO;
     voice->axvpb->sync |= AX_PBSYNC_SELECT | AX_PBSYNC_SRC;
-} // no copy in retail
+} // 0x80373D00
 
 /*
  * __HBMSYNUpdateSrc
@@ -246,4 +246,4 @@ void __HBMSYNUpdateSrc(HBMSYNVOICE* voice) {
 
     *(u32*)&voice->axvpb->pb.src.ratioHi = ratio;
     voice->axvpb->sync |= AX_PBSYNC_SRC_RATIO;
-} // no copy in retail
+} // 0x80373DA0

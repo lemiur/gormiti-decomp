@@ -74,7 +74,7 @@ void __HBMSYNSetupVolumeEnvelope(HBMSYNVOICE* voice) {
 
     voice->veSustain = voice->art->eg1Sustain;
     voice->veRelease = voice->art->eg1Release;
-} // no copy in retail
+} // 0x80373660
 
 /*
  * __HBMSYNRunVolumeEnvelope
@@ -122,4 +122,4 @@ void __HBMSYNRunVolumeEnvelope(HBMSYNVOICE* voice) {
 
         break;
     }
-} // no copy in retail
+} // 0x80373930

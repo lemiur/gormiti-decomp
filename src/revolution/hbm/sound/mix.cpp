@@ -119,7 +119,7 @@ static void __HBMMIXSetPan(HBMMIXChannel* channel) {
         channel->l1 = 0;
         channel->r1 = 0;
     }
-} // no copy in retail
+} // 0x803713F0
 
 /*
  * __HBMMIXResetChannel
