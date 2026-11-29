@@ -15,8 +15,9 @@ don't make it readable. Every function must pass the reader test of the `decomp-
 programmer on the original team have typed this? Source that matches through tricks (a fakematch) is not a
 match.
 
-The skills (`matcher`, `wall-identifier`, `helper-recovery`, `permute`, `orchestrator`) use the generic verbs
-defined in the project adapter (`docs/tools.md`).
+The skills (`decomp-code-rules`, `matcher`, `wall-identifier`, `helper-recovery`, `permute`, `orchestrator`) are in
+`.claude/skills/` (Claude Code loads them from there; other agents read each `SKILL.md` as a file) and use the generic
+verbs defined in the project adapter (`docs/tools.md`).
 
 This project follows the practices of its sibling, the Silent Hill: Shattered Memories decomp ("SHSM", Wii,
 `R5WEA4`, the same Climax engine family and the same FMOD Ex and RenderWare builds). Rulings below that carry a date
@@ -24,8 +25,10 @@ were made by the user in SHSM and carried over; they apply here unchanged unless
 
 ## Working one function
 
-Run everything from the repository root. Build the tools once with `tools\build_c.cmd` (CMake and Visual Studio
-2022; executables in `build/tools/`). Every tool prints its options with `--help`; the full verb table (all tools,
+Run everything from the repository root. On a fresh clone, with the game files in `orig/GORMITI/`, run
+`tools\bootstrap.cmd` once: it builds the tools with `tools\build_c.cmd` (CMake and Visual Studio 2022; executables in
+`build/tools/`), installs the pinned toolchain and compilers and derives the target (`doctor.exe --fix toolchain
+orig`), and configures the build. Every tool prints its options with `--help`; the full verb table (all tools,
 all flags) is `docs/tools.md`; compiler flags and per-library profiles are `docs/toolchain.md` (read only your
 library's row). The handful a matcher needs:
 
@@ -113,7 +116,8 @@ ported units of each library.
    `readelf --debug-dump`, through a Haiku agent for anything large (the ELFs are 21 to 26 MB).
 3. Public Wii decomps for RVL SDK, HBM, MSL, the Metrowerks runtime and MetroTRK names, text and unit layout (the
    reference-first ruling below). This game's SDK is the December 2009 drop (banners `0x4302_145`), later than SHSM's.
-4. **SHSM's matched source** (`E:\Silent Hill Shattered Memories`, the `main` branch), a secondary reference for the
+4. **SHSM's matched source** (its `main` branch, from a local checkout where one is available; without one, the files
+   already ported here, which name their SHSM unit in a `// Reference: SHSM` header, stand in for it), a secondary reference for the
    code the two games share: FMOD Ex and the Event system, RenderWare Graphics, zlib, the Climax engine, and the SDK
    and runtime units. Where `sibling.exe` (in SHSM) pairs a function with this game's by identical normalised bodies,
    SHSM's matched source is the starting point; it is brought to this project's unit paths, names and layouts (this
@@ -465,7 +469,7 @@ file>)`.
 - **Never run `git worktree remove` on a nested worktree whose directories are NTFS junctions into a parent
   checkout.** The removal follows the junctions and deletes their targets. Remove each junction first with
   `cmd /c rmdir <junction>`, which deletes only the link, then remove the worktree. `build/tools/slot.exe remove
-  <slot>` performs that procedure (lane worktrees default to `E:/gormiti-wt/slotN`).
+  <slot>` performs that procedure (lane worktrees default to `<checkout>-wt/slotN` beside the checkout; `SHSM_WT_BASE` overrides the base).
 - Preserve concurrent changes: stage only your own unit of work, and never commit build state. Commit messages
   name the change (`match: reconstruct CThing::Method`, `tools: verify relocation targets`) and end with
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.

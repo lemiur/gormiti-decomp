@@ -1,6 +1,6 @@
 # Porting from SHSM
 
-How much of SHSM's matched source (`E:\Silent Hill Shattered Memories`, branch `main`) carries over to this
+How much of SHSM's matched source (branch `main`, from a local checkout) carries over to this
 project, which units are directly portable, and the procedure for porting one. SHSM is reference source item 4 in
 `AGENTS.md`; this game's DWARF and the gate decide.
 
