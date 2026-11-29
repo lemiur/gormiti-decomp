@@ -34,6 +34,9 @@ char *dt_tool_url(AvpArena *a, const char *tool, const char *tag, const char *sy
     if (strcmp(tool, "objdiff-cli") == 0)
         return avp_sprintf(a, "https://github.com/encounter/objdiff/releases/download/%s/objdiff-cli-%s-%s%s", tag, sys,
                            norm_arch(machine), suffix);
+    if (strcmp(tool, "ninja") == 0) /* not in the Python's table (D-download_tool-5) */
+        return avp_sprintf(a, "https://github.com/ninja-build/ninja/releases/download/%s/ninja-%s.zip", tag,
+                           windows ? "win" : darwin ? "mac" : strcmp(machine, "aarch64") == 0 ? "linux-aarch64" : "linux");
     if (strcmp(tool, "sjiswrap") == 0)
         return avp_sprintf(a, "https://github.com/encounter/sjiswrap/releases/download/%s/sjiswrap-windows-x86.exe", tag);
     if (strcmp(tool, "wibo") == 0)

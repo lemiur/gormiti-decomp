@@ -6,7 +6,20 @@ same Climax engine family, same FMOD Ex and RenderWare builds) until a unit of t
 
 ## Pinned tools
 
-**Toolchain** (pinned; binaries are gitignored and were copied from the SHSM checkout, versions recorded here):
+**Getting them.** A fresh clone gets every tool below and the compilers with one command, after the C tools are
+built (`tools\bootstrap.cmd` runs the three steps: `tools\build_c.cmd`, then
+`build\tools\doctor.exe --fix toolchain orig`, then `build\tools\configure.exe`):
+`build/tools/doctor.exe --fix toolchain` downloads what `tools/bin/` and `tools/compilers/` lack from the URLs below
+and checks each download against its pin before anything is written (an executable's sha256, a zip's sha256, and
+for the compilers zip the sha256 of every pinned file in it); a file that is already there with its pinned hash is
+kept, one with another hash is refused ("move it away first"), never replaced. It is idempotent: a second run
+downloads nothing. `build/tools/doctor.exe --fix orig` then checks the game files against the sha1 table of
+`orig/INVENTORY.md` (they are never downloaded: copy them in from the source archive) and derives the gate target
+`orig/GORMITI/sys/main.dol` from `GormitiFinal.elf` with `dtk elf2dol`, checked against `config/GORMITI/build.sha1`.
+`SHSM_DOWNLOAD_TOOL_MIRROR` (a folder holding the assets at their URL paths, or an `http://host:port` server)
+replaces the network for a rehearsal or an offline machine (`tools/c/tools/download_tool/DEVIATIONS.md`).
+
+**Toolchain** (pinned; binaries are gitignored, versions recorded here):
 The pins below are the table `build/tools/doctor.exe` checks (`tools/c/tools/doctor/doctor_checks.c`).
 - decomp-toolkit v1.8.4: `tools/bin/dtk.exe`, from
   https://github.com/encounter/decomp-toolkit/releases/download/v1.8.4/dtk-windows-x86_64.exe
@@ -18,25 +31,62 @@ The pins below are the table `build/tools/doctor.exe` checks (`tools/c/tools/doc
   https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip
   (sha256 `07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65`).
 - gc-wii-binutils 2.42-2: `tools/bin/binutils/` (`powerpc-eabi-*`; the assembler step, and `readelf` for the
-  importer), from the release asset 2.42-2 `windows-x86_64.zip` (sha256 `bd95bd57607efb45c437e97b77ec199073e242869027eb72196b0720611bb1c1`).
-- sjiswrap v1.2.2: `tools/bin/sjiswrap.exe`, the release asset v1.2.2 `sjiswrap-windows-x86.exe`
-  (sha256 `01d50fa1148cfc3c3b16658c6c9b1c0d9f5324cde79ed6c09ef8353af9d63adf`).
+  importer), from the release asset 2.42-2 `windows-x86_64.zip`,
+  https://github.com/encounter/gc-wii-binutils/releases/download/2.42-2/windows-x86_64.zip
+  (sha256 `bd95bd57607efb45c437e97b77ec199073e242869027eb72196b0720611bb1c1`).
   The build uses the copies in `tools/bin/` (`configure.py` pins them). Tools that run binutils outside the build
   (`permute`, `doctor`'s optional binutils check) look in `build/binutils`, the path the pin table names:
   `build/tools/doctor.exe --fix binutils` downloads the pinned release there, or copy `tools/bin/binutils`.
+- sjiswrap v1.2.2: `tools/bin/sjiswrap.exe`, the release asset v1.2.2 `sjiswrap-windows-x86.exe`,
+  https://github.com/encounter/sjiswrap/releases/download/v1.2.2/sjiswrap-windows-x86.exe
+  (sha256 `01d50fa1148cfc3c3b16658c6c9b1c0d9f5324cde79ed6c09ef8353af9d63adf`).
 - decomp-permuter (optional): https://github.com/simonlindholm/decomp-permuter at commit
   `059609d4aec73eb0650726772954e1ad575825f8`, cloned into `tools/permuter/` (gitignored), with the Python packages
   `toml`, `Levenshtein` and `capstone` in a venv at `tools/venv/` (gitignored; `build/tools/doctor.exe --fix`, which runs
   `pip install toml Levenshtein capstone`). An external tool, not a project tool.
 - The gate target `orig/GORMITI/sys/main.dol`, sha1 `1ee4a081a067879913c917b865980a2500067eb8` (`orig/INVENTORY.md`).
-- CodeWarrior: `tools/compilers/Wii/{0x4201_127,1.0RC1,1.0a,1.0,1.1,1.3,1.5,1.6,1.7}` and `tools/compilers/GC/{2.7,3.0a3,3.0a5,3.0a5.2,...}`
-  (`tools/compilers/info.txt` lists the build numbers). Required by `doctor`: `Wii/1.0`, `Wii/1.0a`, `GC/3.0a5`. Linker: `Wii/1.0` mwldeppc.
+- CodeWarrior: the compilers zip 20251118 (`configure.py`'s `compilers_tag`), https://files.decomp.dev/compilers_20251118.zip,
+  unpacked into `tools/compilers/` (`GC/`, `Wii/`, `info.txt`, which lists the build numbers):
+  `tools/compilers/Wii/{0x4201_127,1.0RC1,1.0a,1.0,1.1,1.3,1.5,1.6,1.7}` and `tools/compilers/GC/{2.7,3.0a3,3.0a5,3.0a5.2,...}`.
+  Required by `doctor` (every version `configure.py` names): `Wii/1.0`, `Wii/1.0a`, `Wii/1.1`, `GC/3.0a5`,
+  `GC/3.0a5.2`. Linker: `Wii/1.0` mwldeppc. The zip itself is not pinned; the files of the required versions are
+  (below), so a zip revision that changes one is refused.
 - Scaffold: dtk-template at commit `95a941f755919ebe50c1725a4ce73524470e7a02` (as taken by SHSM's first commit), with its
   generator replaced by the C tools ported from SHSM (`tools/c`, built by `tools/build_c.cmd` with CMake and Visual
   Studio 2022 into `build/tools/`): `build/tools/configure.exe` reads `configure.py` (it is not run by Python) and
   writes `build.ninja`, `objdiff.json` and `compile_commands.json`. `configure.py` picks up `tools/bin/*`,
   `tools/bin/binutils` and `tools/compilers` automatically. The C tools take the game ID from the CMake cache variable
   `SHSM_GAME_ID` (default `GORMITI`) and the hash contract from `config/GORMITI/build.sha1`.
+
+**Compiler pins** (the `compilers:` entries of the pin table): the sha256 of each file `doctor` checks under
+`tools/compilers/`, taken from the copies this project's matches were made with (believed to be those of the
+20251118 zip; `--fix toolchain` refuses a zip whose copy differs, and prints the zip's own sha256 for the record).
+`doctor`'s required `compilers` line checks the same hashes.
+
+| file | sha256 |
+|---|---|
+| `Wii/1.0/mwcceppc.exe` | `88b1cb542abc17a99f1087cbfc1daa4b5da2ef5ea8204410b7d766ce08ec3e71` |
+| `Wii/1.0/mwldeppc.exe` | `511f03933dd01562ebd3174a403862ef55c20371b0ea25ef454829c28a7643dd` |
+| `Wii/1.0/mwasmeppc.exe` | `ebdcef2c85b286c80abcc6274e321ccc83513f7312ff5d176e58ed25b23072f5` |
+| `Wii/1.0/lmgr8c.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
+| `Wii/1.0a/mwcceppc.exe` | `edc130f6843d61f1374d071c820bcc5bf20acb7cc50733bd95bb189636214e54` |
+| `Wii/1.0a/mwldeppc.exe` | `4abefbf70c469e721de57624e413cd299a9e1bc10b8954021ba3963274aa14ac` |
+| `Wii/1.0a/mwasmeppc.exe` | `e6913e71b836b12c59c7823688ac568c05ef8c5b63cfe3ae3c19582f395ae8aa` |
+| `Wii/1.0a/lmgr8c.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
+| `Wii/1.1/mwcceppc.exe` | `14f99570099c6ddee35759d7f9f668ee014c460758f89e0cdf2a51f8f4d8fbe5` |
+| `Wii/1.1/mwldeppc.exe` | `ad6746c6add523db1893c7351e27c535cf608d539313f8936b02df896bbc5a76` |
+| `Wii/1.1/mwasmeppc.exe` | `ebed00bb423c71a34e9aa4f52897e2d691c9f8e67a2403b1c246872049fd820c` |
+| `Wii/1.1/lmgr8c.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
+| `GC/3.0a5/mwcceppc.exe` | `3e7b352594acd0657995962139b6c51d2a194dd7875d3dd3809d4511cfc54ba1` |
+| `GC/3.0a5/mwldeppc.exe` | `92087f56db8bc0c8bc61caac2ec3309a5c8bf3745cb19c7c125283b55758925c` |
+| `GC/3.0a5/mwasmeppc.exe` | `c91357746ab1672bb4cbef21e3e0faf33c81f2f32857df4aa97f1cf26692eb01` |
+| `GC/3.0a5/lmgr8c.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
+| `GC/3.0a5/lmgr326b.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
+| `GC/3.0a5.2/mwcceppc.exe` | `bfa9fd1794736e0aaa937ad8786956b2bc5cd7fddcc6fe20af45798812e1918d` |
+| `GC/3.0a5.2/mwldeppc.exe` | `92087f56db8bc0c8bc61caac2ec3309a5c8bf3745cb19c7c125283b55758925c` |
+| `GC/3.0a5.2/mwasmeppc.exe` | `c91357746ab1672bb4cbef21e3e0faf33c81f2f32857df4aa97f1cf26692eb01` |
+| `GC/3.0a5.2/lmgr8c.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
+| `GC/3.0a5.2/lmgr326b.dll` | `9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0` |
 
 ## What the debug information says
 - DWARF 2 in all three ELFs (`.debug_info`, `.debug_line`, `.debug_loc`, `.debug_pubnames`). dtk's `dwarf dump`

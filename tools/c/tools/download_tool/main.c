@@ -1,7 +1,8 @@
 /* download_tool.exe: front end of tools/c/tools/download_tool (a port of python tools/download_tool.py).
  *
  * Test seam (C side only): when SHSM_DOWNLOAD_TOOL_MIRROR is set to "http://host:port", the request goes to that server
- * with the path of the real URL, and the system proxy is not used. The progress line still names the real URL. */
+ * with the path of the real URL, and the system proxy is not used; any other value names a local mirror directory
+ * holding the files at the real URLs' paths (dt_get). The progress line still names the real URL. */
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -45,17 +46,6 @@ static bool data(void *ctx, const void *p, size_t n) {
     return true;
 }
 
-/* The URL the request really goes to: the real one, or the test mirror with the real URL's path. */
-static const char *fetch_url(AvpArena *a, const char *url, bool *no_proxy) {
-    const char *mirror = getenv("SHSM_DOWNLOAD_TOOL_MIRROR");
-    *no_proxy = false;
-    if (!mirror || !*mirror) return url;
-    const char *p = strstr(url, "://");
-    p = p ? strchr(p + 3, '/') : NULL;
-    *no_proxy = true;
-    return avp_sprintf(a, "%s%s", mirror, p ? p : "/");
-}
-
 static int run(int argc, char **argv) {
     AvpArena *a = avp_arena();
     AvpArgParser *p = avp_args_parser(a, &(AvpArgParserDesc){.prog = "download_tool.exe"});
@@ -76,11 +66,9 @@ static int run(int argc, char **argv) {
     memset(&d, 0, sizeof d);
     d.output = output;
     d.is_zip = strlen(url) >= 4 && strcmp(url + strlen(url) - 4, ".zip") == 0;
-    bool no_proxy;
-    const char *target = fetch_url(a, url, &no_proxy);
     DtHttpResult r;
     DtSink sink = {begin, data, &d};
-    if (!dt_http_get(target, no_proxy, &sink, &r)) {
+    if (!dt_get(a, url, &sink, &r)) {
         if (d.failed) {
             if (d.file) avp_fclose(d.file);
             shsm_py_traceback_io(SCRIPT);

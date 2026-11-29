@@ -7,9 +7,10 @@
 
 #define A avp_arena()
 #define FMT(...) ((char *)avp_pyfmt(A, __VA_ARGS__).p)
+#define say doctor_say
 
 /* print(msg, file=out, flush=True) */
-static void say(AvpBuf *out, const char *msg) {
+void doctor_say(AvpBuf *out, const char *msg) {
     if (out) {
         avp_buf_putz(out, msg);
         avp_buf_putc(out, '\n');
@@ -33,13 +34,13 @@ i64 doctor_fix_run(void *ctx, const char *const *argv, size_t argc, const char *
     return r.returncode;
 }
 
-static bool step(DoctorFixer *f, const char *const *cmd, size_t n) {
+bool doctor_fix_step(DoctorFixer *f, const char *const *cmd, size_t n) {
     say(f->out, FMT("$ %s", avp_list2cmdline_n(A, cmd, n)));
     i64 rc = f->runner(f->runner_ctx, cmd, n, f->d->root);
     if (rc != 0) say(f->out, FMT("FAILED (exit %d): stopped", rc));
     return rc == 0;
 }
-#define STEP(f, ...) step((f), (const char *const[]){__VA_ARGS__}, sizeof((const char *const[]){__VA_ARGS__}) / sizeof(char *))
+#define STEP(f, ...) doctor_fix_step((f),(const char *const[]){__VA_ARGS__}, sizeof((const char *const[]){__VA_ARGS__}) / sizeof(char *))
 
 static bool fix_venv(DoctorFixer *f) {
     const char *root = f->d->root;
@@ -107,7 +108,11 @@ bool doctor_fix(DoctorFixer *f, const char *const *components, size_t n) {
     for (size_t i = 0; i < n; i++) {
         const char *comp = components[i];
         say(f->out, FMT("== %s", comp));
-        bool r = !strcmp(comp, "venv") ? fix_venv(f) : !strcmp(comp, "permuter") ? fix_permuter(f) : fix_binutils(f);
+        bool r = !strcmp(comp, "toolchain") ? doctor_fix_toolchain(f)
+                 : !strcmp(comp, "orig")    ? doctor_fix_orig(f)
+                 : !strcmp(comp, "venv")    ? fix_venv(f)
+                 : !strcmp(comp, "permuter") ? fix_permuter(f)
+                                             : fix_binutils(f);
         ok = r && ok;
     }
     return ok;

@@ -30,9 +30,42 @@ const DoctorPin doctor_pins[] = {
      .url = "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip",
      .zip_sha256 = "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65"},
     {.key = "binutils", .path = "build/binutils", .version = "2.42-2", .asset = "windows-x86_64.zip",
+     .url = "https://github.com/encounter/gc-wii-binutils/releases/download/2.42-2/windows-x86_64.zip",
      .zip_sha256 = "bd95bd57607efb45c437e97b77ec199073e242869027eb72196b0720611bb1c1"},
     {.key = "sjiswrap", .path = "tools/bin/sjiswrap.exe", .version = "v1.2.2", .asset = "sjiswrap-windows-x86.exe",
+     .url = "https://github.com/encounter/sjiswrap/releases/download/v1.2.2/sjiswrap-windows-x86.exe",
      .sha256 = "01d50fa1148cfc3c3b16658c6c9b1c0d9f5324cde79ed6c09ef8353af9d63adf"},
+    /* The compilers zip (configure.py's compilers_tag). The zip itself is not pinned; the files the build runs are,
+     * each by the sha256 of the copy the project was built with, so a zip revision that changes one is refused. */
+    {.key = "compilers", .path = "tools/compilers", .version = "20251118",
+     .url = "https://files.decomp.dev/compilers_20251118.zip"},
+#define CW(dir, file, hash) {.key = "compilers:" dir "/" file, .path = "tools/compilers/" dir "/" file, .sha256 = hash, \
+                             .from = "compilers"}
+#define LMGR "9fe9d8939383ffec02752b86f7b18b8005426bac021c9066e64a5c220ed863b0" /* the license stub, one file everywhere */
+    CW("Wii/1.0", "mwcceppc.exe", "88b1cb542abc17a99f1087cbfc1daa4b5da2ef5ea8204410b7d766ce08ec3e71"),
+    CW("Wii/1.0", "mwldeppc.exe", "511f03933dd01562ebd3174a403862ef55c20371b0ea25ef454829c28a7643dd"),
+    CW("Wii/1.0", "mwasmeppc.exe", "ebdcef2c85b286c80abcc6274e321ccc83513f7312ff5d176e58ed25b23072f5"),
+    CW("Wii/1.0", "lmgr8c.dll", LMGR),
+    CW("Wii/1.0a", "mwcceppc.exe", "edc130f6843d61f1374d071c820bcc5bf20acb7cc50733bd95bb189636214e54"),
+    CW("Wii/1.0a", "mwldeppc.exe", "4abefbf70c469e721de57624e413cd299a9e1bc10b8954021ba3963274aa14ac"),
+    CW("Wii/1.0a", "mwasmeppc.exe", "e6913e71b836b12c59c7823688ac568c05ef8c5b63cfe3ae3c19582f395ae8aa"),
+    CW("Wii/1.0a", "lmgr8c.dll", LMGR),
+    CW("Wii/1.1", "mwcceppc.exe", "14f99570099c6ddee35759d7f9f668ee014c460758f89e0cdf2a51f8f4d8fbe5"),
+    CW("Wii/1.1", "mwldeppc.exe", "ad6746c6add523db1893c7351e27c535cf608d539313f8936b02df896bbc5a76"),
+    CW("Wii/1.1", "mwasmeppc.exe", "ebed00bb423c71a34e9aa4f52897e2d691c9f8e67a2403b1c246872049fd820c"),
+    CW("Wii/1.1", "lmgr8c.dll", LMGR),
+    CW("GC/3.0a5", "mwcceppc.exe", "3e7b352594acd0657995962139b6c51d2a194dd7875d3dd3809d4511cfc54ba1"),
+    CW("GC/3.0a5", "mwldeppc.exe", "92087f56db8bc0c8bc61caac2ec3309a5c8bf3745cb19c7c125283b55758925c"),
+    CW("GC/3.0a5", "mwasmeppc.exe", "c91357746ab1672bb4cbef21e3e0faf33c81f2f32857df4aa97f1cf26692eb01"),
+    CW("GC/3.0a5", "lmgr8c.dll", LMGR),
+    CW("GC/3.0a5", "lmgr326b.dll", LMGR),
+    CW("GC/3.0a5.2", "mwcceppc.exe", "bfa9fd1794736e0aaa937ad8786956b2bc5cd7fddcc6fe20af45798812e1918d"),
+    CW("GC/3.0a5.2", "mwldeppc.exe", "92087f56db8bc0c8bc61caac2ec3309a5c8bf3745cb19c7c125283b55758925c"),
+    CW("GC/3.0a5.2", "mwasmeppc.exe", "c91357746ab1672bb4cbef21e3e0faf33c81f2f32857df4aa97f1cf26692eb01"),
+    CW("GC/3.0a5.2", "lmgr8c.dll", LMGR),
+    CW("GC/3.0a5.2", "lmgr326b.dll", LMGR),
+#undef CW
+#undef LMGR
     {.key = "permuter", .path = "tools/permuter", .url = "https://github.com/simonlindholm/decomp-permuter",
      .commit = "059609d4aec73eb0650726772954e1ad575825f8"},
     {.key = "venv", .path = "tools/venv", .packages = venv_packages},
@@ -46,15 +79,16 @@ const DoctorPin *doctor_pin(const char *key) {
     return NULL;
 }
 
-const char *const doctor_compilers_required[] = {"Wii/1.0", "Wii/1.0a", "GC/3.0a5", NULL}; /* used by configure.py */
-const char *const doctor_compilers_optional[] = {"Wii/1.0RC1", "Wii/1.1", "Wii/1.3", "Wii/1.5", "Wii/1.6", "Wii/1.7",
-                                                 "Wii/0x4201_127", "GC/2.7", "GC/3.0a3", "GC/3.0a5.2", NULL};
+/* used by configure.py (mw_version of a library or a unit, and the linker) */
+const char *const doctor_compilers_required[] = {"Wii/1.0", "Wii/1.0a", "Wii/1.1", "GC/3.0a5", "GC/3.0a5.2", NULL};
+const char *const doctor_compilers_optional[] = {"Wii/1.0RC1", "Wii/1.3", "Wii/1.5", "Wii/1.6", "Wii/1.7",
+                                                 "Wii/0x4201_127", "GC/2.7", "GC/3.0a3", NULL};
 /* What the tools write into the root of build/ (doctor.BUILD_ROOT_OK). */
 const char *const doctor_build_root_ok[] = {
    GAME_ID, "tools", "binutils", "gate", "neutral", "levers", "index", "tmp", "ghidra", "permute", "walls.json",
     "score_history.sqlite", "score_history.sqlite-journal", "score_history.sqlite-wal", "score_history.sqlite-shm",
     "dolphin", "draft", "eqcheck.json", NULL};
-const char *const doctor_fix_components[] = {"venv", "permuter", "binutils", NULL};
+const char *const doctor_fix_components[] = {"toolchain", "orig", "venv", "permuter", "binutils", NULL};
 
 /* (file, tool, the command that rebuilds it): doctor.DERIVED_DBS */
 static const char *const derived_dbs[][3] = {
@@ -73,6 +107,7 @@ static DoctorCheck chk(const char *name, const char *status, const char *detail,
 #define REQ(name, status, detail, fix) chk((name), (status), (detail), (fix), true, false)
 #define OPT(name, status, detail, fix) chk((name), (status), (detail), (fix), false, false)
 #define ADV(name, status, detail, fix) chk((name), (status), (detail), (fix), false, true)
+#define FIX_TOOLCHAIN "build/tools/doctor.exe --fix toolchain"
 
 char *doctor_check_line(AvpArena *a, const DoctorCheck *c) {
     AvpBuf b;
@@ -315,28 +350,39 @@ void doctor_check_required(Doctor *d, DoctorChecks *c) {
         const DoctorPin *pin = doctor_pin(keys[k]);
         char *p = join2(root, pin->path);
         if (!avp_isfile(p))
-            avp_vec_push(c, REQ(pin->key, "MISSING", pin->path, FMT("download %s", pin->url)));
+            avp_vec_push(c, REQ(pin->key, "MISSING", pin->path, FIX_TOOLCHAIN));
         else if (strcmp(file_hex(AVP_HASH_SHA256, p), pin->sha256) != 0)
             avp_vec_push(c, REQ(pin->key, "MISMATCH", FMT("%s sha256 differs from %s pin", pin->path, pin->version),
-                                FMT("download %s", pin->url)));
+                                FMT("move it away, then " FIX_TOOLCHAIN " (%s)", pin->url)));
         else
             avp_vec_push(c, REQ(pin->key, "OK", FMT("%s %s sha256 ok", pin->path, pin->version), NULL));
     }
     const DoctorPin *pin = doctor_pin("ninja");
     char *p = join2(root, pin->path);
     if (!avp_isfile(p)) {
-        avp_vec_push(c, REQ("ninja", "MISSING", pin->path, FMT("extract %s", pin->url)));
+        avp_vec_push(c, REQ("ninja", "MISSING", pin->path, FIX_TOOLCHAIN));
     } else {
         DoctorRunResult r = d->runner(d->runner_ctx, (const char *const[]){p, "--version"}, 2, NULL);
         bool ok = r.rc == 0 && strcmp(FMT("v%s", r.out), pin->version) == 0;
         avp_vec_push(c, REQ("ninja", ok ? "OK" : "MISMATCH",
                             FMT("%s --version %s (pin is the zip's sha256)", pin->path, r.out[0] ? r.out : "?"),
-                            FMT("extract %s", pin->url)));
+                            FMT("move it away, then " FIX_TOOLCHAIN " (%s)", pin->url)));
     }
 
     char *miss = missing_compilers(root, doctor_compilers_required);
+    const char *bad = NULL; /* the first pinned compiler file with another sha256 */
+    for (size_t k = 0; k < doctor_npins && !miss; k++) {
+        const DoctorPin *fp = &doctor_pins[k];
+        if (!fp->from || strcmp(fp->from, "compilers") != 0) continue;
+        char *fpath = join2(root, fp->path);
+        if (!avp_isfile(fpath)) miss = (char *)fp->path;
+        else if (!bad && strcmp(file_hex(AVP_HASH_SHA256, fpath), fp->sha256) != 0) bad = fp->path;
+    }
     if (miss)
-        avp_vec_push(c, REQ("compilers", "MISSING", miss, "copy into tools/compilers/"));
+        avp_vec_push(c, REQ("compilers", "MISSING", miss, FIX_TOOLCHAIN));
+    else if (bad)
+        avp_vec_push(c, REQ("compilers", "MISMATCH", FMT("%s sha256 differs from its pin", bad),
+                            "move it away, then " FIX_TOOLCHAIN));
     else
         avp_vec_push(c, REQ("compilers", "OK", avp_cz(A, joined(doctor_compilers_required, ", ")), NULL));
 
@@ -345,14 +391,14 @@ void doctor_check_required(Doctor *d, DoctorChecks *c) {
     char *want, *yml;
     read_contract(root, &want, &yml);
     if (!avp_isfile(dol)) {
-        avp_vec_push(c, REQ("dol", "MISSING", dpin->path, "extract sys/main.dol from the disc"));
+        avp_vec_push(c, REQ("dol", "MISSING", dpin->path, "build/tools/doctor.exe --fix orig (derives it from the Final ELF)"));
     } else {
         char *got = file_hex(AVP_HASH_SHA1, dol);
         bool ok = want && strcmp(got, want) == 0 && strcmp(want, d->dol_sha1) == 0;
         avp_vec_push(c, REQ("dol", ok ? "OK" : "MISMATCH",
                             FMT("%s sha1 %s%s", dpin->path, avp_cz(A, avp_strn(got, 12)),
                                 ok ? "" : FMT(" (build.sha1 %s)", want)),
-                            "use the retail USA disc's main.dol"));
+                            "build/tools/doctor.exe --fix orig (derives it from the Final ELF)"));
     }
     if (!want || !yml) {
         avp_vec_push(c, REQ("contract", "MISSING", "config/" GAME_ID "/build.sha1 or config.yml's hash: line not found",
@@ -741,18 +787,22 @@ void doctor_check_all(Doctor *d, DoctorChecks *c) {
     const DoctorPin *pin = doctor_pin("sjiswrap");
     char *p = join2(root, pin->path);
     if (!avp_isfile(p)) {
-        avp_vec_push(c, OPT("sjiswrap", "MISSING", pin->path, "downloaded by ninja"));
+        avp_vec_push(c, OPT("sjiswrap", "MISSING", pin->path, FIX_TOOLCHAIN " (or let ninja download it)"));
     } else {
         bool ok = strcmp(file_hex(AVP_HASH_SHA256, p), pin->sha256) == 0;
         avp_vec_push(c, OPT("sjiswrap", ok ? "OK" : "MISMATCH", FMT("%s %s", pin->path, pin->version),
-                            "delete it and let ninja download it"));
+                            "move it away, then " FIX_TOOLCHAIN));
     }
 
     avp_vec_push(c, doctor_check_venv(d));
     avp_vec_push(c, doctor_check_permuter(d));
+    /* build/binutils (permute's copy, --fix binutils); configure.py's own copy is tools/bin/binutils (--fix toolchain) */
     char *bu = join2(root, "build/binutils");
     bool objdump = avp_isfile(join2(bu, "powerpc-eabi-objdump.exe")) || avp_isfile(join2(bu, "powerpc-eabi-objdump"));
-    avp_vec_push(c, OPT("binutils", objdump ? "OK" : "MISSING", objdump ? "build/binutils (objdump)" : "build/binutils",
+    bool local = avp_isfile(join2(root, DOCTOR_TOOLCHAIN_BINUTILS "/powerpc-eabi-as.exe"));
+    avp_vec_push(c, OPT("binutils", objdump ? "OK" : "MISSING",
+                        FMT("%s; %s", objdump ? "build/binutils (objdump)" : "build/binutils",
+                            local ? DOCTOR_TOOLCHAIN_BINUTILS " (as)" : DOCTOR_TOOLCHAIN_BINUTILS " missing"),
                         "build/tools/doctor.exe --fix binutils"));
 
     char *hd = doctor_hooks_dir(A, root);

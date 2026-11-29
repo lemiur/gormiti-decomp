@@ -15,6 +15,7 @@ typedef struct DoctorPin {
     const char *asset;
     const char *commit;
     const char *const *packages;    /* NULL-terminated, venv only */
+    const char *from;               /* a file pinned inside an archive: the key of the archive's pin ("compilers") */
 } DoctorPin;
 extern const DoctorPin doctor_pins[];
 extern const size_t doctor_npins;
@@ -23,7 +24,13 @@ const DoctorPin *doctor_pin(const char *key); /* PINS[key]; NULL when unknown */
 extern const char *const doctor_compilers_required[]; /* NULL-terminated */
 extern const char *const doctor_compilers_optional[];
 extern const char *const doctor_build_root_ok[];
-extern const char *const doctor_fix_components[];     /* "venv", "permuter", "binutils" */
+extern const char *const doctor_fix_components[];     /* "toolchain", "orig", "venv", "permuter", "binutils" */
+/* Where --fix toolchain puts gc-wii-binutils (configure.py's local path; the pin's path is the build/binutils copy
+ * that permute and --fix binutils use), and the ELF that --fix orig converts into the gate target. */
+#define DOCTOR_TOOLCHAIN_BINUTILS "tools/bin/binutils"
+#define DOCTOR_FINAL_ELF "GormitiFinal.elf"
+/* The staging folder of --fix toolchain (under the checkout's build/tmp, on the same volume as tools/). */
+#define DOCTOR_FIX_STAGE "build/tmp/doctor_fix"
 #define DOCTOR_HOOK_MARKER "# shsm-hook:"
 
 /* ---- checks ---------------------------------------------------------------------------------------------------- */
@@ -87,8 +94,38 @@ typedef struct DoctorFixer {
     DoctorFixRunner runner;
     void *runner_ctx;
     AvpBuf *out;             /* NULL: stdout (flushed after each line, as print(..., flush=True)) */
+    const DoctorPin *pins;   /* the pin table of toolchain/orig; NULL: doctor_pins (tests give their own) */
+    size_t npins;
 } DoctorFixer;
 bool doctor_fix(DoctorFixer *f, const char *const *components, size_t n);
+/* The fixer's output line, and one command printed as `$ cmd` then run through the runner from the root (false and
+ * "FAILED (exit N): stopped" when it fails). */
+void doctor_say(AvpBuf *out, const char *msg);
+bool doctor_fix_step(DoctorFixer *f, const char *const *cmd, size_t n);
+
+/* --fix toolchain: installs what tools/bin and tools/compilers lack (dtk, objdiff-cli, ninja, sjiswrap, binutils into
+ * DOCTOR_TOOLCHAIN_BINUTILS, the compilers zip), each download checked against its pin before anything is written
+ * (an executable's sha256, a zip's sha256, or for the compilers zip every file pinned with .from = "compilers");
+ * the downloads go through download_tool's dt_get (its SHSM_DOWNLOAD_TOOL_MIRROR test seam included). A file that
+ * is there with the pinned hash is kept; one with another hash is refused ("move it away first"), never replaced.
+ * Every tool is tried; true when all are in place. */
+bool doctor_fix_toolchain(DoctorFixer *f);
+/* --fix orig: checks the game files against the sha1 table of orig/INVENTORY.md (never downloads them: a missing one
+ * is reported with a pointer to the inventory), then derives orig/<id>/sys/main.dol from DOCTOR_FINAL_ELF with
+ * `tools/bin/dtk.exe elf2dol` (through the runner) unless it is there with config/<id>/build.sha1's hash, and checks
+ * the result against build.sha1. False when the Final ELF is missing, a game file has another sha1, or the DOL
+ * cannot be derived with the contract's hash. */
+bool doctor_fix_orig(DoctorFixer *f);
+
+/* One row of orig/INVENTORY.md's table under "## orig/<id>/": the file relative to orig/<id>/, its size, its sha1.
+ * The derived row (sys/main.dol) is left out. */
+typedef struct {
+    const char *rel;
+    i64 size;
+    const char *sha1;
+} DoctorInventoryRow;
+typedef AVP_VEC(DoctorInventoryRow) DoctorInventory;
+DoctorInventory doctor_parse_inventory(AvpArena *a, AvpStr text);
 
 /* ---- hooks: return the exit code; messages go to out (NULL: stdout) --------------------------------------------
  * --install-hooks copies tools/hooks/pre-commit-c (the shim that runs build/tools/pre_commit.exe) into the hooks

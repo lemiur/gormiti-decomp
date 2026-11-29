@@ -201,4 +201,44 @@ AVP_TEST(http_get_local) {
     CHECK(r.status == 0 && r.error[0] != 0);
 }
 
+AVP_TEST(ninja_url) {
+    AvpArena *a = avp_arena();
+    CHECK_CZ(dt_tool_url(a, "ninja", "v1.13.2", "windows", "amd64"),
+             "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip");
+    CHECK_CZ(dt_tool_url(a, "ninja", "v1.13.2", "linux", "x86_64"),
+             "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip");
+}
+
+/* SHSM_DOWNLOAD_TOOL_MIRROR naming a folder: the file at the URL's path, or a 404. */
+AVP_TEST(mirror_directory) {
+    AvpArena *a = avp_arena();
+    const char *dir = avp_path_abspath(a, TMP "/mirror");
+    avp_rmtree(dir, 0);
+    const char *file = avp_path_join(a, dir, "encounter/decomp-toolkit/releases/download/v1.8.4/dtk-windows-x86_64.exe");
+    AVP_ASSERT(avp_makedirs(avp_cz(a, avp_path_dirname(file)), true));
+    AVP_ASSERT(avp_write_file(file, "payload", 7));
+    const char *saved = avp_getenv(a, DT_MIRROR_ENV);
+    avp_setenv(DT_MIRROR_ENV, dir);
+    Collect c;
+    memset(&c, 0, sizeof c);
+    DtSink sink = {c_begin, c_data, &c};
+    DtHttpResult r;
+    CHECK(dt_get(a, dt_tool_url(a, "dtk", "v1.8.4", "windows", "amd64"), &sink, &r));
+    CHECK(c.begins == 1 && c.n == 7 && memcmp(c.body, "payload", 7) == 0);
+    memset(&c, 0, sizeof c);
+    CHECK(!dt_get(a, "https://github.com/encounter/nosuch/file.exe", &sink, &r));
+    CHECK(r.status == 404 && strcmp(r.reason, "Not Found") == 0 && c.begins == 0);
+    /* the executable through the same seam: the progress line names the real URL */
+    const char *exe = avp_path_join(a, avp_cz(a, avp_path_dirname(avp_exe_dir())), "download_tool.exe");
+    const char *outp = avp_path_abspath(a, TMP "/mirror-out.exe");
+    AvpProcResult pr = avp_run(&(AvpProcSpec){.argv = (const char *const[]){exe, "dtk", outp, "--tag", "v1.8.4", NULL},
+                                              .out = AVP_IO_CAPTURE, .err = AVP_IO_CAPTURE, .text = true, .timeout = 60,
+                                              .arena = a});
+    CHECK(pr.status == AVP_PROC_OK && pr.returncode == 0);
+    CHECK(avp_str_contains(pr.out, AVP_S("Downloading https://github.com/encounter/decomp-toolkit/")));
+    AvpBytes got = {0};
+    CHECK(avp_read_all(a, outp, &got) && got.n == 7);
+    avp_setenv(DT_MIRROR_ENV, saved ? saved : "");
+}
+
 AVP_TEST_MAIN("download_tool")

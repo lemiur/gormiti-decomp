@@ -17,6 +17,13 @@ const SlotShared SLOT_SHARED[SLOT_NSHARED] = {
     {"orig/_iso", false, "iso"},         /* the PS2 executable witness.exe reads */
     {"orig/_ref", false, "ref"},         /* the sibling binaries sibling.exe indexes */
     {"build/binutils", false, "binutils", true}, /* powerpc-eabi-objdump and the rest of the downloaded binutils */
+    {"orig/" GAME_ID "/MAP", false, "map"},      /* the three link maps sibling.exe and brief read */
+};
+
+const SlotSharedFile SLOT_SHARED_FILES[SLOT_NSHARED_FILES] = {
+    {"orig/" GAME_ID "/GormitiFinal.elf", "final"},
+    {"orig/" GAME_ID "/GormitiRelease.elf", "release"},
+    {"orig/" GAME_ID "/GormitiDebug.elf", "debug"},
 };
 
 const char *const SLOT_REQUIRED_FILES[SLOT_NREQUIRED] = {
@@ -167,9 +174,13 @@ SlotTree slot_repo_find(AvpArena *a, const SlotRepo *r, const char *arg) {
     if (digits) avp_vec_push(&cands, avp_str(slot_norm(a, avp_path_join(a, r->base, avp_sprintf(a, "slot%s", arg)))));
     avp_vec_push(&cands, avp_str(slot_norm(a, arg)));
     const char *carg = avp_path_normcase(a, arg);
+    const char *cslot = digits ? avp_path_normcase(a, avp_sprintf(a, "slot%s", arg)) : NULL;
     for (size_t i = 0; i < r->n; i++) {
         const char *bn = avp_path_normcase(a, avp_cz(a, avp_path_basename(r->trees[i].path)));
         if (strcmp(bn, carg) == 0) avp_vec_insert(&cands, 0, avp_str(slot_norm(a, r->trees[i].path)));
+        /* `N` also finds a worktree named slotN under another base (one made before the default base moved), after
+         * <base>/slotN (D-slot-3) */
+        else if (cslot && strcmp(bn, cslot) == 0) avp_vec_push(&cands, avp_str(slot_norm(a, r->trees[i].path)));
     }
     for (size_t c = 0; c < cands.n; c++)
         for (size_t i = 0; i < r->n; i++)
@@ -224,9 +235,46 @@ void slot_link_states(AvpArena *a, const char *slot, const char *main, SlotLinkS
     }
 }
 
+void slot_file_states(AvpArena *a, const char *slot, const char *main, SlotLinkState out[SLOT_NSHARED_FILES]) {
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++) {
+        const char *rel = SLOT_SHARED_FILES[i].rel;
+        const char *src = avp_path_join(a, main, rel);
+        const char *dst = avp_path_join(a, slot, rel);
+        SlotLinkState *s = &out[i];
+        s->rel = rel;
+        s->required = false;
+        s->detail = "";
+        if (slot_is_link(dst)) {
+            const char *tgt = slot_link_target(a, dst);
+            if (!tgt || !avp_exists(dst)) {
+                s->state = "broken";
+                s->detail = tgt ? tgt : "?";
+            } else if (strcmp(tgt, slot_norm(a, src)) != 0) {
+                s->state = "wrong";
+                s->detail = tgt;
+            } else {
+                s->state = "ok";
+            }
+        } else if (avp_isfile(dst)) {
+            s->state = avp_isfile(src) && avp_path_samefile(src, dst) ? "ok" : "local"; /* a hard link is the same file */
+        } else {
+            s->state = avp_isfile(src) ? "missing" : "n/a";
+        }
+    }
+}
+
+const char *slot_default_base(AvpArena *a, const char *main) {
+    const char *env = avp_getenv(a, "SHSM_WT_BASE");
+    if (env && *env) return env;
+    AvpStr trimmed = avp_str_rstrip_chars(avp_str(main), AVP_S("/\\"));
+    const char *m = avp_cz(a, trimmed);
+    return avp_path_join(a, avp_cz(a, avp_path_dirname(m)), avp_sprintf(a, "%s-wt", avp_cz(a, avp_path_basename(m))));
+}
+
 SlotHealth slot_health(AvpArena *a, const char *slot, const char *main) {
     SlotHealth h = {0};
     slot_link_states(a, slot, main, h.links);
+    slot_file_states(a, slot, main, h.files);
     for (size_t i = 0; i < SLOT_NSHARED; i++) {
         const SlotLinkState *s = &h.links[i];
         const char *st = s->state;
@@ -234,18 +282,26 @@ SlotHealth slot_health(AvpArena *a, const char *slot, const char *main) {
             avp_vec_push(&h.problems, avp_str(avp_sprintf(a, "%s %s%s%s", s->rel, st, *s->detail ? " -> " : "",
                                                           s->detail)));
     }
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++) {
+        const SlotLinkState *s = &h.files[i];
+        if (!strcmp(s->state, "wrong") || !strcmp(s->state, "broken"))
+            avp_vec_push(&h.problems, avp_str(avp_sprintf(a, "%s %s -> %s", s->rel, s->state, s->detail)));
+    }
     for (size_t i = 0; i < SLOT_NREQUIRED; i++)
         if (!avp_isfile(avp_path_join(a, slot, SLOT_REQUIRED_FILES[i]))) {
             avp_vec_push(&h.missing_files, avp_str(SLOT_REQUIRED_FILES[i]));
             avp_vec_push(&h.problems, avp_str(avp_sprintf(a, "unreachable %s", SLOT_REQUIRED_FILES[i])));
         }
-    const char *shared[SLOT_NSHARED];
+    enum { NS = SLOT_NSHARED + SLOT_NSHARED_FILES };
+    const char *shared[NS];
     for (size_t i = 0; i < SLOT_NSHARED; i++) shared[i] = slot_norm(a, avp_path_join(a, slot, SLOT_SHARED[i].rel));
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++)
+        shared[SLOT_NSHARED + i] = slot_norm(a, avp_path_join(a, slot, SLOT_SHARED_FILES[i].rel));
     AvpStrVec links = slot_scan_links(a, slot);
     for (size_t i = 0; i < links.n; i++) {
         const char *k = slot_norm(a, links.v[i].p);
         bool is_shared = false;
-        for (size_t j = 0; j < SLOT_NSHARED && !is_shared; j++) is_shared = strcmp(k, shared[j]) == 0;
+        for (size_t j = 0; j < NS && !is_shared; j++) is_shared = strcmp(k, shared[j]) == 0;
         if (!is_shared) avp_vec_push(&h.extra_links, links.v[i]);
     }
     avp_vec_free(&links);

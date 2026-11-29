@@ -15,7 +15,7 @@ static AvpArgParser *parser(void) {
     avp_arg(ap, &(AvpArgDesc){.names = "--strict", .action = AVP_ARG_STORE_TRUE, .help = "optional checks fail too"});
     avp_arg(ap, &(AvpArgDesc){.names = "--json", .action = AVP_ARG_STORE_TRUE});
     avp_arg(ap, &(AvpArgDesc){.names = "--fix", .nargs = AVP_NARGS_STAR, .metavar = "COMPONENT",
-                              .help = "venv, permuter, binutils (default: all)"});
+                              .help = "toolchain, orig, venv, permuter, binutils (default: all)"});
     avp_arg(ap, &(AvpArgDesc){.names = "--install-hooks", .action = AVP_ARG_STORE_TRUE});
     avp_arg(ap, &(AvpArgDesc){.names = "--uninstall-hooks", .action = AVP_ARG_STORE_TRUE});
     avp_arg(ap, &(AvpArgDesc){.names = "--debug", .action = AVP_ARG_STORE_TRUE});
@@ -78,7 +78,7 @@ int doctor_main(int argc, char **argv) {
                 n = comps.n;
             } else {
                 list = (const char **)doctor_fix_components;
-                n = 3;
+                for (n = 0; doctor_fix_components[n];) n++;
             }
             AvpBuf bad;
             avp_buf_init(&bad, A);
@@ -90,7 +90,7 @@ int doctor_main(int argc, char **argv) {
             if (bad.n) {
                 avp_try_end(&t);
                 fflush(stdout);
-                fprintf(stderr, "error: unknown component %s (choose from venv, permuter, binutils)\n", avp_buf_cz(&bad));
+                fprintf(stderr, "error: unknown component %s (choose from toolchain, orig, venv, permuter, binutils)\n", avp_buf_cz(&bad));
                 return 2;
             }
             Doctor d = doctor_new(root);

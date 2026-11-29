@@ -219,6 +219,65 @@ AVP_TEST(shared_inputs_orig_iso_orig_ref_and_binutils) {
     teardown(&f);
 }
 
+/* The three ELFs are hard-linked (one volume here), MAP is a junction; remove takes the junction down link-only and
+ * deletes only the slot's names for the ELFs. */
+AVP_TEST(shared_elfs_and_map) {
+    Fx f = setup("shared elfs");
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++) fx_write(f.main, SLOT_SHARED_FILES[i].rel, "elf");
+    fx_write(f.main, "orig/" GAME_ID "/MAP/GormitiFinal.MAP", "map");
+    Res r = SLOT(&f, "new", "1");
+    CHECK_MSG(r.rc == 0 && has(r.out, "orig/" GAME_ID "/MAP") && has(r.out, "GormitiFinal.elf"), "%s", r.out);
+    const char *p = J(f.base, "slot1");
+    CHECK(slot_is_link(J(p, "orig/" GAME_ID "/MAP")));
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++) {
+        const char *s = J(p, SLOT_SHARED_FILES[i].rel);
+        CHECK_MSG(avp_isfile(s) && !slot_is_link(s) && avp_path_samefile(s, J(f.main, SLOT_SHARED_FILES[i].rel)), "%s", s);
+    }
+    r = SLOT(&f, "check", "1");
+    CHECK_MSG(r.rc == 0 && has(r.out, "slot1: OK") && !has(r.out, "other links"), "%s", r.out);
+    r = SLOT(&f, "list");
+    CHECK_MSG(has(r.out, "map=ok") && has(r.out, "final=ok") && has(r.out, "debug=ok"), "%s", r.out);
+    /* a slot that lost them gets them back from check --fix; a copy of its own is left alone */
+    CHECK(avp_remove(J(p, SLOT_SHARED_FILES[0].rel)));
+    slot_remove_link(J(p, "orig/" GAME_ID "/MAP"));
+    CHECK(avp_remove(J(p, SLOT_SHARED_FILES[1].rel)));
+    fx_write(p, SLOT_SHARED_FILES[1].rel, "own copy");
+    r = SLOT(&f, "list");
+    CHECK_MSG(has(r.out, "final=missing") && has(r.out, "release=local"), "%s", r.out);
+    r = SLOT(&f, "check", "1", "--fix");
+    CHECK_MSG(r.rc == 0 && has(r.out, "links created: orig/" GAME_ID "/MAP, orig/" GAME_ID "/GormitiFinal.elf"), "%s", r.out);
+    CHECK_CZ(read_text(J(p, SLOT_SHARED_FILES[1].rel)), "own copy");
+    r = SLOT(&f, "remove", "1");
+    CHECK_MSG(r.rc == 0 && has(r.out, "unlinked orig\\" GAME_ID "\\MAP"), "%s", r.out);
+    CHECK(!avp_exists(p));
+    CHECK_CZ(read_text(J(f.main, "orig/" GAME_ID "/MAP/GormitiFinal.MAP")), "map");
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++) CHECK_CZ(read_text(J(f.main, SLOT_SHARED_FILES[i].rel)), "elf");
+    teardown(&f);
+}
+
+/* --base defaults to SHSM_WT_BASE, else <main>-wt beside the main checkout; `N` still finds a slotN made under another
+ * base. */
+AVP_TEST(default_base_and_other_base) {
+    AvpArena *a = A();
+    const char *saved = avp_getenv(a, "SHSM_WT_BASE");
+    avp_setenv("SHSM_WT_BASE", "");
+    CHECK_CZ(slot_default_base(a, "X:\\work\\gormiti-decomp"), "X:\\work\\gormiti-decomp-wt");
+    CHECK_CZ(slot_default_base(a, "X:\\work\\gormiti-decomp\\"), "X:\\work\\gormiti-decomp-wt");
+    avp_setenv("SHSM_WT_BASE", "Y:/wt");
+    CHECK_CZ(slot_default_base(a, "X:\\work\\gormiti-decomp"), "Y:/wt");
+    avp_setenv("SHSM_WT_BASE", saved ? saved : "");
+    Fx f = setup("other base");
+    Res r = SLOT(&f, "new", "3");
+    CHECK_MSG(r.rc == 0, "%s", r.out);
+    Fx g = f;
+    g.base = J(f.tmp, "elsewhere-wt");
+    r = SLOT(&g, "check", "3");
+    CHECK_MSG(r.rc == 0 && has(r.out, "slot3: OK"), "%s", r.out);
+    r = SLOT(&g, "remove", "3");
+    CHECK_MSG(r.rc == 0 && !avp_exists(J(f.base, "slot3")), "%s", r.out);
+    teardown(&f);
+}
+
 AVP_TEST(check_flags_copy) {
     Fx f = setup("check copy");
     SLOT(&f, "new", "2");

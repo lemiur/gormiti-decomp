@@ -21,8 +21,16 @@ typedef struct {
     const char *abbr;
     bool copy_ok; /* a real directory in the slot is fine (state "local"), as for a downloaded tool set */
 } SlotShared;
-#define SLOT_NSHARED 10
+#define SLOT_NSHARED 11
 extern const SlotShared SLOT_SHARED[SLOT_NSHARED];
+/* The gitignored input files a slot shares (the three ELFs sibling.exe and brief read): a hard link to the main
+ * checkout's file when both sit on one volume, else a file symbolic link, else a copy. */
+typedef struct {
+    const char *rel;
+    const char *abbr;
+} SlotSharedFile;
+#define SLOT_NSHARED_FILES 3
+extern const SlotSharedFile SLOT_SHARED_FILES[SLOT_NSHARED_FILES];
 #define SLOT_NREQUIRED 7
 extern const char *const SLOT_REQUIRED_FILES[SLOT_NREQUIRED];
 #define SLOT_MAIN_REF "main"
@@ -70,9 +78,18 @@ typedef struct {
 } SlotLinkState;
 typedef struct {
     SlotLinkState links[SLOT_NSHARED];
+    SlotLinkState files[SLOT_NSHARED_FILES];
     AvpStrVec problems, missing_files, extra_links;
 } SlotHealth;
 void slot_link_states(AvpArena *a, const char *slot, const char *main, SlotLinkState out[SLOT_NSHARED]);
+/* The shared files: ok (a hard link to, or a symbolic link at, the main checkout's file), local (a file of its own: a
+ * copy), missing (the main checkout has it, the slot does not), wrong / broken (a symbolic link elsewhere / dangling),
+ * n/a (neither has it). Only wrong and broken are problems. */
+void slot_file_states(AvpArena *a, const char *slot, const char *main, SlotLinkState out[SLOT_NSHARED_FILES]);
+
+/* --base's default: SHSM_WT_BASE when set, else `<main checkout>-wt` beside the main checkout (E:/x/gormiti-decomp ->
+ * E:/x/gormiti-decomp-wt). */
+const char *slot_default_base(AvpArena *a, const char *main);
 SlotHealth slot_health(AvpArena *a, const char *slot, const char *main);
 
 /* ---- locks: the JSON object of the lock file plus "file" (and Python's corrupt record), or NULL ---- */

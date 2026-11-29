@@ -64,6 +64,13 @@ int slot_cmd_list(AvpArena *a, SlotRepo *r, const SlotArgs *args) {
                 avp_buf_printf(&b, "%s%s=%s", first ? "" : " ", SLOT_SHARED[k].abbr, ls[k].state);
                 first = false;
             }
+            SlotLinkState fs[SLOT_NSHARED_FILES];
+            slot_file_states(a, p, r->main, fs);
+            for (size_t k = 0; k < SLOT_NSHARED_FILES; k++) {
+                if (!strcmp(fs[k].state, "n/a")) continue;
+                avp_buf_printf(&b, "%s%s=%s", first ? "" : " ", SLOT_SHARED_FILES[k].abbr, fs[k].state);
+                first = false;
+            }
         }
         printf("%s\n", avp_buf_cz(&b));
     }
@@ -86,6 +93,22 @@ static AvpStrVec create_links(AvpArena *a, const SlotRepo *r, const char *slot) 
         if (!avp_makedirs(avp_cz(a, avp_path_dirname(dst)), true)) shsm_raise_io(); /* build/ and orig/ may not exist yet */
         if (!shsm_link_create_junction(avp_path_abspath(a, dst), avp_path_abspath(a, src))) shsm_raise_io();
         avp_vec_push(&made, avp_str(rel));
+    }
+    /* the shared files: a hard link on one volume (removing the slot deletes only its own name for the file), else a
+     * file symbolic link (removed link-only with the junctions), else a copy */
+    for (size_t i = 0; i < SLOT_NSHARED_FILES; i++) {
+        const char *rel = SLOT_SHARED_FILES[i].rel;
+        const char *src = avp_path_abspath(a, avp_path_join(a, r->main, rel));
+        const char *dst = avp_path_abspath(a, avp_path_join(a, slot, rel));
+        if (!avp_isfile(src) || avp_lexists(dst) || slot_is_link(dst)) continue;
+        if (!avp_makedirs(avp_cz(a, avp_path_dirname(dst)), true)) shsm_raise_io();
+        const char *how = "";
+        if (!avp_link(src, dst)) {
+            if (shsm_link_create_symlink(dst, src, false)) how = " (symlink)";
+            else if (avp_copy2(src, dst)) how = " (copy)";
+            else shsm_raise_io();
+        }
+        avp_vec_push(&made, avp_str(avp_sprintf(a, "%s%s", rel, how)));
     }
     return made;
 }

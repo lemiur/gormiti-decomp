@@ -16,8 +16,13 @@ check is the zip's CRC-32, which the C tool repeats. The pinned versions and sha
 ## D-download_tool-1. Test seam: SHSM_DOWNLOAD_TOOL_MIRROR
 - Behaviour: when the environment variable `SHSM_DOWNLOAD_TOOL_MIRROR` is set to `http://host:port`, the request is sent to
   that server with the path of the real URL (the progress line still names the real URL) and the system proxy is not
-  used. The Python has no such variable; the harness patches its `urlopen` instead (ref.py).
-- Reason: the tests must never reach the network, and the real hosts are hard-coded.
+  used. Any other value names a local mirror directory: the file `<mirror>/<path of the real URL>` (for example
+  `<mirror>/encounter/decomp-toolkit/releases/download/v1.8.4/dtk-windows-x86_64.exe`, `<mirror>/compilers_20251118.zip`)
+  is the response, and a missing file is `HTTP Error 404: Not Found`. The same seam serves `doctor.exe --fix toolchain`,
+  which links this tool's library (`dt_get`). The Python has no such variable; the harness patched its `urlopen`
+  instead (ref.py).
+- Reason: the tests must never reach the network, and the real hosts are hard-coded. The directory form lets a
+  contributor rehearse a bootstrap from local copies of the release assets.
 
 ## D-download_tool-2. HTTP client
 - Behaviour: the C tool uses WinHTTP (`User-Agent: Mozilla/5.0`, redirects followed up to 10, the system proxy settings,
@@ -40,3 +45,9 @@ check is the zip's CRC-32, which the C tool repeats. The pinned versions and sha
   Python's partly written file depends on its read buffer size).
 - Reason: the toolchain archives are small deflate zips; the cases that matter (names, directories, overwrite, errors)
   are in the harness.
+
+## D-download_tool-5. `ninja` in the tool table
+- Behaviour: `download_tool.exe --tag v1.13.2 ninja <dir>` downloads
+  `https://github.com/ninja-build/ninja/releases/download/<tag>/ninja-win.zip` (`ninja-mac.zip`, `ninja-linux.zip`,
+  `ninja-linux-aarch64.zip` on the other systems) and unpacks it; the Python's table has no `ninja` (a `KeyError`).
+- Reason: `doctor.exe --fix toolchain` installs the pinned ninja through the same URL table as the other tools.

@@ -27,7 +27,8 @@ static AvpArgParser *build_parser(AvpArena *a) {
     AvpArgParser *ap = avp_args_parser(
         NULL, &(AvpArgParserDesc){.prog = "slot.exe", .description = "Worktree slot manager (see module docstring)."});
     avp_arg(ap, &(AvpArgDesc){.names = "--repo", .dflt = AVP_DEF_STR(default_repo(a))});
-    avp_arg(ap, &(AvpArgDesc){.names = "--base", .dflt = AVP_DEF_STR(avp_getenv_or(a, "SHSM_WT_BASE", "E:/gormiti-wt"))});
+    avp_arg(ap, &(AvpArgDesc){.names = "--base",
+                              .help = "where `N` puts slotN (default: $SHSM_WT_BASE, else <main checkout>-wt beside the main checkout)"});
     avp_arg(ap, &(AvpArgDesc){.names = "--debug", .action = AVP_ARG_STORE_TRUE});
     AvpArgSubparsers *sub = avp_args_subparsers(ap, &(AvpArgSubparsersDesc){.dest = "cmd", .required = true});
     avp_args_subparser(sub, "list", NULL);
@@ -120,6 +121,7 @@ int slot_main(int argc, char **argv) {
     AvpTry t;
     if (AVP_TRY(&t)) {
         SlotRepo *repo = slot_repo_open(a, opt_str(a, r, "repo"), opt_str(a, r, "base"));
+        if (!repo->base) repo->base = slot_default_base(a, repo->main);
         int rc = fn(a, repo, &args);
         avp_try_end(&t);
         return rc;

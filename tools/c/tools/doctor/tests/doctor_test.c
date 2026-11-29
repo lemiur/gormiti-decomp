@@ -32,6 +32,8 @@
  * The Python runs SyntheticRoot's three tests again in each subclass (inheritance); the C runs each once. */
 #include "avp/test.h"
 #include "doctor.h"
+#include "download_tool.h"
+#include "dt_http.h"
 #include "shsm_cli.h"
 #include "shsm_git.h"
 
@@ -504,7 +506,7 @@ AVP_TEST(fix_all_components) {
     AvpBuf out;
     avp_buf_init(&out, A);
     DoctorFixer f = {.d = &d, .runner = fix_runner, .runner_ctx = &rec, .out = &out};
-    CHECK(doctor_fix(&f, doctor_fix_components, 3));
+    CHECK(doctor_fix(&f, (const char *const[]){"venv", "permuter", "binutils"}, 3));
     REQUIRE(rec.calls.n == 4);
     CHECK(avp_str_endswith(rec.calls.v[0], AVP_S("-m pip install toml Levenshtein capstone")));
     CHECK(avp_str_eqz(rec.calls.v[1], FMT("git clone %s tools\\permuter", doctor_pin("permuter")->url)));
@@ -629,6 +631,276 @@ AVP_TEST(install_writes_lf) {
     AvpBytes b = {0};
     AVP_ASSERT(avp_read_all(A, avp_join(A, r, ".git", "hooks", "pre-commit"), &b));
     CHECK(memchr(b.v, '\r', b.n) == NULL);
+}
+
+/* ---- the toolchain and orig components (new in the C doctor) -------------------------------------------------- */
+/* Each pinned compiler file has a docs/toolchain.md line naming it with its hash; the release URLs are the ones
+ * download_tool builds for the pinned tags; the compilers pin is configure.py's compilers_tag. */
+AVP_TEST(pins_compiler_files_and_urls) {
+    AvpStr t;
+    AVP_ASSERT(avp_read_text(A, "docs/toolchain.md", AVP_TM_UTF8, &t));
+    AvpStrVec lines = avp_str_splitlines(t, false);
+    size_t files = 0;
+    for (size_t k = 0; k < doctor_npins; k++) {
+        const DoctorPin *p = &doctor_pins[k];
+        if (!p->from) continue;
+        files++;
+        CHECK_MSG(doctor_pin(p->from) != NULL, "%s", p->key);
+        const char *name = strchr(p->key, ':') + 1;
+        bool found = false;
+        for (size_t i = 0; i < lines.n && !found; i++)
+            found = avp_str_contains(lines.v[i], avp_str(p->sha256)) && avp_str_contains(lines.v[i], avp_str(name));
+        CHECK_MSG(found, "no docs/toolchain.md line names %s with its sha256", name);
+        CHECK_MSG(avp_str_startswith(avp_str(p->path), avp_str(doctor_pin(p->from)->path)), "%s", p->path);
+    }
+    CHECK(files >= 15); /* mwcceppc, mwldeppc, mwasmeppc of each required version */
+    for (const char *const *c = doctor_compilers_required; *c; c++)
+        CHECK_MSG(doctor_pin(FMT("compilers:%s/mwcceppc.exe", *c)) != NULL, "%s", *c);
+    static const char *const keys[] = {"dtk", "objdiff-cli", "ninja", "sjiswrap", "binutils", "compilers"};
+    for (size_t i = 0; i < 6; i++) {
+        const DoctorPin *p = doctor_pin(keys[i]);
+        CHECK_CZ(dt_tool_url(A, keys[i], p->version, "windows", "amd64"), p->url);
+    }
+    AVP_ASSERT(avp_read_text(A, "configure.py", AVP_TM_UTF8, &t));
+    CHECK(avp_str_contains(t, avp_str(FMT("config.compilers_tag = \"%s\"", doctor_pin("compilers")->version))));
+}
+
+AVP_TEST(inventory_parse) {
+    AvpStr t;
+    if (!avp_read_text(A, "orig/INVENTORY.md", AVP_TM_UTF8, &t)) return; /* not run from a checkout: skipped */
+    DoctorInventory inv = doctor_parse_inventory(A, t);
+    REQUIRE(inv.n == 6);
+    CHECK_CZ(inv.v[0].rel, DOCTOR_FINAL_ELF);
+    CHECK_EQ_I64(inv.v[0].size, 21380120);
+    CHECK_CZ(inv.v[0].sha1, "6939edf741353b8d09ea29ca29c03192c2c90f39");
+    CHECK_CZ(inv.v[3].rel, "MAP/GormitiFinal.MAP");
+    for (size_t i = 0; i < inv.n; i++) CHECK(!avp_str_contains(avp_str(inv.v[i].rel), AVP_S("main.dol")));
+}
+
+/* A zip of stored members (name, content), as the release assets are laid out. */
+static AvpBytes stored_zip(const char *const *names, const char *const *bodies, size_t n) {
+    AvpBuf z, cd;
+    avp_buf_init(&z, A);
+    avp_buf_init(&cd, A);
+#define U16(b, v) (avp_buf_putc((b), (char)((v) & 255)), avp_buf_putc((b), (char)(((v) >> 8) & 255)))
+#define U32(b, v) (U16((b), (v) & 0xFFFF), U16((b), ((u32)(v) >> 16) & 0xFFFF))
+    for (size_t i = 0; i < n; i++) {
+        u32 len = (u32)strlen(bodies[i]), nl = (u32)strlen(names[i]), crc = avp_crc32(0, bodies[i], len), off = (u32)avp_buf_str(&z).n;
+        U32(&z, 0x04034b50u); U16(&z, 20); U16(&z, 0); U16(&z, 0); U16(&z, 0); U16(&z, 0);
+        U32(&z, crc); U32(&z, len); U32(&z, len); U16(&z, nl); U16(&z, 0);
+        avp_buf_putz(&z, names[i]);
+        avp_buf_putz(&z, bodies[i]);
+        U32(&cd, 0x02014b50u); U16(&cd, 20); U16(&cd, 20); U16(&cd, 0); U16(&cd, 0); U16(&cd, 0); U16(&cd, 0);
+        U32(&cd, crc); U32(&cd, len); U32(&cd, len); U16(&cd, nl); U16(&cd, 0); U16(&cd, 0); U16(&cd, 0); U16(&cd, 0);
+        U32(&cd, 0); U32(&cd, off);
+        avp_buf_putz(&cd, names[i]);
+    }
+    u32 cd_off = (u32)avp_buf_str(&z).n;
+    avp_buf_put(&z, avp_buf_str(&cd));
+    U32(&z, 0x06054b50u); U16(&z, 0); U16(&z, 0); U16(&z, (u32)n); U16(&z, (u32)n); U32(&z, (u32)avp_buf_str(&cd).n); U32(&z, cd_off);
+    U16(&z, 0);
+#undef U16
+#undef U32
+    AvpStr s = avp_buf_str(&z);
+    AvpBytes b = {0};
+    b.v = (u8 *)s.p;
+    b.n = s.n;
+    return b;
+}
+
+static char *hex256(const void *p, size_t n) { return avp_sha256_hex(A, p, n); }
+
+/* The mirror folder and the pin table of a fake release: every asset at its URL's path. */
+typedef struct {
+    const char *mirror;
+    DoctorPin pins[12];
+    size_t n;
+} FakeRelease;
+
+static void put(const FakeRelease *r, const char *urlpath, const void *p, size_t n) {
+    char *file = avp_path_join(A, r->mirror, urlpath);
+    AVP_ASSERT(avp_makedirs(avp_cz(A, avp_path_dirname(file)), true));
+    AVP_ASSERT(avp_write_file(file, p, n));
+}
+
+static FakeRelease fake_release(const char *dir, const char *mwcc) {
+    FakeRelease r = {.mirror = avp_path_abspath(A, dir)};
+    if (avp_isdir(r.mirror)) AVP_ASSERT(avp_rmtree(r.mirror, AVP_RMTREE_CLEAR_READONLY));
+    static const char *const exe_keys[] = {"dtk", "objdiff-cli", "sjiswrap"};
+    for (size_t i = 0; i < 3; i++) {
+        const DoctorPin *real = doctor_pin(exe_keys[i]);
+        const char *body = FMT("fake %s", exe_keys[i]);
+        r.pins[r.n++] = (DoctorPin){.key = real->key, .path = real->path, .version = real->version,
+                                    .url = FMT("https://example.invalid/rel/%s.exe", exe_keys[i]),
+                                    .sha256 = hex256(body, strlen(body))};
+        put(&r, FMT("rel/%s.exe", exe_keys[i]), body, strlen(body));
+    }
+    AvpBytes nz = stored_zip((const char *const[]){"ninja.exe"}, (const char *const[]){"fake ninja"}, 1);
+    put(&r, "rel/ninja-win.zip", nz.v, nz.n);
+    r.pins[r.n++] = (DoctorPin){.key = "ninja", .path = "tools/bin/ninja.exe", .version = "v1.13.2",
+                                .url = "https://example.invalid/rel/ninja-win.zip", .zip_sha256 = hex256(nz.v, nz.n)};
+    AvpBytes bz = stored_zip((const char *const[]){"powerpc-eabi-as.exe", "powerpc-eabi-objdump.exe"},
+                             (const char *const[]){"as", "objdump"}, 2);
+    put(&r, "rel/windows-x86_64.zip", bz.v, bz.n);
+    r.pins[r.n++] = (DoctorPin){.key = "binutils", .path = "build/binutils", .version = "2.42-2",
+                                .url = "https://example.invalid/rel/windows-x86_64.zip", .zip_sha256 = hex256(bz.v, bz.n)};
+    AvpBytes cz = stored_zip((const char *const[]){"info.txt", "Wii/1.0/mwcceppc.exe", "Wii/1.0/lmgr8c.dll", "GC/2.7/mwcceppc.exe"},
+                             (const char *const[]){"info", mwcc, "lmgr", "old cc"}, 4);
+    put(&r, "compilers_T.zip", cz.v, cz.n);
+    r.pins[r.n++] = (DoctorPin){.key = "compilers", .path = "tools/compilers", .version = "T",
+                                .url = "https://files.example.invalid/compilers_T.zip"};
+    r.pins[r.n++] = (DoctorPin){.key = "compilers:Wii/1.0/mwcceppc.exe", .path = "tools/compilers/Wii/1.0/mwcceppc.exe",
+                                .sha256 = hex256("mwcc 4.3", 8), .from = "compilers"};
+    r.pins[r.n++] = (DoctorPin){.key = "compilers:Wii/1.0/lmgr8c.dll", .path = "tools/compilers/Wii/1.0/lmgr8c.dll",
+                                .sha256 = hex256("lmgr", 4), .from = "compilers"};
+    return r;
+}
+
+static DoctorRunResult ninja_version(void *ctx, const char *const *argv, size_t argc, const char *cwd) {
+    (void)ctx, (void)argv, (void)argc, (void)cwd;
+    return (DoctorRunResult){0, "1.13.2"};
+}
+
+static const char *slurp(const char *root, const char *rel) {
+    AvpStr t;
+    if (!avp_read_text(A, avp_path_join(A, root, rel), AVP_TM_UTF8, &t)) return "<missing>";
+    return t.p;
+}
+
+AVP_TEST(fix_toolchain_from_mirror) {
+    const char *r = synthetic("fix toolchain");
+    FakeRelease rel = fake_release("build/tmp/doctor/mirror ok", "mwcc 4.3");
+    const char *saved = avp_getenv(A, DT_MIRROR_ENV);
+    avp_setenv(DT_MIRROR_ENV, rel.mirror);
+    Doctor d = doctor_new(r);
+    d.runner = ninja_version;
+    AvpBuf out;
+    avp_buf_init(&out, A);
+    DoctorFixer f = {.d = &d, .runner = fix_runner, .runner_ctx = &(FixRec){0}, .out = &out, .pins = rel.pins,
+                     .npins = rel.n};
+    wr(r, "tools/compilers/GC/2.7/mwcceppc.exe", "hand copy"); /* a version copied by hand is kept */
+    CHECK_MSG(doctor_fix(&f, (const char *const[]){"toolchain"}, 1), "%s", avp_buf_cz(&out));
+    CHECK_CZ(slurp(r, "tools/bin/dtk.exe"), "fake dtk");
+    CHECK_CZ(slurp(r, "tools/bin/objdiff-cli.exe"), "fake objdiff-cli");
+    CHECK_CZ(slurp(r, "tools/bin/sjiswrap.exe"), "fake sjiswrap");
+    CHECK_CZ(slurp(r, "tools/bin/ninja.exe"), "fake ninja");
+    CHECK_CZ(slurp(r, DOCTOR_TOOLCHAIN_BINUTILS "/powerpc-eabi-objdump.exe"), "objdump");
+    CHECK_CZ(slurp(r, "tools/compilers/Wii/1.0/mwcceppc.exe"), "mwcc 4.3");
+    CHECK_CZ(slurp(r, "tools/compilers/info.txt"), "info");
+    CHECK_CZ(slurp(r, "tools/compilers/GC/2.7/mwcceppc.exe"), "hand copy");
+    CHECK(!avp_exists(avp_path_join(A, r, DOCTOR_FIX_STAGE "/compilers")));
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("compilers: added 3 files")));
+    /* again, with a mirror that holds nothing: everything is already in place, nothing is downloaded */
+    avp_setenv(DT_MIRROR_ENV, avp_path_abspath(A, "build/tmp/doctor/mirror empty"));
+    avp_buf_init(&out, A);
+    CHECK_MSG(doctor_fix(&f, (const char *const[]){"toolchain"}, 1), "%s", avp_buf_cz(&out));
+    CHECK(!avp_str_contains(avp_buf_str(&out), AVP_S("downloading")));
+    CHECK_EQ_I64((i64)avp_str_count(avp_buf_str(&out), AVP_S(": ok (")), 6);
+    /* a pinned file with another hash is refused, never replaced */
+    wr(r, "tools/bin/dtk.exe", "tampered");
+    avp_buf_init(&out, A);
+    CHECK(!doctor_fix(&f, (const char *const[]){"toolchain"}, 1));
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("move it away first")));
+    CHECK_CZ(slurp(r, "tools/bin/dtk.exe"), "tampered");
+    /* a missing asset is the mirror's 404 */
+    AVP_ASSERT(avp_remove(avp_path_join(A, r, "tools/bin/dtk.exe")));
+    avp_buf_init(&out, A);
+    CHECK(!doctor_fix(&f, (const char *const[]){"toolchain"}, 1));
+    CHECK_MSG(avp_str_contains(avp_buf_str(&out), AVP_S("dtk: download failed: HTTP Error 404: Not Found")), "%s",
+              avp_buf_cz(&out));
+    avp_setenv(DT_MIRROR_ENV, saved ? saved : "");
+}
+
+AVP_TEST(fix_toolchain_refuses_other_bytes) {
+    const char *r = synthetic("fix toolchain refuses");
+    FakeRelease rel = fake_release("build/tmp/doctor/mirror bad", "mwcc 4.3 rebuilt"); /* another compilers revision */
+    put(&rel, "rel/dtk.exe", "evil dtk", 8);
+    const char *saved = avp_getenv(A, DT_MIRROR_ENV);
+    avp_setenv(DT_MIRROR_ENV, rel.mirror);
+    Doctor d = doctor_new(r);
+    d.runner = ninja_version;
+    AvpBuf out;
+    avp_buf_init(&out, A);
+    DoctorFixer f = {.d = &d, .runner = fix_runner, .runner_ctx = &(FixRec){0}, .out = &out, .pins = rel.pins,
+                     .npins = rel.n};
+    CHECK(!doctor_fix(&f, (const char *const[]){"toolchain"}, 1));
+    AvpStr o = avp_buf_str(&out);
+    CHECK_MSG(avp_str_contains(o, AVP_S("dtk: the download's sha256")) && avp_str_contains(o, AVP_S("nothing installed")),
+              "%s", avp_buf_cz(&out));
+    CHECK_MSG(avp_str_contains(o, AVP_S("Wii/1.0/mwcceppc.exe differs from its pin")), "%s", avp_buf_cz(&out));
+    CHECK(!avp_exists(avp_path_join(A, r, "tools/bin/dtk.exe")));
+    CHECK(!avp_exists(avp_path_join(A, r, "tools/compilers")));
+    CHECK_CZ(slurp(r, "tools/bin/objdiff-cli.exe"), "fake objdiff-cli"); /* the others still install */
+    avp_setenv(DT_MIRROR_ENV, saved ? saved : "");
+}
+
+/* dtk elf2dol, as the runner sees it: writes the DOL named by argv[3] (relative to the root). */
+typedef struct {
+    const char *root, *body;
+    size_t calls;
+} FakeDtk;
+
+static i64 fake_dtk(void *ctx, const char *const *argv, size_t argc, const char *cwd) {
+    FakeDtk *k = ctx;
+    k->calls++;
+    if (argc != 4 || strcmp(argv[1], "elf2dol") != 0 || strcmp(cwd, k->root) != 0) return 2;
+    wr(k->root, argv[3], k->body);
+    return 0;
+}
+
+AVP_TEST(fix_orig_derives_the_dol) {
+    const char *r = synthetic("fix orig");
+    char *final_sha = avp_sha1_hex(A, "final elf", 9), *map_sha = avp_sha1_hex(A, "map", 3);
+    wr(r, "orig/INVENTORY.md",
+       FMT("# Inventory\n\n## orig/" GAME_ID "/\n| file | size | sha1 |\n|---|---|---|\n"
+           "| `" DOCTOR_FINAL_ELF "` | 9 | `%s` |\n| `MAP/GormitiFinal.MAP` | 3 | `%s` |\n"
+           "| `sys/main.dol` (derived) | 10 | `%s` |\n\n## Other\n| `x` | 1 | `%s` |\n",
+           final_sha, map_sha, dol_sha1(), final_sha));
+    wr(r, "config/" GAME_ID "/build.sha1", FMT("%s  build/" GAME_ID "/main.dol\n", dol_sha1()));
+    AVP_ASSERT(avp_remove(avp_path_join(A, r, "orig/" GAME_ID "/sys/main.dol")));
+    wr(r, "tools/bin/dtk.exe", "dtk");
+    Doctor d = doctor_new(r);
+    FakeDtk k = {.root = r, .body = DOL};
+    AvpBuf out;
+    avp_buf_init(&out, A);
+    DoctorFixer f = {.d = &d, .runner = fake_dtk, .runner_ctx = &k, .out = &out};
+    /* no Final ELF: nothing is fetched, the inventory is named */
+    CHECK(!doctor_fix(&f, (const char *const[]){"orig"}, 1));
+    CHECK_MSG(avp_str_contains(avp_buf_str(&out), AVP_S("never downloaded; orig/INVENTORY.md")), "%s", avp_buf_cz(&out));
+    CHECK_EQ_I64((i64)k.calls, 0);
+    /* a Final ELF with another sha1 is refused */
+    wr(r, "orig/" GAME_ID "/" DOCTOR_FINAL_ELF, "other elf");
+    avp_buf_init(&out, A);
+    CHECK(!doctor_fix(&f, (const char *const[]){"orig"}, 1));
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("is not the inventory's")));
+    CHECK_EQ_I64((i64)k.calls, 0);
+    /* the right one: the DOL is derived and checked against build.sha1; MAP is reported missing, not fatal */
+    wr(r, "orig/" GAME_ID "/" DOCTOR_FINAL_ELF, "final elf");
+    avp_buf_init(&out, A);
+    CHECK_MSG(doctor_fix(&f, (const char *const[]){"orig"}, 1), "%s", avp_buf_cz(&out));
+    CHECK_EQ_I64((i64)k.calls, 1);
+    CHECK_CZ(slurp(r, "orig/" GAME_ID "/sys/main.dol"), DOL);
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("missing orig/" GAME_ID "/MAP/GormitiFinal.MAP")));
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("$ ")));
+    /* again: the DOL is there with the contract's hash, dtk is not run */
+    wr(r, "orig/" GAME_ID "/MAP/GormitiFinal.MAP", "map");
+    avp_buf_init(&out, A);
+    CHECK(doctor_fix(&f, (const char *const[]){"orig"}, 1));
+    CHECK_EQ_I64((i64)k.calls, 1);
+    CHECK(!avp_str_contains(avp_buf_str(&out), AVP_S("missing")));
+    /* a stale DOL is derived again; a dtk that writes the wrong bytes fails the step */
+    wr(r, "orig/" GAME_ID "/sys/main.dol", "stale");
+    k.body = "wrong dol";
+    avp_buf_init(&out, A);
+    CHECK(!doctor_fix(&f, (const char *const[]){"orig"}, 1));
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("deriving it again")));
+    CHECK(avp_str_contains(avp_buf_str(&out), AVP_S("not config/" GAME_ID "/build.sha1's")));
+}
+
+AVP_TEST(fix_unknown_component) {
+    AvpStr out;
+    i64 rc = run_exe((const char *const[]){"--root", ".", "--fix", "nosuch"}, 4, &out);
+    CHECK_EQ_I64(rc, 2);
 }
 
 AVP_TEST_MAIN("doctor")

@@ -1,6 +1,7 @@
 #include "dt_http.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <windows.h>
 #include <winhttp.h>
@@ -116,4 +117,44 @@ done:
     if (con) WinHttpCloseHandle(con);
     if (ses) WinHttpCloseHandle(ses);
     return ok;
+}
+
+static bool is_server(const char *m) { return strncmp(m, "http://", 7) == 0 || strncmp(m, "https://", 8) == 0; }
+
+/* The mirror directory's copy of url: <dir>/<the URL's path>. */
+static bool get_local(AvpArena *a, const char *dir, const char *path, const DtSink *sink, DtHttpResult *r) {
+    while (*path == '/') path++;
+    char *file = avp_path_join(a, dir, path);
+    if (!avp_isfile(file)) {
+        r->status = 404;
+        snprintf(r->reason, sizeof r->reason, "Not Found");
+        return false;
+    }
+    AvpBytes body = {0};
+    if (!avp_read_all(a, file, &body)) {
+        snprintf(r->error, sizeof r->error, "%s", avp_cz(a, avp_io_err_str(a)));
+        return false;
+    }
+    r->status = 200;
+    snprintf(r->reason, sizeof r->reason, "OK");
+    if (sink->begin && !sink->begin(sink->ctx)) {
+        r->status = 0;
+        return false;
+    }
+    if (body.n && !sink->data(sink->ctx, body.v, body.n)) {
+        r->status = 0;
+        return false;
+    }
+    return true;
+}
+
+bool dt_get(AvpArena *a, const char *url, const DtSink *sink, DtHttpResult *r) {
+    const char *mirror = avp_getenv(a, DT_MIRROR_ENV);
+    if (!mirror || !*mirror) return dt_http_get(url, false, sink, r);
+    const char *p = strstr(url, "://");
+    p = p ? strchr(p + 3, '/') : NULL;
+    if (!p) p = "/";
+    if (is_server(mirror)) return dt_http_get(avp_sprintf(a, "%s%s", mirror, p), true, sink, r);
+    memset(r, 0, sizeof *r);
+    return get_local(a, mirror, p, sink, r);
 }
