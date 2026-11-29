@@ -449,8 +449,9 @@ file>)`.
   current usage and contracts only: no diaries, score snapshots or campaign logs.
 - Never commit: `orig/` game files (only `orig/INVENTORY.md` and `.gitkeep` placeholders), the source archive and
   any disc image, `tools/compilers/`, `tools/bin/`, `tools/src/`, `build/`, or binary blobs.
-- This repository has no remote. Ask the user before creating one or pushing anywhere; nothing about this project
-  goes to SHSM's public repository.
+- The public remote is `origin` (`github.com/lemiur/gormiti-decomp`, branch `main` only). Ask the user before
+  pushing, and push nothing else (lane branches stay local); nothing about this project goes to SHSM's public
+  repository. Commits use the GitHub noreply address set in this checkout's `user.email`.
 - Source comments explain the code (`decomp-code-rules` R21):
   - markers;
   - ABI or codegen constraints;
